@@ -61,7 +61,7 @@ function categoryCard(c) {
   return `<button class="wc-card wt-card" data-go-cat="${c.id}"><span class="wc-bg" aria-hidden="true">${c.icon}</span>
     <span class="wc-left"><span class="wc-flag">${c.icon}</span></span>
     <span class="wc-tx"><b>${esc(c.name)}</b><small>${esc(c.desc)}</small>
-      <span class="wc-sci">${tags.slice(0, 4).map((n) => `<i>${esc(n)}</i>`).join('')}${tags.length > 4 ? `<i class="more">อีก ${tags.length - 4}</i>` : ''}</span></span></button>`;
+      <span class="wc-sci">${tags.slice(0, 3).map((n, i) => `<i${i ? ' class="d"' : ''}>${esc(n)}</i>`).join('')}${tags.length > 3 ? `<i class="more d">+${tags.length - 3}</i>` : ''}${tags.length > 1 ? `<i class="more m">+${tags.length - 1}</i>` : ''}</span></span><span class="wt-go" aria-hidden="true">›</span></button>`;
 }
 function subCard(c, x, i) {
   const pk = x.pkg.filter(pkgFits);

@@ -242,3 +242,53 @@
 .w-tiers b.tbd { color: #ffcf8a; font-weight: 500; }
 .world-dlg .wc-back { margin-bottom: 4px; }
 @media (min-width: 700px) { .ws-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+
+/* ============ การ์ดหมวดศาสตร์ (หน้า "ดูดวงตามประเภท") · จัดใหม่: ชิดซ้าย สูงเท่ากัน อ่านง่าย ============ */
+.wc-grid.wt-grid .wt-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px;
+  height: 100%; padding: 18px 16px 16px; text-align: left; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(62, 30, 120, .72), rgba(24, 10, 56, .88));
+  border: 1px solid rgba(227, 179, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 231, 168, .16), 0 8px 22px rgba(8, 2, 24, .35);
+}
+.wc-grid.wt-grid .wt-card::after { display: none; }
+.wc-grid.wt-grid .wt-card .wc-bg { font-size: 5.5rem; right: -6px; bottom: -14px; opacity: .06; transform: rotate(-10deg); }
+.wc-grid.wt-grid .wt-card .wc-left { width: auto; align-items: flex-start; }
+.wc-grid.wt-grid .wt-card .wc-flag {
+  width: 52px; height: 52px; font-size: 1.7rem; border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 231, 168, .18), rgba(123, 77, 255, .28));
+  border: 1px solid rgba(245, 201, 107, .45); box-shadow: none;
+}
+.wc-grid.wt-grid .wt-card .wc-tx { align-items: flex-start; text-align: left; gap: 6px; padding: 0; border: 0; width: 100%; }
+.wc-grid.wt-grid .wt-card .wc-tx b { font-size: 1.12rem; font-weight: 600; line-height: 1.35; text-shadow: none; }
+.wc-grid.wt-grid .wt-card .wc-tx small { font-size: .82rem; line-height: 1.55; color: #cdbdf0; min-height: 3.1em; }
+.wc-grid.wt-grid .wt-card .wc-sci { justify-content: flex-start; gap: 5px; margin-top: 4px; width: 100%; }
+.wc-grid.wt-grid .wt-card .wc-sci i {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 3px 9px; font-size: .72rem; color: #e4d6ff; background: rgba(255, 255, 255, .06); border-color: rgba(227, 179, 255, .16);
+}
+.wc-grid.wt-grid .wt-card .wc-sci i.more { color: var(--gold-2); border-color: rgba(245, 201, 107, .4); background: rgba(245, 201, 107, .08); }
+.wt-go {
+  position: absolute; top: 16px; right: 14px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  font-size: 1.35rem; line-height: 1; color: var(--gold); border: 1px solid rgba(245, 201, 107, .35); transition: transform .2s, background .2s;
+}
+.wc-grid.wt-grid .wt-card:hover, .wc-grid.wt-grid .wt-card:focus-visible { border-color: rgba(245, 201, 107, .6); box-shadow: inset 0 1px 0 rgba(255, 231, 168, .25), 0 12px 30px rgba(177, 76, 255, .3); }
+.wc-grid.wt-grid .wt-card:hover .wt-go { transform: translateX(2px); background: rgba(245, 201, 107, .14); }
+.wc-grid.wt-grid .wt-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 700px) {
+  .wc-grid.wt-grid .wt-card { flex-direction: column; text-align: left; padding: 22px 20px 20px; gap: 16px; }
+  .wc-grid.wt-grid .wt-card .wc-tx { align-items: flex-start; text-align: left; }
+  .wc-grid.wt-grid .wt-card .wc-flag { width: 60px; height: 60px; font-size: 2rem; border-radius: 18px; }
+  .wc-grid.wt-grid .wt-card .wc-tx b { font-size: 1.25rem; }
+  .wc-grid.wt-grid .wt-card .wc-tx small { font-size: .88rem; }
+  .wc-grid.wt-grid .wt-card .wc-sci i { font-size: .78rem; }
+  .wt-go { top: 20px; right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .wt-go, .wc-grid.wt-grid .wt-card { transition: none; } }
+/* มือถือ (การ์ด 2 คอลัมน์แคบ): โชว์แท็กเดียว + จำนวนที่เหลือ · จอกว้างโชว์ 3 แท็ก */
+.wc-grid.wt-grid .wt-card .wc-sci i.d { display: none; }
+.wc-grid.wt-grid .wt-card .wc-sci i.more.d { display: none; }
+@media (min-width: 700px) {
+  .wc-grid.wt-grid .wt-card .wc-sci i.d { display: inline-block; }
+  .wc-grid.wt-grid .wt-card .wc-sci i.more.m { display: none; }
+}
