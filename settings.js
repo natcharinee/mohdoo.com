@@ -146,3 +146,20 @@ settingsBody.addEventListener('click', async (e) => {
 });
 
 $('policyDialog')?.addEventListener('close', () => $('policyDialog').classList.remove('readonly'));
+
+// เปลี่ยนภาษา = โหลดหน้าใหม่ (i18n.js) → จำว่าอยู่หน้าตั้งค่า แล้วเปิดกลับมาที่เดิม (ไม่เด้งไปหน้าแรก) พร้อมตำแหน่งเลื่อน
+const ST_RESTORE = 'mohdoo-restore-settings';
+settingsBody.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-lang]')) return;
+  try { sessionStorage.setItem(ST_RESTORE, JSON.stringify({ top: settingsPanel.scrollTop })); } catch (_) { /* ไม่มีที่เก็บ → กลับหน้าแรกตามเดิม */ }
+}, true);
+window.addEventListener('load', async () => {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(ST_RESTORE) || 'null'); sessionStorage.removeItem(ST_RESTORE); } catch (_) {}
+  if (!saved || !currentUser()) return;
+  try { await (typeof serverReady !== 'undefined' ? serverReady : null); } catch (_) {}
+  if (!currentUser()) return;
+  openProfile();
+  openSettings();
+  setTimeout(() => { settingsPanel.scrollTop = saved.top || 0; }, 50);
+});

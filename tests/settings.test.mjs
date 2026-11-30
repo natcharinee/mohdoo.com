@@ -36,3 +36,10 @@ test('ปุ่มฟันเฟืองมีป้ายอ่านหน�
   assert.match(s, /role="switch"/);
   assert.match(s, /aria-pressed/);
 });
+
+test('เปลี่ยนภาษาในหน้าตั้งค่าแล้วกลับมาเปิดหน้าตั้งค่าเดิม (ไม่เด้งไปหน้าแรก)', () => {
+  const s = read('settings.js');
+  assert.match(s, /sessionStorage\.setItem\(ST_RESTORE/);
+  assert.match(s, /sessionStorage\.getItem\(ST_RESTORE/);
+  assert.match(s, /openProfile\(\);\s*openSettings\(\);/);
+});
