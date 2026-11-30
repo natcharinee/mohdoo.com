@@ -11,6 +11,10 @@
 "(Sample answer",
 "（示例回答"
 ],
+"(จากราคา": [
+"(from the original price",
+"（原价"
+],
 "(ตอบตามหลักของศาสตร์นี้)": [
 "(answered by the principles of this practice)",
 "（依照此门学问的原理解答）"
@@ -22,6 +26,10 @@
 "(ถ้าทราบ)": [
 "(if known)",
 "（如知道）"
+],
+"(ถ้ามี) ดูได้ที่หน้า “บัญชี”": [
+"(if any) You can find it on the “Account” page",
+"（如有）可在“账户”页面查看"
 ],
 "(ทดลอง)": [
 "(test)",
@@ -59,6 +67,10 @@
 "(shown in EN / 中文)",
 "（选择 EN / 中文 时显示）"
 ],
+"(โหงวเฮ้ง/ลายมือ) ถ้าคุณไม่ได้ยินยอมให้เก็บบนระบบ จะอยู่ในเครื่องของคุณเท่านั้น ไม่ได้ส่งมาที่เซิร์ฟเวอร์ (ถ้า": [
+"(face/palm reading) If you do not consent to storing them on our system, they stay on your device only and are not sent to the server (if",
+"（面相/手相）如果您不同意存储在系统上，照片只保留在您的设备中，不会发送到服务器（如果"
+],
 "(โหมดตัวอย่าง": [
 "(sample mode",
 "（示例模式"
@@ -70,6 +82,10 @@
 "(ไม่บังคับ)": [
 "(optional)",
 "（选填）"
+],
+"(ไม่บังคับ) ฉันยินยอมให้หมอดู.com เก็บสำเนารูปในแฟ้มดวงของฉันบนระบบ เพื่อให้ยังเห็นรูปเมื่อเปลี่ยนเครื่อง · เก็บเฉพาะรูปล่าสุดของแต่ละท่า · เห็นเฉพาะฉันและผู้ดูแลระบบ · ยกเลิกและลบได้ทุกเมื่อ": [
+"(Optional) I consent to Mohdoo.com storing a copy of my fortune file photos on its system so I can still see them on a new device · only the latest photo of each pose is kept · visible only to me and system administrators · I can cancel and delete at any time",
+"（可选）我同意 Mohdoo.com 在系统上保存我的运势档案照片副本，以便换设备后仍能看到 · 每个姿势只保留最新一张 · 仅我和系统管理员可见 · 我可随时取消并删除"
 ],
 "+ เพิ่มชื่อภาษาอังกฤษ": [
 "+ Add your English name",
@@ -179,6 +195,14 @@
 "30 minutes",
 "30分钟"
 ],
+"800/108 ถนนสุขุมวิท ตำบลแสนสุข อำเภอเมืองชลบุรี จังหวัดชลบุรี 20130": [
+"800/108 Sukhumvit Road, Saen Suk Subdistrict, Mueang Chonburi District, Chonburi 20130",
+"800/108 Sukhumvit 路，Saen Suk 分区，春武里府城区，春武里府 20130"
+],
+"Facebook, TikTok, YouTube ฯลฯ": [
+"Facebook, TikTok, YouTube, etc.",
+"Facebook、TikTok、YouTube 等"
+],
 "PromptPay · สแกนได้ทุกธนาคาร": [
 "PromptPay · Scan with any bank app",
 "PromptPay · 支持所有银行扫码"
@@ -202,6 +226,14 @@
 "data.idnum).match(/ผลรวม": [
 "data.idnum).match(/ผลรวม",
 "data.idnum).match(/ผลรวม"
+],
+"mohdoo ทุกวัน 09:00–18:00 น. สอบถามการใช้งาน แจ้งปัญหา หรือขอคืนเงิน": [
+"mohdoo every day 09:00–18:00. Ask about using the site, report a problem, or request a refund",
+"mohdoo，每天 09:00–18:00。可咨询使用问题、反馈故障或申请退款"
+],
+"mohdoo พร้อมเลขคำสั่งซื้อ เลือกได้ว่าจะรอต่อ เปลี่ยนหมอดู หรือขอคืนเงิน": [
+"mohdoo with your order number. You can choose to keep waiting, switch fortune teller, or request a refund",
+"mohdoo 并附上订单号。您可以选择继续等待、更换占卜师或申请退款"
 ],
 "n(คำตอบตัวอย่าง": [
 "n(Sample answer",
@@ -271,6 +303,10 @@
 "Cancer",
 "巨蟹座"
 ],
+"กรกฎาคม": [
+"July",
+"七月"
+],
 "กรงที่ขังคุณอยู่ส่วนใหญ่มาจากความคิดของตัวเอง": [
 "The cage that holds you is mostly made by your own thoughts",
 "困住你的牢笼，大多源自自己的想法"
@@ -290,6 +326,30 @@
 "กรอกที่อยู่สำหรับจัดส่ง ร้านจะส่งภายใน 3–5 วันทำการ และแจ้งเลขพัสดุใน “ประวัติการซื้อสินค้า”": [
 "Enter your shipping address. The shop ships within 3–5 business days and posts the tracking number in “Purchase history”",
 "请填写收货地址。店铺将在 3–5 个工作日内发货，并在“购买记录”中提供物流单号"
+],
+"กรอกโค้ด": [
+"Enter code",
+"输入优惠码"
+],
+"กรอกโค้ดก่อน": [
+"Enter a code first",
+"请先输入优惠码"
+],
+"กรอกใบสมัครด้านล่าง": [
+"Fill in the application below",
+"填写下方申请表"
+],
+"กรอกใบสมัครที่": [
+"Fill in the application at",
+"请在此填写申请："
+],
+"กรอกใบสมัครที่ ร่วมเป็นหมอดูกับเรา ทีมงานจะติดต่อกลับภายใน 3 วันทำการ": [
+"Fill in the application at Join us as a fortune teller. Our team will get back to you within 3 business days",
+"请在“加入我们成为占卜师”页面填写申请，团队将在 3 个工作日内联系您"
+],
+"กรอกใบสมัครที่นี่": [
+"Fill in the application here",
+"在此填写申请"
 ],
 "กรองตามศาสตร์": [
 "Filter by science",
@@ -311,6 +371,14 @@
 "Bangkok",
 "曼谷"
 ],
+"กรุณากรอกชื่อ เลือกศาสตร์อย่างน้อย 1 ข้อ และแนะนำตัวอย่างน้อย 20 ตัวอักษร": [
+"Please enter your name, choose at least 1 practice, and introduce yourself in at least 20 characters",
+"请填写姓名，至少选择 1 个占卜类别，并用至少 20 个字符介绍自己"
+],
+"กรุณากรอกชื่อและเบอร์โทรศัพท์": [
+"Please enter your name and phone number",
+"请填写姓名和手机号码"
+],
 "กรุณากรอกเบอร์มือถือ 10 หลัก": [
 "Please enter a 10-digit mobile number",
 "请输入10位手机号码"
@@ -322,6 +390,10 @@
 "กรุณากรอกเบอร์มือถือให้ถูกต้อง": [
 "Please enter a valid mobile number",
 "请输入正确的手机号码"
+],
+"กรุณาติ๊กยินยอมการเก็บข้อมูลก่อนส่ง": [
+"Please tick consent to data collection before submitting",
+"提交前请勾选同意收集数据"
 ],
 "กรุณายืนยันรหัส OTP ก่อนนะคะ": [
 "Please verify your OTP first.",
@@ -347,9 +419,17 @@
 "Please choose a merit offering amount",
 "请选择功德金金额"
 ],
+"กรุณาเลือกศาสตร์ที่ชำนาญอย่างน้อย 1 ข้อ": [
+"Please choose at least 1 practice you are skilled in",
+"请至少选择 1 个您擅长的类别"
+],
 "กรุณาเลือกไฟล์รูปภาพ": [
 "Please choose an image file",
 "请选择图片文件"
+],
+"กรุณาแนะนำตัวอย่างน้อย 20 ตัวอักษร": [
+"Please introduce yourself in at least 20 characters",
+"请用至少 20 个字符介绍自己"
 ],
 "กลยุทธ์ · ความไม่ซื่อตรง · ทำคนเดียว": [
 "Strategy · Dishonesty · Going it alone",
@@ -382,6 +462,10 @@
 "กลับไปรายการ": [
 "Back to list",
 "返回列表"
+],
+"กลับไปรายการสินค้า": [
+"Back to products",
+"返回商品列表"
 ],
 "กลับไปใช้ราคากลางแล้ว": [
 "Reverted to the standard price",
@@ -418,6 +502,10 @@
 "กวนอิมและองค์สักการะ": [
 "Guan Yin and revered deities",
 "观音及供奉神祇"
+],
+"กันยายน": [
+"September",
+"九月"
 ],
 "กันย์": [
 "Virgo",
@@ -683,6 +771,10 @@
 "Checking payment…",
 "正在核实付款…"
 ],
+"กำลังตรวจโค้ด…": [
+"Checking code…",
+"正在检查优惠码…"
+],
 "กำลังฟัง… พูดคำถามได้เลย": [
 "Listening… go ahead and ask",
 "正在聆听…请说出你的问题"
@@ -706,6 +798,10 @@
 "กำลังสับไพ่…": [
 "Shuffling…",
 "正在洗牌…"
+],
+"กำลังส่ง…": [
+"Sending…",
+"发送中…"
 ],
 "กำลังเขย่า… ตั้งจิตให้มั่น": [
 "Shaking… keep your mind focused",
@@ -731,9 +827,17 @@
 "Kun (Pig)",
 "亥（猪）"
 ],
+"กุมภาพันธ์": [
+"February",
+"二月"
+],
 "กุมภ์": [
 "Aquarius",
 "水瓶座"
+],
+"ก่อนทักมา เตรียมข้อมูลนี้ไว้ จะช่วยได้เร็วขึ้น": [
+"Before you message us, have this ready so we can help faster",
+"联系我们前请先准备好以下信息，可加快处理"
 ],
 "ก่อนนัดคุยงานหรือส่งงานใหญ่ ไหว้พระประจำวันเกิดสักครู่ ใจจะนิ่งและพูดได้ตรงจุด": [
 "Before a meeting or big deadline, pray briefly to your birth-day Buddha. Your mind will settle and your words will hit the mark",
@@ -762,6 +866,14 @@
 "ขยันแล้วได้ผล งานค้างให้รีบเคลียร์": [
 "Hard work pays off — clear any pending tasks",
 "努力就有回报，积压的工作尽快处理"
+],
+"ขอคืนเงิน": [
+"Request a refund",
+"申请退款"
+],
+"ขอคืนเงินได้ไหม": [
+"Can I get a refund?",
+"可以退款吗？"
 ],
 "ของขวัญต้อนรับสมาชิกใหม่": [
 "Welcome gift for new members",
@@ -923,6 +1035,10 @@
 "Random dots or lines are marked in sand, turned into 16 symbolic figures, and arranged into a chart to answer a question",
 "在沙上随机画点或线，转换成16种符号图形，排成图阵来回答问题"
 ],
+"ขึ้นบ้านใหม่": [
+"Housewarming",
+"乔迁新居"
+],
 "ข่าวดีหรือความสนใจใหม่ที่ทำให้ตื่นเต้น ลองเรียนรู้สิ่งใหม่": [
 "Exciting good news or a new interest — try learning something new",
 "令人兴奋的好消息或新兴趣，尝试学习新事物"
@@ -939,6 +1055,18 @@
 " awaiting your answer",
 "个待您回答"
 ],
+"ข้อควรรู้": [
+"Good to know",
+"须知"
+],
+"ข้อความยาว": [
+"Long text",
+"长文本"
+],
+"ข้อความสั้น": [
+"Short text",
+"短文本"
+],
 "ข้อความหวาน ๆ หรือความรู้สึกดี ๆ ที่ไม่คาดคิดกำลังมา": [
 "A sweet message or unexpected good feelings are coming",
 "甜蜜的讯息或意想不到的美好感受即将到来"
@@ -950,6 +1078,14 @@
 "ข้อมือ": [
 "Wrist",
 "手腕"
+],
+"ข้อมูลการชำระเงิน (เลขบัญชี/บัตร) อยู่ที่ผู้ให้บริการชำระเงิน เราไม่ได้เก็บ": [
+"Payment details (account/card numbers) are held by the payment provider. We do not store them",
+"支付信息（账号/银行卡号）由支付服务商保管，我们不会存储"
+],
+"ข้อมูลของคุณใช้เพื่อการทำนายเท่านั้น": [
+"Your information is used for readings only",
+"您的信息仅用于占卜"
 ],
 "ข้อมูลของคุณใช้เพื่อการทำนายเท่านั้น (ตัวอย่าง: เก็บไว้ในเบราว์เซอร์นี้)": [
 "Your data is used only for predictions (demo: stored in this browser)",
@@ -971,6 +1107,10 @@
 "Details the customer provided for analysis",
 "客户填写的分析资料"
 ],
+"ข้อมูลที่เก็บ วิธีใช้ และสิทธิ์ของคุณ (PDPA)": [
+"What we collect, how we use it, and your rights (PDPA)",
+"我们收集的信息、使用方式及您的权利（PDPA）"
+],
 "ข้อมูลที่ใช้": [
 "Information used",
 "所用资料"
@@ -987,6 +1127,10 @@
 "Customer details",
 "客户资料"
 ],
+"ข้อมูลวันเกิดและรูปของฉันปลอดภัยไหม": [
+"Are my birth date and photos safe?",
+"我的生日和照片安全吗？"
+],
 "ข้อมูลสถานที่และเรื่องที่ขอพรเป็นความเชื่อของผู้ศรัทธา · ก่อนทำพิธี ทีมจะยืนยันเวลาเปิดและข้อกำหนดของสถานที่อีกครั้ง": [
 "Place details and wishes reflect worshippers’ beliefs · Before the ritual, our team reconfirms opening times and the place’s rules",
 "地点信息与祈愿内容源自信众信仰 · 举行仪式前，团队会再次确认开放时间及场所规定"
@@ -998,6 +1142,18 @@
 "ข้อมูลสำหรับหมอดูประจำตัว": [
 "Details for your personal fortune teller",
 "专属占卜师参考资料"
+],
+"ข้อมูลส่วนบุคคลของคุณที่หมอดู.com เก็บไว้ (สำเนาตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล)": [
+"Your personal data held by Mohdoo.com (a copy as provided under the Personal Data Protection Act)",
+"Mohdoo.com 保存的您的个人数据（依据《个人数据保护法》提供的副本）"
+],
+"ข้อมูลเป็นของคุณ": [
+"Your data is yours",
+"数据属于您"
+],
+"ข้อมูลเพิ่งถูกอัปเดต ลองอีกครั้งนะคะ": [
+"The data was just updated. Please try again.",
+"数据刚刚被更新，请再试一次。"
 ],
 "ข้อมูลใหม่ช่วยให้ตัดสินใจได้ หรือความกดดันถึงขีดสุด": [
 "New information helps you decide, or pressure reaches its peak",
@@ -1291,6 +1447,10 @@
 "Determination will lead you to victory — hold the reins of your life firmly",
 "决心将带你走向胜利，牢牢掌握人生的缰绳"
 ],
+"ความยินยอมโดยชัดแจ้ง": [
+"Explicit consent",
+"明确同意"
+],
 "ความยุติธรรม": [
 "Justice",
 "正义"
@@ -1495,6 +1655,10 @@
 "Desired meaning or sound",
 "想要的含义或读音风格"
 ],
+"ความหมายอ้างอิงคัมภีร์อี้จิงฉบับแปลของ James Legge (1899) เรียบเรียงเป็นภาษาไทย": [
+"Meanings follow James Legge's 1899 translation of the I Ching, adapted into Thai",
+"释义参照 James Legge（1899）翻译的《易经》，并改写为泰语"
+],
 "ความหวัง · การเยียวยา · แรงบันดาลใจ": [
 "Hope · Healing · Inspiration",
 "希望 · 疗愈 · 灵感"
@@ -1562,6 +1726,14 @@
 "ความเบื่อหน่าย · การไตร่ตรอง · มองข้ามโอกาส": [
 "Boredom · Contemplation · Overlooking opportunities",
 "厌倦 · 沉思 · 忽视机会"
+],
+"ความเป็นส่วนตัว": [
+"Privacy",
+"隐私"
+],
+"ความเป็นส่วนตัวและข้อมูล": [
+"Privacy & data",
+"隐私与数据"
 ],
 "ความเมตตา · ความเข้าใจ · ญาณหยั่งรู้": [
 "Compassion · Understanding · Intuition",
@@ -1631,6 +1803,18 @@
 "Picked for you",
 "为您精选"
 ],
+"คัดลอกเลข": [
+"Copy number",
+"复制单号"
+],
+"คัดลอกเลขพัสดุแล้ว": [
+"Tracking number copied",
+"已复制快递单号"
+],
+"คัดลอกไม่ได้ ลองกดค้างที่เลขแล้วเลือกคัดลอกนะคะ": [
+"Couldn't copy. Try pressing and holding the number, then choose Copy.",
+"无法复制。请长按单号后选择复制。"
+],
 "คำชะโนดหรือวังนาคินทร์คำชะโนด": [
 "Kham Chanot (Wang Nakhin Kham Chanot)",
 "坎差诺（坎差诺那伽宫）"
@@ -1675,6 +1859,14 @@
 "Your question",
 "你的问题"
 ],
+"คำถามที่พบบ่อย": [
+"FAQ",
+"常见问题"
+],
+"คำถามที่พบบ่อย และใครเป็นผู้ทำนาย": [
+"FAQ and who gives your reading",
+"常见问题，以及由谁为您占卜"
+],
 "คำถามรอตอบ": [
 "Awaiting answer",
 "待回答问题"
@@ -1695,6 +1887,14 @@
 "First question waiting",
 "首个问题已等待"
 ],
+"คำถามแล้ว พรุ่งนี้ถามต่อได้ค่ะ": [
+"questions. You can ask more tomorrow.",
+"个问题。明天可以继续提问。"
+],
+"คำถามแล้วค่ะ": [
+"questions.",
+"个问题。"
+],
 "คำทำนาย": [
 "Prediction",
 "预言"
@@ -1710,6 +1910,10 @@
 "คำทำนายที่": [
 "Prediction",
 "预言"
+],
+"คำทำนายบนหมอดู.com มีไว้เพื่อความบันเทิงและเป็นแนวทางในการใช้ชีวิต ไม่ใช่คำแนะนำทางการแพทย์ กฎหมาย การเงิน หรือการลงทุน เรื่องสำคัญควรปรึกษาผู้เชี่ยวชาญด้านนั้นโดยตรง": [
+"Readings on Mohdoo.com are for entertainment and life guidance only, not medical, legal, financial or investment advice. For important matters, consult a qualified professional directly.",
+"Mohdoo.com 上的占卜仅供娱乐和生活参考，不构成医疗、法律、财务或投资建议。重要事项请直接咨询相关专业人士。"
 ],
 "คำทำนายประจำวันจากไพ่ 1 ใบ อ่านได้ทันที": [
 "A daily reading from 1 card, ready instantly",
@@ -1735,6 +1939,10 @@
 "Readings for entertainment and encouragement · Want to go deeper? Consult a fortune teller in the category",
 "预言仅供娱乐与鼓励 · 想了解更深入？请到分类中咨询占卜师"
 ],
+"คำนวณจากตำราจริง": [
+"Calculated from real texts",
+"依据真实典籍推算"
+],
 "คำนวณจากวันเกิดของคนใกล้ตัว · เพื่อความบันเทิงและเป็นแนวทางชีวิต": [
 "Calculated from your loved ones' birth dates · for entertainment and life guidance",
 "根据亲友生日计算 · 仅供娱乐及生活参考"
@@ -1742,6 +1950,10 @@
 "คำนวณผังจากวัน เวลา หรือสถานที่เกิด": [
 "Charts calculated from birth date, time or place",
 "根据出生日期、时间或地点排盘"
+],
+"คำอธิบาย": [
+"Description",
+"说明"
 ],
 "คำอธิษฐาน / ข้อความถึงผู้ล่วงลับ": [
 "Prayer / message to the departed",
@@ -1814,6 +2026,10 @@
 "คิดนามสกุลใหม่": [
 "Create a new surname",
 "新拟姓氏"
+],
+"คืนค่าเดิม": [
+"Restore",
+"恢复"
 ],
 "คืนดีหรือเริ่มต้นใหม่ได้": [
 "Reconciliation or a fresh start is possible",
@@ -1895,6 +2111,10 @@
 "You've built stability on your own — time to enjoy the results",
 "你凭自己建立了稳定，是时候享受成果了"
 ],
+"คุณสับไพ่หรือเสี่ยงเอง ระบบแสดงคำทำนายตามตำรา": [
+"You shuffle the cards or draw the sticks yourself, and the system shows the reading from the traditional texts",
+"由您亲自洗牌或抽签，系统按典籍显示解读"
+],
 "คุณหลีกเลี่ยงวิกฤตได้ หรือกำลังฟื้นตัวจากเรื่องหนัก ๆ": [
 "You've avoided a crisis, or are recovering from something heavy",
 "你避开了危机，或正从沉重的事情中恢复"
@@ -1938,6 +2158,10 @@
 "คุณแบกภาระมากเกินไป ลองแบ่งงานหรือวางบางอย่างลง": [
 "You're carrying too much — try sharing the load or setting some things down",
 "你背负太多，试着分担或放下一些"
+],
+"คุณใช้สิทธิ์โค้ดนี้ครบแล้ว": [
+"You have already used this code the maximum number of times",
+"您已用完此优惠码的使用次数"
 ],
 "คุณได้รับ": [
 "You received",
@@ -2019,6 +2243,10 @@
 "Service fee",
 "服务费"
 ],
+"ค่าบริการทำพิธีแทน": [
+"Ritual service fee",
+"代为举行仪式的服务费"
+],
 "ค่าบริการทำแทน": [
 "Proxy service fee",
 "代办服务费"
@@ -2091,9 +2319,17 @@
 "Work is heavy but manageable with good planning",
 "工作繁重，但规划得当便能顺利"
 ],
+"งานหมอดูตอบ": [
+"Fortune teller replies",
+"占卜师回复"
+],
 "งานอาจมีอุปสรรคหรือคนไม่เข้าใจ ใจเย็นและอธิบายให้ชัดแล้วจะผ่านไปได้": [
 "Work may meet obstacles or misunderstandings; stay calm and explain clearly, and you'll get through.",
 "工作或遇阻碍或不被理解，保持冷静、说明清楚，就能顺利度过。"
+],
+"งานอ่านรูป": [
+"Photo readings",
+"照片解读"
 ],
 "งานเดินหน้าได้ดี เหมาะเสนอไอเดียหรือเริ่มโปรเจกต์ใหม่": [
 "Work moves forward well — good for pitching ideas or new projects",
@@ -2167,6 +2403,10 @@
 "A graceful way out will soon be found",
 "终将寻得美好路"
 ],
+"จะได้รู้ทันทีเมื่อหมอดูตอบ": [
+"Know the moment your fortune teller replies",
+"占卜师回复时第一时间知道"
+],
 "จักรพรรดิ": [
 "The Emperor",
 "皇帝"
@@ -2222,6 +2462,10 @@
 "จัดส่งพร้อมเลขพัสดุ": [
 "Shipped with tracking number",
 "附快递单号寄出"
+],
+"จัดส่งภายใน 3–5 วันทำการ": [
+"Ships within 3–5 business days",
+"3–5 个工作日内发货"
 ],
 "จัดส่งสินค้าแล้ว": [
 "Your order has shipped",
@@ -2359,6 +2603,10 @@
 "ฉณฌนมหฮฎึฬ",
 "ฉณฌนมหฮฎึฬ"
 ],
+"ฉบับอี้จิงของคุณ เส้นเปลี่ยน และคำอธิบายตอบคำถาม เป็นใบผลดวงทันที": [
+"Your I Ching hexagram, changing lines and an explanation answering your question, as an instant reading slip",
+"您的易经卦象、变爻以及针对问题的解释，即刻生成运势签"
+],
 "ฉลู (วัว)": [
 "Chalu (Ox)",
 "丑（牛）"
@@ -2379,9 +2627,29 @@
 "I've paid",
 "我已付款"
 ],
+"ฉันยอมรับ": [
+"I accept",
+"我接受"
+],
 "ฉันยินยอมให้หมอดู.com เก็บรูปใบหน้า รูปร่าง ลายมือ ข้อมือ และลายเท้าของฉัน เพื่อใช้ทำนายดวงของฉันเท่านั้น และลบได้ทุกเมื่อ": [
 "I consent to Mohdoo.com storing photos of my face, body, palms, wrists and soles, used only for my own readings and deletable anytime",
 "我同意Mohdoo.com保存我的面部、身形、手掌、手腕和脚掌照片，仅用于我本人的算命，并可随时删除"
+],
+"ฉันยินยอมให้หมอดู.com ใช้รูปบ้านหรือสถานที่ที่ส่งมา เพื่อดูฮวงจุ้ยตามคำสั่งซื้อนี้เท่านั้น (ควรเลี่ยงรูปที่เห็นหน้าคน เลขที่บ้าน หรือเอกสารส่วนตัว) และขอลบรูปได้ทุกเมื่อ": [
+"I consent to Mohdoo.com using the photo of my home or place that I send, for the feng shui reading of this order only (please avoid photos showing people's faces, house numbers or personal documents), and I may ask for the photo to be deleted at any time.",
+"我同意 Mohdoo.com 仅为本订单的风水分析使用我发送的住宅或场所照片（请避免出现人脸、门牌号或个人证件的照片），并且我可随时要求删除照片。"
+],
+"ฉันยินยอมให้หมอดู.com ใช้รูปฝ่ามือของฉันเพื่ออ่านลายมือตามคำสั่งซื้อนี้เท่านั้น ไม่ใช้ระบุตัวตน และถอนความยินยอมหรือลบรูปได้ทุกเมื่อ": [
+"I consent to Mohdoo.com using my palm photo to read my palm for this order only. It will not be used to identify me, and I can withdraw consent or delete the photo at any time.",
+"我同意 Mohdoo.com 仅为本订单使用我的手掌照片进行手相解读，不用于识别身份，并且我可随时撤回同意或删除照片。"
+],
+"ฉันยินยอมให้หมอดู.com ใช้รูปใบหน้าของฉันเพื่ออ่านโหงวเฮ้งตามคำสั่งซื้อนี้เท่านั้น ไม่ใช้ระบุตัวตน และถอนความยินยอมหรือลบรูปได้ทุกเมื่อ": [
+"I consent to Mohdoo.com using my face photo to read my face (physiognomy) for this order only. It will not be used to identify me, and I can withdraw consent or delete the photo at any time.",
+"我同意 Mohdoo.com 仅为本订单使用我的面部照片进行面相解读，不用于识别身份，并且我可随时撤回同意或删除照片。"
+],
+"ฉันได้อ่านและรับทราบ": [
+"I have read and understood",
+"我已阅读并了解"
 ],
 "ชนะแต่เสียมากกว่าได้ · ความขัดแย้ง": [
 "A win that costs more than it gains · Conflict",
@@ -2447,6 +2715,10 @@
 "Paid via",
 "支付方式"
 ],
+"ชำระผ่าน QR พร้อมเพย์เท่านั้น สแกนด้วยแอปธนาคารได้ทุกธนาคาร QR มีอายุจำกัด ถ้าหมดอายุก่อนชำระ คำสั่งซื้อจะยกเลิกเองโดยไม่เสียเงิน": [
+"Payment is by PromptPay QR only. Scan with any bank's app. The QR code expires; if it expires before you pay, the order is cancelled automatically at no charge.",
+"仅支持 PromptPay 二维码付款，可用任意银行 App 扫码。二维码有时效，超时未付款订单将自动取消，不会扣费。"
+],
 "ชำระเงิน": [
 "Payment",
 "付款"
@@ -2466,6 +2738,10 @@
 "ชำระเงินด้วย QR ›": [
 "Pay with QR ›",
 "扫码支付 ›"
+],
+"ชำระเงินทางไหนได้บ้าง": [
+"How can I pay?",
+"可以用哪些方式付款？"
 ],
 "ชำระเงินสำเร็จ": [
 "Payment successful",
@@ -2527,6 +2803,10 @@
 "Full name",
 "姓名"
 ],
+"ชื่อ-นามสกุลจริง": [
+"Full real name",
+"真实姓名"
+],
 "ชื่อ-นามสกุลผู้รับบุญ": [
 "Full name of merit recipient",
 "功德受益人姓名"
@@ -2546,6 +2826,10 @@
 "ชื่อจริง": [
 "First name",
 "名字"
+],
+"ชื่อที่ใช้ในวงการ": [
+"Professional name",
+"艺名 / 业内称呼"
 ],
 "ชื่อประเทศสื่อถึงสายประเพณีที่ใช้ในพื้นที่นั้น หลายศาสตร์มีประวัติถ่ายทอดข้ามประเทศ": [
 "Country names refer to the traditions practiced in that area; many arts have been passed across borders",
@@ -2574,6 +2858,10 @@
 "ชื่อเล่นของอีกฝ่าย": [
 "The other person's nickname",
 "对方的昵称"
+],
+"ชื่อเล่นอีกฝ่าย / คนที่เกี่ยวข้อง (ถ้ามี)": [
+"The other person's nickname / people involved (if any)",
+"对方昵称 / 相关人员（如有）"
 ],
 "ชื่อและนามสกุลปัจจุบัน": [
 "Current name and surname",
@@ -2715,9 +3003,17 @@
 "Help your colleagues with small things now, and the support will come back to you when you need it",
 "近期在小事上帮帮同事，日后您需要时，助力自会回到您身边"
 ],
+"ช่วยเหลือและเอกสาร": [
+"Help & documents",
+"帮助与文件"
+],
 "ช่วยให้คุณ": [
 "helps you",
 "助你"
+],
+"ช่องทางที่ตอบเร็วที่สุด สอบถามการใช้งาน แจ้งปัญหา หรือขอคืนเงิน": [
+"The fastest way to get a reply. Ask about using the site, report a problem, or request a refund",
+"回复最快的渠道。可咨询使用问题、反馈故障或申请退款"
 ],
 "ช่างคุย มีไอเดีย": [
 "Chatty and full of ideas",
@@ -2750,6 +3046,10 @@
 "ซินแสลงดูพื้นที่จริง แจ้งประเภทสถานที่ ขนาด และจังหวัด นัดวันและรับใบเสนอราคาผ่านแอป": [
 "A feng shui master visits the actual site. Share the type of place, size and province; book a date and get a quote in the app",
 "风水师实地勘察。告知场所类型、面积和省份，通过App预约日期并获取报价"
+],
+"ซ่อน": [
+"Hide",
+"隐藏"
 ],
 "ญาณหยั่งรู้ · ความลับ · จิตใต้สำนึก": [
 "Intuition · Secrets · The subconscious",
@@ -2835,6 +3135,10 @@
 "Chinese astrology: BaZi / Zi Wei Dou Shu",
 "中国命理：八字 / 紫微斗数"
 ],
+"ดวงชะตาคำนวณจากวันเวลาเกิดของคุณด้วยระบบของเรา เช่น ตำแหน่งดาว ดวงจีน 4 เสา ปฏิทินจันทรคติไทย และคู่เลขมงคล แล้วจึงให้แม่หมอ AI หรือหมอดูอ่านผล": [
+"Your chart is calculated by our system from your birth date and time — planetary positions, Chinese Four Pillars, the Thai lunar calendar and lucky number pairs — and then read by our AI fortune teller or a real fortune teller",
+"我们的系统先根据您的出生日期和时间推算命盘，如星体位置、八字、泰国农历和吉祥数字组合，再由 AI 占卜师或真人占卜师解读"
+],
 "ดวงชะตาชีวิต": [
 "Life destiny",
 "人生命运"
@@ -2854,6 +3158,10 @@
 "ดวงดาวรอคุณอยู่": [
 "The stars await you",
 "星辰在等你"
+],
+"ดวงดาวหาหน้านี้ไม่เจอ": [
+"The stars couldn't find this page",
+"星星找不到这个页面"
 ],
 "ดวงดี": [
 "Good fortune",
@@ -2955,6 +3263,10 @@
 "Lucky star",
 "幸运星"
 ],
+"ดาวน์โหลดข้อมูลของฉัน": [
+"Download my data",
+"下载我的数据"
+],
 "ดาวเคราะห์": [
 "Planet",
 "行星"
@@ -2994,6 +3306,10 @@
 "ดีมาก": [
 "Very good",
 "大吉"
+],
+"ดีมาก: 5, ดี: 4, กลาง: 3, ระวัง: 2": [
+"Excellent: 5, Good: 4, Fair: 3, Caution: 2",
+"极佳：5，良好：4，一般：3，注意：2"
 ],
 "ดื่มกาแฟตุรกีแล้วคว่ำถ้วยลงบนจานรอง ผู้อ่านดูรูปทรงที่กากกาแฟทิ้งไว้ในถ้วย แล้วตีความเป็นเรื่องราว": [
 "After drinking Turkish coffee, the cup is turned over onto its saucer; the reader studies the shapes left by the grounds and interprets them as a story",
@@ -3035,9 +3351,17 @@
 "Readings by Type",
 "按类型算命"
 ],
+"ดูดวงตามศาสตร์ ถามคำถาม วิเคราะห์เบอร์ ทะเบียน ชื่อ": [
+"Readings by practice, questions, phone number / licence plate / name analysis",
+"按类别占卜、提问、手机号 / 车牌 / 姓名分析"
+],
 "ดูดวงประจำวัน": [
 "Daily Horoscope",
 "每日运势"
+],
+"ดูดวงประจำวัน (สมาชิกรายเดือน)": [
+"Daily horoscope (monthly membership)",
+"每日运势（月度会员）"
 ],
 "ดูดวงประจำวัน รายเดือน": [
 "Daily Horoscope monthly",
@@ -3058,6 +3382,10 @@
 "ดูดวงวันนี้": [
 "Today's Reading",
 "今日运势"
+],
+"ดูดวงหรือถามคำถามเริ่มต้นเรื่องละ 40 บาท ราคาของหมอดูแต่ละท่านอาจต่างกัน และแสดงให้เห็นก่อนชำระเงินทุกครั้ง สมาชิกดูดวงประจำวัน 150 บาทต่อ 30 วัน ได้ดวงทุกเช้าและถามแม่หมอ AI ได้สูงสุดวันละ 30 คำถาม": [
+"A reading or a question starts at 40 baht each. Each fortune teller may set a different price, and it is always shown before you pay. The daily horoscope membership is 150 baht per 30 days: a horoscope every morning and up to 30 questions a day to the AI fortune teller.",
+"占卜或提问每次起价 40 泰铢。各占卜师价格可能不同，付款前都会清楚显示。每日运势会员 150 泰铢 / 30 天：每天早晨获得运势，并可每天向 AI 占卜师提问最多 30 次。"
 ],
 "ดูดวงและหาฤกษ์มงคลตามปฏิทินเขมร": [
 "Fortune reading and auspicious timing by the Khmer calendar",
@@ -3094,6 +3422,10 @@
 "ดูบ้านเลขที่มงคลและผลต่อผู้อยู่อาศัย": [
 "Find an auspicious house number and its effect on residents",
 "查看吉祥门牌号及其对居住者的影响"
+],
+"ดูประวัติย้อนหลังได้ ลบรูปหรือลบบัญชีได้เองทุกเมื่อ หมอดูไม่เห็นเบอร์โทรหรือที่อยู่ของคุณ": [
+"You can view your history, and delete photos or your account yourself at any time. Fortune tellers can't see your phone number or address.",
+"可随时查看历史记录，也可自行删除照片或账户。占卜师看不到您的电话或地址。"
 ],
 "ดูป้ายทะเบียนรถ": [
 "License Plate Reading",
@@ -3139,9 +3471,21 @@
 "See the big picture of your life path",
 "纵观人生道路的全貌"
 ],
+"ดูรายการแจ้งเตือนล่าสุด": [
+"See your latest notifications",
+"查看最新通知"
+],
 "ดูรายละเอียด": [
 "View details",
 "查看详情"
+],
+"ดูรูป": [
+"View photo",
+"查看照片"
+],
+"ดูรูปที่": [
+"View photo",
+"查看图片"
 ],
 "ดูลายมือ": [
 "Palm Reading",
@@ -3159,9 +3503,17 @@
 "See status and answers in “reading history” on your account page",
 "可在账户页面的“算命记录”查看进度和回复"
 ],
+"ดูหน้าเว็บและเลือกศาสตร์ได้เลยโดยไม่ต้องสมัคร เมื่อจะเริ่มดูดวงจึงสมัครด้วยเบอร์โทรและรหัส OTP เพื่อให้ระบบเก็บประวัติและผลดวงของคุณไว้ให้ย้อนอ่านได้": [
+"You can browse the site and choose a practice without signing up. When you're ready to get a reading, sign up with your phone number and an OTP code so the system can keep your history and results for you to revisit.",
+"无需注册即可浏览网站并选择占卜类别。开始占卜时再用手机号和验证码注册，系统会保存您的历史记录和结果，方便回看。"
+],
 "ดูหมอดูทั้งหมด": [
 "View all fortune tellers",
 "查看全部占卜师"
+],
+"ดูเงื่อนไขแต่ละบริการได้ที่": [
+"See the terms of each service at",
+"各项服务的条款请见"
 ],
 "ดูเบอร์มือถือ": [
 "Mobile number reading",
@@ -3223,6 +3575,10 @@
 "Tarot Reading",
 "塔罗牌占卜"
 ],
+"ด่วน": [
+"Rush",
+"加急"
+],
 "ด้านหน้าหันไปทิศไหน": [
 "Which direction does the front face?",
 "正面朝向哪个方向？"
@@ -3271,6 +3627,10 @@
 "No new questions right now",
 "目前没有新问题"
 ],
+"ตอบคำถามลูกค้าผ่านหน้าเว็บ ทำงานที่ไหนก็ได้ เลือกรับงานเองได้": [
+"Answer customers' questions on the website, work from anywhere and choose the jobs you take",
+"通过网页回答客户的问题，随时随地工作，自主选择接单"
+],
 "ตอบทันที": [
 "Instant answers",
 "即时回答"
@@ -3282,6 +3642,10 @@
 "ตอบภายใน 24 ชั่วโมงหลังลูกค้าส่งคำถาม · กด “รับงาน” ก่อนเพื่อไม่ให้หมอดูท่านอื่นตอบซ้ำ": [
 "Answer within 24 hours of the customer's question · Tap “Accept” first so other fortune tellers don't answer it too",
 "须在客户提问后 24 小时内回答 · 请先点击“接单”，以免其他占卜师重复回答"
+],
+"ตอบเป็นข้อความภายใน 24 ชม.": [
+"Answered in writing within 24 hours",
+"24 小时内以文字回复"
 ],
 "ตอบเมื่อ": [
 "Answered ",
@@ -3335,6 +3699,14 @@
 "Who you are",
 "您的个性"
 ],
+"ตัวอย่าง": [
+"Example",
+"示例"
+],
+"ตัวอย่างคำทำนาย (ถ้ามี)": [
+"Sample reading (optional)",
+"占卜示例（可选）"
+],
 "ตัวเลือก 3 วันหรือช่วงเวลา พร้อมเหตุผลและเงื่อนไขของแต่ละช่วง": [
 "3 date or time options, with the reasons and conditions for each",
 "3个日期或时段选项，附各自理由与条件"
@@ -3347,6 +3719,10 @@
 "Set ",
 "设置"
 ],
+"ตั้งคำถาม 1 เรื่อง ระบบโยนเหรียญ 3 เหรียญ 6 ครั้งให้ได้ 1 ใน 64 ฉบับ พร้อมเส้นเปลี่ยนที่บอกทิศทางของเรื่อง": [
+"Ask one question. The system casts 3 coins 6 times to give 1 of 64 hexagrams, with changing lines that show where things are heading",
+"提出一个问题。系统抛 3 枚硬币 6 次，得到 64 卦之一，并给出指示走向的变爻"
+],
 "ตั้งคำถามแล้วเสี่ยงทายเพื่อได้ “กว้า” 1 ใน 64 แบบ จากนั้นอ่านคำอธิบายตามคัมภีร์อี้จิงเพื่อหาแนวทางของเรื่องนั้น": [
 "Ask a question and cast to receive one of the 64 “hexagrams”, then read its explanation in the I Ching to find guidance on the matter",
 "提出问题后起卦，得到64“卦”之一，再依《易经》释义寻找该事的方向"
@@ -3354,6 +3730,14 @@
 "ตั้งคำถามในใจ แล้วเลือกรูปแบบการเปิดไพ่": [
 "Hold a question in your mind, then choose a spread",
 "在心中默念问题，然后选择牌阵"
+],
+"ตั้งค่า": [
+"Settings",
+"设置"
+],
+"ตั้งค่าการแจ้งเตือนไม่สำเร็จ": [
+"Couldn't update notification settings",
+"通知设置未成功"
 ],
 "ตั้งจิตอธิษฐาน เขย่า แล้วอ่านคำทำนายได้ทันที": [
 "Make a wish, shake, and read your prediction instantly",
@@ -3395,6 +3779,10 @@
 "Set price to",
 "将价格设为"
 ],
+"ตั้งราคาเองได้": [
+"Set your own price",
+"可自行定价"
+],
 "ตั้งหรือเปลี่ยนชื่อตามทักษาให้เข้ากับวันเกิด": [
 "Choose or change a name by Taksa to suit your day of birth",
 "依泰式八宫取名或改名，与出生星期相合"
@@ -3418,6 +3806,10 @@
 "ตามขอบเขตและค่าเดินทาง": [
 "Depends on scope and travel costs",
 "视范围及差旅费用而定"
+],
+"ตามคำสั่งซื้อนี้เท่านั้น ไม่ใช้ระบุตัวตน และถอนความยินยอมหรือลบรูปได้ทุกเมื่อ": [
+"for this order only, not to identify you, and you can withdraw consent or delete the photos at any time",
+"仅用于本订单，不用于识别身份，您可随时撤回同意或删除照片"
 ],
 "ตามประเทศ / ภูมิภาค": [
 "By country / region",
@@ -3443,6 +3835,30 @@
 "Carry it with you on days you negotiate about money",
 "在需要谈钱的日子随身携带"
 ],
+"ติดตามข่าวทาง LINE": [
+"Follow us on LINE",
+"通过 LINE 关注动态"
+],
+"ติดตามพัสดุที่เว็บ": [
+"Track your parcel on the website of",
+"在以下网站查询包裹："
+],
+"ติดต่อทีมงานหมอดู.com ทาง LINE": [
+"Contact the Mohdoo.com team on LINE",
+"通过 LINE 联系 Mohdoo.com 团队"
+],
+"ติดต่อเรา": [
+"Contact us",
+"联系我们"
+],
+"ติดต่อเรา (LINE": [
+"Contact us (LINE",
+"联系我们（LINE"
+],
+"ติดต่อแล้ว": [
+"Contacted",
+"已联系"
+],
 "ตีความความฝันและลางบอกเหตุ ดี-ร้าย": [
 "Interpret dreams and omens, good or bad",
 "解读梦境与吉凶预兆"
@@ -3454,6 +3870,10 @@
 "ตุลย์": [
 "Libra",
 "天秤座"
+],
+"ตุลาคม": [
+"October",
+"十月"
 ],
 "ต่ออายุ": [
 "Renew",
@@ -3482,6 +3902,10 @@
 "ต้องระวัง": [
 "Watch out for",
 "需注意"
+],
+"ต้องสมัครสมาชิกก่อนไหม": [
+"Do I need to sign up first?",
+"需要先注册吗？"
 ],
 "ต้องใช้ความเข้าใจ คุยกันตรง ๆ ด้วยความอ่อนโยน": [
 "Needs understanding — talk openly and gently",
@@ -3527,6 +3951,10 @@
 "Ask 1 question · Get your fortune slip instantly",
 "提问 1 个问题 · 立即获得运势单"
 ],
+"ถาม 1 เรื่อง · หมอดูจริงตอบภายใน 24 ชม.": [
+"Ask 1 question · a real fortune teller replies within 24 hours",
+"提 1 个问题 · 真人占卜师 24 小时内回复"
+],
 "ถาม 1 เรื่อง · อ่านภาพรวม": [
 "Ask 1 question · Overall reading",
 "问1个问题 · 整体解读"
@@ -3551,6 +3979,14 @@
 "Unlimited follow-up questions",
 "无限次追问"
 ],
+"ถามหมอดู": [
+"Ask a fortune teller",
+"向占卜师提问"
+],
+"ถามหมอดู · ไพ่สำรับเฉพาะ · ญาณทิพย์": [
+"Ask a fortune teller · special decks · psychic readings",
+"向占卜师提问 · 专属牌组 · 通灵"
+],
 "ถามเรื่อง": [
 "Ask about",
 "询问"
@@ -3566,6 +4002,10 @@
 "ถามไพ่ 1 เรื่อง": [
 "Ask the cards 1 question",
 "向牌提问1个问题"
+],
+"ถึงวันที่ (ไม่เกิน 120 วัน)": [
+"To date (within 120 days)",
+"截止日期（不超过 120 天）"
 ],
 "ถึงเวลาคืนดีกันและปล่อยวางความขุ่นเคือง": [
 "It's time to reconcile and let go of resentment",
@@ -3623,6 +4063,10 @@
 "If your baby isn't born yet, we can start with meaning and sound; if you want to use the birth date, the list will be confirmed after birth",
 "如宝宝尚未出生，可先从含义与读音入手；如需依据生日，出生后再确认名单"
 ],
+"ถ้าไม่ยินยอม รูปจะอยู่ในเบราว์เซอร์นี้เท่านั้น (เปลี่ยนเครื่องแล้วรูปจะไม่ตามไป)": [
+"If you don't consent, photos stay in this browser only (they won't follow you to a new device)",
+"如不同意，照片只保留在此浏览器中（换设备后不会同步）"
+],
 "ถ้ำนาคา อุทยานแห่งชาติภูลังกา": [
 "Naga Cave, Phu Langka National Park",
 "那伽洞，普兰卡国家公园"
@@ -3679,6 +4123,10 @@
 "Send a short message to someone you've drifted from — good relationships often start with small things.",
 "给久未联系的人发条简短的问候吧，美好的关系往往从小事开始。"
 ],
+"ทักมาที่ LINE": [
+"Message us on LINE",
+"请通过 LINE 联系我们"
+],
 "ทักษา · วันนี้ตกเป็น": [
 "Taksa · today falls on",
 "泰式八宫 · 今日落在"
@@ -3694,6 +4142,10 @@
 "ทันที": [
 "Instant",
 "即时"
+],
+"ทันที หรือภายใน 24 ชั่วโมง": [
+"Instantly or within 24 hours",
+"即时或 24 小时内"
 ],
 "ทั่วไป": [
 "General",
@@ -3739,6 +4191,10 @@
 "Monotonous work, or feeling stuck",
 "工作单调乏味，或停滞不前"
 ],
+"ทำงานจากที่ไหนก็ได้": [
+"Work from anywhere",
+"随时随地工作"
+],
 "ทำงานซ้ำซากจนหมดไฟ หรือขาดความใส่ใจในรายละเอียด": [
 "Repetitive work leading to burnout, or lack of attention to detail",
 "重复工作导致倦怠，或缺乏对细节的关注"
@@ -3758,6 +4214,10 @@
 "ทำนายฝัน": [
 "Dream interpretation",
 "解梦"
+],
+"ทำนายฝัน · บริการญาณทิพย์และร่างทรงจะเปิดเมื่อมีหมอดูจริงพร้อมรับงาน": [
+"Dream reading · psychic and spirit-medium services open once real fortune tellers are ready to take orders",
+"解梦 · 通灵与灵媒服务将在真人占卜师准备接单后开放"
 ],
 "ทำนายแบบยามอัฏฐกาล คำนวณจากวันและเวลาที่ถาม": [
 "Yam Atthakan prediction, calculated from the day and time you ask",
@@ -3782,6 +4242,10 @@
 "ทำบุญ ใส่บาตร หรือปล่อยปลาตามสะดวก ช่วยให้ใจสงบและเคราะห์ผ่อนลง": [
 "Make merit, offer alms or release fish as you're able — it calms the mind and eases misfortune.",
 "随缘做功德、布施僧人或放生鱼儿，能让内心平静、厄运减轻。"
+],
+"ทำบุญ ไหว้พระ สะเดาะเคราะห์ แก้ปีชง": [
+"Merit-making, temple offerings, misfortune cleansing, Tai Sui remedies",
+"祈福、拜佛、化解厄运、化太岁"
 ],
 "ทำบุญ ไหว้พระ สะเดาะเคราะห์ และแก้ปีชงแทนคุณ ทีมงานทำพิธีที่สถานที่จริง แล้วส่งรูปและวิดีโอยืนยัน": [
 "We make merit, pray at temples, perform misfortune-removal rituals and clash-year remedies on your behalf at real sites, then send photos and videos as confirmation",
@@ -3871,6 +4335,14 @@
 "Too many attempts. Please wait a moment and try again.",
 "操作过于频繁，请稍候再试。"
 ],
+"ทำรายการไม่สำเร็จ ลองอีกครั้ง": [
+"That didn't work. Please try again.",
+"操作未成功，请再试一次。"
+],
+"ทำรายการไม่สำเร็จ ลองอีกครั้งนะคะ": [
+"That didn't work. Please try again.",
+"操作未成功，请再试一次。"
+],
 "ทำร้าน / ธุรกิจ": [
 "Shop / business",
 "开店 / 经营"
@@ -3923,13 +4395,41 @@
 "Tibet",
 "西藏"
 ],
+"ทีมงาน": [
+"Team",
+"团队"
+],
+"ทีมงานจะติดต่อกลับภายใน 3 วันทำการ": [
+"Our team will get back to you within 3 business days",
+"团队将在 3 个工作日内联系您"
+],
+"ทีมงานจะติดต่อกลับภายใน 3 วันทำการ หากมีคำถามเพิ่มเติม ทักมาที่ LINE": [
+"Our team will get back to you within 3 business days. If you have more questions, message us on LINE.",
+"团队将在 3 个工作日内联系您。如有其他问题，请通过 LINE 联系我们。"
+],
 "ทีมงานจะติดต่อกลับเรื่องการคืนเงิน": [
 "Our team will contact you about the refund",
 "我们的团队会就退款事宜与您联系"
 ],
+"ทีมงานตอบรับคำขอภายใน 3 วันทำการ": [
+"We respond to requests within 3 business days",
+"团队将在 3 个工作日内回复您的请求"
+],
+"ทีมงานติดต่อกลับทาง LINE หรือโทรศัพท์ภายใน 3 วันทำการ เพื่อพูดคุยและทดลองตอบคำถาม": [
+"Our team will contact you by LINE or phone within 3 business days to chat and try a sample question",
+"团队将在 3 个工作日内通过 LINE 或电话联系您，进行交流并试答问题"
+],
+"ทีมงานทำพิธีแทน พร้อมส่งรูปหรือวิดีโอยืนยัน": [
+"Our team performs the ritual for you and sends a photo or video as confirmation",
+"团队代为举行仪式，并发送照片或视频确认"
+],
 "ทีมงานสนับสนุนดี งานสำเร็จด้วยความร่วมมือ": [
 "Strong team support; success through cooperation",
 "团队支持有力，合作成就事业"
+],
+"ทีมงานหมอดู.com ตอบทุกวัน 09:00–18:00 น.": [
+"The Mohdoo.com team replies every day, 09:00–18:00",
+"Mohdoo.com 团队每天 09:00–18:00 回复"
 ],
 "ทีมงานไปทำบุญแทนคุณที่วัดสำคัญ เช่น ถวายสังฆทาน ถวายภัตตาหาร หรือบริจาคค่าน้ำค่าไฟวัด ในชื่อของคุณหรือคนที่คุณรัก": [
 "Our team makes merit for you at major temples, such as offering Sangkhathan, offering meals to monks, or donating to temple utilities, in your name or a loved one's",
@@ -4015,6 +4515,10 @@
 "All types",
 "所有类型"
 ],
+"ทุกวัน 09:00–18:00 น.": [
+"Every day, 09:00–18:00",
+"每天 09:00–18:00"
+],
 "ทุกอย่างจะได้รับการตัดสินอย่างเป็นธรรม ความซื่อสัตย์คือกุญแจ": [
 "Everything will be judged fairly; honesty is the key",
 "一切都将得到公正的裁决，诚实是关键"
@@ -4066,6 +4570,10 @@
 "ธรรมชาติและความเชื่อพญานาค ต้องตรวจระบบเข้าชม": [
 "Nature and Naga beliefs; check the visitor entry system",
 "自然与那伽信仰；需确认入园预约制度"
+],
+"ธันวาคม": [
+"December",
+"十二月"
 ],
 "ธาตุ": [
 "Element",
@@ -4263,6 +4771,18 @@
 "Your standout traits",
 "你的突出性格"
 ],
+"นโยบายการคืนเงิน": [
+"Refund policy",
+"退款政策"
+],
+"นโยบายความเป็นส่วนตัว": [
+"Privacy policy",
+"隐私政策"
+],
+"นโยบายคืนเงิน": [
+"Refund policy",
+"退款政策"
+],
 "น่าน": [
 "Nan",
 "难府"
@@ -4303,6 +4823,10 @@
 "Fortune reading, baby naming, name changes, phone and plate readings, auspicious times, palm reading, face reading, Feng Shui and Siam Si fortune sticks",
 "算命、起名、改名、手机号与车牌解读、择吉时、手相、面相、风水及求签"
 ],
+"บริการทั้งหมด": [
+"All services",
+"全部服务"
+],
 "บริการนี้ยังไม่เปิดให้จอง": [
 "This service isn't open for booking yet",
 "此服务暂未开放预约"
@@ -4319,6 +4843,10 @@
 "Blessing Services",
 "祈福服务"
 ],
+"บริการมงคล (ทำพิธีแทน)": [
+"Blessing services (rituals performed for you)",
+"祈福服务（代为举行仪式）"
+],
 "บริการและราคา": [
 "Services & prices",
 "服务与价格"
@@ -4331,6 +4859,14 @@
 "Boriwan (dependants)",
 "眷属"
 ],
+"บริษัท ยูนิเวอร์ซ่า จำกัด": [
+"Universa Co., Ltd.",
+"Universa 有限公司"
+],
+"บริษัท ยูนิเวอร์ซ่า จำกัด · เลขทะเบียนนิติบุคคล 0205569041361": [
+"Universa Co., Ltd. · Juristic person registration no. 0205569041361",
+"Universa 有限公司 · 法人登记号 0205569041361"
+],
 "บริเวณสี่แยกห้วยขวาง กรุงเทพฯ": [
 "Huai Khwang Intersection area, Bangkok",
 "曼谷辉煌十字路口一带"
@@ -4339,6 +4875,10 @@
 "Offering ceremony",
 "祭祀仪式"
 ],
+"บวช": [
+"Ordination",
+"出家受戒"
+],
 "บอกว่า": [
 "says:",
 "表示："
@@ -4346,6 +4886,14 @@
 "บัญชี": [
 "Account",
 "账户"
+],
+"บัญชีของคุณ": [
+"Your account",
+"您的账户"
+],
+"บัญชีทีมงานลบเองไม่ได้ ติดต่อผู้ดูแลระบบ": [
+"Team accounts can't be deleted by yourself. Please contact an administrator.",
+"团队账户无法自行删除，请联系管理员。"
 ],
 "บัญชีที่ลบแล้ว": [
 "Deleted account",
@@ -4366,6 +4914,10 @@
 "บันทึกการแก้ไข": [
 "Save changes",
 "保存修改"
+],
+"บันทึกข้อมูลขึ้นระบบไม่สำเร็จ ลองโหลดหน้าใหม่แล้วเข้าสู่ระบบอีกครั้งนะคะ": [
+"Couldn't save your data to the system. Please reload the page and sign in again.",
+"数据未能保存到系统。请刷新页面后重新登录。"
 ],
 "บันทึกข้อมูลแล้ว": [
 "Details saved",
@@ -4391,6 +4943,10 @@
 "Fortune slip saved",
 "运势单已保存"
 ],
+"บันทึกในบัญชีลูกค้า": [
+"Saved to customer account",
+"已保存到客户账户"
+],
 "บันได": [
 "Stairs",
 "楼梯"
@@ -4414,6 +4970,10 @@
 "บาท)": [
 "baht)",
 "泰铢）"
+],
+"บาทขึ้นไป": [
+"baht and up",
+"泰铢起"
 ],
 "บาทแล้ว": [
 "baht",
@@ -4551,6 +5111,10 @@
 "The Gateway of Destiny",
 "命运之门"
 ],
+"ประวัติ": [
+"History",
+"历史"
+],
 "ประวัติการซื้อสินค้า": [
 "Purchase history",
 "购买记录"
@@ -4559,9 +5123,17 @@
 "Reading history",
 "算命记录"
 ],
+"ประวัติการแจ้งเตือน": [
+"Notification history",
+"通知记录"
+],
 "ประวัติบริการมงคล": [
 "Blessing service history",
 "吉祥服务记录"
+],
+"ประสบการณ์ (ปี)": [
+"Experience (years)",
+"经验（年）"
 ],
 "ประเพณี · ครูบาอาจารย์ · ความเชื่อ": [
 "Tradition · Teachers · Belief",
@@ -4586,6 +5158,10 @@
 "ประเภทธุรกิจ": [
 "Type of business",
 "业务类型"
+],
+"ประเภทนี้ยังไม่เปิดให้บริการ": [
+"This type isn't available yet",
+"此类型暂未开放"
 ],
 "ปรับสมดุลบ้านและสิ่งแวดล้อม เสริมความเป็นสิริมงคล": [
 "Balance home and surroundings for greater auspiciousness",
@@ -4663,9 +5239,21 @@
 "Notifications turned off",
 "已关闭通知"
 ],
+"ปิดอยู่": [
+"Off",
+"已关闭"
+],
+"ปิดอยู่ · เลือกเปิดได้ที่ส่วนรูปในหน้าโปรไฟล์": [
+"Off · you can turn it on in the photo section of your profile",
+"已关闭 · 可在个人资料的照片部分开启"
+],
 "ปี": [
 "Year",
 "年"
+],
+"ปี พ.ศ.": [
+"Year (B.E.)",
+"佛历年"
 ],
 "ปีกุน (หมู)": [
 "Year of the Pig",
@@ -4726,6 +5314,10 @@
 "ปีหน้า": [
 "Next year",
 "明年"
+],
+"ปีเกิด พ.ศ.": [
+"Birth year (B.E.)",
+"出生年份（佛历）"
 ],
 "ปีเดียวกัน นิสัยคล้ายกันมาก": [
 "Same year — very similar personalities",
@@ -4871,6 +5463,10 @@
 "The Caretaker",
 "守护者"
 ],
+"ผู้ทำนาย": [
+"Fortune teller",
+"占卜师"
+],
 "ผู้นำ": [
 "The Leader",
 "领导者"
@@ -4902,6 +5498,10 @@
 "ผู้ให้": [
 "The Giver",
 "给予者"
+],
+"ผู้ให้บริการ": [
+"Provider",
+"服务提供者"
 ],
 "ผู้ให้บริการ ขอบเขต เวลาส่ง และราคาจริงรอทีมยืนยัน · โหมดทดลอง ยังไม่มีการเก็บเงินจริง": [
 "Provider, scope, delivery time and final price pending team confirmation · Trial mode, no real charges yet",
@@ -4938,6 +5538,10 @@
 "ฝีมือของคุณเป็นที่ยอมรับ การทำงานเป็นทีมจะได้ผลดี": [
 "Your skills are recognised; teamwork will pay off",
 "你的能力得到认可，团队合作会带来好结果"
+],
+"ฝ่ามือ": [
+"Palm",
+"手掌"
 ],
 "ฝ่าเท้า": [
 "Sole reading",
@@ -5239,9 +5843,21 @@
 "Big Buddha and Phaya Si Mukda Mahamuni Ninlapan Nakharat",
 "大佛与帕耶西木达那伽王"
 ],
+"พร้อมเลขคำสั่งซื้อ เลือกได้ว่าจะรอต่อ เปลี่ยนหมอดู หรือขอคืนเงิน": [
+"with your order number. You can choose to keep waiting, switch fortune teller, or request a refund",
+"并附上订单号。您可以选择继续等待、更换占卜师或申请退款"
+],
+"พฤศจิกายน": [
+"November",
+"十一月"
+],
 "พฤษภ": [
 "Taurus",
 "金牛座"
+],
+"พฤษภาคม": [
+"May",
+"五月"
 ],
 "พฤหัสบดี": [
 "Thursday",
@@ -5318,6 +5934,10 @@
 "พักผ่อนให้มากขึ้น อย่าฝืนตัวเอง ถ้ามีอาการผิดปกติควรปรึกษาแพทย์": [
 "Rest more and don't push yourself; if you feel unwell, consult a doctor.",
 "多休息，不要勉强自己；如有不适，应咨询医生。"
+],
+"พักใจก่อน พรุ่งนี้มาถามต่อได้เลยนะคะ": [
+"Take a breather. You can come back and ask more tomorrow.",
+"先休息一下，明天可以再来提问。"
 ],
 "พังงา": [
 "Phang Nga",
@@ -5547,6 +6167,14 @@
 "Front-facing photo at the angle the expert specifies",
 "按专家要求角度拍摄的正面照"
 ],
+"ภายใน 24 ชั่วโมง": [
+"within 24 hours",
+"24 小时内"
+],
+"ภายใน 3 วัน": [
+"within 3 days",
+"3 天内"
+],
 "ภาระหนัก · ความรับผิดชอบ · ความเครียด": [
 "Heavy burden · Responsibility · Stress",
 "重担 · 责任 · 压力"
@@ -5559,9 +6187,17 @@
 "Meditation and learning the Dhamma",
 "禅修与学习佛法"
 ],
+"ภาษา": [
+"Language",
+"语言"
+],
 "ภาษาสวย น่าฟัง แต่ไม่อวย เรื่องดีบอกดี เรื่องที่ต้องระวังบอกตรง ๆ อย่างสุภาพ": [
 "Graceful, pleasant language without flattery: say good things plainly, and point out what to watch for honestly yet politely.",
 "语言优美动听但不过誉：好事直说，需注意之处也坦诚而礼貌地指出。"
+],
+"ภาษาและการแสดงผล": [
+"Language & display",
+"语言与显示"
 ],
 "ภูเก็ต": [
 "Phuket",
@@ -5574,6 +6210,10 @@
 "ภูเขาสูงชัน ปีนขึ้นทีละก้าว": [
 "A steep, high mountain — climb it one step at a time",
 "高山陡峭，一步一步向上攀登"
+],
+"มกราคม": [
+"January",
+"一月"
 ],
 "มงคล": [
 "Blessings",
@@ -5675,6 +6315,10 @@
 "A true friend reaches out, and heavy burdens grow light",
 "真友伸出援手，重担变得轻松"
 ],
+"มิถุนายน": [
+"June",
+"六月"
+],
 "มี": [
 "has",
 "有"
@@ -5723,6 +6367,10 @@
 "New question waiting for you",
 "有新问题待回答"
 ],
+"มีคำถามใหม่ในศาสตร์ของคุณ ระบบแจ้งเตือนบนมือถือ กดรับงานที่สะดวก": [
+"When a new question comes in for your practice, we notify you on your phone and you take the jobs that suit you",
+"您的专业领域有新问题时，系统会在手机上通知您，您可挑选方便的订单接单"
+],
 "มีงานเข้ามาให้ทำต่อเนื่อง ทีมงานช่วยกันดี ควรวางแผนให้ชัดแล้วงานจะราบรื่น": [
 "Work keeps coming in and the team cooperates well; plan clearly and things will run smoothly.",
 "工作接连不断，团队合作良好；规划清楚，工作便会顺利。"
@@ -5746,6 +6394,10 @@
 "มีน": [
 "Pisces",
 "双鱼座"
+],
+"มีนาคม": [
+"March",
+"三月"
 ],
 "มีบัญชีอยู่แล้ว": [
 "already has an account",
@@ -5823,6 +6475,10 @@
 "In a relationship",
 "有恋人"
 ],
+"มีโค้ดส่วนลด?": [
+"Have a discount code?",
+"有优惠码？"
+],
 "มีโชคจากผลงานของตัวเอง": [
 "Luck comes from your own work",
 "好运来自自己的努力成果"
@@ -5846,6 +6502,10 @@
 "มีโอกาสได้เลื่อนตำแหน่งหรือได้รับคำชม": [
 "A chance of promotion or praise",
 "有机会升职或获得称赞"
+],
+"มืด": [
+"Dark",
+"深色"
 ],
 "มือขวา": [
 "Right hand",
@@ -5878,6 +6538,18 @@
 "ยกเลิก": [
 "Cancel",
 "取消"
+],
+"ยกเลิกการเก็บบนระบบ": [
+"Stop storing on the system",
+"停止在系统上存储"
+],
+"ยกเลิกการเก็บบนระบบ (ลบรูปบนระบบ)": [
+"Stop storing on the system (delete photos from the system)",
+"停止在系统上存储（删除系统上的照片）"
+],
+"ยกเลิกการเก็บรูปบนระบบ และลบรูปที่เก็บไว้บนระบบทั้งหมด? (รูปในเครื่องนี้ยังอยู่)": [
+"Stop storing photos on the system and delete all photos kept there? (Photos on this device stay.)",
+"停止在系统上存储照片，并删除系统上保存的所有照片？（本设备上的照片会保留。）"
 ],
 "ยกเลิกคำสั่งซื้อ": [
 "Cancel order",
@@ -6039,6 +6711,10 @@
 "no AI trial code entered yet (enter it on the “Daily Horoscope” page)",
 "尚未输入AI试用码（可在“每日运势”页面输入）"
 ],
+"ยังไม่ได้ติ๊กยินยอมให้ใช้รูป": [
+"You haven't ticked consent to use the photo yet",
+"您尚未勾选同意使用照片"
+],
 "ยังไม่ได้อนุญาตการแจ้งเตือนในเบราว์เซอร์": [
 "Browser notifications aren't allowed yet",
 "尚未允许浏览器通知"
@@ -6087,6 +6763,10 @@
 "Welcome to",
 "欢迎来到"
 ],
+"ยินยอมให้หมอดู.com เก็บข้อมูลในใบสมัครนี้เพื่อคัดเลือกและติดต่อกลับ ตาม": [
+"I consent to Mohdoo.com collecting the information in this application to screen applicants and contact me, in accordance with the",
+"我同意 Mohdoo.com 收集本申请中的信息用于筛选和联系，依据"
+],
 "ยิ่งข้อมูลครบ หมอดูประจำตัวยิ่งรู้จักคุณ ใช้อ่านโหงวเฮ้ง ลายมือ และลักษณะร่างกาย ประกอบกับวันเดือนปีเกิด": [
 "The more complete your details, the better your personal fortune teller knows you — used for face reading, palm reading and body features alongside your date of birth",
 "资料越完整，专属占卜师越了解你，用于面相、手相和体态解读，并结合出生日期"
@@ -6122,6 +6802,10 @@
 "ยืนยันรายการ": [
 "Confirm",
 "确认"
+],
+"ยืนยันอีกครั้ง: ลบบัญชีถาวร": [
+"Confirm once more: permanently delete account",
+"再次确认：永久删除账户"
 ],
 "ยืนหยัดในสิ่งที่เชื่อ แม้จะมีแรงกดดันรอบด้าน": [
 "Stand firm in what you believe, despite pressure from all sides",
@@ -6183,9 +6867,17 @@
 "Fortune sciences from around the world",
 "汇聚全球占卜术"
 ],
+"รวมศาสตร์ทำนายจากทั่วโลกไว้ในที่เดียว ดูได้ทุกเวลาจากมือถือ": [
+"Fortune sciences from around the world in one place, available any time from your phone",
+"汇集世界各地的占卜学说，随时用手机查看"
+],
 "รวย": [
 "Wealth",
 "致富"
+],
+"รหัส OTP": [
+"OTP code",
+"验证码"
 ],
 "รหัส OTP 6 หลัก": [
 "6-digit OTP code",
@@ -6235,9 +6927,17 @@
 "To be specified",
 "待定"
 ],
+"รอหมอดูจริงที่ให้บริการศาสตร์นี้": [
+"Waiting for a real fortune teller offering this practice",
+"等待提供此类占卜的真人占卜师"
+],
 "รอหมอดูตอบ": [
 "Awaiting fortune teller's reply",
 "等待占卜师回复"
+],
+"รอหมอดูที่มีสำรับนี้จริง": [
+"Waiting for a fortune teller who owns this deck",
+"等待拥有此牌组的真人占卜师"
 ],
 "รอเปิดจอง": [
 "Booking soon",
@@ -6267,6 +6967,10 @@
 "OTP service isn't ready yet",
 "OTP 系统尚未就绪"
 ],
+"ระบบชำระเงิน": [
+"Payment system",
+"支付系统"
+],
 "ระบบชำระเงินยังไม่พร้อม": [
 "Payment system isn't ready yet",
 "付款系统尚未就绪"
@@ -6286,6 +6990,10 @@
 "ระบบพยากรณ์ทางศาสนาของชาวโยรูบา ทำโดยนักบวช (บาบาลาโว) ด้วยเมล็ดปาล์มหรือโซ่โอเปเล เพื่อหาบท “โอดู” 1 ใน 256 บท": [
 "The Yoruba religious divination system, performed by a priest (babalawo) with palm nuts or the opele chain to find one of the 256 “Odu” verses",
 "约鲁巴人的宗教占卜体系，由祭司（巴巴拉沃）使用棕榈果或奥佩莱链进行，以求得256篇“奥杜”之一"
+],
+"ระบบไม่ว่าง ลองอีกครั้งนะคะ": [
+"The system is busy. Please try again.",
+"系统繁忙，请再试一次。"
 ],
 "ระบุจำนวน (บาท)": [
 "Amount (baht)",
@@ -6467,6 +7175,14 @@
 "Receive messages that guide your life",
 "接收指引人生的讯息"
 ],
+"รับสมัครด่วน": [
+"Now hiring",
+"急聘"
+],
+"รับสมัครหมอดู นักพยากรณ์ และผู้ชำนาญไพ่ ญาณทิพย์ ร่างทรง มาตอบคำถามลูกค้าผ่านหมอดู.com ทำงานที่ไหนก็ได้ ตั้งราคาเองได้": [
+"Now recruiting fortune tellers, forecasters and experts in cards, psychic and spirit-medium work to answer customers' questions via Mohdoo.com. Work from anywhere and set your own prices.",
+"诚聘占卜师、预测师以及精通牌阵、通灵和灵媒的专家，通过 Mohdoo.com 回答客户问题。随时随地工作，可自行定价。"
+],
 "รับเรื่องเรียบร้อย": [
 "Request received",
 "已收到请求"
@@ -6503,6 +7219,14 @@
 "Price",
 "价格"
 ],
+"ราคากลาง": [
+"Standard price",
+"标准价格"
+],
+"ราคากลางบริการ": [
+"Standard service price",
+"服务标准价格"
+],
 "ราคาตัวอย่าง": [
 "Sample price",
 "参考价格"
@@ -6527,9 +7251,17 @@
 "This price is the service fee; if you want to add merit offerings, the team will tell you the amount first",
 "此价格为服务费；如需增加功德款，团队会先告知金额"
 ],
+"ราคารายการนี้ต่ำเกินไปที่จะลดด้วยโค้ดนี้": [
+"This item's price is too low to apply this code",
+"此商品价格过低，无法使用此优惠码"
+],
 "ราคาเดียวกันทุกเส้นทาง": [
 "Same price on every route",
 "所有途径同价"
+],
+"ราคาเท่าไร": [
+"How much does it cost?",
+"价格是多少？"
 ],
 "ราคาเปิดตัว · ชำระเงินหลังเลือกหมอดูและยืนยันรายละเอียด": [
 "Launch price · Pay after choosing a fortune teller and confirming details",
@@ -6618,6 +7350,14 @@
 "รายละเอียด": [
 "Details",
 "详情"
+],
+"รายละเอียดเพิ่มเติม (ถ้ามี)": [
+"Additional details (optional)",
+"补充说明（可选）"
+],
+"รายละเอียดเอกสาร": [
+"Document details",
+"文件详情"
 ],
 "รายได้": [
 "Income",
@@ -6719,6 +7459,10 @@
 "Photo",
 "照片"
 ],
+"รูป/ตัวเลือก": [
+"Photos / options",
+"图片 / 选项"
+],
 "รูปจะเก็บไว้ใน “แฟ้มดวง” ของคุณ ใช้ดูดวงครั้งต่อไปและรายงานดวงประจำวัน ลบได้ทุกเมื่อในหน้าบัญชี": [
 "Photos are kept in your “Fortune File” for future readings and daily reports — delete anytime on your account page",
 "照片将保存在你的“命理档案”中，用于之后的算命和每日运势报告，可随时在账户页面删除"
@@ -6727,6 +7471,14 @@
 "Photo from your device",
 "来自您设备的图片"
 ],
+"รูปที่": [
+"Photo",
+"图片"
+],
+"รูปที่คุณส่งให้หมอดู · เห็นเฉพาะคุณและทีมงาน": [
+"Photos you sent to your fortune teller · visible only to you and our team",
+"您发送给占卜师的照片 · 仅您和团队可见"
+],
 "รูปพื้นที่ / ผังบ้าน": [
 "Space photo / floor plan",
 "空间照片 / 户型图"
@@ -6734,6 +7486,10 @@
 "รูปพื้นที่ที่จะวาง": [
 "Photo of where it will be placed",
 "摆放位置照片"
+],
+"รูปภาพ": [
+"Photos",
+"图片"
 ],
 "รูปยังไม่ชัดพอให้อ่าน": [
 "The photo isn't clear enough to read",
@@ -6751,9 +7507,25 @@
 "Body shape",
 "身形"
 ],
+"รูปร่างกายในหน้า": [
+"Body photos on the",
+"页面中的身体照片："
+],
 "รูปล่าสุด": [
 "Latest photo",
 "最新照片"
+],
+"รูปสินค้า": [
+"Product photos",
+"商品图片"
+],
+"รูปหน้าจอที่มีปัญหา หรือรูปสินค้า (กรณีวัตถุมงคลชำรุดหรือส่งผิด)": [
+"A screenshot of the problem, or a photo of the item (if a sacred object arrived damaged or wrong)",
+"出现问题的屏幕截图，或商品照片（如吉祥物损坏或发错）"
+],
+"รูปเก็บไว้ในเบราว์เซอร์นี้ (โหมดทดลอง)": [
+"Photos are kept in this browser (test mode)",
+"照片保存在此浏览器中（测试模式）"
 ],
 "รูปเก่า": [
 "Older photo",
@@ -6835,6 +7607,10 @@
 "Investing with someone trustworthy brings good results",
 "与可信之人合作投资，收获良好"
 ],
+"ร่วมเป็นหมอดูกับเรา": [
+"Join us as a fortune teller",
+"加入我们成为占卜师"
+],
 "ร่างกาย": [
 "Body",
 "身体"
@@ -6879,6 +7655,10 @@
 "The shop ships within 3–5 business days and posts the tracking number in “reading history”",
 "店铺将在3–5个工作日内发货，并在“算命记录”中提供快递单号"
 ],
+"ร้านจัดส่ง": [
+"Shipped by shop",
+"由商家发货"
+],
 "ฤกษ์มงคล": [
 "Auspicious time",
 "吉时"
@@ -6895,6 +7675,10 @@
 "Effort without worthwhile results; reconsider your direction",
 "付出与回报不成正比，重新审视方向"
 ],
+"ลด": [
+"Discount",
+"优惠"
+],
 "ลดจำนวน": [
 "Decrease quantity",
 "减少数量"
@@ -6906,6 +7690,26 @@
 "ลบคนนี้ออกจากรายชื่อ?": [
 "Remove this person from the list?",
 "将此人从名单中删除？"
+],
+"ลบบัญชี": [
+"Delete account",
+"删除账户"
+],
+"ลบบัญชีหรือข้อมูลส่วนตัว": [
+"Delete your account or personal data",
+"删除账户或个人数据"
+],
+"ลบบัญชีและข้อมูลของคุณแล้ว": [
+"Your account and data have been deleted",
+"您的账户和数据已删除"
+],
+"ลบบัญชีและข้อมูลทั้งหมดของคุณ?": [
+"Delete your account and all of your data?",
+"删除您的账户及全部数据？"
+],
+"ลบบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง": [
+"Couldn't delete the account. Please try again.",
+"账户删除未成功，请再试一次。"
 ],
 "ลบรูป": [
 "Delete photo",
@@ -6922,6 +7726,22 @@
 "ลบรูปนี้และรูปเก่าของช่องนี้ออกจากแฟ้มดวง?": [
 "Delete this photo and older photos in this slot from your Fortune File?",
 "从命理档案中删除此照片及该栏的旧照片？"
+],
+"ลบรูปบนระบบแล้ว": [
+"Photos deleted from the system",
+"已删除系统上的照片"
+],
+"ลบรูปบนระบบไม่สำเร็จ ลองใหม่จากปุ่มยกเลิกการเก็บบนระบบ": [
+"Couldn't delete photos from the system. Try again with the “Stop storing on the system” button.",
+"未能删除系统上的照片。请使用“停止在系统上存储”按钮重试。"
+],
+"ลบเองได้ที่หน้า “บัญชี”": [
+"You can delete it yourself on the “Account” page",
+"可在“账户”页面自行删除"
+],
+"ลบโปรไฟล์ ประวัติ รูป และการแจ้งเตือนถาวร": [
+"Permanently deletes your profile, history, photos and notifications",
+"永久删除您的资料、历史记录、照片和通知"
 ],
 "ลม": [
 "air",
@@ -6954,6 +7774,10 @@
 "ลองอีกครั้ง": [
 "Try again",
 "再试一次"
+],
+"ลองเขียนคำตอบสั้น ๆ ให้ลูกค้าที่ถามว่า “ปีนี้จะได้เปลี่ยนงานไหม”": [
+"Try writing a short reply to a customer who asks “Will I change jobs this year?”",
+"试着为问“今年会换工作吗？”的客户写一段简短回答"
 ],
 "ลองเติมด้วยกิจกรรมที่ช่วยให้": [
 "Try adding activities that help",
@@ -7043,6 +7867,14 @@
 "Mohdoo.com app download links are coming soon",
 "Mohdoo.com App 下载链接即将开放"
 ],
+"ลิงก์นี้อาจย้ายไปแล้ว หรือพิมพ์ที่อยู่ไม่ถูก ลองกลับไปเลือกศาสตร์ที่หน้าแรกนะคะ": [
+"This link may have moved, or the address may be mistyped. Try going back to the home page to choose a practice.",
+"此链接可能已迁移，或地址输入有误。请回到首页重新选择。"
+],
+"ลิงก์ผลงาน / เพจ / โซเชียล": [
+"Portfolio / page / social links",
+"作品 / 主页 / 社交媒体链接"
+],
 "ลึกซึ้ง ช่างสังเกต ชอบค้นหาความจริงและความรู้": [
 "Profound, observant, seeks truth and knowledge",
 "深刻、善于观察、喜欢探寻真理与知识"
@@ -7062,6 +7894,10 @@
 "ลูกค้าจะเห็นราคานี้ในหน้าหมอดูของคุณทันที · งานที่สั่งไปแล้วใช้ราคาเดิม": [
 "Customers will see this price on your fortune teller page right away · Existing orders keep the original price",
 "客户将立即在您的占卜师页面看到此价格 · 已下的订单按原价计算"
+],
+"ลูกค้าส่งคำถามมา หมอดูเขียนคำตอบผ่านหน้าเว็บบนมือถือ ไม่ต้องไลฟ์ ไม่ต้องโทร": [
+"Customers send questions and you write the answers on the mobile website — no livestreaming, no calls",
+"客户发来问题，您在手机网页上撰写回答，无需直播，无需通话"
 ],
 "ลูกค้าเลือกคุณ": [
 "Customer chose you",
@@ -7659,9 +8495,17 @@
 "Payment date",
 "付款日期"
 ],
+"วันที่นี้ไม่มีในเดือนที่เลือก": [
+"This date doesn't exist in the selected month",
+"所选月份没有这一天"
+],
 "วันที่สั่ง": [
 "Order date",
 "下单日期"
+],
+"วันที่เกิด": [
+"Day of birth",
+"出生日"
 ],
 "วันที่แล้ว": [
 " days ago",
@@ -7675,6 +8519,10 @@
 "Be careful today",
 "今天需多加小心"
 ],
+"วันนี้คุณถามแม่หมอครบ": [
+"Today you have asked the AI fortune teller",
+"今天您已向 AI 占卜师提问"
+],
 "วันนี้ดวงกลาง ๆ": [
 "An average day",
 "今日运势平平"
@@ -7687,9 +8535,17 @@
 "An outstanding day",
 "今日运势极佳"
 ],
+"วันนี้ถามได้อีก": [
+"You can still ask today:",
+"今天还可以再问："
+],
 "วันนี้อยากรู้เรื่องอะไร เลือกบริการหรือศาสตร์ด้านล่างได้เลย": [
 "What would you like to know today? Choose a service or science below",
 "今天想了解什么？请在下方选择服务或占卜术"
+],
+"วันนี้ใช้ครบ": [
+"Used up for today",
+"今日次数已用完"
 ],
 "วันพฤหัสบดี": [
 "Thursday",
@@ -7715,21 +8571,45 @@
 "Birthday",
 "生日"
 ],
+"วันเกิด (พ.ศ.)": [
+"Birth date (B.E.)",
+"出生日期（佛历）"
+],
 "วันเกิด (วันในสัปดาห์)": [
 "Day of birth (weekday)",
 "出生星期"
+],
+"วันเกิดของคนนั้น (ถ้ามี) พ.ศ.": [
+"That person's birth date (optional), B.E.",
+"对方出生日期（可选，佛历）"
 ],
 "วันเกิดของคุณ": [
 "Your birthday",
 "你的生日"
 ],
+"วันเกิดของคุณ (พ.ศ.)": [
+"Your birth date (B.E.)",
+"您的出生日期（佛历）"
+],
 "วันเกิดของอีกฝ่าย": [
 "The other person's birthday",
 "对方的生日"
 ],
+"วันเกิดของอีกฝ่าย (พ.ศ.)": [
+"The other person's birth date (B.E.)",
+"对方的出生日期（佛历）"
+],
+"วันเกิดต้องไม่เกินวันนี้": [
+"Birth date can't be in the future",
+"出生日期不能晚于今天"
+],
 "วันเกิดลูก (ถ้าคลอดแล้ว)": [
 "Child's birthday (if born)",
 "孩子的生日（如已出生）"
+],
+"วันเกิดลูก (ถ้าคลอดแล้ว) พ.ศ.": [
+"Child's birth date (if born), B.E.",
+"孩子的出生日期（若已出生，佛历）"
 ],
 "วันเดือนปีเกิด": [
 "Date of birth",
@@ -8035,9 +8915,21 @@
 "Arts from each region's traditions. Choose a country to see what each is good for.",
 "各地传统流派的命理术，选择国家查看适合哪些主题"
 ],
+"ศาสตร์ต่อไปนี้ยังไม่มีหมอดูประจำ ลูกค้าจึงยังสั่งไม่ได้ จะเปิดให้บริการทันทีเมื่อเราได้หมอดูที่ชำนาญ": [
+"These practices don't have a resident fortune teller yet, so customers can't order them. They open as soon as we have a qualified one.",
+"以下类别暂无常驻占卜师，客户暂时无法下单；一旦有合适的占卜师，将立即开放。"
+],
 "ศาสตร์ทั่วโลก": [
 "World Sciences",
 "全球占卜术"
+],
+"ศาสตร์ที่ชำนาญ": [
+"Practices you are skilled in",
+"您擅长的类别"
+],
+"ศาสตร์ที่ต้องใช้ญาณหรือสำรับไพ่เฉพาะ เราไม่ให้ AI ตอบ แต่ส่งให้หมอดูที่ชำนาญศาสตร์นั้นตอบเอง": [
+"For practices that need psychic ability or a specific deck, we don't let AI answer — we pass the question to a fortune teller skilled in that practice",
+"对于需要灵感或专属牌组的类别，我们不让 AI 回答，而是交给擅长该类别的占卜师亲自作答"
 ],
 "ศาสตร์ที่อยากใช้": [
 "Preferred science",
@@ -8070,6 +8962,10 @@
 "ศุกร์": [
 "Friday",
 "星期五"
+],
+"ศูนย์ช่วยเหลือ": [
+"Help center",
+"帮助中心"
 ],
 "สกลนคร": [
 "Sakon Nakhon",
@@ -8191,6 +9087,10 @@
 "AI member",
 "AI会员"
 ],
+"สมาชิก AI / เดือน": [
+"AI membership / month",
+"AI 会员 / 月"
+],
 "สมาชิกดูดวงรายเดือนหมดอายุ": [
 "Your monthly membership expires",
 "您的月度会员到期日"
@@ -8206,6 +9106,10 @@
 "สมาชิกรายเดือน": [
 "Monthly membership",
 "月度会员"
+],
+"สมาชิกรายเดือนต่ออายุอัตโนมัติไหม": [
+"Does the monthly membership renew automatically?",
+"月度会员会自动续费吗？"
 ],
 "สมาชิกหมดอายุแล้ว · ต่ออายุ": [
 "Membership expired · Renew",
@@ -8335,6 +9239,10 @@
 "Hello,",
 "你好，"
 ],
+"สว่าง": [
+"Light",
+"浅色"
+],
 "สหรัฐฯ / แคนาดา": [
 "USA / Canada",
 "美国 / 加拿大"
@@ -8354,6 +9262,10 @@
 "สอบถามราคา": [
 "Ask for a price",
 "询问价格"
+],
+"สะดวกตั้งแต่วันที่": [
+"Available from",
+"最早可从以下日期开始"
 ],
 "สะท้อนรากฐานและครอบครัวที่หนุนหลังคุณ": [
 "reflects the roots and family that support you",
@@ -8511,6 +9423,10 @@
 "For",
 "致"
 ],
+"สำเนารูปในแฟ้มดวงบนระบบ": [
+"Fortune file photo copies on the system",
+"系统上的运势档案照片副本"
+],
 "สำเร็จตามเป้าหมาย มีชื่อเสียงดี": [
 "Goals achieved, with a fine reputation",
 "达成目标，名声良好"
@@ -8518,6 +9434,10 @@
 "สิงคโปร์": [
 "Singapore",
 "新加坡"
+],
+"สิงหาคม": [
+"August",
+"八月"
 ],
 "สิงห์": [
 "Leo",
@@ -8538,6 +9458,10 @@
 "สินค้าดิจิทัล": [
 "Digital product",
 "数字商品"
+],
+"สินค้าต้องจัดส่ง": [
+"Item requires shipping",
+"需要配送的商品"
 ],
 "สินค้าหมด": [
 "Out of stock",
@@ -8915,6 +9839,14 @@
 "Photo sent to the fortune teller · reply within 24 hours",
 "照片已发送给占卜师 · 24小时内回复"
 ],
+"ส่งใบสมัคร": [
+"Submit application",
+"提交申请"
+],
+"ส่งใบสมัครถี่เกินไป รอสักครู่แล้วลองใหม่": [
+"Too many applications. Please wait a moment and try again.",
+"提交过于频繁，请稍后再试。"
+],
 "ส่งให้ภายใน 3 วัน ดูได้ใน “ประวัติการดูดวง”": [
 "Sent within 3 days, viewable in “Reading history”",
 "3天内发送，可在“算命记录”查看"
@@ -8930,6 +9862,10 @@
 "ส่งไฟล์ให้ดาวน์โหลด": [
 "File sent for download",
 "提供文件下载"
+],
+"ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือทักมาที่ LINE": [
+"Couldn't submit. Please try again, or message us on LINE.",
+"提交未成功。请重试，或通过 LINE 联系我们。"
 ],
 "ส่วน": [
 "part",
@@ -8983,6 +9919,10 @@
 "the web address bar at the top",
 "页面顶部的网址栏"
 ],
+"หน้านี้": [
+"this page",
+"本页"
+],
 "หน้าบริการ": [
 "Services page",
 "服务页"
@@ -8994,6 +9934,10 @@
 "หน้าบ้าน/หน้าร้านหันทิศไหน": [
 "Which way does the front of the house/shop face?",
 "房屋/店铺正门朝向哪个方向？"
+],
+"หมด": [
+"Sold out",
+"售罄"
 ],
 "หมดอายุแล้ว": [
 "Expired",
@@ -9027,9 +9971,37 @@
 "Mohdoo.com · New question",
 "Mohdoo.com · 有新问题"
 ],
+"หมอดู.com กำลังเตรียมเปิดให้บริการ สมัครสมาชิกและสั่งซื้อได้เร็ว ๆ นี้": [
+"Mohdoo.com is getting ready to open. Sign-up and ordering will be available soon.",
+"Mohdoo.com 即将开放服务，注册和下单很快就能使用。"
+],
+"หมอดู.com คืออะไร ใครเป็นคนทำนาย แม่หมอ AI กับหมอดูจริงต่างกันอย่างไร ราคา การชำระเงิน การคืนเงิน และความเป็นส่วนตัว": [
+"What Mohdoo.com is, who gives your reading, how the AI fortune teller differs from a real one, pricing, payment, refunds and privacy",
+"Mohdoo.com 是什么、由谁为您占卜、AI 占卜师与真人占卜师有何不同、价格、付款、退款和隐私"
+],
 "หมอดู.com รวมศาสตร์การทำนายดวงจากทั่วโลก ไพ่ทาโรต์ โหราศาสตร์ไทย ดวงจีน เลขศาสตร์ ตั้งชื่อ ดูเบอร์ และเสี่ยงเซียมซี": [
 "Mohdoo.com brings together fortune sciences from around the world: Tarot, Thai astrology, Chinese astrology, numerology, naming, phone number analysis and Siam Si fortune sticks",
 "Mohdoo.com 汇聚全球占卜术：塔罗牌、泰国占星、中国命理、数字命理、取名、号码分析和求签"
+],
+"หมอดู.com เกิดจากความตั้งใจให้คนไทยเข้าถึงศาสตร์การทำนายได้ง่าย ราคาจับต้องได้ และได้คำตอบที่มีที่มาที่ไป ไม่ใช่คำทำนายลอย ๆ ที่ใครจะได้ก็เหมือนกันหมด เรารวมทั้งโหราศาสตร์ไทย ดวงจีน ไพ่ทาโรต์ เลขศาสตร์ ฮวงจุ้ย ลายมือ โหงวเฮ้ง เซียมซี และศาสตร์จากหลายประเทศไว้ในเว็บเดียว": [
+"Mohdoo.com was created so that people in Thailand can reach divination easily, at an affordable price, with answers that have a reason behind them — not vague predictions that read the same for everyone. We bring Thai astrology, Chinese astrology, tarot, numerology, feng shui, palmistry, face reading, Siamsi fortune sticks and sciences from many countries together on one website.",
+"Mohdoo.com 的初衷是让泰国人轻松接触占卜：价格亲民，答案有据可依，而不是人人都一样的空泛预言。我们把泰国占星、八字、塔罗、数字学、风水、手相、面相、暹罗签和多国的占卜学说汇集在同一个网站。"
+],
+"หมอดูจริงตอบภายใน 24 ชั่วโมง หากเลยกำหนด ทักมาเพื่อขอเปลี่ยนหมอดูหรือขอคืนเงินได้": [
+"A real fortune teller replies within 24 hours. If it takes longer, message us to switch fortune teller or request a refund.",
+"真人占卜师会在 24 小时内回复。若超时，可联系我们更换占卜师或申请退款。"
+],
+"หมอดูจริงที่คุณเลือก หรือหมอดูที่ชำนาญศาสตร์นั้น": [
+"The real fortune teller you chose, or one skilled in that practice",
+"您选择的真人占卜师，或擅长该类别的占卜师"
+],
+"หมอดูจริงที่ชำนาญ": [
+"Real expert fortune teller",
+"资深真人占卜师"
+],
+"หมอดูจริงสำหรับศาสตร์เฉพาะ": [
+"Real fortune tellers for specialised practices",
+"专业类别由真人占卜师负责"
 ],
 "หมอดูจะตอบกลับภายใน 24 ชั่วโมง": [
 "The fortune teller will reply within 24 hours",
@@ -9042,6 +10014,10 @@
 "หมอดูตอบ": [
 "Seer answers",
 "占卜师回答"
+],
+"หมอดูตอบเป็นข้อความ": [
+"Answered in writing by a fortune teller",
+"由占卜师以文字回复"
 ],
 "หมอดูตอบแล้ว": [
 "Your seer has answered",
@@ -9070,6 +10046,14 @@
 "หมอดูประจำตัวใช้ประกอบการดูดวงของคุณ (การอ่านรูปด้วย AI เปิดในระยะถัดไป)": [
 "Your personal fortune teller uses these in your readings (AI photo reading coming in a later phase)",
 "专属占卜师会参考这些内容为你算命（AI照片解读将在后续开放）"
+],
+"หมอดูยังไม่ตอบ": [
+"The fortune teller hasn't replied",
+"占卜师尚未回复"
+],
+"หมอดูยังไม่ตอบเกิน 24 ชั่วโมง ทำอย่างไร": [
+"What if the fortune teller hasn't replied after 24 hours?",
+"占卜师超过 24 小时未回复怎么办？"
 ],
 "หมอดูเรื่อง": [
 "Fortune tellers for",
@@ -9391,6 +10375,10 @@
 "Allow",
 "允许"
 ],
+"อนุมัติแล้ว": [
+"Approved",
+"已批准"
+],
 "อนุสาวรีย์ท้าวสุรนารี": [
 "Thao Suranari Monument (Ya Mo)",
 "素拉纳里夫人纪念碑（莫奶奶）"
@@ -9410,6 +10398,14 @@
 "อยากรู้ให้ชัด": [
 "Want a clearer answer",
 "想知道得更清楚"
+],
+"อยากร่วมเป็นหมอดูกับเรา": [
+"Want to join us as a fortune teller",
+"想加入我们成为占卜师"
+],
+"อยากเป็นหมอดูกับหมอดู.com": [
+"Want to be a fortune teller with Mohdoo.com",
+"想成为 Mohdoo.com 的占卜师"
 ],
 "อยากเสริมเรื่องไหนเป็นพิเศษ": [
 "What would you like to boost most?",
@@ -9471,6 +10467,22 @@
 "Log out",
 "退出登录"
 ],
+"ออกจากระบบ ลบบัญชี ภาษา โหมดมืด/สว่าง และดาวน์โหลดข้อมูล อยู่ที่ปุ่มตั้งค่า (ฟันเฟือง) มุมขวาบน": [
+"Sign out, delete account, language, dark/light mode and data download are under the Settings (gear) button at the top right",
+"退出登录、删除账户、语言、深色/浅色模式和数据下载都在右上角的设置（齿轮）按钮里"
+],
+"ออกจากระบบและลบข้อมูลของคุณออกจากเครื่องนี้?": [
+"Sign out and remove your data from this device?",
+"退出登录并从此设备删除您的数据？"
+],
+"ออกจากระบบและลบข้อมูลของคุณออกจากเครื่องนี้แล้ว": [
+"You have signed out and your data was removed from this device",
+"您已退出登录，数据已从此设备删除"
+],
+"ออกจากระบบและลบข้อมูลในเครื่องนี้": [
+"Sign out and remove data on this device",
+"退出登录并删除此设备上的数据"
+],
 "ออกจากระบบแล้ว แล้วพบกันใหม่": [
 "Logged out — see you again soon",
 "已退出登录，期待再见"
@@ -9506,6 +10518,10 @@
 "อัปเดตสถานะ": [
 "Status update",
 "状态更新"
+],
+"อัปเดตเลขพัสดุ": [
+"Update tracking number",
+"更新快递单号"
 ],
 "อัปเดตใหม่ทุกวันตอนเที่ยงคืน": [
 "Updated daily at midnight",
@@ -10115,6 +11131,10 @@
 "Read by the provider's own approach (scope shown before the package opens)",
 "按服务者的方法解读（开放套餐前显示范围）"
 ],
+"อ่านนโยบาย": [
+"Read the policy",
+"阅读政策"
+],
 "อ่านผังดวงกำเนิดแบบ Kundli และอาจเทียบผังดวงคู่": [
 "Reads a Kundli birth chart and may compare a couple's charts",
 "解读印度Kundli本命盘，并可比较双人合盘"
@@ -10134,6 +11154,10 @@
 "อ่านพลังตัวเลขตามระบบที่ผู้ให้บริการระบุ": [
 "Reads number energy by the system the provider specifies",
 "按服务者指定的体系解读数字能量"
+],
+"อ่านรายละเอียด": [
+"Read the details",
+"阅读详情"
 ],
 "อ่านรูป": [
 "Photo reading",
@@ -10167,6 +11191,10 @@
 "Reads facial features by traditional texts",
 "依相书解读面部特征"
 ],
+"อ่านลายมือ / โหงวเฮ้งจากรูป": [
+"Palm / face reading from photos",
+"根据照片解读手相 / 面相"
+],
 "อ่านลายเส้นฝ่าเท้า ดูอดีต ปัจจุบัน และอนาคต": [
 "Read sole lines — past, present and future",
 "解读脚掌纹，看过去、现在和未来"
@@ -10194,6 +11222,10 @@
 "อ่านแล้ว": [
 "Read",
 "已解读"
+],
+"อ่านแล้ว ยอมรับ": [
+"Read and accept",
+"已阅读并接受"
 ],
 "อ่านไฟล์รูปไม่ได้ ลองรูปอื่นนะคะ": [
 "Couldn't read the image — please try another one.",
@@ -10263,6 +11295,10 @@
 "Hong Kong",
 "香港"
 ],
+"฿": [
+"฿",
+"฿"
+],
 "฿ · บนแอป": [
 "฿ · in the app",
 "฿ · 在App中"
@@ -10291,6 +11327,22 @@
 "Born on the same weekday — similar life rhythm",
 "同一天出生，人生节奏相似"
 ],
+"เกี่ยวกับหมอดู.com": [
+"About Mohdoo.com",
+"关于 Mohdoo.com"
+],
+"เกี่ยวกับเรา": [
+"About us",
+"关于我们"
+],
+"เกี่ยวกับเรา · คำถามที่พบบ่อย": [
+"About us · FAQ",
+"关于我们 · 常见问题"
+],
+"เกี่ยวกับเราและคำถามที่พบบ่อย": [
+"About us and FAQ",
+"关于我们与常见问题"
+],
 "เก็บกดความรู้สึก หรือยังรักตัวเองไม่มากพอ": [
 "Suppressing feelings, or not loving yourself enough",
 "压抑感情，或还不够爱自己"
@@ -10302,6 +11354,14 @@
 "เก็บคูปอง": [
 "Save coupon",
 "保存优惠券"
+],
+"เก็บสำเนารูปบนระบบหมอดู.com แล้ว · เห็นเฉพาะคุณและผู้ดูแลระบบ · เก็บเฉพาะรูปล่าสุดของแต่ละท่า": [
+"A copy of your photos is stored on Mohdoo.com · visible only to you and system administrators · only the latest photo of each pose is kept",
+"照片副本已存储在 Mohdoo.com · 仅您和系统管理员可见 · 每个姿势只保留最新一张"
+],
+"เก็บสำเนารูปบนระบบแล้ว": [
+"Photo copy stored on the system",
+"已在系统上存储照片副本"
 ],
 "เก็บออมทีละนิดแล้วจะเห็นผล": [
 "Save little by little and you'll see results",
@@ -10467,6 +11527,14 @@
 "Money flows in from many sources, with luck or extra income; set some aside and you'll do very well.",
 "财源多方涌入，有偏财或额外收入，存下一部分会更好。"
 ],
+"เงื่อนไขการใช้": [
+"Terms of use",
+"使用条款"
+],
+"เงื่อนไขการใช้บริการ": [
+"Terms of service",
+"服务条款"
+],
 "เจดีย์บนยอดเขา": [
 "Hilltop stupa",
 "山顶佛塔"
@@ -10515,6 +11583,14 @@
 "Chao Mae Soi Dok Mak",
 "槟榔花圣母"
 ],
+"เฉพาะผลรวมและเลขท้าย 4 หลัก": [
+"Only the total and the last 4 digits",
+"仅保留总和与末 4 位数字"
+],
+"เฉพาะรูปล่าสุดของแต่ละท่า": [
+"Only the latest photo of each pose",
+"每个姿势仅保留最新一张"
+],
 "เฉพาะไพ่ชุดใหญ่ 22 ใบ": [
 "Major Arcana only, 22 cards",
 "仅大阿卡纳 22 张"
@@ -10530,6 +11606,10 @@
 "เชื่อมต่อระบบไม่สำเร็จ ลองใหม่อีกครั้ง": [
 "Couldn't connect. Please try again",
 "连接失败，请重试"
+],
+"เชื่อมโปรไฟล์หมอดู": [
+"Link a fortune teller profile",
+"关联占卜师资料"
 ],
 "เช่น 100 ตารางวา": [
 "e.g. 400 sq m (100 sq wah)",
@@ -10611,13 +11691,25 @@
 "e.g. a name meaning success, easy to pronounce",
 "例如 寓意成功、容易发音的名字"
 ],
+"เช่น อยากได้วันเสาร์-อาทิตย์ หรือมีคนเกี่ยวข้องมากกว่า 2 คน": [
+"e.g. you want Saturday–Sunday, or more than 2 people are involved",
+"例如希望安排在周六或周日，或涉及 2 人以上"
+],
 "เช่น อยากได้โทนสีม่วง": [
 "e.g. I'd like purple tones",
 "例如 想要紫色调"
 ],
+"เช่น อาจารย์ภณ": [
+"e.g. Master Pon",
+"例如 Pon 老师"
+],
 "เช่น เจ้าบ่าว 3 มี.ค. 2537 · เจ้าสาว 9 ก.ค. 2538": [
 "e.g. Groom 3 Mar 1994 · Bride 9 Jul 1995",
 "例如 新郎 1994年3月3日 · 新娘 1995年7月9日"
+],
+"เช่น เจ้าสาว หรือหุ้นส่วน": [
+"e.g. bride or business partner",
+"例如新娘或合伙人"
 ],
 "เช่น เรื่องงานช่วงนี้จะเป็นอย่างไร": [
 "e.g. How will work go for me these days?",
@@ -10651,6 +11743,10 @@
 "Siam Si stick no.",
 "签号：第"
 ],
+"เซ็นสัญญา": [
+"Signing a contract",
+"签订合同"
+],
 "เดช": [
 "Det (power)",
 "威权"
@@ -10678,6 +11774,10 @@
 "เดือนนี้": [
 "This month",
 "本月"
+],
+"เดือนเกิด": [
+"Birth month",
+"出生月份"
 ],
 "เด่นที่สุด": [
 "Strongest",
@@ -10799,13 +11899,25 @@
 "Numbers to compare (one per line, up to 3)",
 "要比较的号码（每行一个，最多3个）"
 ],
+"เบอร์นี้เป็นหมอดูหรือทีมงานของเราอยู่แล้ว เข้าสู่ระบบที่หน้าเว็บได้เลย": [
+"This number already belongs to one of our fortune tellers or team members. You can simply sign in on the website.",
+"此号码已是我们的占卜师或团队成员，请直接在网站登录。"
+],
 "เบอร์โทร": [
 "Phone number",
 "电话号码"
 ],
+"เบอร์โทรที่ใช้สมัคร": [
+"The phone number you signed up with",
+"您注册时使用的手机号码"
+],
 "เบอร์โทรผู้รับ": [
 "Recipient's phone number",
 "收件人电话"
+],
+"เบอร์โทรศัพท์": [
+"Phone number",
+"手机号码"
 ],
 "เบอร์โทรศัพท์มือถือ": [
 "Mobile phone number",
@@ -10818,6 +11930,10 @@
 "เบอร์โทรไม่ถูกต้อง": [
 "Invalid phone number",
 "手机号码无效"
+],
+"เบอร์โทรไม่ถูกต้อง (เช่น 0812345678)": [
+"Invalid phone number (e.g. 0812345678)",
+"手机号码无效（例如 0812345678）"
 ],
 "เปรียบเทียบให้ดีก่อนจ่าย": [
 "Compare carefully before you pay",
@@ -10850,6 +11966,14 @@
 "เปลี่ยนเบอร์": [
 "Change number",
 "更换号码"
+],
+"เปลี่ยนเป็นโหมดมืด": [
+"Switch to dark mode",
+"切换到深色模式"
+],
+"เปลี่ยนเป็นโหมดสว่าง": [
+"Switch to light mode",
+"切换到浅色模式"
 ],
 "เปิด": [
 "Open",
@@ -10891,13 +12015,29 @@
 "Opening a shop",
 "开店"
 ],
+"เปิดร้าน / เริ่มธุรกิจ": [
+"Opening a shop / starting a business",
+"开店 / 创业"
+],
 "เปิดสิทธิ์กล้องให้หมอดู.com ได้ง่าย ๆ ตามนี้": [
 "Allow camera access for Mohdoo.com in a few easy steps",
 "按以下简单步骤为 Mohdoo.com 开启相机权限"
 ],
+"เปิดอยู่": [
+"On",
+"已开启"
+],
+"เปิดอยู่ · แตะเพื่อยกเลิกและลบสำเนาบนระบบ": [
+"On · tap to stop and delete the copy on the system",
+"已开启 · 点按可停止并删除系统上的副本"
+],
 "เปิดอยู่ · ได้รับแม้ปิดเว็บ": [
 "On · Received even when the site is closed",
 "已开启 · 关闭网页也能收到"
+],
+"เปิดเมื่อมีหมอดูที่มีสำรับจริงพร้อมรับงาน": [
+"Opens once a fortune teller with the real deck is ready to take orders",
+"待拥有真实牌组的占卜师可以接单后开放"
 ],
 "เปิดแอป": [
 "Open app",
@@ -11063,6 +12203,10 @@
 "Add your birthday on the account page and the Seer will analyse your zodiac sign, life path number and lucky colours in more detail.",
 "在账户页面添加生日，占卜师会更详细地分析你的星座、生命数字和幸运色。"
 ],
+"เพิ่มเพื่อนใน LINE": [
+"Add us on LINE",
+"添加 LINE 好友"
+],
 "เพิ่มแฟน พ่อแม่ ลูก หรือเพื่อน แล้วดูดวงสมพงษ์ ดวงวันนี้ และดวงทั้งครอบครัว": [
 "Add your partner, parents, children or friends, then see compatibility, today's fortune and the whole family's fortune",
 "添加伴侣、父母、孩子或朋友，查看合婚配对、今日运势及全家运势"
@@ -11131,6 +12275,10 @@
 "Aries",
 "白羊座"
 ],
+"เมษายน": [
+"April",
+"四月"
+],
 "เมียนมา": [
 "Myanmar",
 "缅甸"
@@ -11143,6 +12291,10 @@
 "Reading all the cards together:",
 "综合整组牌来看："
 ],
+"เมื่อผ่านแล้ว สมัครบัญชีที่หน้าเว็บด้วยเบอร์โทรเดียวกับในใบสมัคร จะได้สิทธิ์หมอดูทันที": [
+"Once approved, sign up on the website with the same phone number as in your application and you get fortune teller access right away",
+"通过审核后，用与申请表相同的手机号在网站注册，即可立即获得占卜师权限"
+],
 "เมื่อมีคำถามใหม่จะแจ้งเตือนในหน้าบัญชี": [
 "New questions will be notified on your Account page",
 "有新问题时会在账户页面提醒"
@@ -11154,6 +12306,10 @@
 "เมื่อหมอดูเปิดรับงานในหมวด": [
 "When fortune tellers open bookings in",
 "当占卜师开放预约分类"
+],
+"เมื่อเชื่อมโปรไฟล์หมอดูบนเว็บแล้ว ตั้งราคาต่อคำถามของตัวเองได้": [
+"Once your fortune teller profile is linked on the website, you can set your own price per question",
+"在网站关联占卜师资料后，可自行设定每个问题的价格"
 ],
 "เย็นชา หรือพูดจาเชือดเฉือนเกินไป": [
 "Cold, or speaking too cuttingly",
@@ -11174,6 +12330,22 @@
 "เราจะแจ้งเตือนเมื่อเปิดบริการ": [
 "We'll notify you when the service opens",
 "服务开放时我们会通知您"
+],
+"เรารับสมัครหมอดูและผู้ชำนาญศาสตร์ต่าง ๆ มาตอบคำถามลูกค้าผ่านหน้าเว็บ": [
+"We're recruiting fortune tellers and experts in various practices to answer customers' questions on the website",
+"我们招募占卜师和各类占卜专家，通过网页回答客户的问题"
+],
+"เราเก็บ": [
+"We keep",
+"我们保存"
+],
+"เราใช้ข้อมูลเพื่อการทำนายเท่านั้นและไม่ขายข้อมูล หมอดูเห็นเฉพาะข้อมูลที่ใช้ทำนาย ไม่เห็นเบอร์โทรหรือที่อยู่ คุณลบรูปหรือลบบัญชีเองได้ที่หน้า “บัญชี” ดูเพิ่มที่": [
+"We use your information for readings only and never sell it. Fortune tellers see only the information needed for the reading, not your phone number or address. You can delete photos or your account yourself on the “Account” page. See more in the",
+"我们仅将您的信息用于占卜，绝不出售。占卜师只能看到占卜所需的信息，看不到您的电话或地址。您可在“账户”页面自行删除照片或账户。详见"
+],
+"เราใช้ข้อมูลเพื่อการทำนายเท่านั้นและไม่ขายข้อมูล หมอดูเห็นเฉพาะข้อมูลที่ใช้ทำนาย ไม่เห็นเบอร์โทรหรือที่อยู่ คุณลบรูปหรือลบบัญชีเองได้ที่หน้า “บัญชี” ดูเพิ่มที่ นโยบายความเป็นส่วนตัว": [
+"We use your information for readings only and never sell it. Fortune tellers see only the information needed for the reading, not your phone number or address. You can delete photos or your account yourself on the “Account” page. See more in the Privacy policy",
+"我们仅将您的信息用于占卜，绝不出售。占卜师只能看到占卜所需的信息，看不到您的电话或地址。您可在“账户”页面自行删除照片或账户。详见隐私政策"
 ],
 "เริ่ม": [
 "Start",
@@ -11239,6 +12411,10 @@
 "Study",
 "学业"
 ],
+"เรียนจากที่ไหน ดูดวงมานานเท่าไร ถนัดเรื่องอะไรเป็นพิเศษ": [
+"Where you trained, how long you have been reading, and what you are especially good at",
+"在哪里学习、从事占卜多久、尤其擅长什么"
+],
 "เรือแล่นต้านลม มือพายต้องมั่นคง": [
 "A boat sails against the wind — the rower's hands must be steady",
 "逆风行舟，划桨之手须稳"
@@ -11254,6 +12430,10 @@
 "เรื่องที่ถาม": [
 "Your question",
 "所问之事"
+],
+"เรื่องที่พบบ่อย": [
+"Common topics",
+"常见问题类型"
 ],
 "เรื่องที่รับปรึกษา": [
 "Topics covered",
@@ -11331,6 +12511,10 @@
 "Numbers in the same group — you understand each other",
 "数字同组，沟通顺畅"
 ],
+"เลขคำสั่งซื้อ": [
+"Order number",
+"订单号"
+],
 "เลขชีวิต": [
 "Life path number",
 "生命数字"
@@ -11342,6 +12526,10 @@
 "เลขต่างกลุ่ม ช่วยเติมมุมมองให้กัน": [
 "Numbers in different groups — you broaden each other's views",
 "数字不同组，可互补视角"
+],
+"เลขทะเบียนนิติบุคคล 0205569041361": [
+"Juristic person registration no. 0205569041361",
+"法人登记号 0205569041361"
 ],
 "เลขทะเบียนรถ": [
 "Licence plate",
@@ -11491,6 +12679,10 @@
 "Choose from photo library",
 "从相册选择"
 ],
+"เลือกจากรายการ": [
+"Choose from the list",
+"从列表中选择"
+],
 "เลือกจำนวนเงินทำบุญ": [
 "Choose a donation amount",
 "选择功德金额"
@@ -11603,6 +12795,10 @@
 "Use these numbers as endings for passwords, phone numbers or important dates, and carry something in",
 "可将这些数字用作密码、手机号码尾数或重要约会日期，并随身携带"
 ],
+"เลือกแบบ": [
+"Choose a style",
+"选择款式"
+],
 "เลือกแพ็กเกจ": [
 "Choose a package",
 "选择套餐"
@@ -11614,6 +12810,14 @@
 "เลือกใส่ในวันนัดสำคัญเรื่องหัวใจ เสริมเสน่ห์และความอ่อนโยน": [
 "Wear it on important dates of the heart to boost charm and tenderness",
 "在重要约会时穿戴，增添魅力与温柔"
+],
+"เลือกให้ครบทุกตัวเลือกก่อนสั่งซื้อ": [
+"Please choose every option before ordering",
+"下单前请选好所有选项"
+],
+"เลือกได้หลายข้อ": [
+"You can choose more than one",
+"可多选"
 ],
 "เลือกไพ่": [
 "Choose cards",
@@ -11678,6 +12882,10 @@
 "เวียดนาม": [
 "Vietnam",
 "越南"
+],
+"เว็บไซต์": [
+"Website",
+"网站"
 ],
 "เสน่ห์แรง คนรอบตัวเอ็นดู คนโสดมีโอกาสพบคนถูกใจ คนมีคู่รักกันหวานชื่น": [
 "Your charm is strong and others adore you; singles may meet someone special, couples share sweet love.",
@@ -11775,6 +12983,10 @@
 "Divination to answer a specific question, helping you weigh options before deciding",
 "占卜回答具体问题，帮助您在决定前看清选择"
 ],
+"เสี่ยงทายอี้จิง": [
+"I Ching divination",
+"易经占卜"
+],
 "เสี่ยงทายใบไม้": [
 "Leaf divination",
 "树叶占卜"
@@ -11859,9 +13071,21 @@
 "Inner wrist lines visible",
 "露出手腕内侧纹路"
 ],
+"เอกสาร": [
+"Documents",
+"文件"
+],
 "เอซ": [
 "Ace",
 "王牌"
+],
+"เอาออก": [
+"Remove",
+"移除"
+],
+"เอาโค้ดออกแล้ว": [
+"Code removed",
+"已移除优惠码"
 ],
 "เอเชีย": [
 "Asia",
@@ -11907,6 +13131,10 @@
 "Notify me when the service opens",
 "服务开放时通知我"
 ],
+"แจ้งเตือนทันที": [
+"Instant notifications",
+"即时通知"
+],
 "แจ้งเตือนบนมือถือ": [
 "Mobile notifications",
 "手机通知"
@@ -11943,6 +13171,10 @@
 "Marriage",
 "结婚"
 ],
+"แต่งงาน / หมั้น": [
+"Wedding / engagement",
+"婚礼 / 订婚"
+],
 "แต่งงานแล้ว": [
 "Married",
 "已婚"
@@ -11970,6 +13202,10 @@
 "แนะนำ": [
 "Recommended",
 "推荐"
+],
+"แนะนำตัวและแนวทางการดูดวงของคุณ": [
+"Introduce yourself and your approach to readings",
+"介绍您自己和您的占卜风格"
 ],
 "แบกรับอารมณ์คนอื่นจนเหนื่อย อย่าลืมดูแลใจตัวเอง": [
 "Carrying others' emotions until you're tired; don't forget to care for your own heart",
@@ -12059,9 +13295,25 @@
 "Two rivers meet and become one great stream",
 "两条河流交汇，汇成大江"
 ],
+"แม่หมอ AI": [
+"AI fortune teller",
+"AI 占卜师"
+],
+"แม่หมอ AI (ถ้าอ่านไม่ได้ ส่งต่อให้หมอดู)": [
+"AI fortune teller (hands over to a real fortune teller if it can't read it)",
+"AI 占卜师（无法解读时转交真人占卜师）"
+],
+"แม่หมอ AI กับหมอดูจริงต่างกันอย่างไร": [
+"How does the AI fortune teller differ from a real one?",
+"AI 占卜师与真人占卜师有何不同？"
+],
 "แม่หมอ AI กำลังอ่าน": [
 "The AI Seer is reading your",
 "AI占卜师正在解读你的"
+],
+"แม่หมอ AI ตอบได้ทันทีตลอด 24 ชั่วโมง โดยอ่านผลจากดวงที่ระบบคำนวณจากวันเวลาเกิดของคุณ ส่วนหมอดูจริงเป็นคนที่ชำนาญศาสตร์นั้น ตอบเป็นข้อความภายใน 24 ชั่วโมง เหมาะกับศาสตร์ที่ต้องใช้ญาณหรือไพ่สำรับเฉพาะ ซึ่งเราไม่ให้ AI ตอบ": [
+"The AI fortune teller answers instantly, 24 hours a day, reading from the chart our system calculates from your birth date and time. A real fortune teller is a person skilled in that practice who replies in writing within 24 hours. This suits practices that need psychic ability or a specific deck, which we don't let AI answer.",
+"AI 占卜师全天 24 小时即时回复，依据系统按您的出生日期和时间推算的命盘解读。真人占卜师是擅长该类别的人，会在 24 小时内以文字回复，适合需要灵感或专属牌组的类别，这些类别我们不交给 AI 回答。"
 ],
 "แม่หมอ AI พร้อมดูดวงให้แล้ว อยากรู้เรื่องไหนถามได้เลยนะคะ": [
 "The AI Seer is ready to read your fortune — ask about anything you like.",
@@ -12078,6 +13330,10 @@
 "แม่หมอ AI อ่าน": [
 "AI Seer reading ·",
 "AI占卜师解读 ·"
+],
+"แม่หมอ AI อ่านผลจากระบบคำนวณดวงของเรา": [
+"The AI fortune teller reads results from our chart calculation system",
+"AI 占卜师根据我们的命盘计算系统解读"
 ],
 "แม่หมอ AI อ่านแล้ว": [
 "Read by the AI Seer",
@@ -12183,6 +13439,34 @@
 "West Africa and the Yoruba diaspora",
 "西非及约鲁巴海外社群"
 ],
+"โค้ด": [
+"Code",
+"优惠码"
+],
+"โค้ดนี้ถูกใช้ครบจำนวนแล้ว": [
+"This code has reached its usage limit",
+"此优惠码已达使用上限"
+],
+"โค้ดนี้ยังไม่ถึงวันเริ่มใช้": [
+"This code isn't active yet",
+"此优惠码尚未生效"
+],
+"โค้ดนี้หมดอายุแล้ว": [
+"This code has expired",
+"此优惠码已过期"
+],
+"โค้ดนี้ใช้กับรายการนี้ไม่ได้": [
+"This code can't be used with this item",
+"此优惠码不适用于该商品"
+],
+"โค้ดนี้ใช้ได้เมื่อยอดตั้งแต่": [
+"This code works on orders of at least",
+"此优惠码适用于订单金额满"
+],
+"โค้ดส่วนลด": [
+"Discount code",
+"优惠码"
+],
 "โชคชะตา · จุดเปลี่ยน · วัฏจักร": [
 "Destiny · Turning point · Cycles",
 "命运 · 转折点 · 循环"
@@ -12263,6 +13547,10 @@
 "Face reading",
 "面相"
 ],
+"โหมดการแสดงผล": [
+"Display mode",
+"显示模式"
+],
 "โหมดทดลอง · ยังไม่มีการเก็บเงินและจัดส่งจริง รายชื่อสถานที่เป็นตัวอย่าง รอยืนยันพาร์ทเนอร์": [
 "Demo mode · no real charges or shipping yet. Venue list is a sample, pending partner confirmation",
 "演示模式 · 暂不真实收款和发货，地点列表仅为示例，待合作方确认"
@@ -12335,6 +13623,10 @@
 "Thai astrology",
 "泰国占星"
 ],
+"โหลด QR ไม่สำเร็จ · ลองกดกลับแล้วเข้าใหม่": [
+"Couldn't load the QR code · go back and try again",
+"二维码加载失败 · 请返回后重试"
+],
 "โอกาสทางการเงิน · เริ่มต้นอย่างมั่นคง": [
 "Financial opportunity · A solid start",
 "财务机遇 · 稳健的开始"
@@ -12358,6 +13650,14 @@
 "ใกล้ถึงเป้าแล้ว เหลืออีกนิดเดียว อย่าเพิ่งยอมแพ้": [
 "You're almost at your goal, just a little more; don't give up yet",
 "目标就在眼前，只差一点，先别放弃"
+],
+"ใครทำนาย": [
+"Who gives the reading",
+"谁来占卜"
+],
+"ใครเป็นคนทำนายให้คุณ": [
+"Who gives your reading?",
+"谁为您占卜？"
 ],
 "ใจนิ่งไว้ไม่รีบร้อนรอบคอบ": [
 "Keep your heart calm, unhurried, and careful",
@@ -12479,6 +13779,10 @@
 "use",
 "以"
 ],
+"ใช้เบอร์นี้สมัครบัญชีหมอดูเมื่อผ่านการคัดเลือก": [
+"Use this number to sign up for your fortune teller account once you're selected",
+"通过筛选后，请用此号码注册占卜师账户"
+],
 "ใช้เป็นเลขโปรด ตั้งรหัส เลือกที่นั่ง เบอร์โทร หรือวันนัดสำคัญที่ลงท้ายด้วยเลขเหล่านี้": [
 "Use them as favourite numbers: passwords, seats, phone numbers, or important dates ending in these digits",
 "可作为常用数字：密码、座位、电话号码，或以这些数字结尾的重要日期"
@@ -12486,6 +13790,10 @@
 "ใช้เป็นเลขโปรดของวัน": [
 "Use as your favourite number of the day",
 "作为今日幸运数字使用"
+],
+"ใช้เมื่อเป็นเครื่องสาธารณะหรือใช้ร่วมกับคนอื่น": [
+"Use this on a public or shared device",
+"在公共或共用设备上使用"
 ],
 "ใช้เลข": [
 "Use the number",
@@ -12518,6 +13826,10 @@
 "ใช้แล้ว": [
 "Used",
 "已使用"
+],
+"ใช้โค้ด": [
+"Apply code",
+"使用优惠码"
 ],
 "ใช้ได้ถึง": [
 "Valid until",
@@ -12566,6 +13878,18 @@
 "ใบผลดวงตอบคำถามของคุณทันที บันทึกเป็นรูปได้": [
 "Your fortune slip answers your question instantly and can be saved as an image",
 "运势单即时解答你的问题，可保存为图片"
+],
+"ใบสมัคร": [
+"Application",
+"申请"
+],
+"ใบสมัครหมอดู": [
+"Fortune teller application",
+"占卜师申请"
+],
+"ใบสมัครใหม่": [
+"New application",
+"新申请"
 ],
 "ใบหน้า": [
 "Face",
@@ -12671,6 +13995,14 @@
 "God of Wealth (Cai Shen)",
 "财神"
 ],
+"ได้ ศาสตร์ส่วนใหญ่ใช้วันเดือนปีเกิดก็พอ แต่ศาสตร์ที่ต้องใช้ลัคนาหรือยามเกิด เช่น ดวงจีน 4 เสา จะละเอียดน้อยลง ถ้ารู้เวลาเกิดคร่าว ๆ ใส่ไว้จะได้ผลแม่นขึ้น": [
+"Yes. Most practices only need your birth date, but those that rely on the ascendant or birth hour, such as Chinese Four Pillars, will be less detailed. If you know roughly when you were born, add it for a more accurate result.",
+"可以。大多数类别只需出生年月日即可，但依赖上升星座或出生时辰的类别（如八字）会不够细致。如果大致知道出生时间，请填写以获得更准确的结果。"
+],
+"ได้คำตอบเมื่อไร": [
+"When do I get the answer?",
+"什么时候能收到答案？"
+],
 "ได้บนแอปหมอดู.com": [
 "in the Mohdoo.com app",
 "在Mohdoo.com App中通话或视频"
@@ -12690,6 +14022,18 @@
 "ได้รับมอบหมายงานสำคัญ แสดงฝีมือได้เต็มที่": [
 "You're entrusted with important work — show your full skill",
 "被委以重任，可尽情展现实力"
+],
+"ได้รับใบสมัครแล้ว ขอบคุณค่ะ": [
+"We've received your application. Thank you!",
+"已收到您的申请，谢谢！"
+],
+"ได้ในกรณีที่ระบุไว้ เช่น ชำระแล้วไม่ได้รับผลดวง หมอดูไม่ตอบภายใน 24 ชั่วโมง หรือยกเลิกสมาชิกภายใน 7 วันโดยยังไม่ได้ใช้ ขอได้ภายใน 30 วันนับจากวันชำระ เราไม่หักค่าธรรมเนียม ดูรายละเอียดที่": [
+"Yes, in the cases we specify — for example you paid but didn't receive your reading, a fortune teller didn't reply within 24 hours, or you cancel a membership within 7 days without using it. Request within 30 days of payment. We don't deduct any fee. See details in the",
+"可以，适用于我们规定的情形，例如已付款但未收到结果、占卜师 24 小时内未回复，或会员在 7 天内未使用即取消。须在付款后 30 天内申请，我们不扣手续费。详情见"
+],
+"ได้ในกรณีที่ระบุไว้ เช่น ชำระแล้วไม่ได้รับผลดวง หมอดูไม่ตอบภายใน 24 ชั่วโมง หรือยกเลิกสมาชิกภายใน 7 วันโดยยังไม่ได้ใช้ ขอได้ภายใน 30 วันนับจากวันชำระ เราไม่หักค่าธรรมเนียม ดูรายละเอียดที่ นโยบายคืนเงิน": [
+"Yes, in the cases we specify — for example you paid but didn't receive your reading, a fortune teller didn't reply within 24 hours, or you cancel a membership within 7 days without using it. Request within 30 days of payment. We don't deduct any fee. See details in the Refund policy",
+"可以，适用于我们规定的情形，例如已付款但未收到结果、占卜师 24 小时内未回复，或会员在 7 天内未使用即取消。须在付款后 30 天内申请，我们不扣手续费。详情见退款政策"
 ],
 "ได้ใบที่": [
 "Drew stick no.",
@@ -12722,6 +14066,10 @@
 "ไปที่แฟ้มดวงในหน้าบัญชี": [
 "Go to my Fortune File",
 "前往我的命理档案"
+],
+"ไปรษณีย์ไทย": [
+"Thailand Post",
+"泰国邮政"
 ],
 "ไปได้ดี ถ้าฟังกันมากขึ้นและให้พื้นที่ส่วนตัว": [
 "Going well, if you listen more and give each other space",
@@ -12818,6 +14166,10 @@
 "ไพ่ทาโรต์ / ไพ่ยิปซี": [
 "Tarot / Gypsy Cards",
 "塔罗牌 / 吉普赛牌"
+],
+"ไพ่ทาโรต์ · เซียมซี": [
+"Tarot · Siamsi",
+"塔罗牌 · 暹罗签"
 ],
 "ไพ่ทาโรต์ที่เปิด": [
 "Tarot cards drawn",
@@ -12971,6 +14323,14 @@
 "Your file is ready",
 "您的文件已准备好"
 ],
+"ไฟล์ข้อมูลส่วนตัวทั้งหมดที่เราเก็บไว้": [
+"A file of all the personal data we hold",
+"包含我们保存的全部个人数据的文件"
+],
+"ไฟล์ดิจิทัล": [
+"Digital file",
+"数字文件"
+],
 "ไฟล์ดิจิทัล ออกแบบตามสีมงคลของคุณ ส่งทางแชท": [
 "Digital file designed in your lucky colours, sent via chat",
 "依你的幸运色设计的数字文件，通过聊天发送"
@@ -12987,6 +14347,14 @@
 "No clash — you live together smoothly",
 "不相冲，相处顺利"
 ],
+"ไม่ต่ออายุอัตโนมัติ": [
+"No automatic renewal",
+"不自动续费"
+],
+"ไม่ต่ออายุอัตโนมัติ ครบ 30 วันแล้วสิ้นสุดเอง ถ้าอยากใช้ต่อค่อยชำระใหม่ ไม่มีการตัดเงินโดยที่คุณไม่รู้": [
+"No automatic renewal. After 30 days it simply ends, and if you want to continue you pay again. We never charge you without you knowing.",
+"不会自动续费。满 30 天后自动结束，如需继续使用请重新付款。我们绝不会在您不知情的情况下扣款。"
+],
 "ไม่ต้องรอคิวหมอดู": [
 "No waiting in line for a fortune teller",
 "无需排队等占卜师"
@@ -12999,9 +14367,17 @@
 "No leading 0, e.g. 81 234 5678",
 "无需输入开头的0，例如 81 234 5678"
 ],
+"ไม่ผ่าน": [
+"Not approved",
+"未通过"
+],
 "ไม่พบรูปในแฟ้มดวง": [
 "no photo found in your Fortune File",
 "命理档案中没有照片"
+],
+"ไม่พบหน้านี้": [
+"Page not found",
+"找不到此页面"
 ],
 "ไม่พบหมอดูที่ตรงกับ": [
 "No fortune tellers found matching",
@@ -13010,6 +14386,14 @@
 "ไม่พบหมอดูที่ตรงกับการค้นหา": [
 "No fortune tellers match your search",
 "没有符合搜索条件的占卜师"
+],
+"ไม่พบโค้ดนี้ หรือโค้ดปิดใช้งานแล้ว": [
+"Code not found, or it has been disabled",
+"找不到此优惠码，或已停用"
+],
+"ไม่มี": [
+"None",
+"无"
 ],
 "ไม่มีรหัสก็ลองคุยได้ แม่หมอจะตอบแบบตัวอย่าง": [
 "No code? You can still chat — the Seer will reply with sample answers",
@@ -13027,6 +14411,14 @@
 "Not specified",
 "不指定"
 ],
+"ไม่รู้เวลาเกิด ดูดวงได้ไหม": [
+"Can I still get a reading if I don't know my birth time?",
+"不知道出生时间也能占卜吗？"
+],
+"ไม่ลดเงินทำบุญ": [
+"Merit donations are not discounted",
+"功德捐款不适用优惠"
+],
 "ไม่เกิน 3 ชุด": [
 "Up to 3 sets",
 "最多3组"
@@ -13034,6 +14426,10 @@
 "ไม่เกิน 3 เบอร์": [
 "Up to 3 numbers",
 "最多3个号码"
+],
+"ไม่เก็บเลขเต็ม": [
+"Full number is not stored",
+"不保存完整号码"
 ],
 "ไม่เปิดเป็นบริการออนไลน์ เก็บไว้เป็นข้อมูลเพื่อการเรียนรู้": [
 "Not offered as an online service; kept as information for learning",
@@ -13070,6 +14466,10 @@
 "ไม้เท้า": [
 "Wands",
 "权杖"
+],
+"ไลน์สำหรับให้ทีมงานติดต่อ": [
+"LINE ID for our team to contact you",
+"供团队联系的 LINE ID"
 ],
 "ไว้ทีหลัง": [
 "Later",
@@ -13286,6 +14686,10 @@
 "ไอ้ไข่": [
 "Ai Khai",
 "艾凯"
+],
+"“ลบบัญชีและข้อมูลของฉัน” · รายละเอียดดูที่": [
+"“Delete my account and data” · see details in",
+"“删除我的账户和数据” · 详情见"
 ],
 "✦ วัดเด่นแนะนำ": [
 "✦ Recommended",

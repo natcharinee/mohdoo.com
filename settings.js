@@ -56,7 +56,7 @@ function stRow({ icon, title, sub = '', attrs = '', right = '', danger = false, 
   if (tag === 'div') return `<div class="${cls}" ${attrs}>${body}</div>`;
   return `<button type="button" class="${cls}" ${attrs}>${body}</button>`;
 }
-const stSeg = (name, items, current) => `<span class="st-seg" role="group" aria-label="${name}">${items.map(([val, label, attr]) =>
+const stSeg = (name, items, current, noTr = false) => `<span class="st-seg" role="group" aria-label="${name}"${noTr ? ' translate="no"' : ''}>${items.map(([val, label, attr]) =>
   `<button type="button" ${attr}="${val}" aria-pressed="${val === current}" class="${val === current ? 'on' : ''}">${label}</button>`).join('')}</span>`;
 const stGroup = (title, rows) => `<section class="st-group"><h3>${title}</h3><div class="st-card">${rows.join('')}</div></section>`;
 
@@ -79,7 +79,7 @@ function renderSettings() {
       </div>`,
     ]),
     stGroup('ภาษาและการแสดงผล', [
-      stRow({ icon: 'globe', title: 'ภาษา', tag: 'div', right: stSeg('ภาษา', [['th', 'ไทย', 'data-lang'], ['en', 'EN', 'data-lang'], ['zh', '中文', 'data-lang']], lang) }),
+      stRow({ icon: 'globe', title: 'ภาษา', tag: 'div', right: stSeg('ภาษา', [['th', 'ไทย', 'data-lang'], ['en', 'EN', 'data-lang'], ['zh', '中文', 'data-lang']], lang, true) /* ชื่อภาษาไม่แปล */ }),
       stRow({ icon: 'palette', title: 'โหมดการแสดงผล', tag: 'div', right: stSeg('โหมดการแสดงผล', [['dark', 'มืด', 'data-st-theme'], ['light', 'สว่าง', 'data-st-theme']], theme) }),
     ]),
     stGroup('การแจ้งเตือน', [
@@ -90,7 +90,7 @@ function renderSettings() {
       window.SERVER ? stRow({ icon: 'list', title: 'ประวัติการแจ้งเตือน', sub: 'ดูรายการแจ้งเตือนล่าสุด', attrs: 'data-st="notes"' }) : '',
     ].filter(Boolean)),
     stGroup('ความเป็นส่วนตัวและข้อมูล', [
-      window.SERVER ? stRow({ icon: 'image', title: 'สำเนารูปในแฟ้มดวงบนระบบ', sub: cloud ? 'เปิดอยู่ · แตะเพื่อยกเลิกและลบสำเนาบนระบบ' : 'ปิดอยู่ · เลือกเปิดได้ที่ส่วนรูปในหน้าโปรไฟล์', tag: cloud ? 'button' : 'div', attrs: cloud ? 'data-st="photo-off"' : '', right: cloud ? '' : '<span class="st-state">ปิด</span>' }) : '',
+      window.SERVER ? stRow({ icon: 'image', title: 'สำเนารูปในแฟ้มดวงบนระบบ', sub: cloud ? 'เปิดอยู่ · แตะเพื่อยกเลิกและลบสำเนาบนระบบ' : 'ปิดอยู่ · เลือกเปิดได้ที่ส่วนรูปในหน้าโปรไฟล์', tag: cloud ? 'button' : 'div', attrs: cloud ? 'data-st="photo-off"' : '', right: cloud ? '' : '<span class="st-state">ปิดอยู่</span>' }) : '',
       window.SERVER ? stRow({ icon: 'download', title: 'ดาวน์โหลดข้อมูลของฉัน', sub: 'ไฟล์ข้อมูลส่วนตัวทั้งหมดที่เราเก็บไว้', tag: 'a', attrs: 'href="/api/v1/me/export" download data-st="export"' }) : '',
       stRow({ icon: 'shield', title: 'นโยบายความเป็นส่วนตัว', sub: 'ข้อมูลที่เก็บ วิธีใช้ และสิทธิ์ของคุณ (PDPA)', attrs: 'data-st="doc" data-href="privacy.html" data-title="นโยบายความเป็นส่วนตัว"' }),
     ].filter(Boolean)),

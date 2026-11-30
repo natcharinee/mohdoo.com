@@ -1,0 +1,43 @@
+// คำแปล EN/中文: en.js/zh.js ต้องตรงกับ dict.json · หน้าลูกค้าใหม่ (ตั้งค่า, 404, เกี่ยวกับ, ติดต่อ, สมัครหมอดู) ต้องไม่มีข้อความไทยที่ไม่มีคำแปล
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const dict = JSON.parse(fs.readFileSync('i18n/dict.json', 'utf8'));
+const payload = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^[\s\S]*?window\.I18N_DICT = /, '').replace(/;\s*$/, ''));
+
+test('en.js และ zh.js สร้างจาก dict.json ล่าสุด (ถ้าไม่ตรง รัน python3 i18n/build.py)', () => {
+  const en = payload('i18n/en.js');
+  const zh = payload('i18n/zh.js');
+  assert.equal(Object.keys(en).length, Object.keys(dict).length);
+  for (const [k, [e, z]] of Object.entries(dict)) {
+    assert.equal(en[k], e, `en: ${k}`);
+    assert.equal(zh[k], z, `zh: ${k}`);
+  }
+});
+
+test('หน้าลูกค้าที่ต้องแปลไม่มีข้อความไทยที่ตกหล่น (ข้ามหน้ากฎหมายร่าง privacy/terms/refund และหลังบ้าน)', (t) => {
+  const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'i18n-')), 'missing.json');
+  const r = spawnSync('python3', ['i18n/build.py', '--missing', tmp], { encoding: 'utf8' });
+  if (r.error) { t.skip('ไม่มี python3'); return; }
+  assert.equal(r.status, 0, r.stderr);
+  const missing = JSON.parse(fs.readFileSync(tmp, 'utf8'));
+  // สร้าง en.js/zh.js ซ้ำโดยไม่เปลี่ยนเนื้อหา (ตรวจใน git diff ว่าไม่เปลี่ยน) · ตรวจเฉพาะไฟล์ลูกค้า
+  const files = ['settings.js', 'theme.js', '404.html', 'about.html', 'contact.html', 'seer-apply.html', 'seer-apply.js', 'world.js', 'services.js', 'tarot.js', 'siamsi.js'];
+  const src = Object.fromEntries(files.map((f) => [f, fs.readFileSync(f, 'utf8')]));
+  const thaiLen = (s) => (s.match(/[ก-๛]/g) || []).length;
+  const bad = missing.filter((s) => thaiLen(s) > 6 && files.some((f) => src[f].includes(s)));
+  assert.deepEqual(bad, [], `ข้อความไทยที่ยังไม่มีคำแปล: ${bad.slice(0, 5).join(' | ')} — เติมใน i18n/dict.json แล้วรัน python3 i18n/build.py`);
+});
+
+test('หน้าที่แปลได้โหลด i18n.js · หน้ากฎหมายร่างยังไม่โหลด (ไม่ให้แปลครึ่ง ๆ กลาง ๆ จนข้อความเพี้ยน)', () => {
+  for (const p of ['404.html', 'about.html', 'contact.html', 'seer-apply.html', 'index.html', 'world.html']) assert.match(fs.readFileSync(p, 'utf8'), /i18n\.js/, p);
+  for (const p of ['privacy.html', 'terms.html', 'refund.html']) assert.ok(!/i18n\.js/.test(fs.readFileSync(p, 'utf8')), `${p} ยังเป็นฉบับร่างรอทนายตรวจ จึงยังไม่แปล`);
+});
+
+test('ชื่อภาษาในหน้าตั้งค่าไม่ถูกแปล (ไทย ต้องไม่กลายเป็น Thailand)', () => {
+  assert.match(fs.readFileSync('settings.js', 'utf8'), /translate="no"/);
+});
