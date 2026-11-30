@@ -245,7 +245,7 @@ function histLine(h) {
   if (h.kind === 'tarot') return esc(h.cards.map((c) => `${c.th}${c.rev ? ' (กลับหัว)' : ''}`).join(' · '));
   if (h.kind === 'siamsi') return esc(`${h.lv} · ${h.verse}`);
   if (h.kind === 'daily') return esc(`${h.report.mood} · ${h.report.scores.map(([l, n]) => `${l} ${n}★`).slice(1).join(' ')}`);
-  if (h.kind === 'ask') return `<span translate="no">“${esc(h.question)}”</span> · รู้ผลทันที`;
+  if (h.kind === 'ask') return `“${questionHtml(h.question)}” · รู้ผลทันที`;
   if (h.kind === 'order') return esc(`${h.status} · ${h.label} · ${Number(h.amount).toLocaleString('th-TH')} ฿`);
   return 'ผลคำทำนายจากข้อมูลส่วนตัวของคุณ';
 }
@@ -349,7 +349,7 @@ function openHistory(id) {
     openPanel('readingPanel');
   } else {
     $('readingTitle').textContent = h.title;
-    const q = h.question ? `<p class="hist-q" translate="no">“${esc(h.question)}”</p>` : '';
+    const q = h.question ? `<p class="hist-q">“${questionHtml(h.question)}”</p>` : '';
     let body = '';
     if (h.kind === 'tarot') {
       body = h.cards.map((c) => `<div class="hist-card">

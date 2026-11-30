@@ -32,7 +32,7 @@ test('ค่าเริ่มต้นเป็นโหมดมืด · โ�
 
 test('โหมดสว่างไม่แตะพื้นที่งานศิลป์ (ไพ่ ลูกแก้ว ฉากหมอดู)', () => {
   const css = fs.readFileSync('theme-light.css', 'utf8');
-  for (const art of ['.rcard', '.seer-scene', '.app-title', '.tcard3', '.ball']) {
+  for (const art of ['.rcard', '.seer-scene', '.app-title', '.tcard3', '.ball', '.w-txt', '.slip', '.sl-item']) {
     assert.ok(!css.includes(`data-theme="light"] ${art} `) && !css.includes(`data-theme="light"] ${art},`), `${art} ต้องไม่ถูกแปลงสี`);
   }
 });
@@ -42,4 +42,10 @@ test('ขอบขวาไม่มีแถบสีเพี้ยนใน�
   assert.match(css, /\.panel:not\(\.open\) \{ box-shadow: none; \}/);
   const media = css.slice(css.indexOf('@media (max-width: 560px)') >= 0 ? css.indexOf('@media (max-width: 560px)') : 0);
   assert.match(media, /html\[data-theme="light"\] \.phone \{[^}]*box-shadow: none/, 'กฎ .phone ในจอเล็กต้องรีเซ็ตเงาด้วย');
+});
+
+test('โหมดสว่าง: ช่องกรอกเป็นพื้นขาว · ป้ายระดับคำทำนายตัวอักษรขาว (ผลตรวจหน้าจอจริง)', () => {
+  const css = fs.readFileSync('theme-light.css', 'utf8');
+  assert.match(css, /textarea \{ background-color: #fff !important/);
+  assert.match(css, /html\[data-theme="light"\] \.lv \{ color: #fff; \}/);
 });

@@ -1095,6 +1095,10 @@
 "Loved ones' details are used only for your readings and can be deleted anytime (demo: stored in this browser)",
 "亲友信息仅用于你的算命，可随时删除（演示：保存在此浏览器中）"
 ],
+"ข้อมูลจากแฟ้มดวงของคุณ": [
+"From your Fortune File",
+"来自您的运势档案"
+],
 "ข้อมูลดวงชะตา": [
 "Fortune details",
 "命理资料"
@@ -1146,6 +1150,10 @@
 "ข้อมูลส่วนบุคคลของคุณที่หมอดู.com เก็บไว้ (สำเนาตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล)": [
 "Your personal data held by Mohdoo.com (a copy as provided under the Personal Data Protection Act)",
 "Mohdoo.com 保存的您的个人数据（依据《个人数据保护法》提供的副本）"
+],
+"ข้อมูลเกิด ประวัติการดูดวง รูป และการแจ้งเตือนจะถูกลบถาวร กู้คืนไม่ได้": [
+"Your birth data, reading history, photos and notifications will be permanently deleted and cannot be recovered.",
+"您的出生信息、占卜记录、照片和通知将被永久删除，无法恢复。"
 ],
 "ข้อมูลเป็นของคุณ": [
 "Your data is yours",
@@ -1951,6 +1959,10 @@
 "Charts calculated from birth date, time or place",
 "根据出生日期、时间或地点排盘"
 ],
+"คำสั่งซื้อใหม่": [
+"New order",
+"新订单"
+],
 "คำอธิบาย": [
 "Description",
 "说明"
@@ -2594,6 +2606,10 @@
 "จุดสักการะและพระพุทธรูปบนยอดเขา": [
 "Worship spot and hilltop Buddha image",
 "参拜点与山顶佛像"
+],
+"จุดเด่น": [
+"Highlight",
+"亮点"
 ],
 "จุดเปลี่ยนที่ดี": [
 "A good turning point",
@@ -3627,6 +3643,10 @@
 "No new questions right now",
 "目前没有新问题"
 ],
+"ตอนนี้เป็นโหมดทดลอง ข้อมูลทั้งหมดเก็บอยู่ในเครื่องนี้ จะหายถาวร": [
+"This is test mode: all your data is stored on this device and will be lost permanently.",
+"当前为测试模式：所有数据只保存在本设备上，将永久丢失。"
+],
 "ตอบคำถามลูกค้าผ่านหน้าเว็บ ทำงานที่ไหนก็ได้ เลือกรับงานเองได้": [
 "Answer customers' questions on the website, work from anywhere and choose the jobs you take",
 "通过网页回答客户的问题，随时随地工作，自主选择接单"
@@ -3902,6 +3922,10 @@
 "ต้องระวัง": [
 "Watch out for",
 "需注意"
+],
+"ต้องระวังที่สุดวันนี้": [
+"Most to watch out for today",
+"今日最需注意"
 ],
 "ต้องสมัครสมาชิกก่อนไหม": [
 "Do I need to sign up first?",
@@ -7111,6 +7135,10 @@
 "Beware of emotional spending",
 "小心冲动消费"
 ],
+"ระหว่างนี้รับใบผลดวงวันนี้ หรือดูดวงคนใกล้ตัวด้านบนได้ค่ะ": [
+"In the meantime, get today’s fortune slip, or read the fortunes of your loved ones above.",
+"在此期间，您可以领取今日运势单，或查看上方亲友的运势。"
+],
 "รัก": [
 "love",
 "爱"
@@ -9095,6 +9123,10 @@
 "AI membership / month",
 "AI 会员 / 月"
 ],
+"สมาชิกดูดวงรายวันที่เหลืออยู่จะหายไปด้วย": [
+"Any remaining daily horoscope membership will be lost too.",
+"剩余的每日运势会员资格也会一并失效。"
+],
 "สมาชิกดูดวงรายเดือนหมดอายุ": [
 "Your monthly membership expires",
 "您的月度会员到期日"
@@ -9662,6 +9694,14 @@
 "สีเสริมการเงิน": [
 "Colour for wealth",
 "招财色"
+],
+"สีเสริมความรัก": [
+"Colour for love",
+"招爱情色"
+],
+"สีเสริมงาน": [
+"Colour for career",
+"招事业色"
 ],
 "สีเสริมดวง": [
 "Lucky colour",
@@ -12643,6 +12683,14 @@
 "life path number is",
 "生命数字为"
 ],
+"เลขโปรด": [
+"Favourite number",
+"偏好数字"
+],
+"เลขโปรดของวัน": [
+"Favourite numbers of the day",
+"今日偏好数字"
+],
 "เลย": [
 "Loei",
 "黎府"
@@ -12939,6 +12987,10 @@
 "Boost love, lucky numbers",
 "增强爱情运 幸运数字"
 ],
+"เสริมงาน": [
+"Boost career",
+"助旺事业"
+],
 "เสริมงานใช้สี": [
 "Boost career with colour",
 "增强事业运的颜色"
@@ -12946,6 +12998,10 @@
 "เสริมรักใช้สี": [
 "Boost love with colour",
 "增强爱情运的颜色"
+],
+"เสริมเงิน": [
+"Boost money",
+"提升财运"
 ],
 "เสริมเงินด้วยสี": [
 "boost money with",
@@ -13186,6 +13242,10 @@
 "แต่มีบางจุดที่ต้องใส่ใจ ลองใช้ไพ่กลับหัวเป็นคำเตือนเพื่อปรับตัว": [
 "but some points need attention; treat reversed cards as warnings to adjust",
 "但有些地方需要留意，把逆位牌当作调整的提醒"
+],
+"แต่รูปโหงวเฮ้ง/ลายมือในหน้าบัญชีเก็บไว้ในเครื่องนี้เท่านั้น จะถูกลบด้วย": [
+"However, the face/palm photos on the Account page are kept only on this device and will be deleted too.",
+"但账户页中的面相/手相照片只保存在本设备上，也会被删除。"
 ],
 "แต่ละศาสตร์เหมาะกับเรื่องไหน กดอ่านรายละเอียดได้": [
 "See what each art is good for — tap for details",
@@ -13526,6 +13586,10 @@
 "โบสถ์ปรกโพธิ์และหลวงพ่อนิลมณี": [
 "Prok Pho ordination hall and Luang Pho Nil Mani",
 "菩提树覆盖的戒堂与龙婆尼拉玛尼"
+],
+"โปรไฟล์ ประวัติการดูดวง และคำสั่งซื้อยังอยู่ในบัญชี เข้าสู่ระบบใหม่ก็กลับมาครบ": [
+"Your profile, reading history and orders stay in your account — sign in again and everything comes back.",
+"您的资料、占卜记录和订单仍保存在账户中，重新登录即可恢复。"
 ],
 "โปรไฟล์ของฉัน": [
 "My profile",

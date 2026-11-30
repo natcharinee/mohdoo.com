@@ -122,10 +122,21 @@ function computeDaily(u, now = new Date()) {
   const best = sub.reduce((a, b) => (b[1] > a[1] ? b : a));
   const worst = sub.reduce((a, b) => (b[1] < a[1] ? b : a));
   const mood = avg >= 4.25 ? 'วันนี้ดวงเด่นมาก' : avg >= 3.5 ? 'วันนี้ดวงดี' : avg >= 2.75 ? 'วันนี้ดวงกลาง ๆ' : 'วันนี้ควรระวังตัว';
-  const summary = `${mood} ${best[0]}เด่นที่สุด (${AREA_TIP[best[0]][0]})` +
+  // ภาษาไทย: เป็นประโยคต่อเนื่องตามเดิม · ภาษาอื่น: เขียนเป็นช่วง "หัวข้อ: ข้อความ" แยกกัน (ลำดับคำของ EN/中文 ต่างจากไทย ต่อประโยคจากชิ้นส่วนแล้วอ่านไม่เป็นประโยค)
+  const other = (window.LANG || 'th') !== 'th';
+  const summary = other
+    ? [mood,
+      `จุดเด่น: ${best[0]} (${AREA_TIP[best[0]][0]})`,
+      worst[1] < best[1] ? `ต้องระวัง: ${worst[0]} (${AREA_TIP[worst[0]][1]})` : '',
+      `ไพ่ ${card[0]}: ${card[2]}`,
+      `ทักษาวันนี้ตกเป็น ${taksa}: ${TAKSA_TIP[taksa]}`,
+      `สีเสริมการเงิน: ${today.money} · สีเสริมความรัก: ${today.love}`,
+      `เลขนำโชค: ${lucky.join(' ')}`,
+      file.used.length ? `ข้อมูลจากแฟ้มดวงของคุณ: ${file.used.length} รายการ` : ''].filter(Boolean).join(' · ')
+    : `${mood} ${best[0]}เด่นที่สุด (${AREA_TIP[best[0]][0]})` +
     (worst[1] < best[1] ? ` ส่วน${worst[0]}ต้องระวัง ${AREA_TIP[worst[0]][1]}` : '') +
     ` · ไพ่ ${card[0]} บอกว่า${card[2]} ทักษาวันนี้ตกเป็น${taksa} ${TAKSA_TIP[taksa]}` +
-    ` · ใส่สี${today.money}เสริมการเงิน สี${today.love}เสริมความรัก เลขนำโชค ${lucky.join(' ')}`+
+    ` · ใส่สี${today.money}เสริมการเงิน สี${today.love}เสริมความรัก เลขนำโชค ${lucky.join(' ')}` +
     (file.used.length ? ` · รวมข้อมูลจากแฟ้มดวงของคุณ ${file.used.length} เรื่อง` : '');
 
   return {
@@ -479,7 +490,7 @@ function demoReply(q, u, why = 'ยังไม่ได้เชื่อม AI
   };
   out.push(`**สิ่งที่ดวงบอก** — ${SPECIFIC[topic]}`);
   const COLOR = { love: c.love, money: c.money, work: c.work, study: c.work, health: born.birth, family: born.birth, general: c.money };
-  out.push(`**ทางเสริมดวง** — ใส่หรือพกของสี${COLOR[topic]} · ใช้เลข ${r.lucky[0]} เป็นเลขโปรด · ⚠️ เลี่ยงสี${c.avoid}ในวันสำคัญ`);
+  out.push(`**ทางเสริมดวง** — ใส่หรือพกของสี${COLOR[topic]} · ${(window.LANG || 'th') !== 'th' ? `เลขโปรด: ${r.lucky[0]}` : `ใช้เลข ${r.lucky[0]} เป็นเลขโปรด`} · ⚠️ เลี่ยงสี${c.avoid}ในวันสำคัญ`);
   out.push(`สรุป: ${n >= 4 ? `${when}เป็นจังหวะของคุณ กล้าลงมือแล้วผลจะออกมาดี` : n === 3 ? `ค่อย ๆ ไปทีละก้าว เตรียมตัวให้พร้อม แล้วทางจะชัดขึ้นเอง` : `ถอยมาตั้งหลักก่อน ดูแลใจให้นิ่ง อีกไม่นานจังหวะดีจะเวียนมา`} ✦`);
   return out.join('\n') + note;
 }

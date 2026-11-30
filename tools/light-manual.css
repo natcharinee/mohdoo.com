@@ -28,3 +28,13 @@ html[data-theme="light"] small:not([class]) { opacity: .95; } /* ข้อคว
 /* แผงที่ปิดอยู่ถูกซ่อนไว้นอกจอทางขวา แต่เงาของมันยังโผล่เข้ามา: โหมดมืดเงาดำกลืนไปกับพื้น โหมดสว่างกลายเป็นแถบม่วงที่ขอบขวา → ปิดเงาตอนไม่ได้เปิด */
 html[data-theme="light"] .panel:not(.open) { box-shadow: none; }
 html[data-theme="light"] .panel.open { box-shadow: -10px 0 28px rgba(48, 32, 96, .08); }
+
+/* ช่องกรอก/รายการเลือก: ค่าที่แปลงอัตโนมัติ (ดำจาง) ออกมาเป็นช่องเทาหม่น → โหมดสว่างใช้พื้นขาว ขอบม่วงจาง */
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+html[data-theme="light"] select,
+html[data-theme="light"] textarea { background-color: #fff !important; border-color: rgba(94, 60, 170, .28); color: var(--text); } /* !important: กฎของแต่ละฟอร์ม (.bd select ฯลฯ) เจาะจงกว่า */
+html[data-theme="light"] input::placeholder, html[data-theme="light"] textarea::placeholder { color: #7a6ea3; opacity: 1; }
+
+/* ป้ายระดับคำทำนาย (พื้นสีอยู่ในกฎแยกตาม data-lv ตัวอักษรขาวจึงต้องคงไว้) · หมายเหตุท้ายคำทำนายที่โหมดมืดทำให้จาง */
+html[data-theme="light"] .lv { color: #fff; }
+html[data-theme="light"] .disclaimer { opacity: 1; }

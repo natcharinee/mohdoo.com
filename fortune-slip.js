@@ -19,6 +19,15 @@ const TAROT_FILL = {
 const AREA_ICON = { การงาน: '💼', การเงิน: '💰', ความรัก: '💞', สุขภาพ: '🌿' };
 // ---------- ถามคำถาม (รู้ผลทันที): คำตอบตรงคำถามตามระดับดวง ----------
 const ASK_SCORES = [5, 4, 4, 3, 4, 5, 3, 4, 2, 4];
+// แสดงคำถามของลูกค้า: ข้อความที่ลูกค้าพิมพ์เองไม่แปล · แต่ถ้าเป็นรูปแบบ "ชื่อช่อง: ค่า · ชื่อช่อง: ค่า" (ระบบสร้างจากฟอร์มบริการวิเคราะห์) ให้แปลเฉพาะชื่อช่อง
+function questionHtml(q) {
+  const text = String(q || '');
+  const parts = text.split(' · ');
+  if ((window.LANG || 'th') === 'th' || !parts.every((p) => /^[^:]{2,80}: /.test(p))) return `<span translate="no">${esc(text)}</span>`;
+  return parts.map((p) => { const i = p.indexOf(': '); return `${esc(p.slice(0, i))}: <span translate="no">${esc(p.slice(i + 2))}</span>`; }).join(' · ');
+}
+const isOther = () => (window.LANG || 'th') !== 'th'; // ภาษาอื่นไม่ต่อประโยคจากชิ้นส่วน (ลำดับคำต่างจากไทย) → เขียนเป็น "หัวข้อ: ค่า"
+const capFirst = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const askTopic = (t) => (!t || t === 'อื่น ๆ' || t === 'ภาพรวม' ? 'ที่คุณถาม' : t);
 const ASK_ANSWER = {
   5: ['ดวงเปิดทางเต็มที่ คำตอบคือ “มีโอกาสสูงมาก” จังหวะนี้ลงมือได้เลย คนรอบตัวพร้อมหนุน และจะเห็นผลชัดภายในหนึ่งถึงสองเดือนนี้',
@@ -39,7 +48,10 @@ const ANALYZE_ANSWER = {
 };
 const askAnswer = (h, lv) => {
   const L = Math.max(2, Math.min(5, lv));
-  if (h.data && !h.data.question) return `${h.title}ของคุณ ${ANALYZE_ANSWER[L]}`;
+  // ภาษาอื่น: ไม่ต่อประโยคจากชิ้นส่วน (ลำดับคำของ EN/中文 ต่างจากไทย แปลทีละชิ้นแล้วอ่านไม่เป็นประโยค) → ใช้ชื่อบริการ/หัวข้อบนใบอยู่แล้ว
+  const other = (window.LANG || 'th') !== 'th';
+  if (h.data && !h.data.question) return other ? ANALYZE_ANSWER[L] : `${h.title}ของคุณ ${ANALYZE_ANSWER[L]}`;
+  if (other) return `${capFirst(window.t(askTopic(h.topic)))}: ${ASK_ANSWER[L][seedOf(h.id) % 2]}`;
   return `เรื่อง${askTopic(h.topic)}ที่ถามมา ${ASK_ANSWER[L][seedOf(h.id) % 2]}`;
 };
 
@@ -114,7 +126,9 @@ function personalSlip(h, base) {
         { tag: 'เสริมการเงิน', icon: '💰', title: `สี${c.money}`, text: 'เหมาะกับกระเป๋าเงิน เคสโทรศัพท์ หรือวันเจรจาเรื่องเงินและค้าขาย' },
         { tag: 'เสริมความรัก', icon: '💞', title: `สี${c.love}`, text: 'เลือกใส่ในวันนัดสำคัญเรื่องหัวใจ เสริมเสน่ห์และความอ่อนโยน' },
       ],
-      summary: `คนเกิดวัน${c.day} ใช้สี${c.birth}เป็นสีประจำตัว เสริมงานด้วยสี${c.work} เสริมเงินด้วยสี${c.money} และควรเลี่ยงสี${c.avoid}ในวันสำคัญ` };
+      summary: isOther()
+        ? `สีประจำวันเกิด: ${c.birth} · เสริมงาน: ${c.work} · เสริมเงิน: ${c.money} · ควรเลี่ยง: ${c.avoid}`
+        : `คนเกิดวัน${c.day} ใช้สี${c.birth}เป็นสีประจำตัว เสริมงานด้วยสี${c.work} เสริมเงินด้วยสี${c.money} และควรเลี่ยงสี${c.avoid}ในวันสำคัญ` };
   }
   if (h.gift === 'name') {
     const f = letterSum(u.first || u.name || ''); const l = letterSum(u.last || ''); const n = reduce(f + l);
@@ -178,7 +192,7 @@ function slipHTML(s) {
     <div class="sl-item">
       <small>${esc(s.service)}</small>
       <b>${esc(s.title)}</b>
-      ${s.question ? `<p translate="no">“${esc(s.question)}”</p>` : ''}
+      ${s.question ? `<p>“${questionHtml(s.question)}”</p>` : ''}
       ${name ? `<em>สำหรับคุณ <span translate="no">${esc(name)}</span></em>` : ''}
     </div>
     ${s.cardsLine ? `<p class="sl-cards">${esc(s.cardsLine)}</p>` : ''}
@@ -193,7 +207,7 @@ function slipHTML(s) {
     ${(s.text.advice || []).length ? `<div class="sl-advice"><h4 class="sl-overall"><span>ทางเสริมดวง</span></h4>
       <ul>${s.text.advice.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
     ${lucky ? `<div class="sl-lucky">
-      ${lucky.colors ? `<div class="sl-colors"><small>สีเสริมดวงวันนี้</small><b>${lucky.colors.map(([k, c]) => `<span><i style="background:${HEX[c] || '#d4a64a'}"></i>${k}${esc(c)}</span>`).join('')}</b></div>`
+      ${lucky.colors ? `<div class="sl-colors"><small>สีเสริมดวงวันนี้</small><b>${lucky.colors.map(([k, c]) => `<span><i style="background:${HEX[c] || '#d4a64a'}"></i>${k}${isOther() ? ': ' : ''}${esc(c)}</span>`).join('')}</b></div>`
         : `<div><small>สีเสริมดวง</small><b><i style="background:${HEX[lucky.color] || '#d4a64a'}"></i>สี${esc(lucky.color)}</b></div>`}
       <div><small>เลขนำโชค</small><b>${lucky.nums.join(' · ')}</b></div>
       ${lucky.avoid ? `<div class="sl-avoid"><small>สีที่ควรเลี่ยง</small><b><i style="background:${HEX[lucky.avoid] || '#888'}"></i>สี${esc(lucky.avoid)}</b></div>` : ''}
@@ -321,9 +335,17 @@ function dailyAdvice(r) {
   const c = r.color;
   const parts = r.scores.slice(1);
   const worst = parts.reduce((a, b) => (b[1] < a[1] ? b : a));
+  const tip = (AREA_TIP[worst[0]] || ['', ''])[1];
+  if (isOther()) {
+    return [
+      `สีเสริมงาน: ${c.work} · สีเสริมการเงิน: ${c.money} · สีเสริมความรัก: ${c.love}`,
+      `ต้องระวังที่สุดวันนี้: ${worst[0]} (${tip})`,
+      `สีที่ควรเลี่ยง: ${c.avoid} · เลขโปรดของวัน: ${r.lucky.join(' · ')}`,
+    ];
+  }
   return [
     `ใส่สี${c.work}ไปทำงาน สี${c.money}เสริมการเงิน และสี${c.love}เมื่อมีนัดเรื่องหัวใจ`,
-    `${worst[0]}เป็นเรื่องที่ต้องระวังที่สุดวันนี้ ${(AREA_TIP[worst[0]] || ['', ''])[1]}`,
+    `${worst[0]}เป็นเรื่องที่ต้องระวังที่สุดวันนี้ ${tip}`,
     `เลี่ยงสี${c.avoid}ในวันนี้ และใช้เลข ${r.lucky.join(' · ')} เป็นเลขโปรดของวัน`,
   ];
 }
@@ -371,14 +393,19 @@ function localSlipText(s, h) {
     // ดวงประจำวัน: ใช้ข้อมูลชุดเดียวกับหน้า “ดวงของคุณวันนี้” ทุกเรื่อง (ดาว คำแนะนำ สี ไพ่ ทักษา เลข)
     const r = h.report;
     const c = r.color;
-    const extra = {
+    const extra = isOther() ? {
+      การงาน: `ทักษาวันนี้ตกเป็น${r.taksa.name}: ${r.taksa.tip} · สีเสริมงาน: ${c.work}`,
+      การเงิน: `สีเสริมการเงิน: ${c.money} · เลขนำโชค: ${r.lucky.join(' ')}`,
+      ความรัก: `ไพ่ ${r.card[0]}: ${r.card[2]} · สีเสริมความรัก: ${c.love}`,
+      สุขภาพ: `ราศี${r.zodiac.name} · ธาตุ${r.zodiac.el}: ${r.zodiac.tip}`,
+    } : {
       การงาน: `ทักษาวันนี้ตกเป็น${r.taksa.name} ${r.taksa.tip} ใส่สี${c.work}ช่วยเสริมงาน`,
       การเงิน: `ใส่สี${c.money}เสริมการเงิน และใช้เลข ${r.lucky.join(' ')} เป็นเลขนำโชคของวัน`,
       ความรัก: `ไพ่ ${r.card[0]} บอกว่า${r.card[2]} ใส่สี${c.love}เมื่อมีนัดเรื่องหัวใจ`,
       สุขภาพ: `ราศี${r.zodiac.name} ธาตุ${r.zodiac.el} ${r.zodiac.tip}`,
     };
     topics = r.scores.slice(1, 5).map(([label, n]) => ({ label: `${label} ${'★'.repeat(n)}${'☆'.repeat(5 - n)}`, text: `${(AREA_TIP[label] || ['', ''])[n >= 4 ? 0 : 1]} · ${extra[label] || ''}` }));
-    return { verse, topics, overall: `${r.summary.split(' · ')[0]} · เลขประจำวัน ${r.number.n} (${r.number.title}) ${r.number.text}`, advice: dailyAdvice(r) };
+    return { verse, topics, overall: `${r.summary.split(' · ')[0]} · เลขประจำวัน ${r.number.n} (${r.number.title})${isOther() ? ':' : ''} ${r.number.text}`, advice: dailyAdvice(r) };
   } else if (h.kind === 'ask') {
     // เรื่องที่ถามขึ้นก่อน แล้วตามด้วยเรื่องอื่น
     const first = SLIP_TOPICS.includes(h.topic) ? h.topic : null;

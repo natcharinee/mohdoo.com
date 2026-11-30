@@ -26,10 +26,12 @@ test('หน้าลูกค้าที่ต้องแปลไม่ม�
   assert.equal(r.status, 0, r.stderr);
   const missing = JSON.parse(fs.readFileSync(tmp, 'utf8'));
   // สร้าง en.js/zh.js ซ้ำโดยไม่เปลี่ยนเนื้อหา (ตรวจใน git diff ว่าไม่เปลี่ยน) · ตรวจเฉพาะไฟล์ลูกค้า
-  const files = ['settings.js', 'theme.js', '404.html', 'about.html', 'contact.html', 'seer-apply.html', 'seer-apply.js', 'world.js', 'services.js', 'tarot.js', 'siamsi.js'];
+  const files = ['settings.js', 'theme.js', '404.html', 'about.html', 'contact.html', 'seer-apply.html', 'seer-apply.js', 'world.js', 'services.js', 'tarot.js', 'siamsi.js',
+    'fortune-slip.js', 'ai.js', 'checkout.js', 'profile.js', 'script.js', 'mongkol.js', 'circle.js']; // ข้อความในโค้ดที่ลูกค้าเห็นตอนใช้งาน
   const src = Object.fromEntries(files.map((f) => [f, fs.readFileSync(f, 'utf8')]));
   const thaiLen = (s) => (s.match(/[ก-๛]/g) || []).length;
-  const bad = missing.filter((s) => thaiLen(s) > 6 && files.some((f) => src[f].includes(s)));
+  // ตัดข้อความที่ขึ้นต้นด้วย n + ไทย (เศษจาก \n ในสตริงของ confirm()) · รูปแบบโค้ดที่ไม่ใช่ข้อความแสดงผล
+  const bad = missing.filter((s) => thaiLen(s) > 6 && !/^n[\u0E00-\u0E7F]/.test(s) && !/\.test\(|repeat\(|\$\{|TIP\.|ADVICE\.|\)\?|\(\?:|^[a-z]+\./i.test(s) && s !== 'หน้าที่' && files.some((f) => src[f].includes(s)));
   assert.deepEqual(bad, [], `ข้อความไทยที่ยังไม่มีคำแปล: ${bad.slice(0, 5).join(' | ')} — เติมใน i18n/dict.json แล้วรัน python3 i18n/build.py`);
 });
 
@@ -40,4 +42,19 @@ test('หน้าที่แปลได้โหลด i18n.js · หน้�
 
 test('ชื่อภาษาในหน้าตั้งค่าไม่ถูกแปล (ไทย ต้องไม่กลายเป็น Thailand)', () => {
   assert.match(fs.readFileSync('settings.js', 'utf8'), /translate="no"/);
+});
+
+test('ประโยคที่ลูกค้าเห็นจากการต่อชิ้นส่วน (ใบผลดวง/สรุปรายวัน/แชต) มีทางเลือกสำหรับภาษาอื่น ไม่ใช่ต่อประโยคแบบไทยแล้วแปลทีละชิ้น', () => {
+  const slip = fs.readFileSync('fortune-slip.js', 'utf8');
+  const ai = fs.readFileSync('ai.js', 'utf8');
+  assert.match(slip, /const isOther = \(\) =>/);
+  assert.match(slip, /function questionHtml/);
+  assert.ok((slip.match(/isOther\(\)/g) || []).length >= 5, 'fortune-slip.js ต้องแยกประโยคสำหรับภาษาอื่นหลายจุด');
+  assert.match(ai, /const other = \(window\.LANG \|\| 'th'\) !== 'th'/);
+});
+
+test('ข้อความใน confirm() ของการลบบัญชี/ออกจากระบบแปลครบทุกบรรทัด', () => {
+  for (const line of ['ข้อมูลเกิด ประวัติการดูดวง รูป และการแจ้งเตือนจะถูกลบถาวร กู้คืนไม่ได้', 'สมาชิกดูดวงรายวันที่เหลืออยู่จะหายไปด้วย', 'โปรไฟล์ ประวัติการดูดวง และคำสั่งซื้อยังอยู่ในบัญชี เข้าสู่ระบบใหม่ก็กลับมาครบ', 'แต่รูปโหงวเฮ้ง/ลายมือในหน้าบัญชีเก็บไว้ในเครื่องนี้เท่านั้น จะถูกลบด้วย', 'ตอนนี้เป็นโหมดทดลอง ข้อมูลทั้งหมดเก็บอยู่ในเครื่องนี้ จะหายถาวร']) {
+    assert.ok(dict[line] && dict[line][0] && dict[line][1], `ไม่มีคำแปลเต็มบรรทัด: ${line}`);
+  }
 });

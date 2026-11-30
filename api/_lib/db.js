@@ -137,7 +137,9 @@ export async function db() {
 
 // แก้เอกสารแบบกันบันทึกทับ: อ่านล่าสุด → mutate(doc) → เขียนเฉพาะเมื่อไม่มีใครแก้แทรก (rev) ไม่งั้นอ่านใหม่แล้วทำซ้ำ
 // mutate แก้ doc ตรง ๆ (throw ได้ เช่น fail(403)) · ไม่มีเอกสาร → คืน null โดยไม่เรียก mutate
-export async function updateDoc(coll, id, mutate, tries = 8) {
+// แก้เอกสารแบบ optimistic (rev) · ชนกันแล้วอ่านใหม่ → ลองอีก · หน่วงสุ่มเล็กน้อยกันผู้เขียนหลายรายชนกันซ้ำจังหวะเดิม
+// (13 คำขอพร้อมกันเอกสารเดียวเคยหมดรอบ 8 ครั้งแล้วตอบ 409 เป็นบางครั้งตอนเครื่องโหลดหนัก)
+export async function updateDoc(coll, id, mutate, tries = 24) {
   const store = await db();
   for (let i = 0; i < tries; i++) {
     const doc = await store.get(coll, id);
@@ -146,6 +148,7 @@ export async function updateDoc(coll, id, mutate, tries = 8) {
     await mutate(doc);
     doc.rev = rev + 1;
     if (await store.putIf(coll, doc, rev)) return doc;
+    await new Promise((r) => setTimeout(r, Math.random() * 3 * (i + 1)));
   }
   fail(409, 'conflict');
 }
