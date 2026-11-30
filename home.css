@@ -2211,3 +2211,48 @@ html:not([data-theme="light"]) .theme-btn .ic-moon { display: grid; }
 /* ยังไม่ถูกย้ายเข้าแถบมุมขวาบน (ช่วงโหลด) → วางข้างปุ่มภาษาไว้ก่อน */
 #app > .theme-btn { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(max(12px, var(--gut, 12px)) + 88px); }
 
+
+/* ===== หน้าตั้งค่า (settings.js) ===== */
+.pf-gear { justify-self: end; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: var(--gold-2);
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(227, 179, 255, .22); transition: background .2s, border-color .2s, transform .35s; }
+.pf-gear:hover { border-color: var(--gold); }
+.pf-gear:active { transform: rotate(60deg); }
+.pf-gear:focus-visible, .st-row:focus-visible, .st-link:focus-visible, .st-switch:focus-visible, .st-seg button:focus-visible, .st-logout:focus-visible, .st-wipe:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pf-gear svg, .st-ico svg, .st-chev svg, .st-logout svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-body { display: grid; gap: 18px; align-content: start; }
+.st-group h3 { margin: 0 0 8px 6px; font-size: .82rem; font-weight: 500; color: var(--muted); }
+.st-card { border-radius: 20px; overflow: hidden; background: linear-gradient(170deg, rgba(60, 26, 120, .5), rgba(16, 7, 40, .7)); border: 1px solid rgba(227, 179, 255, .18); }
+.st-row, .st-account { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 16px; text-align: left; color: var(--text); text-decoration: none; }
+.st-row + .st-row, .st-row + .st-account, .st-account + .st-row { border-top: 1px solid rgba(227, 179, 255, .12); }
+button.st-row, a.st-row { cursor: pointer; transition: background .15s; }
+button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
+.st-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--gold-2); background: rgba(245, 201, 107, .1); border: 1px solid rgba(245, 201, 107, .22); }
+.st-tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.st-tx b { font-size: .98rem; font-weight: 500; line-height: 1.35; }
+.st-tx small { font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.st-chev { flex: none; color: var(--muted); display: grid; }
+.st-chev svg { width: 18px; height: 18px; }
+.st-state { flex: none; font-size: .8rem; color: var(--muted); }
+.st-account { gap: 14px; }
+.st-avatar { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; font-weight: 600; color: #2a1503; background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+.st-avatar img, .st-avatar svg { width: 100%; height: 100%; object-fit: cover; }
+.st-link { flex: none; padding: 6px 4px; font-size: .88rem; font-weight: 500; color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+.st-seg { flex: none; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(227, 179, 255, .16); }
+.st-seg button { min-width: 48px; padding: 6px 12px; border-radius: 999px; font-size: .84rem; color: var(--muted); transition: background .2s, color .2s; }
+.st-seg button.on { color: #2a1503; font-weight: 600; background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+.st-switch { flex: none; position: relative; width: 50px; height: 30px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(227, 179, 255, .25); transition: background .2s; }
+.st-switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); transition: transform .2s; }
+.st-switch[aria-checked="true"] { background: #3f9b83; border-color: transparent; }
+.st-switch[aria-checked="true"] i { transform: translateX(20px); }
+.st-switch:disabled { opacity: .6; }
+.st-row.danger .st-ico { color: #ff8fa6; background: rgba(255, 79, 123, .12); border-color: rgba(255, 79, 123, .3); }
+.st-row.danger .st-tx b { color: #ff8fa6; }
+.st-logout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border-radius: 18px; font-size: 1rem; font-weight: 500; color: #ffb3c2;
+  background: rgba(255, 79, 123, .1); border: 1px solid rgba(255, 79, 123, .35); transition: background .2s; }
+.st-logout:hover { background: rgba(255, 79, 123, .18); }
+.st-foot { text-align: center; font-size: .78rem; color: var(--muted); line-height: 1.7; }
+.st-foot small { font-size: .72rem; }
+.st-wipe { padding: 4px 2px; color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .pf-gear, .st-switch, .st-switch i, .st-seg button { transition: none; } }
+#policyDialog.readonly #policyAgree { display: none; }
+#policyDialog.readonly footer [data-policy-close] { flex: 1; }

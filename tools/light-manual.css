@@ -24,3 +24,7 @@ html[data-theme="light"] .pf-note { opacity: 1; }
 html[data-theme="light"] #pfDelete { color: #a11733 !important; } /* ลิงก์ลบบัญชี เขียนสีไว้ในตัว HTML จึงต้อง !important */
 html[data-theme="light"] .wt-go { color: var(--gold-2); }
 html[data-theme="light"] small:not([class]) { opacity: .95; } /* ข้อความเล็กที่ถูกทำให้จางในโหมดมืด พอเป็นสีเข้มบนพื้นขาวจะจางเกิน */
+
+/* แผงที่ปิดอยู่ถูกซ่อนไว้นอกจอทางขวา แต่เงาของมันยังโผล่เข้ามา: โหมดมืดเงาดำกลืนไปกับพื้น โหมดสว่างกลายเป็นแถบม่วงที่ขอบขวา → ปิดเงาตอนไม่ได้เปิด */
+html[data-theme="light"] .panel:not(.open) { box-shadow: none; }
+html[data-theme="light"] .panel.open { box-shadow: -10px 0 28px rgba(48, 32, 96, .08); }

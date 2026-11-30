@@ -36,3 +36,10 @@ test('โหมดสว่างไม่แตะพื้นที่งา�
     assert.ok(!css.includes(`data-theme="light"] ${art} `) && !css.includes(`data-theme="light"] ${art},`), `${art} ต้องไม่ถูกแปลงสี`);
   }
 });
+
+test('ขอบขวาไม่มีแถบสีเพี้ยนในโหมดสว่าง: แผงที่ปิดอยู่ไม่ทิ้งเงา และกฎรีเซ็ตใน @media ถูกส่งต่อ (กรอบโทรศัพท์บนมือถือ)', () => {
+  const css = fs.readFileSync('theme-light.css', 'utf8');
+  assert.match(css, /\.panel:not\(\.open\) \{ box-shadow: none; \}/);
+  const media = css.slice(css.indexOf('@media (max-width: 560px)') >= 0 ? css.indexOf('@media (max-width: 560px)') : 0);
+  assert.match(media, /html\[data-theme="light"\] \.phone \{[^}]*box-shadow: none/, 'กฎ .phone ในจอเล็กต้องรีเซ็ตเงาด้วย');
+});

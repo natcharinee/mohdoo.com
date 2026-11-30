@@ -37,6 +37,9 @@ html[data-theme="light"] .policy-dialog footer { background-color: rgba(242, 240
 html[data-theme="light"] .policy-dialog header { border-bottom: 1px solid rgba(170, 113, 14, 0.18); }
 html[data-theme="light"] .policy-x:hover { background-color: rgba(198, 140, 16, 0.085); }
 html[data-theme="light"] .policy-dialog footer { border-top: 1px solid rgba(170, 113, 14, 0.18); }
+@media (max-width: 560px) {
+html[data-theme="light"] .policy-dialog { border-radius: 0; border: 0; }
+}
 
 /* ===== home.css ===== */
 html[data-theme="light"] body.home { background-image: radial-gradient(ellipse at 50% 30%, rgb(239, 236, 245) 0%, rgb(249, 249, 252) 70%); }
@@ -82,6 +85,10 @@ html[data-theme="light"] .tab-center span { background-image: linear-gradient(13
 html[data-theme="light"] .sheet-backdrop { background-color: rgba(252, 251, 253, 0.6); }
 html[data-theme="light"] .sheet { background-image: linear-gradient(170deg, rgba(237, 234, 243, 0.98), rgba(248, 248, 251, 0.99)); box-shadow: 0 -20px 60px rgba(48, 32, 96, 0.24); }
 html[data-theme="light"] .grabber { background-color: rgba(67, 45, 134, 0.15); }
+@media all {
+html[data-theme="light"] .phone { border-radius: 0; background: none; box-shadow: none; }
+html[data-theme="light"] .screen { border-radius: 0; }
+}
 html[data-theme="light"] .lang-cur { background-color: rgba(248, 248, 251, 0.55); border: 1px solid rgba(124, 43, 171, 0.28); }
 html[data-theme="light"] .lang-menu { background-color: rgba(246, 244, 249, 0.96); border: 1px solid rgba(124, 43, 171, 0.25); box-shadow: 0 14px 34px rgba(48, 32, 96, 0.2); }
 html[data-theme="light"] .lang-menu button:hover { background-color: rgba(133, 46, 184, 0.1); }
@@ -458,6 +465,23 @@ html[data-theme="light"] .bd select option { background-color: rgb(243, 241, 248
 html[data-theme="light"] .trk-actions .link,
 html[data-theme="light"] .trk-actions a { color: var(--gold-2, rgb(116, 76, 6)); }
 html[data-theme="light"] .theme-btn { background-color: rgba(248, 248, 251, 0.55); border: 1px solid rgba(124, 43, 171, 0.28); }
+html[data-theme="light"] .pf-gear { background-color: rgba(67, 45, 134, 0.03); border: 1px solid rgba(124, 43, 171, 0.22); }
+html[data-theme="light"] .st-card { background-image: linear-gradient(170deg, rgba(234, 230, 242, 0.5), rgba(248, 247, 251, 0.7)); border: 1px solid rgba(124, 43, 171, 0.18); }
+html[data-theme="light"] .st-row + .st-row,
+html[data-theme="light"] .st-row + .st-account,
+html[data-theme="light"] .st-account + .st-row { border-top: 1px solid rgba(124, 43, 171, 0.12); }
+html[data-theme="light"] button.st-row:hover,
+html[data-theme="light"] a.st-row:hover { background-color: rgba(67, 45, 134, 0.025); }
+html[data-theme="light"] .st-ico { background-color: rgba(198, 140, 16, 0.085); border: 1px solid rgba(170, 113, 14, 0.22); }
+html[data-theme="light"] .st-avatar { background-image: linear-gradient(135deg, #ffe7a8, #f5c96b); }
+html[data-theme="light"] .st-seg { background-color: rgba(67, 45, 134, 0.04); border: 1px solid rgba(124, 43, 171, 0.16); }
+html[data-theme="light"] .st-seg button.on { background-image: linear-gradient(135deg, #ffe7a8, #f5c96b); }
+html[data-theme="light"] .st-switch { background-color: rgba(67, 45, 134, 0.08); border: 1px solid rgba(124, 43, 171, 0.25); }
+html[data-theme="light"] .st-switch i { box-shadow: 0 1px 4px rgba(48, 32, 96, 0.14); }
+html[data-theme="light"] .st-row.danger .st-ico { color: rgb(161, 23, 51); background-color: rgba(184, 46, 80, 0.12); border-color: rgba(171, 43, 75, 0.3); }
+html[data-theme="light"] .st-row.danger .st-tx b { color: rgb(161, 23, 51); }
+html[data-theme="light"] .st-logout { color: rgb(161, 23, 50); background-color: rgba(184, 46, 80, 0.1); border: 1px solid rgba(171, 43, 75, 0.35); }
+html[data-theme="light"] .st-logout:hover { background-color: rgba(184, 46, 80, 0.18); }
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }
@@ -528,6 +552,9 @@ html[data-theme="light"] .w-cat-types i.more { border-color: rgba(170, 113, 14, 
 html[data-theme="light"] .wl-head > span { background-image: radial-gradient(circle at 35% 30%, rgba(67, 45, 134, 0.11), rgba(81, 46, 184, 0.4)); border: 1px solid rgba(170, 113, 14, 0.5); }
 html[data-theme="light"] .wl-head::after { background-image: linear-gradient(90deg, rgba(198, 140, 16, 0.383), transparent); }
 html[data-theme="light"] .wt-card .wc-tx small { color: rgb(72, 23, 161); }
+@media (min-width: 700px) {
+html[data-theme="light"] .wt-card .wc-tx { border-left: 0; }
+}
 html[data-theme="light"] .wt-topic { background-color: rgba(67, 45, 134, 0.03); border: 1px solid rgba(124, 43, 171, 0.25); }
 html[data-theme="light"] .wt-topic[aria-selected="true"] { background-image: linear-gradient(135deg, #ffe7a8, #f5c96b); }
 html[data-theme="light"] .ws-card { background-image: linear-gradient(165deg, rgba(229, 224, 238, 0.7), rgba(246, 245, 249, 0.9)); border: 1px solid rgba(124, 43, 171, 0.25); }
@@ -634,3 +661,7 @@ html[data-theme="light"] .pf-note { opacity: 1; }
 html[data-theme="light"] #pfDelete { color: #a11733 !important; } /* ลิงก์ลบบัญชี เขียนสีไว้ในตัว HTML จึงต้อง !important */
 html[data-theme="light"] .wt-go { color: var(--gold-2); }
 html[data-theme="light"] small:not([class]) { opacity: .95; } /* ข้อความเล็กที่ถูกทำให้จางในโหมดมืด พอเป็นสีเข้มบนพื้นขาวจะจางเกิน */
+
+/* แผงที่ปิดอยู่ถูกซ่อนไว้นอกจอทางขวา แต่เงาของมันยังโผล่เข้ามา: โหมดมืดเงาดำกลืนไปกับพื้น โหมดสว่างกลายเป็นแถบม่วงที่ขอบขวา → ปิดเงาตอนไม่ได้เปิด */
+html[data-theme="light"] .panel:not(.open) { box-shadow: none; }
+html[data-theme="light"] .panel.open { box-shadow: -10px 0 28px rgba(48, 32, 96, .08); }

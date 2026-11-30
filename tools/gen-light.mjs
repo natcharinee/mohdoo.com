@@ -176,7 +176,7 @@ function longhandBackground(prop, value) {
   return [[prop, value]];
 }
 
-function convertRule(prelude, body) {
+function convertRule(prelude, body, inMedia = false) {
   if (ART.test(prelude)) return '';
   const sels = splitTop(prelude, ',').map(scopeSelector).filter(Boolean);
   if (!sels.length) return '';
@@ -203,6 +203,8 @@ function convertRule(prelude, body) {
       continue;
     }
     if (hasFill && kindOf(d.prop) === 'text' && d.prop === 'color') continue;
+    // ใน @media: กฎที่ "รีเซ็ต" ค่า (none/transparent/0) ต้องส่งต่อด้วย ไม่งั้นสีโหมดสว่างของกฎฐาน (เช่นกรอบโทรศัพท์) ชนะและรั่วมาในจอเล็ก
+    if (inMedia && kindOf(d.prop) && /^(none|transparent|0|initial|inherit)\s*(!important)?$/i.test(d.value)) { out.push(`${d.prop}: ${d.value}`); continue; }
     const v = convertValue(d.prop, d.value);
     if (v !== null) {
       const imp = /!important/.test(d.value) && !/!important/.test(v) ? ' !important' : '';
@@ -213,15 +215,15 @@ function convertRule(prelude, body) {
   return `${sels.join(',\n')} { ${out.join('; ')}; }\n`;
 }
 
-function convert(css) {
+function convert(css, inMedia = false) {
   let out = '';
   for (const { prelude, body } of parseBlocks(stripComments(css))) {
     if (/^@keyframes|^@-webkit-keyframes|^@font-face/.test(prelude)) continue;
     if (/^@media|^@supports/.test(prelude)) {
-      const inner = convert(body);
+      const inner = convert(body, true);
       if (inner.trim()) out += `${prelude} {\n${inner}}\n`;
     } else if (!prelude.startsWith('@')) {
-      out += convertRule(prelude, body);
+      out += convertRule(prelude, body, inMedia);
     }
   }
   return out;
