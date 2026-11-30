@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "node dev-server.mjs",
     "test": "node --test tests/*.test.mjs",
+    "build:light": "node tools/gen-light.mjs",
     "lint": "eslint ."
   },
   "overrides": {

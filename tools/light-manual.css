@@ -1,0 +1,26 @@
+/* ปรับมือสำหรับโหมดสว่าง · ต่อท้ายไฟล์ที่ tools/gen-light.mjs สร้าง (npm run build:light)
+   ทองบนพื้นขาวอ่านยาก → ข้อความ/ขอบใช้ทองเข้ม · ปุ่มทองยังใช้ทองสว่างพร้อมตัวอักษรน้ำตาลเข้ม */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg2: #f4efff;
+  --text: #1e1342;
+  --muted: #4b3f73;
+  --glass: rgba(255, 255, 255, .88);
+  --line: rgba(138, 90, 6, .3);
+  --gold: #8f620a;
+  --gold-2: #7a4f05;
+  --gold-3: #7a540a;
+  --cyan: #0b87a3;
+  --lilac: #5b2fa8;
+  --pink: #b0127f;
+}
+html[data-theme="light"] body { background: radial-gradient(ellipse at 50% 0%, #f3ecff 0%, #ffffff 62%); }
+html[data-theme="light"] #stars { opacity: 0; }
+html[data-theme="light"] .nebula { opacity: .35; filter: blur(40px) saturate(.7); }
+
+/* ---------- ตัวอักษรให้เข้มขึ้นในจุดที่อ่านยาก (ผลตรวจค่าคอนทราสต์ในเบราว์เซอร์) ---------- */
+html[data-theme="light"] .pf-note { opacity: 1; }
+html[data-theme="light"] #pfDelete { color: #a11733 !important; } /* ลิงก์ลบบัญชี เขียนสีไว้ในตัว HTML จึงต้อง !important */
+html[data-theme="light"] .wt-go { color: var(--gold-2); }
+html[data-theme="light"] small:not([class]) { opacity: .95; } /* ข้อความเล็กที่ถูกทำให้จางในโหมดมืด พอเป็นสีเข้มบนพื้นขาวจะจางเกิน */

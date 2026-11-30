@@ -2196,3 +2196,18 @@ p.avoid-tag { display: flex; width: fit-content; margin: 8px auto 0; }
 
 .trk-actions { display: block; margin-top: 6px; font-size: .82rem; }
 .trk-actions .link, .trk-actions a { color: var(--gold-2, #f0c878); }
+
+/* ===== ปุ่มสลับโหมดมืด/สว่าง (theme.js) ===== */
+.theme-btn { position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(13, 7, 36, .55); border: 1px solid rgba(227, 179, 255, .28); color: var(--gold-2);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s, background .2s; }
+.theme-btn:hover { border-color: var(--gold); }
+.theme-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .ic-sun { display: none; }
+html[data-theme="light"] .theme-btn .ic-sun { display: grid; }
+html[data-theme="light"] .theme-btn .ic-moon { display: none; }
+html:not([data-theme="light"]) .theme-btn .ic-moon { display: grid; }
+/* ยังไม่ถูกย้ายเข้าแถบมุมขวาบน (ช่วงโหลด) → วางข้างปุ่มภาษาไว้ก่อน */
+#app > .theme-btn { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(max(12px, var(--gut, 12px)) + 88px); }
+

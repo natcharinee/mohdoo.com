@@ -16,7 +16,7 @@ export default [
   { files: ['sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
   { files: ['eslint.config.js'], languageOptions: { sourceType: 'module', globals: { ...globals.node } } },
   {
-    files: ['api/**/*.js', 'dev-server.mjs', 'tests/**/*.mjs', 'lib/**/*.js'],
+    files: ['api/**/*.js', 'dev-server.mjs', 'tests/**/*.mjs', 'tools/**/*.mjs', 'lib/**/*.js'],
     languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.node } },
     rules: { 'no-unused-vars': ['warn', { args: 'none', caughtErrors: 'none', ignoreRestSiblings: true, varsIgnorePattern: '^_' }] },
   },
