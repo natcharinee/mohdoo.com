@@ -288,6 +288,33 @@ document.addEventListener('click', (e) => {
   if (h) openSlip(h);
 });
 
+// หน้าติดตามพัสดุทางการของแต่ละขนส่ง (ลิงก์ไปหน้านั้น + มีปุ่มคัดลอกเลข · ไม่ใส่เลขในลิงก์ เพราะยังไม่ได้ยืนยันรูปแบบพารามิเตอร์ของแต่ละเจ้า)
+// Kerry ใช้ชื่อ KEX Express แล้ว (ลิงก์เดิม th.kerryexpress.com เปิดไม่ได้) → เข้าหน้าแรกของ KEX แล้วเลือกเมนูติดตามพัสดุ
+const CARRIER_LINKS = {
+  'ไปรษณีย์ไทย': 'https://track.thailandpost.co.th/',
+  'Kerry Express': 'https://th.kex-express.com/',
+  'Flash Express': 'https://www.flashexpress.co.th/tracking/',
+  'J&T Express': 'https://www.jtexpress.co.th/trajectoryQuery',
+  'Best Express': 'https://www.best-inc.co.th/track',
+  'Ninja Van': 'https://www.ninjavan.co/th-th/tracking',
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const text = b.dataset.copy;
+  const ok = () => toast('คัดลอกเลขพัสดุแล้ว ✓');
+  const fallback = () => { // เบราว์เซอร์ที่ไม่ให้ใช้ clipboard API → ใช้วิธีเดิม (เลือกข้อความแล้วสั่งคัดลอก)
+    const t = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(t); t.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (_) {}
+    t.remove();
+    toast(done ? 'คัดลอกเลขพัสดุแล้ว ✓' : 'คัดลอกไม่ได้ ลองกดค้างที่เลขแล้วเลือกคัดลอกนะคะ');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  else fallback();
+});
 function openHistory(id) {
   const u = currentUser();
   const h = (u.history || []).find((x) => x.id === id);
@@ -315,7 +342,8 @@ function openHistory(id) {
         : `<div class="order-status">${['done', 'shipped', 'refunded', 'cancelled'].includes(h.srv) ? '<span class="ok-mini">✓</span>' : '<span class="spinner small"></span>'}<div><b>${esc(h.status)}</b><small>${esc(h.srv === 'done' ? 'ดำเนินการเรียบร้อยแล้ว ขอบคุณที่ใช้บริการหมอดู.com ✦' : h.srv === 'shipped' ? 'สินค้าออกจากร้านแล้ว ติดตามพัสดุได้ด้านล่าง' : h.note || 'หมอดูจะตอบกลับภายใน 24 ชั่วโมง')}</small></div></div>`;
       body += `
         ${h.steps ? `<ol class="track">${h.steps.map((st, i) => { const n = h.stepNow ?? 1; return `<li class="${i < n ? 'done' : i === n ? 'now' : ''}">${esc(st)}</li>`; }).join('')}</ol>` : ''}
-        ${h.tracking ? `<p class="order-track-no">📦 ${esc(h.tracking.carrier)} · เลขพัสดุ <b>${esc(h.tracking.no)}</b></p>` : ''}
+        ${h.tracking ? `<p class="order-track-no">📦 ${esc(h.tracking.carrier)} · เลขพัสดุ <b>${esc(h.tracking.no)}</b>
+          <span class="trk-actions"><button type="button" class="link" data-copy="${esc(h.tracking.no)}">คัดลอกเลข</button>${CARRIER_LINKS[h.tracking.carrier] ? ` · <a class="link" href="${CARRIER_LINKS[h.tracking.carrier]}" target="_blank" rel="noopener noreferrer">ติดตามพัสดุที่เว็บ${esc(h.tracking.carrier)} ›</a>` : ''}</span></p>` : ''}
         ${h.proof && h.proof.length ? `<div class="proof-media">${h.proof.map((m) => (/video/.test(m.type || '')
           ? `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`
           : `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="${esc(m.caption || 'รูปยืนยัน')}" loading="lazy"></a>`)).join('')}</div>` : ''}

@@ -2193,3 +2193,6 @@ p.avoid-tag { display: flex; width: fit-content; margin: 8px auto 0; }
 .order-photos > small { display: block; color: var(--muted); margin-bottom: 6px; }
 .order-photos figure { margin: 0; display: grid; gap: 4px; }
 .order-photos figcaption { font-size: .75rem; text-align: center; color: var(--muted); }
+
+.trk-actions { display: block; margin-top: 6px; font-size: .82rem; }
+.trk-actions .link, .trk-actions a { color: var(--gold-2, #f0c878); }

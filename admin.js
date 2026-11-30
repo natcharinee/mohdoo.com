@@ -27,6 +27,7 @@ function thBirthDate(v) {
   const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   return +m[2] >= 1 && +m[2] <= 12 ? `${+m[3]} ${months[+m[2] - 1]} ${be}` : String(v);
 }
+const CARRIER_LINKS = { 'ไปรษณีย์ไทย': 'https://track.thailandpost.co.th/', 'Kerry Express': 'https://th.kex-express.com/', 'Flash Express': 'https://www.flashexpress.co.th/tracking/', 'J&T Express': 'https://www.jtexpress.co.th/trajectoryQuery', 'Best Express': 'https://www.best-inc.co.th/track', 'Ninja Van': 'https://www.ninjavan.co/th-th/tracking' };
 const CARRIERS = ['ไปรษณีย์ไทย', 'Kerry Express', 'Flash Express', 'J&T Express', 'Best Express', 'Ninja Van', 'ส่งเอง'];
 const pill = (s) => `<span class="pill s-${s}">${STATUS[s] || s}</span>`;
 let me = null;
@@ -326,7 +327,7 @@ async function viewOrder(no) {
           ${o.discount ? `<dt>ราคาเดิม</dt><dd>${baht(o.original_price)}</dd><dt>ส่วนลด</dt><dd>−${baht(o.discount)} <span class="chip ok">${esc(o.coupon)}</span></dd>` : ''}
           <dt>ยอดชำระ</dt><dd><b>${baht(o.amount)}</b></dd><dt>ช่องทาง</dt><dd>${esc(o.pay?.provider || '—')}${o.pay?.charge_id ? `<span class="muted small"> · ${esc(o.pay.charge_id)}</span>` : ''}</dd>
           <dt>สั่งเมื่อ</dt><dd>${dt(o.created_at)}</dd><dt>ชำระเมื่อ</dt><dd>${dt(o.paid_at)}</dd>
-          ${o.tracking ? `<dt>เลขพัสดุ</dt><dd>${esc(o.tracking.carrier)} ${esc(o.tracking.no)}</dd>` : ''}
+          ${o.tracking ? `<dt>เลขพัสดุ</dt><dd>${esc(o.tracking.carrier)} ${esc(o.tracking.no)}${CARRIER_LINKS[o.tracking.carrier] ? ` · <a href="${CARRIER_LINKS[o.tracking.carrier]}" target="_blank" rel="noopener noreferrer">เปิดหน้าติดตามพัสดุ ›</a>` : ''}</dd>` : ''}
           ${o.refund ? `<dt>คืนเงิน</dt><dd>${baht(o.refund.amount)} · ${esc(o.refund.reason)}</dd>` : ''}
           <dt>ผู้รับงาน</dt><dd>${esc(o.assignee_name || (o.assignee ? 'มีผู้รับงาน' : '—'))}</dd>
         </dl></section>
