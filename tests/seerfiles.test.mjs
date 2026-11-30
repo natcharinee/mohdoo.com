@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const PORT = 5185;
+const PORT = 5194;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const BASE = `${ORIGIN}/api/v1/`;
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mohdoo-seerfiles-'));
