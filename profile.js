@@ -316,9 +316,9 @@ document.addEventListener('click', (e) => {
 // Kerry ใช้ชื่อ KEX Express แล้ว (ลิงก์เดิม th.kerryexpress.com เปิดไม่ได้) → เข้าหน้าแรกของ KEX แล้วเลือกเมนูติดตามพัสดุ
 const CARRIER_LINKS = {
   'ไปรษณีย์ไทย': 'https://track.thailandpost.co.th/',
-  'Kerry Express': 'https://th.kex-express.com/',
-  'Flash Express': 'https://www.flashexpress.co.th/tracking/',
-  'J&T Express': 'https://www.jtexpress.co.th/trajectoryQuery',
+  'Kerry Express': 'https://th.kex-express.com/th/track-parcel',
+  'Flash Express': 'https://www.flashexpress.co.th/fle/tracking',
+  'J&T Express': 'https://www.jtexpress.co.th/service/track',
   'Best Express': 'https://www.best-inc.co.th/track',
   'Ninja Van': 'https://www.ninjavan.co/th-th/tracking',
 };
