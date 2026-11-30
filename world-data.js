@@ -14,11 +14,11 @@ const WORLD_REGIONS = [
   { id: 'myanmar', icon: '🇲🇲', name: 'เมียนมา' },
   { id: 'laos', icon: '🇱🇦', name: 'ลาว' },
   { id: 'cambodia', icon: '🇰🇭', name: 'กัมพูชา (เขมร)' },
-  { id: 'himalaya', icon: '🏔️', name: 'ทิเบต' },
+  { id: 'himalaya', icon: '⟦tibet⟧', name: 'ทิเบต' },
   { id: 'europe', icon: '🇪🇺', name: 'ยุโรปและสายตะวันตก' },
   { id: 'turkey', icon: '🇹🇷', name: 'ตุรกี' },
-  { id: 'arab-persian', icon: '🕌', name: 'โลกอาหรับและเปอร์เซีย' },
-  { id: 'west-africa', icon: '🌍', name: 'แอฟริกาตะวันตก' },
+  { id: 'arab-persian', icon: '⟦arab-persian⟧', name: 'โลกอาหรับและเปอร์เซีย' },
+  { id: 'west-africa', icon: '⟦west-africa⟧', name: 'แอฟริกาตะวันตก' },
   { id: 'madagascar', icon: '🇲🇬', name: 'มาดากัสการ์' },
 ];
 

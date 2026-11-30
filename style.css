@@ -427,3 +427,23 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
 /* ซ่อนปุ่มเข้าสู่ระบบด้วยโซเชียลจนกว่าจะเชื่อมต่อจริง */
 .divider[hidden], .socials[hidden] { display: none; }
+
+/* ===== ไอคอนเส้น (icons.js แทนที่อีโมจิ) ===== */
+.ic { width: .95em; height: .95em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.14em; }
+.ic-inline { margin-right: .4em; }
+.pick-ico, .cat-ico, .mk-ico, .ms-ico, .mk-ci, .pl-ico, .mk-pi, .ff-ico, .ci, .svc-icon, .fb-icon, .wc-flag, .es-ico, .type-ico { color: var(--gold-2); }
+
+/* ธงชาติ (icons.js แทนอีโมจิธงด้วยรูป SVG) */
+.flag { height: .85em; width: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); vertical-align: -.12em; margin-right: .35em; }
+.flag:last-child { margin-right: 0; }
+.wc-flag .flag, .wc-bg .flag { width: 1em; height: 1em; aspect-ratio: 1; border-radius: 50%; margin: 0; box-shadow: none; }
+/* ธงจีน: ธงสี่เหลี่ยมถูกตัดเป็นวงกลมแล้วดาวมุมซ้ายบนหาย → แสดงทั้งผืนแล้วเติมพื้นแดงเต็มวง */
+.flag[src$="/cn.svg"] { object-fit: contain; background: #de2910; }
+.lf .flag { height: 1em; margin: 0; }
+
+/* ภาพประจำภูมิภาคที่ไม่ใช่ธงประเทศเดียว: ทิเบต (ภาพวาดสีสัน) · โลกอาหรับและเปอร์เซีย (ธง 2 ผืนครึ่งวงกลม) */
+.region-art { width: 1em; height: 1em; border-radius: 50%; object-fit: cover; vertical-align: -.14em; margin-right: .3em; }
+.flag-split { display: inline-flex; width: 1em; height: 1em; border-radius: 50%; overflow: hidden; vertical-align: -.14em; margin-right: .3em; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); }
+.flag-split img { width: 50%; height: 100%; object-fit: cover; }
+.wc-flag .region-art, .wc-flag .flag-split, .wc-bg .region-art, .wc-bg .flag-split, .svc-icon .region-art, .svc-icon .flag-split { margin: 0; }
+.wc-flag .region-art, .wc-flag .flag-split { width: 1em; height: 1em; }

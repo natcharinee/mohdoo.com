@@ -124,8 +124,9 @@ function renderProfile() {
     ${histSection('merit', 'ประวัติบริการมงคล', 'รายการ', merits, (h) => esc(meritLine(h)), '🙏', 'ยังไม่มีบริการมงคล เมื่อทีมทำพิธีให้แล้ว รูปและวิดีโอยืนยันจะอยู่ที่นี่')}
     ${histSection('shop', 'ประวัติการซื้อสินค้า', 'รายการ', buys, (h) => esc(buyLine(h)), '📦', 'ยังไม่มีการสั่งซื้อ วัตถุมงคลที่สั่งจะแสดงสถานะและเลขพัสดุที่นี่')}
 
+    <button class="btn-ghost full pf-logout" id="pfLogout">ออกจากระบบ</button>
     <p class="pf-note">ข้อมูลของคุณใช้เพื่อการทำนายเท่านั้น · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a> · <a href="terms.html">เงื่อนไขการใช้</a> · <a href="refund.html">นโยบายคืนเงิน</a>  · <a href="about.html">คำถามที่พบบ่อย</a> · <a href="contact.html">ติดต่อเรา (LINE @mohdoo)</a></p>
-    <p class="pf-note">ออกจากระบบ ลบบัญชี ภาษา โหมดมืด/สว่าง และดาวน์โหลดข้อมูล อยู่ที่ปุ่มตั้งค่า (ฟันเฟือง) มุมขวาบน</p>`;
+    <p class="pf-note">ลบบัญชี ภาษา โหมดมืด/สว่าง และดาวน์โหลดข้อมูล อยู่ที่ปุ่มตั้งค่า (ฟันเฟือง) มุมขวาบน</p>`;
 }
 
 // ---------- หมอดูประจำตัว: รูปร่างกายสำหรับโหงวเฮ้ง / ลายมือ ----------
@@ -252,6 +253,7 @@ function histLine(h) {
 profileBody.addEventListener('click', (e) => {
   const t = e.target;
   if (t.closest('#pfEdit, [data-edit]')) return openEdit();
+  if (t.closest('#pfLogout')) return logout();
   const del = t.closest('[data-photo-del]');
   if (del) {
     const u = currentUser(); const slot = del.dataset.photoDel;

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="ทิเบต">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1747a6"/><stop offset=".55" stop-color="#5eb1ec"/><stop offset="1" stop-color="#dff2ff"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd9ee"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5bb15a"/><stop offset="1" stop-color="#2f7a3f"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#sky)"/>
+  <circle cx="92" cy="30" r="9" fill="#ffd54a"/><circle cx="92" cy="30" r="14" fill="#ffd54a" opacity=".25"/>
+  <!-- ยอดเขาหิมะ -->
+  <polygon points="-4,84 20,44 34,64 54,34 80,70 98,50 124,80 124,124 -4,124" fill="url(#snow)"/>
+  <polygon points="54,34 64,52 56,50 50,60 44,50" fill="#9cc4e4"/>
+  <polygon points="20,44 28,58 22,56 17,64 12,56" fill="#9cc4e4"/>
+  <polygon points="98,50 106,64 100,62 95,70 90,62" fill="#9cc4e4"/>
+  <!-- ทุ่งหญ้า -->
+  <path d="M-4 96 Q26 84 60 92 T124 90 V124 H-4Z" fill="url(#meadow)"/>
+  <!-- พระราชวังโปตาลา -->
+  <polygon points="26,100 33,76 87,76 94,100" fill="#fbf8f1"/>
+  <polygon points="26,100 33,76 40,76 36,100" fill="#e7dfd0"/>
+  <rect x="48" y="52" width="24" height="26" fill="#b3202c"/>
+  <rect x="48" y="52" width="24" height="4" fill="#8e1822"/>
+  <polygon points="44,52 60,40 76,52" fill="#e3a92b"/>
+  <rect x="57" y="34" width="6" height="7" fill="#f2c94c"/><polygon points="56,34 60,28 64,34" fill="#e3a92b"/>
+  <rect x="55" y="62" width="10" height="16" fill="#5e1017"/>
+  <g fill="#7d5a2a"><rect x="38" y="82" width="5" height="6"/><rect x="48" y="82" width="5" height="6"/><rect x="67" y="82" width="5" height="6"/><rect x="77" y="82" width="5" height="6"/></g>
+  <rect x="36" y="64" width="12" height="12" fill="#fbf8f1"/><polygon points="34,64 42,57 50,64" fill="#e3a92b"/>
+  <rect x="72" y="64" width="12" height="12" fill="#fbf8f1"/><polygon points="70,64 78,57 86,64" fill="#e3a92b"/>
+  <!-- ธงมนตรา 5 สี (น้ำเงิน ขาว แดง เขียว เหลือง) -->
+  <path d="M2 12 Q60 30 118 10" fill="none" stroke="#6b5230" stroke-width="1.2"/>
+  <g stroke="#6b5230" stroke-width=".4">
+    <polygon points="9,15 17,17 16,25 8,23" fill="#1e6fd9"/>
+    <polygon points="25,19 33,21 32,29 24,27" fill="#ffffff"/>
+    <polygon points="41,22 49,24 48,32 40,30" fill="#e23b3b"/>
+    <polygon points="57,23 65,24 65,32 57,31" fill="#2fa84f"/>
+    <polygon points="73,23 81,22 82,30 74,31" fill="#ffd23f"/>
+    <polygon points="89,21 97,19 99,27 90,29" fill="#1e6fd9"/>
+    <polygon points="104,18 112,15 115,22 106,25" fill="#ffffff"/>
+  </g>
+</svg>

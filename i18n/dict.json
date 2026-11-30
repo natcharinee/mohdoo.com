@@ -7695,6 +7695,10 @@
 "Delete account",
 "删除账户"
 ],
+"ลบบัญชี ภาษา โหมดมืด/สว่าง และดาวน์โหลดข้อมูล อยู่ที่ปุ่มตั้งค่า (ฟันเฟือง) มุมขวาบน": [
+"Delete account, language, dark/light mode and data download are under the Settings (gear) button at the top right",
+"删除账户、语言、深色/浅色模式和数据下载都在右上角的设置（齿轮）按钮里"
+],
 "ลบบัญชีหรือข้อมูลส่วนตัว": [
 "Delete your account or personal data",
 "删除账户或个人数据"

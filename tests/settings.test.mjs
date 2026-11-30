@@ -13,9 +13,10 @@ test('settings.js ถูกโหลดในหน้าแรก ก่อน 
   assert.ok(at('settings.js') < at('server-sync.js'), 'ต้องก่อน server-sync.js (แผงแจ้งเตือนต้องอยู่ชั้นบนสุด)');
 });
 
-test('หน้าโปรไฟล์ไม่มีปุ่มออกจากระบบ/ลบบัญชี/ดาวน์โหลดข้อมูลซ้ำซ้อน (ย้ายไปตั้งค่าแล้ว)', () => {
+test('หน้าโปรไฟล์มีปุ่มออกจากระบบ (ใช้บ่อย) แต่ลบบัญชี/ดาวน์โหลดข้อมูลย้ายไปตั้งค่าแล้ว', () => {
   const p = read('profile.js');
-  for (const id of ['pfLogout', 'pfWipe', 'pfDelete', 'pfExport']) assert.ok(!p.includes(id), `${id} ควรย้ายไปหน้าตั้งค่า`);
+  assert.ok(p.includes('id="pfLogout"') && p.includes("t.closest('#pfLogout')"), 'ต้องมีปุ่มออกจากระบบท้ายหน้าโปรไฟล์');
+  for (const id of ['pfWipe', 'pfDelete', 'pfExport']) assert.ok(!p.includes(id), `${id} ควรย้ายไปหน้าตั้งค่า`);
 });
 
 test('ฟังก์ชันที่หน้าตั้งค่าเรียกมีอยู่จริง', () => {
