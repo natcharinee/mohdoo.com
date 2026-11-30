@@ -13,7 +13,7 @@ test('theme-light.css เป็นปัจจุบัน (ถ้าไม่�
 test('ทุกหน้าลูกค้าโหลด theme.js ก่อน stylesheet (กันหน้ากะพริบสีผิด)', () => {
   for (const p of PAGES) {
     const h = fs.readFileSync(`${p}.html`, 'utf8');
-    const js = h.search(/<script src="\/?theme\.js"><\/script>/);
+    const js = h.search(/<script src="\/?theme\.js(\?v=[0-9a-f]+)?"><\/script>/);
     const css = h.search(/<link rel="stylesheet"/);
     assert.ok(js >= 0, `${p}.html ไม่มี theme.js`);
     assert.ok(js < css, `${p}.html: theme.js ต้องมาก่อน CSS`);

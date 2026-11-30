@@ -8,7 +8,7 @@ const all = ['script.js', 'profile.js', 'server-sync.js', 'settings.js', 'common
 
 test('settings.js ถูกโหลดในหน้าแรก ก่อน server-sync.js และหลัง profile.js', () => {
   const h = read('index.html');
-  const at = (f) => h.indexOf(`<script src="${f}"></script>`);
+  const at = (f) => h.search(new RegExp(`<script src="${f.replace('.', '\\.')}(\\?v=[0-9a-f]+)?"></script>`));
   assert.ok(at('settings.js') > at('profile.js'), 'ต้องหลัง profile.js (ใช้ makePanel/profilePanel)');
   assert.ok(at('settings.js') < at('server-sync.js'), 'ต้องก่อน server-sync.js (แผงแจ้งเตือนต้องอยู่ชั้นบนสุด)');
 });

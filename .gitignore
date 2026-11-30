@@ -7,3 +7,11 @@ node_modules/
 
 # บันทึกบทสนทนา AI รายวัน (ไม่ขึ้น repo)
 ai-logs/
+
+# ความลับและตัวแปรสภาพแวดล้อม (ห้ามขึ้น repo)
+.env
+.env.*
+!.env.example
+
+# บันทึก/ไฟล์งานของ Claude (มีบันทึกสนทนา ห้ามขึ้น repo)
+Claude outputs/

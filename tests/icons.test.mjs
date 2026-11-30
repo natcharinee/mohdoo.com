@@ -20,7 +20,7 @@ test('หน้าลูกค้าโหลด icons-data.js ก่อน icon
   for (const p of ['index', 'world', 'services', 'tarot', 'siamsi', 'about', 'contact', 'seer-apply', '404']) {
     const h = fs.readFileSync(`${p}.html`, 'utf8');
     const d = h.indexOf('icons-data.js');
-    assert.ok(d > 0 && d < h.indexOf('icons.js"'), `${p}.html`);
+    assert.ok(d > 0 && d < h.search(/icons\.js[?"]/), `${p}.html`);
   }
   assert.ok(!/icons\.js/.test(fs.readFileSync('admin.html', 'utf8')));
 });

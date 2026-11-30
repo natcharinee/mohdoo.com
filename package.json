@@ -14,7 +14,9 @@
     "build:light": "node tools/gen-light.mjs",
     "lint": "eslint .",
     "build:icons": "node tools/gen-icons.mjs",
-    "build:flags": "node tools/gen-flags.mjs"
+    "build:flags": "node tools/gen-flags.mjs",
+    "build:sitemap": "node tools/gen-sitemap.mjs",
+    "build:assets": "node tools/stamp-assets.mjs"
   },
   "overrides": {
     "zod": "^4.6.7"

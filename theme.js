@@ -7,12 +7,18 @@
     try { if (window.self !== window.top) { var p = window.parent.document.documentElement.dataset.theme; if (p) return p; } } catch (e) {}
     try { return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
   }
+  // เลขเวอร์ชันของไฟล์ที่โหลดทีหลัง อยู่ใน <meta name="asset-v"> (tools/stamp-assets.mjs ใส่ให้) → URL ที่มี ?v= แคชได้ยาว
+  function lightHref() {
+    var m = document.querySelector('meta[name="asset-v"]');
+    var hit = m && (m.content.match(/(?:^|;)theme-light\.css=([0-9a-f]+)/) || [])[1];
+    return '/theme-light.css' + (hit ? '?v=' + hit : '');
+  }
   // โหมดสว่างโหลด CSS เพิ่มเฉพาะเมื่อใช้ (โหมดมืดไม่ต้องโหลด) · สร้างจาก tools/gen-light.mjs
   function lightCss() {
     if (document.getElementById('themeLightCss')) return;
-    var tag = '<link id="themeLightCss" rel="stylesheet" href="/theme-light.css">';
+    var tag = '<link id="themeLightCss" rel="stylesheet" href="' + lightHref() + '">';
     if (document.readyState === 'loading') { document.write(tag); return; } // ระหว่างโหลดหน้า: บล็อกการวาดจนกว่าสีจะมา กันกะพริบ
-    var l = document.createElement('link'); l.id = 'themeLightCss'; l.rel = 'stylesheet'; l.href = '/theme-light.css'; document.head.appendChild(l);
+    var l = document.createElement('link'); l.id = 'themeLightCss'; l.rel = 'stylesheet'; l.href = lightHref(); document.head.appendChild(l);
   }
   function paint(t) {
     root.dataset.theme = t;

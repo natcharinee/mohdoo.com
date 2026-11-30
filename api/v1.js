@@ -482,6 +482,7 @@ on('POST', 'orders', async (req) => {
   }
   try { await takeStock(o); } catch (e) { await releaseNow(o); throw e; }
   try { o.pay = await createPayment(o); } catch (e) { await releaseNow(o); throw e; }
+  if (o.pay?.charge_id) o.charge_id = o.pay.charge_id; // ไว้ให้ webhook ค้นตรง ๆ (ดู webhooks/omise)
   await store.put('order', o);
   return { order: pubOrder(o) };
 });
@@ -573,8 +574,8 @@ on('POST', 'webhooks/omise', async (req) => {
   const id = chargeIdFromEvent(bodyOf(req));
   if (!id || config.pay !== 'omise') return { ok: true };
   const store = await db();
-  const { rows } = await store.list('order', { status: 'pending', limit: 500 });
-  const o = rows.find((x) => x.pay?.charge_id === id);
+  const { rows } = await store.list('order', { status: 'pending', where: { charge_id: id }, limit: 1 }); // ค้นตรงด้วย charge_id (เดิมดึงมา 500 รายการแล้วไล่หา → เกิน 500 รายการจะหลุด)
+  const o = rows[0];
   if (o) await refreshPayment(o); // ไม่เชื่อข้อมูลใน webhook · ถามสถานะจาก Omise อีกครั้งเสมอ
   return { ok: true };
 });
