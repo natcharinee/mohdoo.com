@@ -26,7 +26,7 @@ function savePhoto(u, slot, src, from) {
 // บันทึกผู้ใช้ที่มีรูป: ถ้าพื้นที่เบราว์เซอร์เต็ม ให้ทิ้งรูปเก่าที่สุดทีละรูปจนบันทึกได้
 function saveUserWithPhotos(u) {
   for (;;) {
-    if (persistUser(u)) return true;
+    if (persistUser(u)) { if (typeof srvPhotosSync === 'function') srvPhotosSync(); return true; }
     if (!(u.photoLog || []).length) { toast('พื้นที่เก็บรูปในเบราว์เซอร์เต็ม ลองลบรูปเก่าในหน้าบัญชีนะคะ'); return false; }
     u.photoLog = u.photoLog.slice(0, -1);
   }

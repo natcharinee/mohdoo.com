@@ -145,6 +145,15 @@ function profileScore(u) {
     ...BODY_SLOTS.map((s) => (u.photos || {})[s.id])];
   return Math.round((checks.filter(Boolean).length / checks.length) * 100);
 }
+// เก็บสำเนารูปบนระบบ (ไม่บังคับ · ขอความยินยอมแยก) · ไม่ยินยอม = รูปอยู่ในเบราว์เซอร์นี้เหมือนเดิม
+function cloudPhotoBlock(u) {
+  if (!window.SERVER) return '<p class="pf-note">รูปเก็บไว้ในเบราว์เซอร์นี้ (โหมดทดลอง)</p>';
+  return u.photoCloud
+    ? `<p class="pf-note">☁️ เก็บสำเนารูปบนระบบหมอดู.com แล้ว · เห็นเฉพาะคุณและผู้ดูแลระบบ · เก็บเฉพาะรูปล่าสุดของแต่ละท่า · <button class="link" data-photo-cloud-off>ยกเลิกการเก็บบนระบบ (ลบรูปบนระบบ)</button></p>`
+    : `<label class="pf-consent"><input type="checkbox" data-photo-cloud>
+        <span>☁️ (ไม่บังคับ) ฉันยินยอมให้หมอดู.com เก็บสำเนารูปในแฟ้มดวงของฉันบนระบบ เพื่อให้ยังเห็นรูปเมื่อเปลี่ยนเครื่อง · เก็บเฉพาะรูปล่าสุดของแต่ละท่า · เห็นเฉพาะฉันและผู้ดูแลระบบ · ยกเลิกและลบได้ทุกเมื่อ · <a href="privacy.html#sensitive" target="_blank" rel="noopener">อ่านนโยบาย</a></span></label>
+      <p class="pf-note">ถ้าไม่ยินยอม รูปจะอยู่ในเบราว์เซอร์นี้เท่านั้น (เปลี่ยนเครื่องแล้วรูปจะไม่ตามไป)</p>`;
+}
 function bodySection(u) {
   const photos = u.photos || {};
   const n = BODY_SLOTS.filter((s) => photos[s.id]).length;
@@ -160,7 +169,7 @@ function bodySection(u) {
         ${photos[s.id] ? `<button class="ph-del" data-photo-del="${s.id}" aria-label="ลบรูป${s.name}">ลบ</button>` : ''}
       </div>`).join('')}</div>
       <p class="pf-note">🔒 รูปใช้เพื่อการทำนายของคุณเท่านั้น ลบได้ทุกเมื่อ · <button class="link" data-photo-revoke>ถอนความยินยอมและลบรูปทั้งหมด</button></p>
-      <p class="pf-note">การวิเคราะห์จากรูปด้วย AI จะเปิดในระยะถัดไป ตอนนี้เก็บรูปไว้ก่อน (ตัวอย่าง: เก็บในเบราว์เซอร์นี้)</p>`
+      ${cloudPhotoBlock(u)}`
     : `<label class="pf-consent"><input type="checkbox" data-photo-consent>
         <span>ฉันยินยอมให้หมอดู.com เก็บรูปใบหน้า รูปร่าง ลายมือ ข้อมือ และลายเท้าของฉัน เพื่อใช้ทำนายดวงของฉันเท่านั้น และลบได้ทุกเมื่อ</span></label>`}
   </section>`;
@@ -183,6 +192,11 @@ function shrinkImage(file) {
 }
 profileBody.addEventListener('change', async (e) => {
   const t = e.target;
+  if (t.matches('[data-photo-cloud]') && t.checked) {
+    t.disabled = true;
+    try { await srvPhotoConsent(true); renderProfile(); toast('เก็บสำเนารูปบนระบบแล้ว ✦'); } catch (_) { t.checked = false; t.disabled = false; toast('ทำรายการไม่สำเร็จ ลองอีกครั้งนะคะ'); }
+    return;
+  }
   if (t.matches('[data-photo-consent]') && t.checked) {
     const u = currentUser(); u.photoConsent = Date.now(); saveUser(u); renderProfile(); return;
   }
@@ -249,11 +263,21 @@ profileBody.addEventListener('click', (e) => {
     if (!confirm('ลบรูปนี้และรูปเก่าของช่องนี้ออกจากแฟ้มดวง?')) return;
     delete (u.photos || {})[slot]; delete (u.photoAt || {})[slot];
     u.photoLog = (u.photoLog || []).filter((p) => p.slot !== slot);
-    saveUser(u); renderProfile(); return;
+    saveUser(u); renderProfile();
+    if (typeof srvPhotosSync === 'function') srvPhotosSync(); // ลบสำเนาบนระบบด้วย (ถ้าเคยยินยอม)
+    return;
   }
   if (t.closest('[data-photo-revoke]')) {
     if (!confirm('ลบรูปทั้งหมดและถอนความยินยอม?')) return;
-    const u = currentUser(); delete u.photos; delete u.photoConsent; delete u.photoLog; delete u.photoAt; delete u.photoFrom; saveUser(u); renderProfile(); toast('ลบรูปทั้งหมดแล้ว'); return;
+    const u = currentUser(); const hadCloud = !!u.photoCloud;
+    delete u.photos; delete u.photoConsent; delete u.photoLog; delete u.photoAt; delete u.photoFrom; saveUser(u); renderProfile();
+    if (hadCloud && typeof srvPhotoConsent === 'function') srvPhotoConsent(false).catch(() => toast('ลบรูปบนระบบไม่สำเร็จ ลองใหม่จากปุ่มยกเลิกการเก็บบนระบบ')); // ถอนความยินยอม = ลบรูปบนระบบด้วย
+    toast('ลบรูปทั้งหมดแล้ว'); return;
+  }
+  if (t.closest('[data-photo-cloud-off]')) {
+    if (!confirm('ยกเลิกการเก็บรูปบนระบบ และลบรูปที่เก็บไว้บนระบบทั้งหมด? (รูปในเครื่องนี้ยังอยู่)')) return;
+    srvPhotoConsent(false).then(() => { renderProfile(); toast('ลบรูปบนระบบแล้ว'); }).catch(() => toast('ทำรายการไม่สำเร็จ ลองอีกครั้งนะคะ'));
+    return;
   }
   if (t.closest('[data-spin]')) return startWelcomeGift();
   if (t.closest('[data-claim]')) return claimPending();

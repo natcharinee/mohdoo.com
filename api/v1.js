@@ -10,7 +10,7 @@ import { aiDay, bkkDay, ALERT_USD, CAP_USD } from './_lib/aiusage.js';
 import { startSession, endSession, sessionUser, needUser, needRole, normPhone, sendOtp, checkOtp, userForPhone, ROLES, STAFF, BACKOFFICE, DEMO_CODE } from './_lib/auth.js';
 import { priceOf, catalog, addMonth, KIND_NAME, syncSeerProfiles, resetSeerProfiles, publicSiteCfg, PRICE_RANGE, CUSTOM_MAX, CUSTOM_KINDS, FIELD_TYPES } from './_lib/catalog.js';
 import { createPayment, paymentStatus, chargeIdFromEvent, refundPayment } from './_lib/pay.js';
-import { saveFile, readFile, deleteFile, PUBLIC_FOLDERS } from './_lib/storage.js';
+import { saveFile, readFile, deleteFile, parseDataUrl, PUBLIC_FOLDERS } from './_lib/storage.js';
 import { notify, savePush } from './_lib/notify.js';
 import { kbOverrides, kbDoc, saveKB } from './_lib/kb.js';
 import { KB_TABLES, DEFAULT_KB, PAIR_LEVELS, KB_SCHEMA } from '../lib/calc/kb.js';
@@ -263,7 +263,7 @@ on('PUT', 'me', async (req) => {
   const b = bodyOf(req);
   const p = b.profile;
   if (!p || typeof p !== 'object' || Array.isArray(p)) fail(400, 'bad_profile');
-  const { photos, photoLog, aiUntil, phone, role, seerId, ...rest } = p; // รูปเก็บแยก · สิทธิ์/วันหมดอายุเป็นของเซิร์ฟเวอร์
+  const { photos, photoLog, photoCloud, photoSynced, aiUntil, phone, role, seerId, ...rest } = p; // รูปเก็บแยก · สิทธิ์/วันหมดอายุเป็นของเซิร์ฟเวอร์
   if (phone && phone !== u.phone) fail(409, 'account_mismatch'); // กันโปรไฟล์ของอีกบัญชีมาทับ
   if (rest.birthdate) rest.birthdate = str(normBirth(str(rest.birthdate, 20)), 20);
   const json = JSON.stringify(rest);
@@ -274,6 +274,55 @@ on('PUT', 'me', async (req) => {
   Object.assign(u, saved);
   if (u.role === 'seer') resetHumanOpen(); // หมอดูสมัครครบ → ศาสตร์ของท่านเปิดขายได้
   return { ok: true, updated_at: u.updated_at };
+});
+// ---------- รูปในแฟ้มดวง (ซิงก์ขึ้นเซิร์ฟเวอร์) · ต้องยินยอมแยกจากการใช้รูปเพื่อทำนาย ----------
+// เก็บเฉพาะรูปล่าสุดต่อท่า · ไฟล์เป็น private (fphoto-) เปิดได้เฉพาะเจ้าของและผู้ดูแลระบบ · ถอนความยินยอม = ลบไฟล์ทั้งหมด
+const FPHOTO_SLOTS = ['face', 'body', 'palmL', 'palmR', 'wrist', 'foot', 'place'];
+const fphotoPub = (u) => ({ consent_at: u.fphoto_consent_at || null, photos: Object.fromEntries(Object.entries(u.fphotos || {}).map(([k, v]) => [k, { url: v.url, at: v.at }])) });
+on('GET', 'me/photos', async (req) => fphotoPub(await needUser(req)));
+on('POST', 'me/photos/consent', async (req) => {
+  const u = await needUser(req);
+  if (bodyOf(req).on !== true) fail(400, 'bad_request');
+  const saved = await updateDoc('user', u.id, (x) => { x.fphoto_consent_at = x.fphoto_consent_at || Date.now(); x.updated_at = Date.now(); });
+  if (!saved) fail(401, 'login_required');
+  return fphotoPub(saved);
+});
+on('PUT', 'me/photos/:slot', async (req, res, { slot }) => {
+  const u = await needUser(req);
+  if (!FPHOTO_SLOTS.includes(slot)) fail(400, 'bad_slot');
+  if (!u.fphoto_consent_at) fail(403, 'photo_consent_required');
+  await rateLimit(`fphoto:${u.id}`, 40, 3600e3);
+  const b = bodyOf(req);
+  if (!parseDataUrl(b.data).type.startsWith('image/')) fail(400, 'bad_file'); // แฟ้มดวงรับเฉพาะรูปภาพ
+  const f = await saveFile(b.data, { folder: 'fphoto', owner: u.id });
+  const at = Math.min(Number(b.at) || Date.now(), Date.now() + 6e4);
+  let old = null;
+  try {
+    const saved = await updateDoc('user', u.id, (x) => {
+      if (!x.fphoto_consent_at) fail(403, 'photo_consent_required'); // ถอนความยินยอมระหว่างอัปโหลด
+      old = (x.fphotos || {})[slot]?.url || null;
+      x.fphotos = { ...(x.fphotos || {}), [slot]: { url: f.url, at } };
+      x.updated_at = Date.now();
+    });
+    if (!saved) fail(401, 'login_required');
+  } catch (e) { await deleteFile(f.url); throw e; }
+  if (old && old !== f.url) await deleteFile(old);
+  return { ok: true, url: f.url, at };
+});
+on('DELETE', 'me/photos/:slot', async (req, res, { slot }) => {
+  const u = await needUser(req);
+  if (!FPHOTO_SLOTS.includes(slot)) fail(400, 'bad_slot');
+  let old = null;
+  await updateDoc('user', u.id, (x) => { old = (x.fphotos || {})[slot]?.url || null; if (old) { const { [slot]: _gone, ...rest } = x.fphotos; x.fphotos = rest; x.updated_at = Date.now(); } });
+  if (old) await deleteFile(old);
+  return { ok: true };
+});
+on('POST', 'me/photos/revoke', async (req) => { // ถอนความยินยอม: ลบรูปทั้งหมดบนเซิร์ฟเวอร์
+  const u = await needUser(req);
+  let urls = [];
+  await updateDoc('user', u.id, (x) => { urls = Object.values(x.fphotos || {}).map((v) => v.url); delete x.fphotos; delete x.fphoto_consent_at; x.updated_at = Date.now(); });
+  for (const url of urls) await deleteFile(url);
+  return { ok: true, deleted: urls.length };
 });
 // =====================================================================
 // PDPA: ขอสำเนาข้อมูล (มาตรา 30–31) และขอลบ (มาตรา 33)
@@ -291,6 +340,7 @@ async function userData(u) {
     exported_at: Date.now(),
     account: { id: u.id, phone: u.phone, name: u.name || '', role: u.role, created_at: u.created_at, last_login_at: u.last_login, ai_until: u.ai_until || 0, blocked: !!u.blocked },
     profile: u.profile || null, // ข้อมูลเกิด ประวัติการดูดวง และค่าที่ตั้งไว้
+    profile_photos: u.fphoto_consent_at ? { consent_at: u.fphoto_consent_at, photos: Object.entries(u.fphotos || {}).map(([slot, v]) => ({ slot, at: v.at, url: v.url })) } : null, // รูปในแฟ้มดวงที่เก็บบนระบบ (เปิดลิงก์ได้เมื่อเข้าสู่ระบบ)
     orders: orders.map((o) => {
       const { qr, expires_at: _e, ...p } = pubOrder(o);
       return { ...p, fields: o.fields || [], place: o.place || '', photo_consent_at: o.photo_consent_at || null, refund: o.refund ? { amount: o.refund.amount, at: o.refund.at } : null };
@@ -298,7 +348,7 @@ async function userData(u) {
     notifications: notifs.map((n) => ({ title: n.title, body: n.body, created_at: n.created_at, read: !!n.read })),
     seer_application: app ? { name: app.name, alias: app.alias, phone: app.phone, line: app.line, years: app.years, links: app.links, cats: app.cats, about: app.about, sample: app.sample, status: app.status, created_at: app.created_at, consent_at: app.consent_at } : null,
     not_included: [
-      'รูปร่างกายในหน้า "บัญชี" (โหงวเฮ้ง/ลายมือ) เก็บในเครื่องของคุณเท่านั้น ไม่ได้ส่งมาที่เซิร์ฟเวอร์',
+      'รูปร่างกายในหน้า "บัญชี" (โหงวเฮ้ง/ลายมือ) ถ้าคุณไม่ได้ยินยอมให้เก็บบนระบบ จะอยู่ในเครื่องของคุณเท่านั้น ไม่ได้ส่งมาที่เซิร์ฟเวอร์ (ถ้ายินยอม รายการอยู่ใน profile_photos)',
       'ข้อมูลการชำระเงิน (เลขบัญชี/บัตร) อยู่ที่ผู้ให้บริการชำระเงิน เราไม่ได้เก็บ',
     ],
   };
@@ -314,6 +364,7 @@ async function eraseUser(u) {
   const store = await db();
   const { rows } = await store.list('order', { user_id: u.id, limit: 5000 });
   let files = 0;
+  for (const v of Object.values(u.fphotos || {})) if (await deleteFile(v.url)) files += 1; // รูปในแฟ้มดวงที่เก็บบนระบบ
   for (const o of rows) {
     for (const f of [...(o.photos || []), ...(o.proof || [])]) if (await deleteFile(f.url)) files += 1;
     o.phone = ''; o.name = 'บัญชีที่ลบแล้ว'; o.form = null; o.fields = []; o.place = ''; o.photos = []; o.proof = [];
@@ -535,7 +586,9 @@ on('GET', 'files/:name', async (req, res, { name }) => {
   if (!isPublic) {
     const u = await needUser(req);
     const f0 = await readFile(name);
-    if (f0.owner !== u.id && !STAFF.includes(u.role)) { f0.stream?.cancel?.(); fail(404, 'not_found'); }
+    // รูปในแฟ้มดวง (fphoto-) เห็นเฉพาะเจ้าของและผู้ดูแลระบบ · ไฟล์อื่น (รูปจากคำสั่งซื้อ) เจ้าของและทีมงาน
+    const allowed = name.startsWith('fphoto-') ? u.role === 'admin' : STAFF.includes(u.role);
+    if (f0.owner !== u.id && !allowed) { f0.stream?.cancel?.(); fail(404, 'not_found'); }
     return sendFile(res, f0, 'private, max-age=3600');
   }
   return sendFile(res, await readFile(name), cache);

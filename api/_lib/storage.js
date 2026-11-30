@@ -12,7 +12,7 @@ import { fail } from './http.js';
 const TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' };
 // รูปสินค้า/โปรไฟล์หมอดู = ข้อมูลสาธารณะ (เปิดโดยไม่ต้องล็อกอิน) · โฟลเดอร์อื่นเป็นของส่วนตัว
 export const PUBLIC_FOLDERS = ['seerimg', 'shopimg'];
-const FOLDERS = ['photo', 'proof', ...PUBLIC_FOLDERS];
+const FOLDERS = ['photo', 'proof', 'fphoto', ...PUBLIC_FOLDERS]; // fphoto = รูปในแฟ้มดวง (เจ้าของ + ผู้ดูแลระบบเท่านั้น)
 export const MAX_BYTES = 8 * 1024 * 1024;
 
 export function parseDataUrl(s) {

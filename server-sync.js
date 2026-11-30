@@ -66,7 +66,7 @@ function srvSaveProfile(u) {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     if (u.phone !== srvSession) return;
-    const { photos, photoLog, aiUntil, role, seerId, ...profile } = u;
+    const { photos, photoLog, photoCloud, photoSynced, aiUntil, role, seerId, ...profile } = u;
     const json = JSON.stringify(profile);
     if (json === lastSaved) return;
     const put = (retry) => srv('me', { method: 'PUT', body: { profile } }).then(() => { lastSaved = json; }).catch((e) => {
@@ -76,6 +76,69 @@ function srvSaveProfile(u) {
     });
     put(true);
   }, 800);
+}
+
+
+// ---------- รูปในแฟ้มดวง ↔ เซิร์ฟเวอร์ (ต้องยินยอมแยก · เก็บเฉพาะรูปล่าสุดต่อท่า) ----------
+// u.photoCloud = เวลาที่ยินยอมให้เก็บบนระบบ (ค่าจริงอยู่ที่เซิร์ฟเวอร์) · u.photoSynced = { ท่า: photoAt ที่ส่งขึ้นไปแล้ว }
+let photoChain = Promise.resolve();
+const srvPhotosSync = () => (photoChain = photoChain.then(doPhotosSync).catch(() => {}));
+async function doPhotosSync() {
+  const u = currentUser();
+  if (!window.SERVER || !u || !u.photoCloud || u.phone !== srvSession) return;
+  const synced = { ...(u.photoSynced || {}) };
+  let changed = false;
+  for (const [slot, src] of Object.entries(u.photos || {})) {
+    const at = (u.photoAt || {})[slot] || 0;
+    if (at && synced[slot] === at) continue;
+    if (!/^data:image\//.test(src)) continue;
+    try { await srv(`me/photos/${slot}`, { method: 'PUT', body: { data: src, at } }); synced[slot] = at; changed = true; } catch (e) {
+      if (e.status === 403) { const c = currentUser(); delete c.photoCloud; delete c.photoSynced; persistUser(c); return; } // ถอนความยินยอมจากอีกเครื่อง
+    }
+  }
+  for (const slot of Object.keys(synced)) {
+    if ((u.photos || {})[slot]) continue;
+    try { await srv(`me/photos/${slot}`, { method: 'DELETE' }); delete synced[slot]; changed = true; } catch (_) {}
+  }
+  if (changed) { const c = currentUser(); c.photoSynced = synced; persistUser(c); }
+}
+const blobToDataUrl = (blob) => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = bad; r.readAsDataURL(blob); });
+// เข้าสู่ระบบ/เปิดหน้าบัญชี: ตามสถานะความยินยอมจากเซิร์ฟเวอร์ · เครื่องใหม่ดึงรูปที่เก็บไว้กลับมา
+async function srvPhotosPull() {
+  const u = currentUser();
+  if (!window.SERVER || !u || u.phone !== srvSession) return false;
+  let r;
+  try { r = await srv('me/photos'); } catch (_) { return false; }
+  const c = currentUser();
+  let changed = false;
+  if (!r.consent_at) {
+    if (c.photoCloud) { delete c.photoCloud; delete c.photoSynced; changed = true; }
+  } else {
+    if (c.photoCloud !== r.consent_at) { c.photoCloud = r.consent_at; changed = true; }
+    c.photoConsent = c.photoConsent || r.consent_at;
+    c.photos = { ...(c.photos || {}) }; c.photoAt = { ...(c.photoAt || {}) }; c.photoSynced = { ...(c.photoSynced || {}) };
+    for (const [slot, p] of Object.entries(r.photos || {})) {
+      if (c.photos[slot]) continue; // มีรูปในเครื่องอยู่แล้ว (ซิงก์ขึ้นตามเวลาที่บันทึก)
+      try {
+        const res = await fetch(p.url, { credentials: 'same-origin' });
+        if (!res.ok) continue;
+        c.photos[slot] = await blobToDataUrl(await res.blob()); c.photoAt[slot] = p.at; c.photoSynced[slot] = p.at; changed = true;
+      } catch (_) {}
+    }
+  }
+  if (changed) { persistUser(c); if (typeof renderProfile === 'function') renderProfile(); }
+  return changed;
+}
+async function srvPhotoConsent(on) {
+  const u = currentUser();
+  if (on) {
+    const r = await srv('me/photos/consent', { method: 'POST', body: { on: true } });
+    u.photoCloud = r.consent_at; u.photoSynced = {}; persistUser(u);
+    await srvPhotosSync();
+  } else {
+    await srv('me/photos/revoke', { method: 'POST' });
+    delete u.photoCloud; delete u.photoSynced; persistUser(u);
+  }
 }
 
 // ---------- คำสั่งซื้อ ----------
@@ -190,6 +253,7 @@ async function openNotes() {
 
 // เปิดหน้าบัญชี → อ่านแจ้งเตือนแล้ว
 function srvProfileOpened() {
+  srvPhotosPull();
   if (isSeer()) seerCount(); // อัปเดตจำนวนคำถามรอตอบบนการ์ด
 }
 document.addEventListener('click', async (e) => {
@@ -255,6 +319,7 @@ async function srvPushOff() {
   }
   if (!currentUser()) return;
   await srvSyncOrders();
+  srvPhotosPull(); // รูปในแฟ้มดวงที่เก็บบนระบบ (ถ้ายินยอมไว้) → ดึงกลับมาในเครื่องใหม่
   await srvNotes(!isSeer());
   if (isSeer()) {
     await seerCount();
@@ -491,6 +556,7 @@ async function srvAfterAuth() {
   if (me.ai_until) u.aiUntil = me.ai_until;
   try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (_) {}
   await srvSyncOrders();
+  srvPhotosPull();
   await srvNotes(false);
   if (isSeer()) await seerCount();
 }
