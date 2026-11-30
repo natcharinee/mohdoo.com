@@ -1410,7 +1410,7 @@ on('GET', 'admin/export/orders', async (req, res) => {
   const th = (t) => (t ? new Date(t).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }) : '');
   await audit(staff, 'export', { type: 'export', label: 'คำสั่งซื้อ (CSV)' }, { days: q.days ? int(q.days) : 'all', rows: rows.length }); // มีเบอร์/ชื่อลูกค้า = ข้อมูลส่วนบุคคล
   const lines = rows.map((o) => [o.no, th(o.created_at), th(o.paid_at), STATUS[o.status], KIND_NAME[o.kind], o.title, o.label, o.price, o.donation || 0, o.amount, o.name, o.phone, o.pay?.provider, o.refund?.amount || ''].map(cell).join(','));
-  send(res, 200, `﻿${[head.map(cell).join(','), ...lines].join('\r\n')}`, {
+  send(res, 200, `\uFEFF${[head.map(cell).join(','), ...lines].join('\r\n')}`, {
     'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="mohdoo-orders-${range ? `${range.from}_${range.to}` : new Date().toISOString().slice(0, 10)}.csv"`,
   });
   return undefined;

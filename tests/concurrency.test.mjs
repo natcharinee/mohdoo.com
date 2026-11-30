@@ -5,7 +5,6 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import crypto from 'node:crypto';
 
 const PORT = 5195;
 const BASE = `http://127.0.0.1:${PORT}/api/v1/`;

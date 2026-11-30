@@ -43,6 +43,7 @@ export function setCookie(res, name, value, { maxAge, secure } = {}) {
 export const ipOf = (req) => String(req.headers['x-real-ip'] || req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
 
 // ข้อความจากผู้ใช้: ตัดความยาว ตัดอักขระควบคุม
+// eslint-disable-next-line no-control-regex -- ตัดอักขระควบคุมโดยเจตนา
 export const str = (v, max = 200) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max);
 export const int = (v) => (Number.isFinite(+v) ? Math.trunc(+v) : NaN);
 

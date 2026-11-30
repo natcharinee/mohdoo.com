@@ -50,7 +50,7 @@
     re = new RegExp(keys.map((k) => (thaiLen(k) <= 3 ? `(?<![\\u0E00-\\u0E7F])${esc(k)}(?![\\u0E00-\\u0E7F])` : esc(k))).join('|'), 'g');
   }
   const SPACE_BEFORE = /[A-Za-z0-9฀-๿)\]%฿»"”]/;
-  const SPACE_AFTER = /[A-Za-z0-9฀-๿(\[«"“]/;
+  const SPACE_AFTER = /[A-Za-z0-9฀-๿([«"“]/;
   function translate(s) {
     if (!re || !s || !TH.test(s)) return s;
     return s.replace(re, (m, off, all) => {
