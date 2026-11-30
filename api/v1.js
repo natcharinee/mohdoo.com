@@ -587,7 +587,12 @@ on('GET', 'files/:name', async (req, res, { name }) => {
     const u = await needUser(req);
     const f0 = await readFile(name);
     // รูปในแฟ้มดวง (fphoto-) เห็นเฉพาะเจ้าของและผู้ดูแลระบบ · ไฟล์อื่น (รูปจากคำสั่งซื้อ) เจ้าของและทีมงาน
-    const allowed = name.startsWith('fphoto-') ? u.role === 'admin' : STAFF.includes(u.role);
+    // หมอดู (role seer) เปิดได้เฉพาะรูปในคำสั่งซื้อที่ตัวเองมีสิทธิ์เห็น · ไม่เห็นสลิป/ไฟล์อื่น · staff/admin เปิดได้ตามเดิม
+    let allowed = name.startsWith('fphoto-') ? u.role === 'admin' : u.role === 'seer' ? false : STAFF.includes(u.role);
+    if (!allowed && f0.owner !== u.id && u.role === 'seer' && name.startsWith('photo-')) {
+      const { rows } = await (await db()).list('order', { user_id: f0.owner, limit: 200 });
+      allowed = rows.some((o) => seerCanSee(u, o) && (o.photos || []).some((p) => String(p.url || '').endsWith(`/${name}`)));
+    }
     if (f0.owner !== u.id && !allowed) { f0.stream?.cancel?.(); fail(404, 'not_found'); }
     return sendFile(res, f0, 'private, max-age=3600');
   }
