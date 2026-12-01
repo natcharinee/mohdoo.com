@@ -317,6 +317,11 @@ $('phoneForm').addEventListener('submit', async (e) => {
   let hasAccount = !!findAccount(pendingPhone);
   let demoOtp = true;
   if (typeof serverReady !== 'undefined') await serverReady; // ไม่มี server-sync.js → โหมดทดลองต่อได้
+  if (window.SERVICE_CLOSED) { // เว็บจริงที่หลังบ้านยังไม่พร้อม: ไม่เปิดโหมดทดลองให้คนทั่วไป
+    $('phoneNotice').textContent = CLOSED_MSG;
+    $('phoneNotice').hidden = false;
+    return;
+  }
   if (window.SERVER) {
     e.target.dataset.busy = '1';
     try {

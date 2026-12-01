@@ -3,11 +3,21 @@
 //   · คำตอบหมอดู / ขั้นตอนงาน / รูปยืนยัน / เลขพัสดุ ไหลกลับมาที่ “ประวัติการดูดวง” · กล่องแจ้งเตือน + Push
 // ไม่มีเซิร์ฟเวอร์ (เปิดไฟล์ตรง ๆ หรือ http.server) → ใช้โหมดทดลองในเบราว์เซอร์แบบเดิมทั้งหมด
 window.SERVER = null;
+// โหมดทดลองในเบราว์เซอร์ (รหัส 123456 · จ่ายเงินทดลอง) ใช้ได้เฉพาะตอนพัฒนาในเครื่องเท่านั้น
+// บนเว็บจริงถ้าหลังบ้านยังไม่พร้อม (ตั้งค่า OTP/ชำระเงินไม่ครบ) → ปิดการสมัครและการซื้อ แสดง "เปิดให้บริการเร็ว ๆ นี้"
+window.DEMO_OK = /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$|\.test$/.test(location.hostname) || location.protocol === 'file:';
+window.SERVICE_CLOSED = false;
 const serverReady = fetch('/api/v1/health', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
-  // ใช้ระบบหลังบ้านเมื่อพร้อมจริงเท่านั้น (ตั้งค่า OTP และการชำระเงินแล้ว) · ยังไม่ตั้ง = โหมดทดลองในเบราว์เซอร์เหมือนเดิม
-  .then((j) => { window.SERVER = j && j.ok && j.otp !== 'off' && j.pay !== 'off' ? j : null; if (window.SERVER) setHumanOpen(j.human_open); return window.SERVER; })
-  .catch(() => null);
+  .catch(() => null)
+  // ใช้ระบบหลังบ้านเมื่อพร้อมจริงเท่านั้น (ตั้งค่า OTP และการชำระเงินแล้ว)
+  .then((j) => {
+    window.SERVER = j && j.ok && j.otp !== 'off' && j.pay !== 'off' ? j : null;
+    window.SERVICE_CLOSED = !window.SERVER && !window.DEMO_OK;
+    if (window.SERVER) setHumanOpen(j.human_open);
+    return window.SERVER;
+  });
+const CLOSED_MSG = 'หมอดู.com กำลังเตรียมเปิดให้บริการ สมัครสมาชิกและสั่งซื้อได้เร็ว ๆ นี้ ✦ ติดตามข่าวทาง LINE @mohdoo';
 
 // ศาสตร์ที่ต้องใช้หมอดูจริง: เปิด/ปิดตามที่เซิร์ฟเวอร์บอก แล้วอัปเดตจำนวนประเภทที่แสดงบนการ์ดหมวด
 function setHumanOpen(list) {
