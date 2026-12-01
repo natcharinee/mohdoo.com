@@ -15,3 +15,6 @@ ai-logs/
 
 # บันทึก/ไฟล์งานของ Claude (มีบันทึกสนทนา ห้ามขึ้น repo)
 Claude outputs/
+
+# ภาพร่างระหว่างออกแบบ (visual companion)
+.superpowers/
