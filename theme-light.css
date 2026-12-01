@@ -527,6 +527,9 @@ html[data-theme="light"] .badge.up { color: rgb(25, 118, 61); border-color: rgba
 html[data-theme="light"] .badge.rev { color: rgb(161, 71, 23); border-color: rgba(171, 88, 43, 0.5); background-color: rgba(184, 94, 46, 0.08); }
 html[data-theme="light"] .summary { background-color: rgba(198, 140, 16, 0.06); }
 html[data-theme="light"] .summary strong { color: rgb(28, 20, 52); }
+html[data-theme="light"] .deck-picker button { background-color: rgba(242, 240, 247, 0.5); }
+html[data-theme="light"] .deck-picker button[aria-checked="true"] { box-shadow: 0 0 14px rgba(79, 56, 148, 0.158); }
+html[data-theme="light"] .deck-picker .dp-back { border: 1px solid rgba(170, 113, 14, 0.6); }
 
 /* ===== siamsi.css ===== */
 html[data-theme="light"] .wish input { background-color: rgba(250, 249, 252, 0.6); border: 1px solid rgba(170, 113, 14, 0.25); }

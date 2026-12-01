@@ -1,6 +1,6 @@
 // ===== หน้าไพ่ทาโรต์ =====
 const $ = (id) => document.getElementById(id);
-const state = { spread: null, order: [], drawn: [], deck: null };
+const state = { spread: null, order: [], drawn: [], deck: null, locked: false };
 
 // ---------- สำรับไพ่ (tarot-decks.js) · ไม่มีสำรับที่ภาพครบ = หน้าไพ่แบบเดิม (อีโมจิ) ----------
 const deckMode = () => (document.querySelector('input[name="deck"]:checked')?.value === 'major' ? 'major' : 'full');
@@ -10,6 +10,29 @@ function applyDeck(deck) {
   document.body.dataset.deck = deck ? deck.id : '';
   document.querySelector('main.tarot').style.setProperty('--ratio', cardRatio());
 }
+// ตัวเลือกสำรับ: ขั้นเลือกรูปแบบ + ขั้นสับไพ่ (ลิงก์ ?spread=… ข้ามขั้นแรก) · เปลี่ยนได้จนกว่าจะเริ่มสับ
+function renderPicker() {
+  const decks = availableDecks(deckMode());
+  ['deckPicker', 'deckPickerDraw'].forEach((id) => {
+    const box = $(id);
+    box.hidden = !decks.length;
+    box.innerHTML = decks.length ? `<span class="dp-label">เลือกสำรับไพ่</span>${decks.map((d) => `
+      <button type="button" role="radio" aria-checked="${state.deck && state.deck.id === d.id}" data-pick="${d.id}" ${state.locked ? 'disabled' : ''}>
+        <span class="card-face dp-back back-${d.id}" aria-hidden="true"></span><span class="dp-name">${d.name}</span></button>`).join('')}` : '';
+  });
+}
+function pickDeck(id) {
+  const deck = TAROT_DECKS.find((d) => d.id === id);
+  if (!deck || state.locked) return;
+  applyDeck(deck);
+  saveDeck(deck.id);
+  document.querySelectorAll('#deck .face.back').forEach((b) => (b.className = `face back back-${deck.id}`));
+  renderPicker();
+}
+['deckPicker', 'deckPickerDraw'].forEach((id) => $(id).addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-pick]');
+  if (b) pickDeck(b.dataset.pick);
+}));
 const emojiFront = (card) => `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>`;
 
 function cardEl({ card, reversed } = {}, extra = '') {
@@ -86,6 +109,8 @@ function startDraw(sp) {
   $('fan').parentElement.style.height = '';
   $('shuffleBtn').hidden = false;
   $('shuffleBtn').disabled = false;
+  state.locked = false;
+  renderPicker();
   $('revealBtn').hidden = true;
 
   showStep('stepDraw', 'ตั้งจิตให้สงบ นึกถึงคำถาม แล้วกดสับไพ่');
@@ -93,6 +118,8 @@ function startDraw(sp) {
 
 $('shuffleBtn').addEventListener('click', () => {
   $('shuffleBtn').disabled = true;
+  state.locked = true;
+  renderPicker();
   $('stepHint').textContent = 'กำลังสับไพ่…';
   const deck = $('deck');
   deck.classList.add('shuffling');
@@ -254,8 +281,10 @@ $('againBtn').addEventListener('click', (e) => {
 
 // สำรับเริ่มต้น · เปลี่ยนโหมด 78/22 ใบแล้วสำรับเดิมไม่พร้อม → เลือกใหม่
 applyDeck(chooseDeck(deckMode()));
+renderPicker();
 document.querySelectorAll('input[name="deck"]').forEach((r) => r.addEventListener('change', () => {
   if (!state.deck || !deckReady(state.deck.id, deckMode())) applyDeck(chooseDeck(deckMode()));
+  renderPicker();
 }));
 
 // เปิดจากลิงก์ เช่น tarot.html?spread=love หรือ ?spread=one → ข้ามไปขั้นสับไพ่เลย

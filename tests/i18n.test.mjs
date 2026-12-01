@@ -27,7 +27,7 @@ test('หน้าลูกค้าที่ต้องแปลไม่ม�
   const missing = JSON.parse(fs.readFileSync(tmp, 'utf8'));
   // สร้าง en.js/zh.js ซ้ำโดยไม่เปลี่ยนเนื้อหา (ตรวจใน git diff ว่าไม่เปลี่ยน) · ตรวจเฉพาะไฟล์ลูกค้า
   const files = ['settings.js', 'theme.js', '404.html', 'about.html', 'contact.html', 'seer-apply.html', 'seer-apply.js', 'world.js', 'services.js', 'tarot.js', 'siamsi.js',
-    'fortune-slip.js', 'ai.js', 'checkout.js', 'profile.js', 'script.js', 'mongkol.js', 'circle.js', 'daily.html', 'daily-page.js']; // ข้อความในโค้ดที่ลูกค้าเห็นตอนใช้งาน
+    'fortune-slip.js', 'ai.js', 'checkout.js', 'profile.js', 'script.js', 'mongkol.js', 'circle.js', 'daily.html', 'daily-page.js', 'tarot-decks.js']; // ข้อความในโค้ดที่ลูกค้าเห็นตอนใช้งาน
   const src = Object.fromEntries(files.map((f) => [f, fs.readFileSync(f, 'utf8')]));
   const thaiLen = (s) => (s.match(/[ก-๛]/g) || []).length;
   // ตัดข้อความที่ขึ้นต้นด้วย n + ไทย (เศษจาก \n ในสตริงของ confirm()) · รูปแบบโค้ดที่ไม่ใช่ข้อความแสดงผล

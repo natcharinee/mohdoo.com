@@ -90,3 +90,17 @@ test('no inline image error handler (CSP)', () => {
   assert.ok(!/onerror\s*=/.test(js));
   assert.match(js, /addEventListener\('error'/);
 });
+
+// ---------- ตัวเลือกสำรับ ----------
+test('tarot.html has both deck pickers', () => {
+  const step = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
+  assert.match(step('stepSpread'), /id="deckPicker"/);
+  assert.match(step('stepDraw'), /id="deckPickerDraw"/);
+});
+
+test('deck names are translatable', () => {
+  const dict = JSON.parse(fs.readFileSync('i18n/dict.json', 'utf8'));
+  for (const k of ['ธีมหมอดู', 'เรโทร', 'ทาโรต์ดั้งเดิม', 'เลือกสำรับไพ่']) {
+    assert.ok(Array.isArray(dict[k]) && dict[k][0] && dict[k][1], k);
+  }
+});
