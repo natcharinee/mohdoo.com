@@ -1,0 +1,78 @@
+// สำรับไพ่ทาโรต์: id ไพ่ · สำรับที่พร้อมใช้ · จำสำรับที่ลูกค้าเลือก (tarot-decks.js)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+function loadTarot() {
+  const ctx = vm.createContext({ console });
+  for (const f of ['tarot-data.js', 'assets/decks/manifest.js', 'tarot-decks.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
+  const get = (n) => vm.runInContext(n, ctx);
+  return { get, FULL_DECK: get('FULL_DECK'), MAJOR_ARCANA: get('MAJOR_ARCANA'), cardId: get('cardId') };
+}
+const T = loadTarot();
+const fn = (n) => T.get(n);
+const memStore = (init = {}) => { const m = { ...init }; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; };
+const ids = T.FULL_DECK.map((c) => T.cardId(c));
+const majors = ids.filter((i) => i.startsWith('major-'));
+const find = (en) => T.FULL_DECK.find((c) => c.en === en);
+
+test('cardId covers all 78 cards uniquely', () => {
+  assert.equal(ids.length, 78);
+  assert.equal(new Set(ids).size, 78);
+  assert.equal(T.cardId(T.MAJOR_ARCANA[0]), 'major-00');
+  assert.equal(T.cardId(T.MAJOR_ARCANA[21]), 'major-21');
+  assert.equal(T.cardId(find('Ace of Cups')), 'cups-01');
+  assert.equal(T.cardId(find('Ten of Swords')), 'swords-10');
+  assert.equal(T.cardId(find('Queen of Wands')), 'wands-queen');
+  assert.equal(T.cardId(find('Page of Pentacles')), 'pentacles-page');
+});
+
+test('availableDecks returns [] for empty manifest', () => {
+  assert.equal(fn('availableDecks')('major', {}).length, 0);
+  assert.equal(fn('chooseDeck')('full', memStore(), {}), null);
+});
+
+test('deckReady needs 22 majors for major mode and 78 for full', () => {
+  const ready = fn('deckReady');
+  assert.equal(ready('classic', 'major', { classic: { ratio: 1.5, cards: majors } }), true);
+  assert.equal(ready('classic', 'full', { classic: { ratio: 1.5, cards: majors } }), false);
+  assert.equal(ready('classic', 'full', { classic: { ratio: 1.5, cards: ids } }), true);
+  assert.equal(ready('classic', 'major', { classic: { ratio: 1.5, cards: ids } }), true);
+  assert.equal(ready('classic', 'major', { classic: { ratio: 1.5, cards: majors.slice(1) } }), false);
+  assert.equal(ready('classic', 'full', { classic: { ratio: 1.5, cards: majors.slice(1) } }), false);
+});
+
+test('chooseDeck prefers saved, then theme, then first ready', () => {
+  const choose = fn('chooseDeck');
+  const all = { theme: { ratio: 1.5, cards: ids }, classic: { ratio: 1.7, cards: ids } };
+  assert.equal(choose('full', memStore({ mohdooDeck: 'classic' }), all).id, 'classic');
+  assert.equal(choose('full', memStore(), all).id, 'theme');
+  assert.equal(choose('full', memStore(), { classic: { ratio: 1.7, cards: ids } }).id, 'classic');
+});
+
+test('chooseDeck falls back when saved deck unavailable in mode', () => {
+  const m = { retro: { ratio: 1.5, cards: majors }, theme: { ratio: 1.5, cards: ids } };
+  assert.equal(fn('chooseDeck')('full', memStore({ mohdooDeck: 'retro' }), m).id, 'theme');
+  assert.equal(fn('chooseDeck')('major', memStore({ mohdooDeck: 'retro' }), m).id, 'retro');
+});
+
+test('chooseDeck tolerates throwing storage', () => {
+  const bad = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+  assert.equal(fn('chooseDeck')('full', bad, { theme: { ratio: 1.5, cards: ids } }).id, 'theme');
+  assert.doesNotThrow(() => fn('saveDeck')('retro', bad));
+  const s = memStore();
+  fn('saveDeck')('retro', s);
+  assert.equal(s.getItem('mohdooDeck'), 'retro');
+});
+
+test('cardImageUrl and deckRatio', () => {
+  assert.equal(fn('cardImageUrl')('classic', find('The Sun')), '/assets/decks/classic/major-19.jpg');
+  assert.equal(fn('deckRatio')('classic', { classic: { ratio: 1.72, cards: [] } }), 1.72);
+  assert.equal(fn('deckRatio')('retro', {}), 1.5);
+});
+
+test('TAROT_DECKS order, names and label flags', () => {
+  const d = fn('TAROT_DECKS');
+  assert.deepEqual(JSON.parse(JSON.stringify(d.map((x) => [x.id, x.name, x.label]))), [['theme', 'ธีมหมอดู', true], ['retro', 'เรโทร', true], ['classic', 'ทาโรต์ดั้งเดิม', false]]);
+});
