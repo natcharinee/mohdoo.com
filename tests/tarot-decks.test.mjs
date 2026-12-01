@@ -2,15 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
+import { loadTarot } from '../tools/tarot-vm.mjs';
 
-function loadTarot() {
-  const ctx = vm.createContext({ console });
-  for (const f of ['tarot-data.js', 'assets/decks/manifest.js', 'tarot-decks.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
-  const get = (n) => vm.runInContext(n, ctx);
-  return { get, FULL_DECK: get('FULL_DECK'), MAJOR_ARCANA: get('MAJOR_ARCANA'), cardId: get('cardId') };
-}
-const T = loadTarot();
+const T = loadTarot(fs.readFileSync('assets/decks/manifest.js', 'utf8'));
 const fn = (n) => T.get(n);
 const memStore = (init = {}) => { const m = { ...init }; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; };
 const ids = T.FULL_DECK.map((c) => T.cardId(c));

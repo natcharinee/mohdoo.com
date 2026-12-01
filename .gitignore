@@ -18,3 +18,6 @@ Claude outputs/
 
 # ภาพร่างระหว่างออกแบบ (visual companion)
 .superpowers/
+
+# ภาพต้นฉบับสำรับไพ่ (ไฟล์ใหญ่ ไม่เข้า git · เข้าเว็บเฉพาะที่ย่อแล้วใน assets/decks/)
+art/
