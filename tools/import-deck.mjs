@@ -37,12 +37,15 @@ export async function importDeck({ deckId, src, out, manifest, resize = sipsResi
   const valid = new Set(all);
   fs.mkdirSync(out, { recursive: true });
 
-  const imported = []; const skipped = [];
+  const imported = []; const skipped = []; const duplicates = []; const small = [];
   for (const f of fs.readdirSync(src).sort()) {
     const id = f.replace(EXT, '');
     if (!EXT.test(f) || !valid.has(id)) { skipped.push(f); continue; }
+    // ไพ่ใบเดียวมีหลายไฟล์ (เช่น .png กับ .jpg) → ใช้ไฟล์ที่เรียงทีหลัง แต่เตือนให้เลือกเอง
+    if (imported.includes(id)) { if (!duplicates.includes(id)) duplicates.push(id); } else imported.push(id);
+    // ภาพเล็กกว่า 480px จะถูกขยายจนแตก → เตือน
+    if ((await readSize(path.join(src, f))).w < 480 && !small.includes(id)) small.push(id);
     await resize(path.join(src, f), path.join(out, `${id}.jpg`));
-    imported.push(id);
   }
 
   const present = all.filter((id) => fs.existsSync(path.join(out, `${id}.jpg`)));
@@ -55,7 +58,7 @@ export async function importDeck({ deckId, src, out, manifest, resize = sipsResi
   fs.writeFileSync(manifest, `${HEADER}const DECK_MANIFEST = ${JSON.stringify(m, null, 2)};\n`);
 
   const missing = all.filter((id) => !present.includes(id));
-  return { imported, skipped, missing, ratio, majorsReady: !missing.some((id) => id.startsWith('major-')), fullReady: missing.length === 0 };
+  return { imported, skipped, duplicates, small, missing, ratio, majorsReady: !missing.some((id) => id.startsWith('major-')), fullReady: missing.length === 0 };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -72,6 +75,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`ไพ่ชุดใหญ่ 22 ใบ: ${r.majorsReady ? 'ครบ' : 'ยังไม่ครบ'} · ครบ 78 ใบ: ${r.fullReady ? 'ครบ' : `ขาด ${r.missing.length} ใบ`}`);
     if (r.missing.length) console.log(`ใบที่ขาด: ${r.missing.join(' ')}`);
     if (r.skipped.length) console.log(`ข้ามไฟล์ (ชื่อไม่ตรงกับ id ไพ่): ${r.skipped.join(' ')}`);
+    if (r.duplicates.length) console.log(`⚠ ไพ่ที่มีหลายไฟล์ (ใช้ไฟล์ที่เรียงทีหลัง ควรเหลือไฟล์เดียว): ${r.duplicates.join(' ')}`);
+    if (r.small.length) console.log(`⚠ ภาพกว้างไม่ถึง 480px (จะดูแตก): ${r.small.join(' ')}`);
   } catch (e) {
     console.error(e.message);
     process.exit(1);

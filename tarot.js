@@ -13,12 +13,24 @@ function applyDeck(deck) {
 // ตัวเลือกสำรับ: ขั้นเลือกรูปแบบ + ขั้นสับไพ่ (ลิงก์ ?spread=… ข้ามขั้นแรก) · เปลี่ยนได้จนกว่าจะเริ่มสับ
 function renderPicker() {
   const decks = availableDecks(deckMode());
+  const ids = decks.map((d) => d.id).join(',');
+  const current = state.deck && decks.some((d) => d.id === state.deck.id) ? state.deck.id : decks[0] && decks[0].id;
   ['deckPicker', 'deckPickerDraw'].forEach((id) => {
     const box = $(id);
     box.hidden = !decks.length;
-    box.innerHTML = decks.length ? `<span class="dp-label">เลือกสำรับไพ่</span>${decks.map((d) => `
-      <button type="button" role="radio" aria-checked="${state.deck && state.deck.id === d.id}" data-pick="${d.id}" ${state.locked ? 'disabled' : ''}>
-        <span class="card-face dp-back back-${d.id}" aria-hidden="true"></span><span class="dp-name">${d.name}</span></button>`).join('')}` : '';
+    // สร้างปุ่มใหม่เฉพาะเมื่อรายการสำรับเปลี่ยน · ไม่งั้นแก้แค่สถานะ (ปุ่มเดิมอยู่ → โฟกัสคีย์บอร์ดไม่หลุด)
+    if (box.dataset.ids !== ids) {
+      box.dataset.ids = ids;
+      box.innerHTML = decks.length ? `<span class="dp-label">เลือกสำรับไพ่</span>${decks.map((d) => `
+        <button type="button" role="radio" data-pick="${d.id}">
+          <span class="card-face dp-back back-${d.id}" aria-hidden="true"></span><span class="dp-name">${d.name}</span></button>`).join('')}` : '';
+    }
+    box.querySelectorAll('button[data-pick]').forEach((b) => {
+      const on = b.dataset.pick === current;
+      b.setAttribute('aria-checked', String(on));
+      b.setAttribute('tabindex', on ? '0' : '-1'); // roving tabindex: Tab เข้ามาที่สำรับที่เลือก แล้วใช้ลูกศรเลื่อน
+      b.disabled = state.locked;
+    });
   });
 }
 function pickDeck(id) {
@@ -29,10 +41,22 @@ function pickDeck(id) {
   document.querySelectorAll('#deck .face.back').forEach((b) => (b.className = `face back back-${deck.id}`));
   renderPicker();
 }
-['deckPicker', 'deckPickerDraw'].forEach((id) => $(id).addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-pick]');
-  if (b) pickDeck(b.dataset.pick);
-}));
+['deckPicker', 'deckPickerDraw'].forEach((id) => {
+  const box = $(id);
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pick]');
+    if (b) pickDeck(b.dataset.pick);
+  });
+  box.addEventListener('keydown', (e) => {
+    const b = e.target.closest('button[data-pick]');
+    const ids = [...box.querySelectorAll('button[data-pick]')].map((x) => x.dataset.pick);
+    const next = b && nextDeckId(ids, b.dataset.pick, e.key);
+    if (!next) return;
+    e.preventDefault();
+    pickDeck(next);
+    box.querySelector(`button[data-pick="${next}"]`).focus();
+  });
+});
 const emojiFront = (card) => `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>`;
 
 function cardEl({ card, reversed } = {}, extra = '') {
@@ -283,7 +307,7 @@ $('againBtn').addEventListener('click', (e) => {
 applyDeck(chooseDeck(deckMode()));
 renderPicker();
 document.querySelectorAll('input[name="deck"]').forEach((r) => r.addEventListener('change', () => {
-  if (!state.deck || !deckReady(state.deck.id, deckMode())) applyDeck(chooseDeck(deckMode()));
+  applyDeck(chooseDeck(deckMode())); // สำรับที่ลูกค้าเคยเลือก (ถ้าพร้อมในโหมดนี้) กลับมาเมื่อสลับโหมด
   renderPicker();
 }));
 

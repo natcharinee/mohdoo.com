@@ -62,3 +62,11 @@ test('manifest records a content version that changes when art changes', async (
   await importDeck({ deckId: 'classic', ...s, resize, readSize });
   assert.notEqual(readManifest(s.manifest).classic.v, v1);
 });
+
+test('warns about duplicate card ids and art narrower than 480px', async () => {
+  const s = setup(['major-00.png', 'major-00.jpg', 'major-01.png']);
+  const sizes = async (f) => (f.includes(`${path.sep}src${path.sep}`) ? (f.endsWith('major-01.png') ? { w: 300, h: 450 } : { w: 1024, h: 1536 }) : { w: 2, h: 3 });
+  const r = await importDeck({ deckId: 'theme', ...s, resize, readSize: sizes });
+  assert.deepEqual(r.duplicates, ['major-00']);
+  assert.deepEqual(r.small, ['major-01']);
+});

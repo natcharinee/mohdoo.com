@@ -113,3 +113,30 @@ test('empty deck picker takes no space ([hidden] beats display:flex)', () => {
 test('card image URL carries the deck version so replaced art is not served stale', () => {
   assert.equal(fn('cardImageUrl')('classic', find('The Sun'), { classic: { ratio: 1.7, v: 'abc12345', cards: [] } }), '/assets/decks/classic/major-19.jpg?v=abc12345');
 });
+
+// ---------- คีย์บอร์ดและการสลับโหมด ----------
+test('nextDeckId moves with arrow/Home/End keys and wraps', () => {
+  const next = fn('nextDeckId');
+  const ids = ['theme', 'retro', 'classic'];
+  assert.equal(next(ids, 'theme', 'ArrowRight'), 'retro');
+  assert.equal(next(ids, 'classic', 'ArrowDown'), 'theme');
+  assert.equal(next(ids, 'theme', 'ArrowLeft'), 'classic');
+  assert.equal(next(ids, 'retro', 'ArrowUp'), 'theme');
+  assert.equal(next(ids, 'retro', 'Home'), 'theme');
+  assert.equal(next(ids, 'theme', 'End'), 'classic');
+  assert.equal(next(ids, 'theme', 'Enter'), null);
+});
+
+test('picker keeps keyboard focus: roving tabindex, arrow keys, no rebuild on pick', () => {
+  const js2 = fs.readFileSync('tarot.js', 'utf8');
+  assert.match(js2, /addEventListener\('keydown'/);
+  assert.match(js2, /nextDeckId\(/);
+  assert.match(js2, /tabindex/);
+  assert.match(js2, /\.focus\(\)/);
+});
+
+test('switching 78/22 mode re-chooses the deck so a saved deck comes back', () => {
+  const js2 = fs.readFileSync('tarot.js', 'utf8');
+  const listener = js2.slice(js2.indexOf("document.querySelectorAll('input[name=\"deck\"]')"));
+  assert.ok(!/deckReady\(state\.deck\.id/.test(listener.slice(0, 300)), 'mode change must not keep a still-ready deck over the saved one');
+});

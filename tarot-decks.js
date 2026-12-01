@@ -57,4 +57,14 @@ const cardImageUrl = (deckId, card, manifest = DECK_MANIFEST) => {
   const v = manifest[deckId] && manifest[deckId].v;
   return `/assets/decks/${deckId}/${cardId(card)}.jpg${v ? `?v=${v}` : ''}`;
 };
+// ปุ่มลูกศรในตัวเลือกสำรับ (radiogroup): ขวา/ล่าง = ถัดไป · ซ้าย/บน = ก่อนหน้า (วนรอบ) · Home/End = แรก/สุดท้าย · ปุ่มอื่น = null
+function nextDeckId(ids, current, key) {
+  const i = Math.max(0, ids.indexOf(current));
+  const n = ids.length;
+  if (key === 'ArrowRight' || key === 'ArrowDown') return ids[(i + 1) % n];
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return ids[(i - 1 + n) % n];
+  if (key === 'Home') return ids[0];
+  if (key === 'End') return ids[n - 1];
+  return null;
+}
 const deckRatio = (deckId, manifest = DECK_MANIFEST) => (manifest[deckId] && manifest[deckId].ratio) || 1.5;
