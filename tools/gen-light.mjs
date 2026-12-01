@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCES = ['style.css', 'home.css', 'services.css', 'world.css', 'tarot.css', 'siamsi.css', 'legal.css'];
+const SOURCES = ['style.css', 'home.css', 'services.css', 'world.css', 'tarot.css', 'siamsi.css', 'legal.css', 'daily.css'];
 // งานศิลป์ที่ตั้งใจให้มืด/เรืองแสงทั้งสองโหมด (ไพ่ ลูกแก้ว ประตูอินโทร) → ไม่แปลง
 const ART = /\.(rcard|face|ball|ball-glow|ball-eye|stand-top|portal|m2|m3|gate|intro|seer-scene|app-title|hall|table|table-cards|table-svg|tcard3|card-face|w-txt|w-ico|bulb|slip|sl-[\w-]+)(?![\w-])/;
 const SCOPE = 'html[data-theme="light"]';

@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/daily",
+      "destination": "/daily.html"
+    },
+    {
+      "source": "/daily/:slug",
+      "destination": "/daily.html"
+    },
+    {
       "source": "/api/v1/:path*",
       "destination": "/api/v1?p=:path*"
     }
