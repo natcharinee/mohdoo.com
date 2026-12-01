@@ -1,17 +1,80 @@
 // ===== หน้าไพ่ทาโรต์ =====
 const $ = (id) => document.getElementById(id);
-const state = { spread: null, order: [], drawn: [] };
+const state = { spread: null, order: [], drawn: [], deck: null, locked: false };
+
+// ---------- สำรับไพ่ (tarot-decks.js) · ไม่มีสำรับที่ภาพครบ = หน้าไพ่แบบเดิม (อีโมจิ) ----------
+const deckMode = () => (document.querySelector('input[name="deck"]:checked')?.value === 'major' ? 'major' : 'full');
+const cardRatio = () => (state.deck ? deckRatio(state.deck.id) : 1.62);
+function applyDeck(deck) {
+  state.deck = deck;
+  document.body.dataset.deck = deck ? deck.id : '';
+  document.querySelector('main.tarot').style.setProperty('--ratio', cardRatio());
+}
+// ตัวเลือกสำรับ: ขั้นเลือกรูปแบบ + ขั้นสับไพ่ (ลิงก์ ?spread=… ข้ามขั้นแรก) · เปลี่ยนได้จนกว่าจะเริ่มสับ
+function renderPicker() {
+  const decks = availableDecks(deckMode());
+  const ids = decks.map((d) => d.id).join(',');
+  const current = state.deck && decks.some((d) => d.id === state.deck.id) ? state.deck.id : decks[0] && decks[0].id;
+  ['deckPicker', 'deckPickerDraw'].forEach((id) => {
+    const box = $(id);
+    box.hidden = !decks.length;
+    // สร้างปุ่มใหม่เฉพาะเมื่อรายการสำรับเปลี่ยน · ไม่งั้นแก้แค่สถานะ (ปุ่มเดิมอยู่ → โฟกัสคีย์บอร์ดไม่หลุด)
+    if (box.dataset.ids !== ids) {
+      box.dataset.ids = ids;
+      box.innerHTML = decks.length ? `<span class="dp-label">เลือกสำรับไพ่</span>${decks.map((d) => `
+        <button type="button" role="radio" data-pick="${d.id}">
+          <span class="card-face dp-back back-${d.id}" aria-hidden="true"></span><span class="dp-name">${d.name}</span></button>`).join('')}` : '';
+    }
+    box.querySelectorAll('button[data-pick]').forEach((b) => {
+      const on = b.dataset.pick === current;
+      b.setAttribute('aria-checked', String(on));
+      b.setAttribute('tabindex', on ? '0' : '-1'); // roving tabindex: Tab เข้ามาที่สำรับที่เลือก แล้วใช้ลูกศรเลื่อน
+      b.disabled = state.locked;
+    });
+  });
+}
+function pickDeck(id) {
+  const deck = TAROT_DECKS.find((d) => d.id === id);
+  if (!deck || state.locked) return;
+  applyDeck(deck);
+  saveDeck(deck.id);
+  document.querySelectorAll('#deck .face.back').forEach((b) => (b.className = `face back back-${deck.id}`));
+  renderPicker();
+}
+['deckPicker', 'deckPickerDraw'].forEach((id) => {
+  const box = $(id);
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pick]');
+    if (b) pickDeck(b.dataset.pick);
+  });
+  box.addEventListener('keydown', (e) => {
+    const b = e.target.closest('button[data-pick]');
+    const ids = [...box.querySelectorAll('button[data-pick]')].map((x) => x.dataset.pick);
+    const next = b && nextDeckId(ids, b.dataset.pick, e.key);
+    if (!next) return;
+    e.preventDefault();
+    pickDeck(next);
+    box.querySelector(`button[data-pick="${next}"]`).focus();
+  });
+});
+const emojiFront = (card) => `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>`;
 
 function cardEl({ card, reversed } = {}, extra = '') {
+  const deck = state.deck;
+  const art = card && deck;
   const el = document.createElement('div');
   el.className = `tcard ${reversed ? 'reversed' : ''} ${extra}`;
   el.innerHTML = `
     <div class="tcard-inner">
-      <div class="face front">
-        ${card ? `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>` : ''}
+      <div class="face front${art ? ' has-art' : ''}">
+        ${!card ? '' : art ? `<img class="art" src="${cardImageUrl(deck.id, card)}" alt="${card.en}" loading="lazy" decoding="async">${deck.label
+          ? `<span class="lbl-num">${card.num}</span><span class="lbl-name">${card.th}</span>` : ''}` : emojiFront(card)}
       </div>
-      <div class="face back"></div>
+      <div class="face back${deck ? ` back-${deck.id}` : ''}"></div>
     </div>`;
+  // ภาพโหลดไม่ได้ (ไฟล์หาย / ออฟไลน์) → กลับไปแสดงหน้าไพ่แบบเดิม ไม่ให้เห็นภาพแตก
+  const img = el.querySelector('img.art');
+  if (img) img.addEventListener('error', () => { const f = img.parentElement; f.classList.remove('has-art'); f.innerHTML = emojiFront(card); }, { once: true });
   return el;
 }
 
@@ -70,6 +133,8 @@ function startDraw(sp) {
   $('fan').parentElement.style.height = '';
   $('shuffleBtn').hidden = false;
   $('shuffleBtn').disabled = false;
+  state.locked = false;
+  renderPicker();
   $('revealBtn').hidden = true;
 
   showStep('stepDraw', 'ตั้งจิตให้สงบ นึกถึงคำถาม แล้วกดสับไพ่');
@@ -77,6 +142,8 @@ function startDraw(sp) {
 
 $('shuffleBtn').addEventListener('click', () => {
   $('shuffleBtn').disabled = true;
+  state.locked = true;
+  renderPicker();
   $('stepHint').textContent = 'กำลังสับไพ่…';
   const deck = $('deck');
   deck.classList.add('shuffling');
@@ -96,7 +163,7 @@ function dealFan() {
   fan.innerHTML = '';
   const total = state.order.length;
   const w = Math.max(52, Math.min(84, innerWidth * 0.09));
-  const h = w * 1.62;
+  const h = w * cardRatio();
   const radius = h * 7; // วงโค้งกว้าง ไพ่ไม่ห้อยหลุดกรอบ
   const avail = fan.clientWidth / 2 - w;
   const maxAng = Math.min(40, (Math.asin(Math.min(1, avail / (radius - h / 2))) * 180) / Math.PI);
@@ -194,7 +261,7 @@ $('revealBtn').addEventListener('click', () => {
   // เปิดอยู่ในโทรศัพท์ของหน้าแรก → ส่งผลไปบันทึกใน “ประวัติการดูดวง” ของโปรไฟล์
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'mohdoo-reading', entry: {
-      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q,
+      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, deck: state.deck ? state.deck.id : null,
       cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: d.reversed ? d.card.rev : d.card.up })),
       summary: tone.replace(/<[^>]+>/g, ''),
     } }, location.origin);
@@ -235,6 +302,14 @@ $('againBtn').addEventListener('click', (e) => {
   $('question').value = '';
   showStep('stepSpread', 'ตั้งคำถามในใจ แล้วเลือกรูปแบบการเปิดไพ่');
 });
+
+// สำรับเริ่มต้น · เปลี่ยนโหมด 78/22 ใบแล้วสำรับเดิมไม่พร้อม → เลือกใหม่
+applyDeck(chooseDeck(deckMode()));
+renderPicker();
+document.querySelectorAll('input[name="deck"]').forEach((r) => r.addEventListener('change', () => {
+  applyDeck(chooseDeck(deckMode())); // สำรับที่ลูกค้าเคยเลือก (ถ้าพร้อมในโหมดนี้) กลับมาเมื่อสลับโหมด
+  renderPicker();
+}));
 
 // เปิดจากลิงก์ เช่น tarot.html?spread=love หรือ ?spread=one → ข้ามไปขั้นสับไพ่เลย
 const preset = SPREADS.find((sp) => sp.id === new URLSearchParams(location.search).get('spread'));

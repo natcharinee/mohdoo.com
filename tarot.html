@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="asset-v" content="theme-light.css=09a57e8b8e;i18n/en.js=995ed1e103;i18n/zh.js=ae3e6ab68a">
+  <meta name="asset-v" content="theme-light.css=a56c6a34a4;i18n/en.js=4b1ab0a8cf;i18n/zh.js=7335a6668e">
   <script src="i18n.js?v=bd48e4eaf9"></script>
   <script src="icons-data.js?v=376909e82f"></script>
   <script src="icons.js?v=a043898c4a"></script>
@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Kanit:wght@300;400;500;600&family=Charm:wght@700&display=swap" rel="stylesheet">
   <script src="theme.js?v=f53ed5f55d"></script>
   <link rel="stylesheet" href="style.css?v=a133aa286a">
-  <link rel="stylesheet" href="tarot.css?v=ae446965c4">
+  <link rel="stylesheet" href="tarot.css?v=1ef23a3e52">
 </head>
 <body class="ready">
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -59,6 +59,7 @@
         <label><input type="radio" name="deck" value="full" checked><span>ไพ่ครบสำรับ 78 ใบ</span></label>
         <label><input type="radio" name="deck" value="major"><span>เฉพาะไพ่ชุดใหญ่ 22 ใบ</span></label>
       </div>
+      <div class="deck-picker" id="deckPicker" role="radiogroup" aria-label="เลือกสำรับไพ่" hidden></div>
       <div class="spreads" id="spreads"></div>
     </section>
 
@@ -69,6 +70,7 @@
         <div class="deck" id="deck"></div>
         <div class="fan" id="fan"></div>
       </div>
+      <div class="deck-picker mini" id="deckPickerDraw" role="radiogroup" aria-label="เลือกสำรับไพ่" hidden></div>
       <div class="actions">
         <button class="btn-gold big" id="shuffleBtn">✧ สับไพ่ ✧</button>
         <button class="btn-gold big" id="revealBtn" hidden>✧ เปิดไพ่ ✧</button>
@@ -93,6 +95,8 @@
 
   <script src="common.js?v=5e416d3dc0"></script>
   <script src="tarot-data.js?v=2fa6ac6315"></script>
-  <script src="tarot.js?v=efc7fec4d1"></script>
+  <script src="assets/decks/manifest.js?v=b0a7512b31"></script>
+  <script src="tarot-decks.js?v=69091fc56e"></script>
+  <script src="tarot.js?v=03c7df3da2"></script>
 </body>
 </html>
