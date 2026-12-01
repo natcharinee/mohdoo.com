@@ -171,6 +171,10 @@
 "1 file",
 "1 个文件"
 ],
+"12 ราศี": [
+"12 signs",
+"12星座"
+],
 "2 ชั้น": [
 "2 floors",
 "2层"
@@ -814,6 +818,10 @@
 "กำลังเปิดไพ่ให้คำถามนี้…": [
 "Drawing cards for this question…",
 "正在为这个问题抽牌…"
+],
+"กำลังโหลดดวง…": [
+"Loading your horoscope…",
+"正在加载运势…"
 ],
 "กำลังโหลด…": [
 "Loading…",
@@ -1951,6 +1959,10 @@
 "Calculated from real texts",
 "依据真实典籍推算"
 ],
+"คำนวณจากตำแหน่งดวงจันทร์ ทักษา และปฏิทินจันทรคติ อัปเดตทุกเที่ยงคืน": [
+"Calculated from the Moon’s position, Thai Taksa and the lunar calendar. Updated every midnight.",
+"根据月亮位置、泰国塔克萨与阴历计算，每天午夜更新。"
+],
 "คำนวณจากวันเกิดของคนใกล้ตัว · เพื่อความบันเทิงและเป็นแนวทางชีวิต": [
 "Calculated from your loved ones' birth dates · for entertainment and life guidance",
 "根据亲友生日计算 · 仅供娱乐及生活参考"
@@ -2907,6 +2919,10 @@
 "Birth-day incense & candle set for temple prayer",
 "出生日拜佛香烛套装"
 ],
+"ช่วง 30 วันนี้ไม่มีวันที่ผ่านเกณฑ์วันมงคลทั่วไป": [
+"No day in the next 30 days meets the general auspicious criteria.",
+"未来30天内没有符合一般吉日标准的日子。"
+],
 "ช่วงขาลงเป็นเรื่องชั่วคราว อย่าฝืนกระแส รอจังหวะที่เหมาะสม": [
 "A downturn is only temporary; don't fight the current, wait for the right moment",
 "低谷只是暂时的，不要逆流而行，等待合适的时机"
@@ -3203,13 +3219,37 @@
 "There are still obstacles to overcome, but every problem has a way out. Be patient, don’t act rashly, and ask trusted people for help; the sky will clear again.",
 "仍有障碍需要跨越，但凡事总有出路。保持耐心、切勿冲动，向信任的人求助，天空终会再次放晴。"
 ],
+"ดวงรายวันทั้ง 12 ราศีและ 7 วันเกิด คะแนนการงาน การเงิน ความรัก สุขภาพ สีมงคลประจำวัน เลขนำโชค และวันมงคล 30 วันข้างหน้า คำนวณจากตำแหน่งดวงจันทร์ ทักษา และปฏิทินจันทรคติ": [
+"Daily horoscopes for all 12 signs and 7 birth days: work, money, love and health scores, lucky colours, lucky numbers and auspicious days for the next 30 days, calculated from the Moon’s position, Thai Taksa and the lunar calendar.",
+"12星座与7个出生日的每日运势：事业、财运、爱情、健康评分，幸运色、幸运数字及未来30天吉日，根据月亮位置、泰国塔克萨与阴历计算。"
+],
+"ดวงรายวันทั้ง 12 ราศีและ 7 วันเกิด สีมงคลประจำวัน เลขนำโชค และวันมงคล 30 วันข้างหน้า": [
+"Daily horoscopes for all 12 signs and 7 birth days, lucky colours, lucky numbers and auspicious days for the next 30 days.",
+"12星座与7个出生日的每日运势、幸运色、幸运数字及未来30天吉日。"
+],
+"ดวงรายวันในหน้านี้เป็นดวงทั่วไปของแต่ละราศีและวันเกิด มีไว้เพื่อความบันเทิงและเป็นแนวทางในการใช้ชีวิต ถ้าอยากได้ดวงที่คำนวณจากวันเวลาเกิดของคุณเอง ดูได้ที่หน้าแรกของหมอดู.com": [
+"The horoscopes on this page are general readings for each sign and birth day, for entertainment and as a guide for daily life. For a reading calculated from your own date and time of birth, visit the หมอดู.com home page.",
+"本页为各星座与出生日的一般运势，仅供娱乐与生活参考。如需根据你本人出生日期时间计算的运势，请前往หมอดู.com首页。"
+],
 "ดวงวันนี้": [
 "Today's fortune",
 "今日运势"
 ],
+"ดวงวันนี้ 12 ราศี": [
+"Today’s horoscope for the 12 signs",
+"今日12星座运势"
+],
+"ดวงวันนี้ 12 ราศี ดวงตามวันเกิด สีมงคล และวันมงคล": [
+"Today’s horoscope: 12 signs, birth days, lucky colours and auspicious days",
+"今日运势：12星座、出生日、幸运色与吉日"
+],
 "ดวงวันนี้ของ": [
 "Today's fortune for",
 "今日运势："
+],
+"ดวงวันนี้ตามวันเกิด": [
+"Today’s horoscope by day of birth",
+"按出生日看今日运势"
 ],
 "ดวงวันนี้มาแล้ว": [
 "Today's fortune is here",
@@ -3339,6 +3379,10 @@
 "See the answer",
 "查看答案"
 ],
+"ดูจากทักษา: วันนี้ตกเป็นดาวอะไรของคนเกิดแต่ละวัน": [
+"Based on Thai Taksa: which role today’s planet plays for people born on each day.",
+"依据泰国塔克萨：今天的星曜对各出生日的人落在哪个位置。"
+],
 "ดูดวง": [
 "Readings",
 "算命"
@@ -3402,6 +3446,14 @@
 "ดูดวงหรือถามคำถามเริ่มต้นเรื่องละ 40 บาท ราคาของหมอดูแต่ละท่านอาจต่างกัน และแสดงให้เห็นก่อนชำระเงินทุกครั้ง สมาชิกดูดวงประจำวัน 150 บาทต่อ 30 วัน ได้ดวงทุกเช้าและถามแม่หมอ AI ได้สูงสุดวันละ 30 คำถาม": [
 "A reading or a question starts at 40 baht each. Each fortune teller may set a different price, and it is always shown before you pay. The daily horoscope membership is 150 baht per 30 days: a horoscope every morning and up to 30 questions a day to the AI fortune teller.",
 "占卜或提问每次起价 40 泰铢。各占卜师价格可能不同，付款前都会清楚显示。每日运势会员 150 泰铢 / 30 天：每天早晨获得运势，并可每天向 AI 占卜师提问最多 30 次。"
+],
+"ดูดวงอื่นวันนี้": [
+"See other horoscopes today",
+"查看今日其他运势"
+],
+"ดูดวงเฉพาะคุณจากวันเวลาเกิด": [
+"Get a reading from your own birth date and time",
+"根据你的出生日期时间看专属运势"
 ],
 "ดูดวงและหาฤกษ์มงคลตามปฏิทินเขมร": [
 "Fortune reading and auspicious timing by the Khmer calendar",
@@ -4150,6 +4202,10 @@
 "ทักมาที่ LINE": [
 "Message us on LINE",
 "请通过 LINE 联系我们"
+],
+"ทักษา": [
+"Taksa",
+"塔克萨"
 ],
 "ทักษา · วันนี้ตกเป็น": [
 "Taksa · today falls on",
@@ -7419,6 +7475,10 @@
 "Your zodiac sign",
 "你的星座"
 ],
+"ราศีตามวันเกิดสากล เช่น เกิด 21 มีนาคม ถึง 19 เมษายน คือราศีเมษ": [
+"Signs follow Western birth dates, e.g. born 21 March to 19 April is Aries.",
+"星座按公历生日划分，例如3月21日至4月19日出生为白羊座。"
+],
 "ราศีตุลย์": [
 "Libra",
 "天秤座"
@@ -8515,6 +8575,10 @@
 "Monday",
 "星期一"
 ],
+"วันดีทั่วไปตามปฏิทินจีน (สิบสองตำแหน่งวันและวันเทพมงคล) กาลโยคไทย และข้างขึ้นข้างแรม ยังไม่ได้ตรวจปีชงกับดวงของคุณ": [
+"General good days by the Chinese almanac (twelve day officers and Yellow-path days), Thai Kalayoga and the lunar phase. Not yet checked against clashes with your birth year.",
+"依据中国通书（建除十二值与黄道日）、泰国时运与月相选出的一般吉日，尚未核对与你生肖的冲煞。"
+],
 "วันดีสำหรับทบทวนตัวเอง ตัดสินใจอย่างรอบคอบ": [
 "A good day for self-reflection and careful decisions",
 "适合自我反省、谨慎决策的一天"
@@ -8586,6 +8650,14 @@
 "วันพุธ": [
 "Wednesday",
 "星期三"
+],
+"วันมงคล": [
+"Auspicious days",
+"吉日"
+],
+"วันมงคล 30 วันข้างหน้า": [
+"Auspicious days in the next 30 days",
+"未来30天吉日"
 ],
 "วันศุกร์": [
 "Friday",
@@ -9663,6 +9735,10 @@
 "Lucky colours for",
 "幸运色 "
 ],
+"สีมงคลวันนี้": [
+"Today’s lucky colours",
+"今日幸运色"
+],
 "สีมงคลวันนี้ (วัน": [
 "Today's lucky colour (",
 "今日幸运色（"
@@ -10322,6 +10398,10 @@
 "หาฤกษ์มงคล": [
 "Find an Auspicious Time",
 "择吉时"
+],
+"หาฤกษ์เฉพาะดวงของคุณ": [
+"Find an auspicious time for your own chart",
+"根据你的命盘择吉日"
 ],
 "หาวันเวลาดีสำหรับงานสำคัญ": [
 "Find good dates and times for important events",
@@ -11174,6 +11254,10 @@
 "อ่านตามแนวทางของผู้ให้บริการ (แสดงขอบเขตก่อนเปิดแพ็กเกจ)": [
 "Read by the provider's own approach (scope shown before the package opens)",
 "按服务者的方法解读（开放套餐前显示范围）"
+],
+"อ่านต่อ": [
+"Read more",
+"阅读更多"
 ],
 "อ่านนโยบาย": [
 "Read the policy",
@@ -13694,6 +13778,10 @@
 "โหลด QR ไม่สำเร็จ · ลองกดกลับแล้วเข้าใหม่": [
 "Couldn't load the QR code · go back and try again",
 "二维码加载失败 · 请返回后重试"
+],
+"โหลดดวงไม่สำเร็จ ลองใหม่อีกครั้ง": [
+"Could not load the horoscope. Please try again.",
+"运势加载失败，请重试。"
 ],
 "โอกาสทางการเงิน · เริ่มต้นอย่างมั่นคง": [
 "Financial opportunity · A solid start",

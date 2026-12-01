@@ -31,6 +31,7 @@ ADMIN_PHONES=+66812345678 npm run dev
 | รูปภาพ / วิดีโอ | `BLOB_READ_WRITE_TOKEN` (Vercel Blob) | เก็บใน `/tmp` ซึ่งหายได้ |
 | แจ้งเตือน Push | `VAPID_PUBLIC_KEY` `VAPID_PRIVATE_KEY` `VAPID_SUBJECT` | แจ้งเตือนเฉพาะในเว็บ |
 | งานประจำวัน | `CRON_SECRET` | Cron เรียกไม่ได้ (กดรันเองได้ในหน้า "ประกาศ") |
+| API พาร์ทเนอร์ (ดวงรายวัน) | `PARTNER_KEYS` เช่น `chonburi108:<key สุ่มยาว ≥24 ตัว>` (คั่นหลายเจ้าด้วย `,`) · `PARTNER_DAILY_LIMIT` (ค่าเริ่มต้น 200 ครั้ง/วัน) | `/api/v1/partner/daily` ตอบ 401 ทุกคำขอ · คู่มือส่งพาร์ทเนอร์อยู่ที่ `notes/ตอบ-chonburi108-ดวงรายวัน.md` |
 | แม่หมอ AI | `ANTHROPIC_API_KEY` (และ `MOHDOO_AI_CODE` เฉพาะรหัสทดสอบของทีม) | ใบผลดวงใช้คลังคำทำนายแทน ส่วนงานอ่านรูปจะส่งต่อให้หมอดูตอบ |
 
 - **Omise:** ตั้ง Webhook endpoint เป็น `https://<โดเมน>/api/v1/webhooks/omise` ระบบไม่เชื่อข้อมูลใน webhook แต่จะถามสถานะจาก Omise ซ้ำทุกครั้ง

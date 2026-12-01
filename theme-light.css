@@ -573,6 +573,18 @@ html[data-theme="light"] .apply-form .err { color: rgb(161, 23, 51); }
 html[data-theme="light"] .apply .done { border-color: rgba(43, 171, 90, 0.45); }
 html[data-theme="light"] .legal .faq details { border: 1px solid rgba(170, 113, 14, 0.22); background-color: rgba(242, 240, 247, 0.55); }
 
+/* ===== daily.css ===== */
+html[data-theme="light"] .dl-colors li { background-color: rgba(242, 240, 247, 0.55); border: 1px solid rgba(170, 113, 14, 0.16); }
+html[data-theme="light"] .dl-sw i { border: 1px solid rgba(107, 107, 107, 0.45); }
+html[data-theme="light"] .dl-card { background-color: rgba(242, 240, 247, 0.55); border: 1px solid rgba(170, 113, 14, 0.16); }
+html[data-theme="light"] .dl-card:hover,
+html[data-theme="light"] .dl-card:focus-visible { border-color: rgba(170, 113, 14, 0.55); }
+html[data-theme="light"] .dl-stars i { color: rgba(74, 55, 129, 0.88); }
+html[data-theme="light"] .dl-focus { background-color: rgba(242, 240, 247, 0.7); border: 1px solid rgba(170, 113, 14, 0.4); }
+html[data-theme="light"] .dl-nums span { background-image: linear-gradient(135deg, #ffe7a8, #f5c96b); }
+html[data-theme="light"] .dl-ausp li { background-color: rgba(242, 240, 247, 0.55); border: 1px solid rgba(170, 113, 14, 0.16); }
+html[data-theme="light"] .dl-tags em { background-color: rgba(198, 140, 16, 0.119); }
+
 /* ===== ปรับมือ (tools/light-manual.css) ===== */
 /* ปรับมือสำหรับโหมดสว่าง · ต่อท้ายไฟล์ที่ tools/gen-light.mjs สร้าง (npm run build:light)
    ทองบนพื้นขาวอ่านยาก → ข้อความ/ขอบใช้ทองเข้ม · ปุ่มทองยังใช้ทองสว่างพร้อมตัวอักษรน้ำตาลเข้ม */

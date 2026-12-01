@@ -112,7 +112,7 @@
   const s = document.createElement('script');
   const vm = document.querySelector('meta[name="asset-v"]'); // เลขเวอร์ชันจาก tools/stamp-assets.mjs
   const ver = vm && (vm.content.match(new RegExp(`(?:^|;)i18n/${lang}\\.js=([0-9a-f]+)`)) || [])[1];
-  s.src = `i18n/${lang}.js${ver ? `?v=${ver}` : ''}`;
+  s.src = `/i18n/${lang}.js${ver ? `?v=${ver}` : ''}`;
   s.onload = () => {
     build(window.I18N_DICT || {});
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

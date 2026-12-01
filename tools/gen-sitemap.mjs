@@ -14,6 +14,7 @@ const RELATED = {
   'siamsi.html': ['siamsi.html', 'siamsi.js', 'siamsi-data.js', 'siamsi.css'],
   'world.html': ['world.html', 'world.js', 'world-data.js', 'world.css'],
 };
+const DAILY = ['daily.html', 'daily-page.js', 'daily.css', 'lib/calc/daily.js']; // /daily และ /daily/<ราศี|born-วัน> ใช้ไฟล์ชุดเดียวกัน
 const lastCommit = (files) => {
   const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: ROOT, encoding: 'utf8' }).trim();
   return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
@@ -22,7 +23,7 @@ const lastCommit = (files) => {
 export function buildSitemap(xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')) {
   return xml.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?/g, (m, loc) => {
     const page = loc.replace(/^https?:\/\/[^/]+\//, '');
-    const d = lastCommit(RELATED[page] || [page]);
+    const d = lastCommit(RELATED[page] || (page.startsWith('daily') ? DAILY : [page]));
     return d ? `<url><loc>${loc}</loc><lastmod>${d}</lastmod>` : `<url><loc>${loc}</loc>`;
   });
 }

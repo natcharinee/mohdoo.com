@@ -14,6 +14,7 @@ import { saveFile, readFile, deleteFile, parseDataUrl, PUBLIC_FOLDERS } from './
 import { notify, savePush } from './_lib/notify.js';
 import { kbOverrides, kbDoc, saveKB } from './_lib/kb.js';
 import { KB_TABLES, DEFAULT_KB, PAIR_LEVELS, KB_SCHEMA } from '../lib/calc/kb.js';
+import { partnerOf, partnerDaily, publicDaily, dateParam, langParam, DAILY_LIMIT, secondsToMidnight } from './_lib/partner.js';
 
 export const STATUS = {
   pending: 'รอชำระเงิน', paid: 'ชำระแล้ว · รอกรอกข้อมูล', submitted: 'รอหมอดูตอบ', in_progress: 'กำลังดำเนินการ',
@@ -223,6 +224,25 @@ on('GET', 'health', async () => {
     push: config.vapid ? config.vapid.pub : null, ai: config.ai, demo_code: config.otp === 'demo' ? DEMO_CODE : undefined,
     human_open: [...(await humanOpen())], // ศาสตร์ที่ตอนนี้มีหมอดูจริงรับงาน (หน้าเว็บใช้เปิดประเภทที่ซ่อนไว้)
   };
+});
+
+// ---------- ดวงรายวันสาธารณะ (หน้า /daily) และ API พาร์ทเนอร์ ----------
+// ข้อมูลเหมือนกันทุกคนในวันเดียวกัน → ให้ CDN แคชถึงเที่ยงคืนเวลาไทย (วันอื่นแคช 1 ชม.)
+const sendCached = (res, out, scope) => {
+  const today = out.date === dateParam('');
+  const age = today ? secondsToMidnight() : 3600;
+  send(res, 200, JSON.stringify(out), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': scope === 'public' ? `public, max-age=300, s-maxage=${age}` : `private, max-age=${age}` });
+};
+on('GET', 'daily', async (req, res) => {
+  await rateLimit(`daily-ip:${ipOf(req)}`, 300, 3600e3);
+  sendCached(res, publicDaily(dateParam(req.query.date), langParam(req.query.lang)), 'public');
+});
+// GET /api/v1/partner/daily?date=YYYY-MM-DD&lang=th · Authorization: Bearer <key> (ตั้งใน PARTNER_KEYS)
+on('GET', 'partner/daily', async (req, res) => {
+  await rateLimit(`partner-ip:${ipOf(req)}`, 120, 3600e3); // กันเดา key
+  const id = partnerOf(req);
+  await rateLimit(`partner:${id}`, DAILY_LIMIT(), 864e5);
+  sendCached(res, partnerDaily(dateParam(req.query.date), id, langParam(req.query.lang)), 'private');
 });
 
 // ---------- เข้าสู่ระบบ ----------
