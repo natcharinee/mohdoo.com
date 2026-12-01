@@ -1,17 +1,33 @@
 // ===== หน้าไพ่ทาโรต์ =====
 const $ = (id) => document.getElementById(id);
-const state = { spread: null, order: [], drawn: [] };
+const state = { spread: null, order: [], drawn: [], deck: null };
+
+// ---------- สำรับไพ่ (tarot-decks.js) · ไม่มีสำรับที่ภาพครบ = หน้าไพ่แบบเดิม (อีโมจิ) ----------
+const deckMode = () => (document.querySelector('input[name="deck"]:checked')?.value === 'major' ? 'major' : 'full');
+const cardRatio = () => (state.deck ? deckRatio(state.deck.id) : 1.62);
+function applyDeck(deck) {
+  state.deck = deck;
+  document.body.dataset.deck = deck ? deck.id : '';
+  document.querySelector('main.tarot').style.setProperty('--ratio', cardRatio());
+}
+const emojiFront = (card) => `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>`;
 
 function cardEl({ card, reversed } = {}, extra = '') {
+  const deck = state.deck;
+  const art = card && deck;
   const el = document.createElement('div');
   el.className = `tcard ${reversed ? 'reversed' : ''} ${extra}`;
   el.innerHTML = `
     <div class="tcard-inner">
-      <div class="face front">
-        ${card ? `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>` : ''}
+      <div class="face front${art ? ' has-art' : ''}">
+        ${!card ? '' : art ? `<img class="art" src="${cardImageUrl(deck.id, card)}" alt="${card.en}" loading="lazy" decoding="async">${deck.label
+          ? `<span class="lbl-num">${card.num}</span><span class="lbl-name">${card.th}</span>` : ''}` : emojiFront(card)}
       </div>
-      <div class="face back"></div>
+      <div class="face back${deck ? ` back-${deck.id}` : ''}"></div>
     </div>`;
+  // ภาพโหลดไม่ได้ (ไฟล์หาย / ออฟไลน์) → กลับไปแสดงหน้าไพ่แบบเดิม ไม่ให้เห็นภาพแตก
+  const img = el.querySelector('img.art');
+  if (img) img.addEventListener('error', () => { const f = img.parentElement; f.classList.remove('has-art'); f.innerHTML = emojiFront(card); }, { once: true });
   return el;
 }
 
@@ -96,7 +112,7 @@ function dealFan() {
   fan.innerHTML = '';
   const total = state.order.length;
   const w = Math.max(52, Math.min(84, innerWidth * 0.09));
-  const h = w * 1.62;
+  const h = w * cardRatio();
   const radius = h * 7; // วงโค้งกว้าง ไพ่ไม่ห้อยหลุดกรอบ
   const avail = fan.clientWidth / 2 - w;
   const maxAng = Math.min(40, (Math.asin(Math.min(1, avail / (radius - h / 2))) * 180) / Math.PI);
@@ -194,7 +210,7 @@ $('revealBtn').addEventListener('click', () => {
   // เปิดอยู่ในโทรศัพท์ของหน้าแรก → ส่งผลไปบันทึกใน “ประวัติการดูดวง” ของโปรไฟล์
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'mohdoo-reading', entry: {
-      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q,
+      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, deck: state.deck ? state.deck.id : null,
       cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: d.reversed ? d.card.rev : d.card.up })),
       summary: tone.replace(/<[^>]+>/g, ''),
     } }, location.origin);
@@ -235,6 +251,12 @@ $('againBtn').addEventListener('click', (e) => {
   $('question').value = '';
   showStep('stepSpread', 'ตั้งคำถามในใจ แล้วเลือกรูปแบบการเปิดไพ่');
 });
+
+// สำรับเริ่มต้น · เปลี่ยนโหมด 78/22 ใบแล้วสำรับเดิมไม่พร้อม → เลือกใหม่
+applyDeck(chooseDeck(deckMode()));
+document.querySelectorAll('input[name="deck"]').forEach((r) => r.addEventListener('change', () => {
+  if (!state.deck || !deckReady(state.deck.id, deckMode())) applyDeck(chooseDeck(deckMode()));
+}));
 
 // เปิดจากลิงก์ เช่น tarot.html?spread=love หรือ ?spread=one → ข้ามไปขั้นสับไพ่เลย
 const preset = SPREADS.find((sp) => sp.id === new URLSearchParams(location.search).get('spread'));

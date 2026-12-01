@@ -70,3 +70,23 @@ test('TAROT_DECKS order, names and label flags', () => {
   const d = fn('TAROT_DECKS');
   assert.deepEqual(JSON.parse(JSON.stringify(d.map((x) => [x.id, x.name, x.label]))), [['theme', 'ธีมหมอดู', true], ['retro', 'เรโทร', true], ['classic', 'ทาโรต์ดั้งเดิม', false]]);
 });
+
+// ---------- หน้า tarot ใช้โมดูลสำรับ ----------
+const html = fs.readFileSync('tarot.html', 'utf8');
+const js = fs.readFileSync('tarot.js', 'utf8');
+
+test('tarot.html loads manifest and deck module before tarot.js', () => {
+  const at = (f) => html.indexOf(`src="${f}`);
+  assert.ok(at('tarot-data.js') > -1 && at('tarot-data.js') < at('assets/decks/manifest.js'));
+  assert.ok(at('assets/decks/manifest.js') < at('tarot-decks.js'));
+  assert.ok(at('tarot-decks.js') > -1 && at('tarot-decks.js') < at('tarot.js'));
+});
+
+test('tarot.js records deck in history', () => {
+  assert.match(js, /deck: state\.deck/);
+});
+
+test('no inline image error handler (CSP)', () => {
+  assert.ok(!/onerror\s*=/.test(js));
+  assert.match(js, /addEventListener\('error'/);
+});
