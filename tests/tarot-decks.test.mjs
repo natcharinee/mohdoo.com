@@ -104,3 +104,12 @@ test('deck names are translatable', () => {
     assert.ok(Array.isArray(dict[k]) && dict[k][0] && dict[k][1], k);
   }
 });
+
+// ---------- แก้จากการตรวจทั้ง branch ----------
+test('empty deck picker takes no space ([hidden] beats display:flex)', () => {
+  assert.match(fs.readFileSync('tarot.css', 'utf8'), /\.deck-picker\[hidden\]\s*\{\s*display:\s*none/);
+});
+
+test('card image URL carries the deck version so replaced art is not served stale', () => {
+  assert.equal(fn('cardImageUrl')('classic', find('The Sun'), { classic: { ratio: 1.7, v: 'abc12345', cards: [] } }), '/assets/decks/classic/major-19.jpg?v=abc12345');
+});

@@ -4,6 +4,7 @@
 // · ย่อเป็น JPEG กว้าง 480px คุณภาพ 80 ด้วย sips ของ macOS ลง assets/decks/<deck>/
 // · เขียนรายการภาพที่มีและสัดส่วนภาพ (สูง/กว้าง) ลง assets/decks/manifest.js แล้วสรุปว่าครบ 22 / 78 ใบหรือยัง
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -48,7 +49,9 @@ export async function importDeck({ deckId, src, out, manifest, resize = sipsResi
   const sizes = await Promise.all(present.map((id) => readSize(path.join(out, `${id}.jpg`))));
   const ratio = sizes.length ? Math.round(median(sizes.map((s) => s.h / s.w)) * 1000) / 1000 : 1.5;
   const m = readManifest(manifest);
-  m[deckId] = { ratio, cards: present };
+  const hash = crypto.createHash('sha1');
+  present.forEach((id) => hash.update(id).update(fs.readFileSync(path.join(out, `${id}.jpg`))));
+  m[deckId] = { ratio, v: hash.digest('hex').slice(0, 8), cards: present };
   fs.writeFileSync(manifest, `${HEADER}const DECK_MANIFEST = ${JSON.stringify(m, null, 2)};\n`);
 
   const missing = all.filter((id) => !present.includes(id));

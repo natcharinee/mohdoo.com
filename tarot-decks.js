@@ -52,5 +52,9 @@ function saveDeck(deckId, storage = safeStorage()) {
   try { storage.setItem(DECK_KEY, deckId); } catch (_) { /* จำไม่ได้ก็ไม่เป็นไร */ }
 }
 
-const cardImageUrl = (deckId, card) => `/assets/decks/${deckId}/${cardId(card)}.jpg`;
+// ?v= = รุ่นของภาพทั้งสำรับ (import-deck.mjs คำนวณจากเนื้อไฟล์) · เปลี่ยนภาพแล้วเบราว์เซอร์ไม่ใช้ภาพเก่าที่แคชไว้ 7 วัน
+const cardImageUrl = (deckId, card, manifest = DECK_MANIFEST) => {
+  const v = manifest[deckId] && manifest[deckId].v;
+  return `/assets/decks/${deckId}/${cardId(card)}.jpg${v ? `?v=${v}` : ''}`;
+};
 const deckRatio = (deckId, manifest = DECK_MANIFEST) => (manifest[deckId] && manifest[deckId].ratio) || 1.5;

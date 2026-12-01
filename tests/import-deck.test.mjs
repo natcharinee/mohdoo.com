@@ -52,3 +52,13 @@ test('rejects unknown deck id', async () => {
   const s = setup(['major-00.png']);
   await assert.rejects(importDeck({ deckId: 'cats', ...s, resize, readSize }), /cats/);
 });
+
+test('manifest records a content version that changes when art changes', async () => {
+  const s = setup(['major-00.png']);
+  await importDeck({ deckId: 'classic', ...s, resize, readSize });
+  const v1 = readManifest(s.manifest).classic.v;
+  assert.match(v1, /^[0-9a-f]{8}$/);
+  fs.writeFileSync(path.join(s.src, 'major-00.png'), 'changed');
+  await importDeck({ deckId: 'classic', ...s, resize, readSize });
+  assert.notEqual(readManifest(s.manifest).classic.v, v1);
+});

@@ -191,6 +191,7 @@ body[data-deck="retro"] .face .lbl-name { color: #2e2a26; background: #f3e9d2; b
 /* ตัวเลือกสำรับ */
 .deck-picker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 14px auto 20px; }
 .deck-picker.mini { margin: 0 auto 12px; }
+.deck-picker[hidden] { display: none; }
 .deck-picker .dp-label { flex-basis: 100%; text-align: center; color: var(--muted); font-size: .85rem; }
 .deck-picker button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 8px;
