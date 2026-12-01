@@ -209,6 +209,9 @@ function setStep(n, title) {
 
 function startCheckout(item) {
   if (!item) return;
+  // รอผลตรวจหลังบ้าน (/api/v1/health) ก่อน: กดเร็วตอนหน้าเพิ่งโหลด SERVICE_CLOSED ยังเป็นค่าเริ่มต้น false → เปิดหน้าจ่ายเงินทดลองบนเว็บจริงได้
+  if (typeof serverReady !== 'undefined' && !startCheckout.ready) { serverReady.then(() => { startCheckout.ready = true; startCheckout(item); }); return; }
+  if (window.SERVICE_CLOSED) { toast(CLOSED_MSG); return; } // เว็บจริงที่หลังบ้านยังไม่พร้อม
   if (!currentUser()) { requireLogin(() => startCheckout(item)); return; }
   clearInterval(timer);
   order = { item, tier: item.tiers.findIndex((t) => t.price != null && !t.soon), donation: null, qty: 1, stock: null };
