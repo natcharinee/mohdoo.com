@@ -9,6 +9,7 @@
 .dl-colors li, .dl-ausp li { margin: 0; }
 .dl-colors li { padding: 12px 14px; border-radius: 14px; background: rgba(30, 16, 70, .55); border: 1px solid rgba(245, 201, 107, .16); display: flex; flex-direction: column; gap: 6px; }
 .dl-colors li.avoid { border-color: rgba(224, 72, 72, .35); }
+.daily .dl-colors li.dl-night { grid-column: 1 / -1; background: none; border: 0; padding: 6px 2px 0; }
 .dl-colors small { color: var(--muted); font-size: 13px; }
 .dl-sw { display: inline-flex; align-items: center; gap: 7px; margin-right: 10px; font-weight: 500; }
 .dl-sw i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); flex: none; }

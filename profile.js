@@ -32,7 +32,7 @@ function birthInfo(u) {
   if (!u.birthdate) return null;
   const { y, m, d, date } = birthParts(u);
   const [zName, zSym, zEl] = zodiacOf(m, d);
-  const day = DAY_COLORS[date.getDay()];
+  const day = dayColorsOf(date.getDay());
   return {
     dateText: date.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' }),
     weekday: day.day, color: day.birth,

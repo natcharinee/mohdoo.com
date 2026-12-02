@@ -103,7 +103,7 @@ function computeDaily(u, now = new Date()) {
   const seed = dayHash(`${localPhone(u.phone) || u.name}|${u.birthdate || ''}|${key}`);
   const pick = (arr, k) => arr[(seed >>> k) % arr.length];
   const stars = (k) => 2 + ((seed >>> k) % 4);               // 2–5 ดาว
-  const today = DAY_COLORS[now.getDay()];
+  const today = dayColorsOf(now.getDay());
   const { m, d } = birthParts(u);
   const [zName, zSym, zEl] = zodiacOf(m, d);
   const personal = reduce(lifeNumber(u) + reduce(now.getDate()) + reduce(now.getMonth() + 1) + reduce(now.getFullYear()));
@@ -446,7 +446,7 @@ function demoReply(q, u, why = 'ยังไม่ได้เชื่อม AI
   const c = r.color;
   const { m, d, date } = birthParts(u);
   const [zName, , zEl] = zodiacOf(m, d);
-  const born = DAY_COLORS[date.getDay()];
+  const born = dayColorsOf(date.getDay());
   const life = lifeNumber(u);
   const when = WHEN_OF(q);
   const star = Object.fromEntries(r.scores);

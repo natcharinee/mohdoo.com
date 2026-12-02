@@ -38,9 +38,7 @@ test('ทักษา: วันอังคารเป็นกาลกิณ
   assert.equal(buildDaily('2026-11-30').byWeekday[2].basis.taksa, 'กาลกิณี');
 });
 
-test('สีประจำวันตรงกับตำราสีของเว็บ (วันอังคาร: งานม่วง เงินส้ม รักฟ้า เลี่ยงเหลือง)', () => {
-  assert.deepEqual(buildDaily('2026-12-01').dayColors, { work: ['purple'], money: ['orange'], love: ['light_blue'], avoid: ['yellow'] });
-});
+// สีประจำวันตามทักษา: ทดสอบใน tests/day-colors.test.mjs
 
 test('ราศีตามวันเกิดสากล', () => {
   assert.equal(signOf(3, 20), 'pisces');
