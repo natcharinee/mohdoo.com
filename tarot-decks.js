@@ -3,14 +3,18 @@
 // ต้องโหลดหลัง tarot-data.js และ assets/decks/manifest.js · ทดสอบใน tests/tarot-decks.test.mjs
 // เอกสารออกแบบ: docs/superpowers/specs/2026-12-01-tarot-decks-design.md
 
-// label = เว็บวาดเลขและชื่อไพ่ทับภาพเอง (ภาพจาก ChatGPT ไม่มีตัวอักษร) · สำรับดั้งเดิมมีชื่อพิมพ์ในภาพอยู่แล้ว
+// 6 สำรับจากภาพที่เจ้าของสร้าง (art/mordoo-tarot-all-6-decks/) · ทุกสำรับมีเลขและชื่อไพ่พิมพ์ในภาพแล้ว จึง label = false (เว็บไม่วาดทับ)
+// ลำดับ = ลำดับในตัวเลือก · อเมทิสต์ (ม่วงทองตรงธีมเว็บ) เป็นค่าเริ่มต้น
 const TAROT_DECKS = [
-  { id: 'theme', name: 'ธีมหมอดู', label: true },
-  { id: 'retro', name: 'เรโทร', label: true },
-  { id: 'classic', name: 'ทาโรต์ดั้งเดิม', label: false },
+  { id: 'amethyst', name: 'อเมทิสต์ อาร์คานา', label: false },
+  { id: 'classic', name: 'ทาโรต์คลาสสิก', label: false },
+  { id: 'picnic', name: 'ปิกนิกใต้แสงจันทร์', label: false },
+  { id: 'doodles', name: 'ดูเดิลสดใส', label: false },
+  { id: 'whiskers', name: 'แมวจันทรา', label: false },
+  { id: 'love', name: 'ทาโรต์ความรัก', label: false },
 ];
 const DECK_KEY = 'mohdooDeck';
-const DEFAULT_DECK = 'theme';
+const DEFAULT_DECK = 'amethyst';
 
 // id ไพ่: major-00…major-21 · <ชุด>-01…10 (เอซ = 01) · <ชุด>-page|knight|queen|king
 function cardId(card) {
@@ -40,7 +44,7 @@ function safeStorage() {
   }
 }
 
-// สำรับที่ใช้: ที่ลูกค้าเคยเลือก (ถ้าพร้อมในโหมดนี้) → ธีมหมอดู → สำรับแรกที่พร้อม → null (ใช้หน้าไพ่แบบเดิม)
+// สำรับที่ใช้: ที่ลูกค้าเคยเลือก (ถ้าพร้อมในโหมดนี้) → อเมทิสต์ (ค่าเริ่มต้น) → สำรับแรกที่พร้อม → null (ใช้หน้าไพ่แบบเดิม)
 function chooseDeck(mode, storage = safeStorage(), manifest = DECK_MANIFEST) {
   const ready = availableDecks(mode, manifest);
   let saved = null;

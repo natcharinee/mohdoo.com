@@ -3583,6 +3583,10 @@
 "See the terms of each service at",
 "各项服务的条款请见"
 ],
+"ดูเดิลสดใส": [
+"Sunny Doodles",
+"阳光涂鸦"
+],
 "ดูเบอร์มือถือ": [
 "Mobile number reading",
 "手机号码算命"
@@ -4267,9 +4271,13 @@
 "2–3 ways to boost your luck",
 "2–3 个开运方法"
 ],
-"ทาโรต์ดั้งเดิม": [
+"ทาโรต์คลาสสิก": [
 "Classic Tarot",
 "经典塔罗"
+],
+"ทาโรต์ความรัก": [
+"Love Tarot",
+"爱情塔罗"
 ],
 "ทำงานจนจำเจ หรือติดอยู่กับที่": [
 "Monotonous work, or feeling stuck",
@@ -4698,10 +4706,6 @@
 "ธาตุไฟ": [
 "Fire element",
 "火元素"
-],
-"ธีมหมอดู": [
-"Mohdoo Theme",
-"Mohdoo 主题"
 ],
 "ธุรกิจ": [
 "Business",
@@ -5318,6 +5322,10 @@
 "ปาจื้ออ่านปี เดือน วัน และยามเกิดเป็นสี่เสา ส่วนจื่อเวยใช้ผังและดาวเชิงสัญลักษณ์": [
 "BaZi reads the year, month, day and hour of birth as Four Pillars; Zi Wei uses a chart and symbolic stars",
 "八字以出生年、月、日、时为四柱解读；紫微则使用命盘与象征性星曜"
+],
+"ปิกนิกใต้แสงจันทร์": [
+"Moonlit Picnic",
+"月光野餐"
 ],
 "ปิด": [
 "Close",
@@ -11211,6 +11219,10 @@
 "Tunnels and Buddha images",
 "隧道与佛像"
 ],
+"อเมทิสต์ อาร์คานา": [
+"Amethyst Arcana",
+"紫晶秘仪"
+],
 "อ่อนโยน มีจินตนาการ เข้าใจความรู้สึกคนอื่น": [
 "Gentle, imaginative, understands others' feelings",
 "温柔、富有想象力、善解人意"
@@ -12631,10 +12643,6 @@
 "Home and family matters fall into place — good for tidying the house",
 "家庭事务顺利，适合整理家居"
 ],
-"เรโทร": [
-"Retro",
-"复古"
-],
 "เร็ว ๆ นี้": [
 "Coming soon",
 "即将推出"
@@ -13442,6 +13450,10 @@
 "แฟ้มดวงของฉัน": [
 "My Fortune File",
 "我的命理档案"
+],
+"แมวจันทรา": [
+"Moon Whiskers",
+"月光猫咪"
 ],
 "แมวดำนำโชค": [
 "Lucky black cat",

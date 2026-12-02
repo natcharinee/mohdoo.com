@@ -1,7 +1,8 @@
 // ===== นำภาพไพ่ของสำรับเข้าเว็บ =====
 // ใช้: npm run import:deck -- <theme|retro|classic> [--src art/decks/<deck>] [--out assets/decks/<deck>] [--manifest assets/decks/manifest.js]
-// · อ่านภาพต้นฉบับที่ตั้งชื่อตาม id ไพ่ (เช่น major-00.png, cups-03.jpg, wands-queen.webp) จาก art/decks/<deck>/ (ไม่เข้า git)
-// · ย่อเป็น JPEG กว้าง 480px คุณภาพ 80 ด้วย sips ของ macOS ลง assets/decks/<deck>/
+// · อ่านภาพต้นฉบับจาก art/decks/<deck>/ (ไม่เข้า git) ได้ 2 แบบ: ตั้งชื่อตาม id ไพ่ (major-00.png, cups-03.jpg, wands-queen.webp)
+//   หรือแยกโฟลเดอร์ตามชุด (major/19-the-sun.png, cups/13-queen-of-cups.png — เลข 01–10 = เอซ–10 · 11–14 = เพจ อัศวิน ราชินี ราชา)
+// · แปลงเป็น JPEG คุณภาพ 55 (ภาพ AI มีเกรนละเอียด คุณภาพ 80 ไฟล์ใหญ่เกิน 2 เท่าโดยตาแยกไม่ออก) ด้วย sips ของ macOS ลง assets/decks/<deck>/ · ย่อเฉพาะภาพที่กว้างเกิน 480px (ไม่ขยายภาพเล็ก)
 // · เขียนรายการภาพที่มีและสัดส่วนภาพ (สูง/กว้าง) ลง assets/decks/manifest.js แล้วสรุปว่าครบ 22 / 78 ใบหรือยัง
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -16,7 +17,20 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXT = /\.(png|jpe?g|webp)$/i;
 const HEADER = '// ===== รายการภาพไพ่ที่มีอยู่ของแต่ละสำรับ =====\n// สร้างโดย tools/import-deck.mjs — ห้ามแก้ด้วยมือ\n';
 
-const sipsResize = (from, to) => run('sips', ['--resampleWidth', '480', '-s', 'format', 'jpeg', '-s', 'formatOptions', '80', from, '--out', to]);
+export const resizeArgs = (width) => [...(width > 480 ? ['--resampleWidth', '480'] : []), '-s', 'format', 'jpeg', '-s', 'formatOptions', '55'];
+const sipsResize = (from, to, width) => run('sips', [...resizeArgs(width), from, '--out', to]);
+const COURT = { 11: 'page', 12: 'knight', 13: 'queen', 14: 'king' };
+// ชื่อไฟล์ (ทั้งแบบ id ตรง และแบบโฟลเดอร์ชุด/เลข-ชื่อ) → id ไพ่ หรือ null
+function idOf(rel) {
+  const base = path.basename(rel).replace(EXT, '');
+  const dir = path.dirname(rel).split(path.sep).pop();
+  const m = /^(\d{2})-/.exec(base);
+  if (m && dir === 'major') return `major-${m[1]}`;
+  if (m && ['wands', 'cups', 'swords', 'pentacles'].includes(dir)) { const n = +m[1]; return `${dir}-${COURT[n] || m[1]}`; }
+  return base;
+}
+const walk = (dir, pre = '') => fs.readdirSync(path.join(dir, pre), { withFileTypes: true })
+  .flatMap((e) => (e.isDirectory() ? walk(dir, path.join(pre, e.name)) : e.name === '.DS_Store' ? [] : [path.join(pre, e.name)])).sort();
 async function sipsSize(file) {
   const { stdout } = await run('sips', ['-g', 'pixelHeight', '-g', 'pixelWidth', file]);
   const n = (k) => +new RegExp(`${k}: (\\d+)`).exec(stdout)[1];
@@ -38,14 +52,15 @@ export async function importDeck({ deckId, src, out, manifest, resize = sipsResi
   fs.mkdirSync(out, { recursive: true });
 
   const imported = []; const skipped = []; const duplicates = []; const small = [];
-  for (const f of fs.readdirSync(src).sort()) {
-    const id = f.replace(EXT, '');
+  for (const f of walk(src)) {
+    const id = idOf(f);
     if (!EXT.test(f) || !valid.has(id)) { skipped.push(f); continue; }
     // ไพ่ใบเดียวมีหลายไฟล์ (เช่น .png กับ .jpg) → ใช้ไฟล์ที่เรียงทีหลัง แต่เตือนให้เลือกเอง
     if (imported.includes(id)) { if (!duplicates.includes(id)) duplicates.push(id); } else imported.push(id);
-    // ภาพเล็กกว่า 480px จะถูกขยายจนแตก → เตือน
-    if ((await readSize(path.join(src, f))).w < 480 && !small.includes(id)) small.push(id);
-    await resize(path.join(src, f), path.join(out, `${id}.jpg`));
+    // ภาพแคบกว่า 300px จะดูแตกในผลคำทำนายบนจอความละเอียดสูง → เตือน
+    const { w } = await readSize(path.join(src, f));
+    if (w < 300 && !small.includes(id)) small.push(id);
+    await resize(path.join(src, f), path.join(out, `${id}.jpg`), w);
   }
 
   const present = all.filter((id) => fs.existsSync(path.join(out, `${id}.jpg`)));
@@ -76,7 +91,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (r.missing.length) console.log(`ใบที่ขาด: ${r.missing.join(' ')}`);
     if (r.skipped.length) console.log(`ข้ามไฟล์ (ชื่อไม่ตรงกับ id ไพ่): ${r.skipped.join(' ')}`);
     if (r.duplicates.length) console.log(`⚠ ไพ่ที่มีหลายไฟล์ (ใช้ไฟล์ที่เรียงทีหลัง ควรเหลือไฟล์เดียว): ${r.duplicates.join(' ')}`);
-    if (r.small.length) console.log(`⚠ ภาพกว้างไม่ถึง 480px (จะดูแตก): ${r.small.join(' ')}`);
+    if (r.small.length) console.log(`⚠ ภาพกว้างไม่ถึง 300px (จะดูแตก): ${r.small.join(' ')}`);
   } catch (e) {
     console.error(e.message);
     process.exit(1);
