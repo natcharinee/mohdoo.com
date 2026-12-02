@@ -46,7 +46,13 @@ const ANALYZE_ANSWER = {
   3: 'ให้พลังกลาง ๆ มีทั้งด้านที่หนุนและด้านที่ควรระวัง ถ้ามีตัวเลือกอื่น ลองเทียบดูก่อนตัดสินใจ',
   2: 'มีจุดที่ยังไม่ค่อยส่งเสริมดวงช่วงนี้ แนะนำให้พิจารณาปรับเปลี่ยน หรือเสริมด้วยสีและเลขมงคลประจำวันเกิด',
 };
-const askAnswer = (h, lv) => {
+const askAnswer = (h, lv, calc) => {
+  // ทำนายฝัน: ตอบจากตำราก่อน (ใช้ได้แม้ AI ปิดอยู่)
+  if (calc && calc.dream && calc.dream.length) {
+    const d = calc.dream[0];
+    const more = calc.dream.slice(1).map((x) => `“${x.hit}”: ${x.mean}`).join(' ');
+    return `${window.t('ฝันเห็น')} “${d.hit}” — ${d.mean}${more ? ` · ${more}` : ''}`;
+  }
   const L = Math.max(2, Math.min(5, lv));
   // ภาษาอื่น: ไม่ต่อประโยคจากชิ้นส่วน (ลำดับคำของ EN/中文 ต่างจากไทย แปลทีละชิ้นแล้วอ่านไม่เป็นประโยค) → ใช้ชื่อบริการ/หัวข้อบนใบอยู่แล้ว
   const other = (window.LANG || 'th') !== 'th';
@@ -65,7 +71,7 @@ function slipFromEntry(h) {
     const calc = h.calc || (window.MohdooCalc ? window.MohdooCalc.askScore(h, currentUser() || {}) : null);
     const score = calc ? calc.score : ASK_SCORES[seedOf(`${h.id}|${h.question}`) % ASK_SCORES.length];
     const asked = !!(h.data ? h.data.question : h.question);
-    return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, summary: askAnswer(h, score) };
+    return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, summary: askAnswer(h, score, calc) };
   }
   if (h.kind === 'tarot') {
     const ups = h.cards.filter((c) => !c.rev).length / h.cards.length;

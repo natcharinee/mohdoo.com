@@ -5,6 +5,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { chatAccess, chatCount } from './_lib/aigate.js';
 import { VOICE } from './_lib/voice.js';
 import { chartText } from '../lib/calc/chart.js';
+import { dreamText } from '../lib/calc/dreams.js';
 import { loadKB } from './_lib/kb.js';
 import { aiBudgetOk, recordAI } from './_lib/aiusage.js';
 import { rateLimit } from './_lib/ratelimit.js';
@@ -90,11 +91,14 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'bad_request' });
   }
 
+  // ถ้าลูกค้าเล่าความฝัน → แนบตำราทำนายฝันที่จับได้ให้แม่หมอใช้เป็นฐาน (ไม่มีก็ไม่แนบ)
+  const dream = /ฝัน/.test(history[history.length - 1].content) ? dreamText(history[history.length - 1].content) : '';
+
   // ข้อมูลผู้ถามใส่เป็นข้อความระบบกลางบทสนทนา (ไม่แก้ system prompt หลัก → cache ยังใช้ได้)
   const messages = [
     ...history.slice(0, -1),
     history[history.length - 1],
-    { role: 'system', content: `ข้อมูลของผู้ถาม (ใช้ประกอบการวิเคราะห์):\n${profileText(body.profile)}${REPLY_LANG[body.profile?.lang] || ''}` },
+    { role: 'system', content: `ข้อมูลของผู้ถาม (ใช้ประกอบการวิเคราะห์):\n${profileText(body.profile)}${REPLY_LANG[body.profile?.lang] || ''}${dream ? `\n\n${dream}` : ''}` },
   ];
 
   try {

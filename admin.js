@@ -1396,7 +1396,7 @@ async function viewKB(arg) {
       <section class="card"><h3>${esc(r.tables[id])}</h3><p>${status}</p>
         <div class="guide small" style="margin:8px 0 12px">${esc(KB_HELP[id] || r.schema?.[id]?.help || '')}</div>
         <form id="kbForm"><div class="tscroll" id="kbTable"></div>
-          ${id === 'pairs' ? '<button type="button" class="btn sm" id="kbAdd" style="margin-top:8px">+ เพิ่มคู่เลข</button>' : ''}
+          ${id === 'pairs' ? '<button type="button" class="btn sm" id="kbAdd" style="margin-top:8px">+ เพิ่มคู่เลข</button>' : id === 'dreams' ? '<button type="button" class="btn sm" id="kbAdd" style="margin-top:8px">+ เพิ่มเรื่องฝัน</button>' : ''}
           <label class="check" style="margin-top:14px"><input type="checkbox" name="reviewed" ${doc?.reviewed ? 'checked' : ''}> หมอดู/โหรของทีมตรวจตารางนี้แล้ว</label>
           <label>บันทึกการแก้ไข (ไม่บังคับ)<input name="note" maxlength="200" placeholder="เช่น ปรับคู่ 78 ตามตำราอาจารย์..."></label>
           <p class="err" id="kbErr" hidden></p>
@@ -1427,6 +1427,15 @@ async function viewKB(arg) {
           <td><input data-i="${i}" data-k="text" value="${esc(x.text)}" maxlength="120"></td>
           <td><button type="button" class="btn sm ghost" data-del="${i}" aria-label="ลบ">✕</button></td></tr>`).join('')}</table>
         <p class="muted small">คู่กลับหน้า-หลัง (เช่น 41) ใช้ความหมายของ 14 อัตโนมัติ ถ้าต้องการความหมายต่างกันให้เพิ่มแยก · คู่ที่ไม่มีในตาราง = กลาง ๆ</p>`;
+    } else if (id === 'dreams') {
+      const cats = calc?.DREAM_CATS || [];
+      table.innerHTML = `<table class="table"><tr><th>คำที่ใช้จับ (คั่นด้วย ,)</th><th>หมวด</th><th>ระดับ</th><th>คำทำนาย</th><th></th></tr>
+        ${rows.map((x, i) => `<tr><td><input data-i="${i}" data-k="keys" value="${esc(x.keys)}" maxlength="120"></td>
+          <td><select data-i="${i}" data-k="cat">${cats.map((c) => `<option ${x.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></td>
+          <td><select data-i="${i}" data-k="lv">${Object.entries(LV).map(([k, l]) => `<option value="${k}" ${x.lv === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+          <td><textarea data-i="${i}" data-k="mean" maxlength="300" rows="3" style="min-height:70px">${esc(x.mean)}</textarea></td>
+          <td><button type="button" class="btn sm ghost" data-del="${i}" aria-label="ลบ">✕</button></td></tr>`).join('')}</table>
+        <p class="muted small">${rows.length} เรื่อง · คำที่ใช้จับต้องยาว 2 ตัวอักษรขึ้นไปและห้ามซ้ำกับเรื่องอื่น · เขียนเป็นแนวโน้ม ไม่ฟันธงเรื่องความตายหรือโรคร้าย และไม่ใส่เลขเด็ด</p>`;
     } else if (id === 'planets') {
       table.innerHTML = `<table class="table"><tr><th>ดาว</th><th>สีประจำดาว</th><th>อักษรประจำดาว</th></tr>
         ${rows.map((x, i) => `<tr><td>${x.n} · ${esc(x.name)}</td><td><input data-i="${i}" data-k="color" value="${esc(x.color)}" maxlength="40"></td>
@@ -1449,7 +1458,7 @@ async function viewKB(arg) {
   draw();
   table.addEventListener('input', (e) => { const t = e.target; if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; tryIt(); } });
   table.addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) { rows.splice(+b.dataset.del, 1); draw(); tryIt(); } });
-  $('kbAdd')?.addEventListener('click', () => { rows.push({ pair: '', level: 'good', text: '' }); draw(); table.querySelector(`[data-i="${rows.length - 1}"]`)?.focus(); });
+  $('kbAdd')?.addEventListener('click', () => { rows.push(id === 'dreams' ? { keys: '', cat: 'เหตุการณ์', lv: 'neutral', mean: '' } : { pair: '', level: 'good', text: '' }); draw(); table.querySelector(`[data-i="${rows.length - 1}"]`)?.focus(); });
 
   // ทดลอง: ใช้ตารางที่กำลังแก้ (ถ้าผ่านการตรวจ) แล้วคืนค่าที่ใช้จริงทันที
   function tryIt() {
@@ -1459,6 +1468,7 @@ async function viewKB(arg) {
     if (!v.ok) { out.textContent = `⚠️ ${v.error}`; return; }
     const val = ($('kbTry')?.value || '').trim();
     if (id === 'palm') { out.textContent = `ตำรายาว ${v.data[0].text.length.toLocaleString('th-TH')} ตัวอักษร · ส่งให้แม่หมอ AI ทุกครั้งที่อ่านลายมือ/ข้อมือ`; return; }
+    if (id === 'dreams') { out.textContent = `ตำราทำนายฝัน ${v.data.length} เรื่อง${val ? '' : ' · พิมพ์ความฝันเพื่อดูว่าตรงเรื่องไหน'}`; }
     if (!val && !['mahabote', 'sevennine', 'mansions', 'stars'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
     const live = Object.fromEntries(ids.map((k) => [k, r.docs[k] ? { data: r.docs[k].data } : undefined]).filter(([, x]) => x));
     calc.setKB({ ...live, [id]: { data: v.data } });
@@ -1475,6 +1485,8 @@ async function viewKB(arg) {
       } else if (id === 'mansions' || id === 'stars') {
         const y = Number($('kbTryYear').value) || 1990;
         out.textContent = calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear());
+      } else if (id === 'dreams') {
+        out.textContent = calc.dreamText(val) || 'ไม่พบคำที่ตรงกับตำรา (ระบบจะตอบแบบทั่วไปหรือให้ AI ตีความเอง)';
       } else if (id === 'pairs') {
         const isPlate = /[ก-ฮ]/.test(val);
         const res = isPlate ? calc.analyzePlate(val) : calc.analyzeNumber(val, 'phone');
@@ -1495,7 +1507,7 @@ async function viewKB(arg) {
   $('kbForm').addEventListener('submit', run(async (e) => {
     e.preventDefault();
     const f = e.target;
-    const data = id === 'pairs' ? rows.filter((x) => x.pair || x.text) : rows;
+    const data = id === 'pairs' ? rows.filter((x) => x.pair || x.text) : id === 'dreams' ? rows.filter((x) => x.keys || x.mean) : rows;
     if (calc) { const v = calc.validateTable(id, data); if (!v.ok) { showErr(v.error); return; } }
     showErr('');
     try {
@@ -1521,11 +1533,13 @@ const KB_TRY = {
   mahabote: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   sevennine: '<label>วันเกิด (ทดลองที่เวลา 12:00 น.)<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   mansions: '<label>ปีเกิด (ค.ศ. ตามปีจีน)<input id="kbTryYear" type="number" value="1990"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
+  dreams: '<label>เล่าความฝัน<input id="kbTry" placeholder="เช่น ฝันเห็นงูใหญ่เลื้อยเข้าบ้าน"></label>',
   palm: '<p class="muted small">ตำรานี้ไม่มีช่องทดลอง ลองอัปโหลดรูปฝ่ามือผ่านหน้าเว็บหลังบันทึก</p>',
 };
 KB_TRY.values = KB_TRY.planets;
 KB_TRY.stars = KB_TRY.mansions;
 const KB_HELP = {
+  dreams: 'ตำราที่ใช้ตอบทำนายฝันทั้งแบบไม่ใช้ AI และส่งให้แม่หมอ AI เป็นฐานตีความ · เพิ่ม/ลบ/แก้ได้ทุกเรื่อง (สูงสุด 400 เรื่อง) · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ทั้งหมด ควรให้โหรของทีมตรวจก่อนติ๊กว่าตรวจแล้ว',
   pairs: 'ใช้วิเคราะห์เบอร์โทร (7 หลักท้าย) ทะเบียนรถ และบ้านเลขที่ · ระดับดวงคิดจากสัดส่วนคู่ดีกับคู่ควรระวัง คู่สุดท้ายมีน้ำหนัก 1.5 เท่า · ความหมายจะส่งให้แม่หมอ AI ใช้อธิบาย (AI ไม่แต่งความหมายของคู่ที่ไม่มีในตาราง)',
   planets: 'ใช้ทำทักษาและดูอักษรกาลกิณีในชื่อ · อักษร 1 ตัวอยู่ได้ดาวเดียว · สีใช้เป็นสีประจำวันเกิดและสีกาลกิณีในผลคำนวณ',
   values: 'ใช้คิดผลรวมชื่อ-นามสกุล และค่าตัวอักษรบนป้ายทะเบียน · อักษร 1 ตัวมีได้ค่าเดียว · อักษรที่ไม่มีในตาราง = 0',
