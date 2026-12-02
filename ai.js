@@ -143,7 +143,9 @@ function computeDaily(u, now = new Date()) {
     key, date: now.getTime(), scores, summary, mood,
     zodiac: { name: zName, sym: zSym, el: zEl, tip: ELEMENT_TIP[zEl] },
     number: { n: personal, title: numTitle, text: numText },
-    color: { day: today.day, work: today.work, money: today.money, love: today.love, avoid: today.avoid },
+    color: { day: today.day, work: today.work, money: today.money, love: today.love, patron: today.patron, health: today.health, avoid: today.avoid },
+    // ช่วงเทศกาล (ปีใหม่ ตรุษจีน สงกรานต์): สิ่งที่ควรทำวันนี้ + เตือนปีชงเฉพาะคน (lib/calc/newyear.js) · ชุดคำนวณยังโหลดไม่เสร็จ = ไม่แสดง
+    season: window.MohdooCalc && window.MohdooCalc.seasonFor ? window.MohdooCalc.seasonFor(key, { birthdate: u.birthdate, birthtime: u.birthtime }) : null,
     card, taksa: { name: taksa, tip: TAKSA_TIP[taksa] }, lucky,
     file: { lines: file.lines, used: file.used },
   };
@@ -170,6 +172,7 @@ function dailyHTML(r, note = '') {
     ${r.file && r.file.lines.length ? `<div class="daily-file"><b>📂 จากแฟ้มดวงของคุณ</b><ul>${r.file.lines.map((l) =>
       `<li><span>${l.icon}</span><div><small>${esc(l.label)}</small><p>${esc(l.text)}</p></div></li>`).join('')}</ul></div>` : ''}
     ${r.file && r.file.used.length ? `<p class="daily-used">ข้อมูลที่ใช้วันนี้: ${r.file.used.map(esc).join(' · ')}</p>` : ''}
+    ${r.season ? `<div class="daily-file daily-season"><b>✦ ${esc(r.season.title)}</b><ul>${r.season.tips.map((t) => `<li><span>🪷</span><p>${esc(t)}</p></li>`).join('')}</ul><small>${esc(r.season.belief)}</small></div>` : ''}
     ${note ? `<p class="daily-note">${note}</p>` : ''}
   </article>`;
 }
