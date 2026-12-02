@@ -1883,6 +1883,7 @@ body.app-ui .hello small { display: flex; align-items: center; justify-content: 
 
 /* ใบผลดวง: ทางเสริมดวง */
 .sl-advice { position: relative; z-index: 1; margin: 4px 0 16px; }
+.sl-season small { display: block; margin-top: 6px; text-align: center; font-size: .66rem; opacity: .7; }
 .sl-advice ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .sl-advice li { position: relative; padding: 9px 12px 9px 34px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(242, 201, 107, .3);
   font-size: .86rem; line-height: 1.75; color: #f3ecff; text-align: left; }

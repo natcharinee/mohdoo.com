@@ -15,6 +15,7 @@ import { notify, savePush } from './_lib/notify.js';
 import { kbOverrides, kbDoc, saveKB } from './_lib/kb.js';
 import { KB_TABLES, DEFAULT_KB, PAIR_LEVELS, KB_SCHEMA } from '../lib/calc/kb.js';
 import { partnerOf, partnerDaily, publicDaily, dateParam, langParam, DAILY_LIMIT, secondsToMidnight } from './_lib/partner.js';
+import { dailyPush, yearInfo, yearCalendar } from '../lib/calc/newyear.js';
 
 export const STATUS = {
   pending: 'รอชำระเงิน', paid: 'ชำระแล้ว · รอกรอกข้อมูล', submitted: 'รอหมอดูตอบ', in_progress: 'กำลังดำเนินการ',
@@ -233,6 +234,14 @@ const sendCached = (res, out, scope) => {
   const age = today ? secondsToMidnight() : 3600;
   send(res, 200, JSON.stringify(out), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': scope === 'public' ? `public, max-age=300, s-maxage=${age}` : `private, max-age=${age}` });
 };
+// ปฏิทินสีเสื้อมงคลทั้งปี + ข้อมูลประจำปี (ปีนักษัตร ชง กาลโยค ตรุษจีน) · GET /api/v1/calendar?year=2570 (พ.ศ. ปีนี้ถึงอีก 2 ปี)
+on('GET', 'calendar', async (req, res) => {
+  await rateLimit(`cal-ip:${ipOf(req)}`, 120, 3600e3);
+  const nowBe = new Date(Date.now() + 7 * 3600e3).getUTCFullYear() + 543;
+  const be = req.query.year ? int(req.query.year) : nowBe;
+  if (!Number.isInteger(be) || be < nowBe - 1 || be > nowBe + 2) fail(400, 'bad_year', { from: nowBe - 1, to: nowBe + 2 });
+  send(res, 200, JSON.stringify({ year: yearInfo(be), days: yearCalendar(be) }), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=3600, s-maxage=86400' });
+});
 on('GET', 'daily', async (req, res) => {
   await rateLimit(`daily-ip:${ipOf(req)}`, 300, 3600e3);
   sendCached(res, publicDaily(dateParam(req.query.date), langParam(req.query.lang)), 'public');
@@ -656,7 +665,10 @@ async function runDaily() {
     if ((u.ai_until || 0) > now) {
       // ส่งดวงโดยรวมวันนี้จากทุกศาสตร์ · ตอนนี้ส่งในเว็บ (+ Push)
       // แผนถัดไป: ส่งข้อความเดียวกันทาง LINE OA พร้อมกัน (ผูกบัญชี LINE ของลูกค้า แล้วเรียก LINE Messaging API ตรงนี้)
-      await notify(u.id, { title: 'ดวงวันนี้มาแล้ว ☀️', body: 'ดวงโดยรวมวันนี้จากทุกศาสตร์พร้อมแล้ว แตะเพื่อดู · ถามแม่หมอ AI ต่อได้ไม่จำกัด', link: '#daily' });
+      // สีเสื้อมงคลวันนี้ตามทักษา + คำแนะนำช่วงเทศกาล (ปีใหม่ ตรุษจีน สงกรานต์) เฉพาะคน เช่น เตือนปีชง (lib/calc/newyear.js)
+      let push;
+      try { push = dailyPush(normProfile(u.profile) || {}, now); } catch (e) { console.error('[dailyPush]', e); push = { title: 'ดวงวันนี้มาแล้ว ☀️', body: 'ดวงโดยรวมวันนี้พร้อมแล้ว แตะเพื่อดู' }; }
+      await notify(u.id, { title: push.title, body: push.body, link: '#daily' });
       daily += 1;
       if (u.ai_until - now < 3 * 864e5 && !u.ai_reminded) {
         await notify(u.id, { title: 'สมาชิกใกล้หมดอายุ', body: `สมาชิกดูดวงรายเดือนหมดอายุ ${new Date(u.ai_until).toLocaleDateString('th-TH')} ต่ออายุเพื่อรับรายงานต่อเนื่อง`, link: '#ai' });

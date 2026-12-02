@@ -91,7 +91,8 @@ function slipFromEntry(h) {
       text: (AREA_TIP[label] || ['', ''])[n >= 4 ? 0 : 1],
     }));
     return { ...base, service: 'ดูดวงประจำวัน', title: 'รายงานดวงประจำวัน', blocks, score: r.scores[0][1], summary: r.summary,
-      lucky: { color: r.color.money, nums: r.lucky, colors: [['งาน', r.color.work], ['เงิน', r.color.money], ['รัก', r.color.love]], avoid: r.color.avoid } };
+      lucky: { color: r.color.money, nums: r.lucky, colors: [['งาน', r.color.work], ['เงิน', r.color.money], ['รัก', r.color.love], ['ผู้ใหญ่', r.color.patron], ['สุขภาพ', r.color.health]].filter(([, c]) => c), avoid: r.color.avoid },
+      season: r.season || null }; // ใบที่บันทึกก่อนมีหมวดผู้ใหญ่/สุขภาพ จะแสดงเท่าที่มี
   }
   if (h.kind === 'personal') return personalSlip(h, base);
   if (h.kind === 'order' && h.reading) {
@@ -206,6 +207,8 @@ function slipHTML(s) {
     </div>
     ${(s.text.advice || []).length ? `<div class="sl-advice"><h4 class="sl-overall"><span>ทางเสริมดวง</span></h4>
       <ul>${s.text.advice.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+    ${s.season ? `<div class="sl-advice sl-season"><h4 class="sl-overall"><span>${esc(s.season.title)}</span></h4>
+      <ul>${s.season.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><small>${esc(s.season.belief)}</small></div>` : ''}
     ${lucky ? `<div class="sl-lucky">
       ${lucky.colors ? `<div class="sl-colors"><small>สีเสริมดวงวันนี้</small><b>${lucky.colors.map(([k, c]) => `<span><i style="background:${HEX[c] || '#d4a64a'}"></i>${k}${isOther() ? ': ' : ''}${esc(c)}</span>`).join('')}</b></div>`
         : `<div><small>สีเสริมดวง</small><b><i style="background:${HEX[lucky.color] || '#d4a64a'}"></i>สี${esc(lucky.color)}</b></div>`}
