@@ -703,7 +703,7 @@ function renderIntake(fields) {
         topic: data.topic || 'ภาพรวม', question: data.question || filled.join(' · ').slice(0, 160), data, fields: fields.map((f) => [f.name, f.label]),
         no: order.no, amount: order.amount, label: order.label,
         // ระดับดวงจากผลคำนวณ ณ เวลาที่ถาม (บันทึกไว้ เปิดซ้ำได้ผลเดิมแม้แก้ข้อมูลเกิดภายหลัง)
-        calc: window.MohdooCalc ? window.MohdooCalc.askScore({ svc: order.item.key, topic: data.topic, data, at: Date.now() }, currentUser() || {}) || undefined : undefined });
+        calc: window.MohdooCalc ? window.MohdooCalc.askScore({ svc: order.item.key, title: order.item.title, topic: data.topic, data, at: Date.now() }, currentUser() || {}) || undefined : undefined });
       const h = (currentUser().history || []).find((x) => x.id === askId);
       closePanel('payPanel');
       if (h) openSlip(h);
