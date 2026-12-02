@@ -117,7 +117,7 @@ function personalSlip(h, base) {
   const g = GIFTS.find((x) => x.id === h.gift);
   const s = { ...base, icon: g.icon, title: g.name, service: 'ดวงฟรีต้อนรับสมาชิกใหม่', score: null };
   const { y, m, d, date } = birthParts(u);
-  const c = DAY_COLORS[date.getDay()];
+  const c = dayColorsOf(date.getDay());
   if (h.gift === 'color') {
     return { ...s, stamp: 'สีมงคลประจำตัว', lucky: { color: c.money, nums: [lifeNumber(u)] },
       blocks: [

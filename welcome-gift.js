@@ -212,16 +212,23 @@ function openReading(g, u, histId) {
 }
 
 // ----- สีมงคล (จากวันเกิดในสัปดาห์) -----
-const HEX = { แดง: '#e04848', เหลือง: '#f4c542', ชมพู: '#f28cc0', เขียว: '#3fae6a', ส้ม: '#f28c38', ฟ้า: '#5bb6f0', ม่วง: '#9b59d0', ดำ: '#2b2b2b', ทอง: '#d4a64a' };
-const DAY_COLORS = [
-  { day: 'อาทิตย์', birth: 'แดง', work: 'ม่วง', money: 'เขียว', love: 'ชมพู', avoid: 'ฟ้า' },
-  { day: 'จันทร์', birth: 'เหลือง', work: 'ส้ม', money: 'ม่วง', love: 'เขียว', avoid: 'แดง' },
-  { day: 'อังคาร', birth: 'ชมพู', work: 'ม่วง', money: 'ส้ม', love: 'ฟ้า', avoid: 'เหลือง' },
-  { day: 'พุธ', birth: 'เขียว', work: 'ส้ม', money: 'ฟ้า', love: 'เหลือง', avoid: 'ชมพู' },
-  { day: 'พฤหัสบดี', birth: 'ส้ม', work: 'เขียว', money: 'แดง', love: 'ฟ้า', avoid: 'ดำ' },
-  { day: 'ศุกร์', birth: 'ฟ้า', work: 'เขียว', money: 'ทอง', love: 'ชมพู', avoid: 'ม่วง' },
-  { day: 'เสาร์', birth: 'ม่วง', work: 'แดง', money: 'ฟ้า', love: 'ชมพู', avoid: 'เขียว' },
+const HEX = { เทา: '#8a8a99', แดง: '#e04848', เหลือง: '#f4c542', ชมพู: '#f28cc0', เขียว: '#3fae6a', ส้ม: '#f28c38', ฟ้า: '#5bb6f0', ม่วง: '#9b59d0', ดำ: '#2b2b2b', ทอง: '#d4a64a' };
+// สีมงคลตามวัน = ทักษาของดาวประจำวัน: เดช = การงาน · ศรี = การเงิน · บริวาร = เสน่ห์ ความรัก · มนตรี = ผู้ใหญ่อุปถัมภ์ · อายุ = สุขภาพ · กาลกิณี = ควรเลี่ยง
+// คำนวณใน lib/calc/thai.js (dayColors) ด้วยตำรา "สีประจำดาว" ที่ทีมแก้ได้ในหลังบ้าน · ใช้ได้ทั้ง "สีเสื้อวันนี้" และ "สีมงคลตามวันเกิด"
+// ตารางนี้ใช้สำรองตอนชุดคำนวณยังโหลดไม่เสร็จ (tests/day-colors.test.mjs ตรวจว่าตรงกับค่าเริ่มต้นของตำรา)
+const DAY_COLORS_FALLBACK = [
+  { day: 'อาทิตย์', birth: 'แดง', work: 'ชมพู', money: 'เขียว', love: 'แดง', patron: 'เทา', health: 'เหลือง', avoid: 'ฟ้า' },
+  { day: 'จันทร์', birth: 'เหลือง', work: 'เขียว', money: 'ม่วง', love: 'เหลือง', patron: 'ฟ้า', health: 'ชมพู', avoid: 'แดง' },
+  { day: 'อังคาร', birth: 'ชมพู', work: 'ม่วง', money: 'ส้ม', love: 'ชมพู', patron: 'แดง', health: 'เขียว', avoid: 'เหลือง' },
+  { day: 'พุธ', birth: 'เขียว', work: 'ส้ม', money: 'เทา', love: 'เขียว', patron: 'เหลือง', health: 'ม่วง', avoid: 'ชมพู' },
+  { day: 'พฤหัสบดี', birth: 'ส้ม', work: 'ฟ้า', money: 'แดง', love: 'ส้ม', patron: 'เขียว', health: 'เทา', avoid: 'ม่วง' },
+  { day: 'ศุกร์', birth: 'ฟ้า', work: 'เหลือง', money: 'ชมพู', love: 'ฟ้า', patron: 'ส้ม', health: 'แดง', avoid: 'เทา' },
+  { day: 'เสาร์', birth: 'ม่วง', work: 'เทา', money: 'ฟ้า', love: 'ม่วง', patron: 'ชมพู', health: 'ส้ม', avoid: 'เขียว' },
 ];
+function dayColorsOf(weekday, night = false) {
+  const calc = window.MohdooCalc;
+  return calc && calc.dayColors ? calc.dayColors(weekday, night) : DAY_COLORS_FALLBACK[weekday];
+}
 function birthParts(u) {
   const [y, m, d] = (u.birthdate || '2000-01-01').split('-').map(Number);
   return { y, m, d, date: new Date(y, m - 1, d) };
@@ -229,9 +236,9 @@ function birthParts(u) {
 const swatch = (label, color) => `<li><span class="sw" style="background:${HEX[color]}"></span><span><small>${label}</small><b>${color}</b></span></li>`;
 function readColor(u) {
   const { date } = birthParts(u);
-  const c = DAY_COLORS[date.getDay()];
+  const c = dayColorsOf(date.getDay());
   return `<p class="reading-lead">คุณเกิดวัน<b>${c.day}</b> สีประจำวันเกิดคือ<b>สี${c.birth}</b></p>
-    <ul class="swatches">${swatch('สีประจำวันเกิด', c.birth)}${swatch('เสริมการงาน', c.work)}${swatch('เสริมการเงิน', c.money)}${swatch('เสริมความรัก', c.love)}</ul>
+    <ul class="swatches">${swatch('สีประจำวันเกิด', c.birth)}${swatch('เสริมการงาน', c.work)}${swatch('เสริมการเงิน', c.money)}${swatch('เสริมความรัก', c.love)}${swatch('ผู้ใหญ่อุปถัมภ์', c.patron)}${swatch('เสริมสุขภาพ', c.health)}</ul>
     <p class="reading-tip">✦ ช่วงไหนอยากให้งานราบรื่น ลองใส่หรือพกของ<b>สี${c.work}</b> ส่วนวันที่มีนัดสำคัญเรื่องหัวใจ เลือก<b>สี${c.love}</b></p><p class="avoid-tag"><i class="sw-no" style="background:${HEX[c.avoid]}"></i>สีที่ควรเลี่ยงในวันสำคัญ<b>สี${c.avoid}</b></p>`;
 }
 

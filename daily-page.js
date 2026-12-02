@@ -44,8 +44,10 @@
     $('dailyStatus').hidden = true;
     $('dailyDate').textContent = thDate(d.date, true);
     const c = d.dayColors;
-    $('colorsBody').innerHTML = [['work', 'เสริมการงาน'], ['money', 'เสริมการเงิน'], ['love', 'เสริมความรัก'], ['avoid', 'สีที่ควรเลี่ยง']]
-      .map(([k, label]) => `<li class="${k === 'avoid' ? 'avoid' : ''}"><small>${label}</small>${c[k].map((x) => sw(d, x)).join('')}</li>`).join('');
+    // สีตามทักษาของวันนี้ (เดช ศรี บริวาร มนตรี อายุ กาลกิณี) · วันพุธมีสีของพุธกลางคืน (หลัง 18:00 น.) เพิ่ม
+    const SLOTS = [['work', 'เสริมการงาน'], ['money', 'เสริมการเงิน'], ['love', 'เสริมความรัก'], ['patron', 'ผู้ใหญ่อุปถัมภ์'], ['health', 'เสริมสุขภาพ'], ['avoid', 'สีที่ควรเลี่ยง']];
+    const row = (cs) => SLOTS.filter(([k]) => cs[k]).map(([k, label]) => `<li class="${k === 'avoid' ? 'avoid' : ''}"><small>${label}</small>${cs[k].map((x) => sw(d, x)).join('')}</li>`).join('');
+    $('colorsBody').innerHTML = row(c) + (d.dayColorsNight ? `<li class="dl-night"><small>พุธกลางคืน (หลัง 18:00 น.)</small></li>${row(d.dayColorsNight)}` : '');
     $('signsBody').innerHTML = d.bySign.map((s) => card(d, s, `/daily/${s.sign}`)).join('');
     $('bornBody').innerHTML = d.byWeekday.map((w) => card(d, w, `/daily/born-${w.weekday}`, `ทักษา: ${esc(w.taksa)}`)).join('');
     $('auspBody').innerHTML = d.auspicious.length

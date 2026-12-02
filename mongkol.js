@@ -14,7 +14,7 @@ function renderMongkol() {
     loadShopStock().then(() => { if (window.SERVER) renderMongkol(); });
   }
   const u = currentUser();
-  const day = u && u.birthdate ? DAY_COLORS[birthParts(u).date.getDay()] : null;
+  const day = u && u.birthdate ? dayColorsOf(birthParts(u).date.getDay()) : null;
   const merit = SERVICES.filter((s) => s.group === 'merit' && !s.hidden);
   mongkolBody.innerHTML = `
     <div class="mk-switch" role="tablist" aria-label="มงคล">
@@ -177,7 +177,7 @@ function shopDetail(p, day) {
 }
 function shopItem(p, variant) {
   const u = currentUser();
-  const day = u && u.birthdate ? DAY_COLORS[birthParts(u).date.getDay()] : null;
+  const day = u && u.birthdate ? dayColorsOf(birthParts(u).date.getDay()) : null;
   return {
     key: `shop:${p.id}`, icon: p.icon, title: p.name,
     sub: p.personal && day ? `${p.desc} · สีของคุณ: สี${day.birth}` : p.desc,

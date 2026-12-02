@@ -5587,6 +5587,10 @@
 "Main residents (name · birth date)",
 "主要居住者（姓名 · 生日）"
 ],
+"ผู้ใหญ่อุปถัมภ์": [
+"Mentors & patrons",
+"贵人相助"
+],
 "ผู้ใหญ่เห็นฝีมือ มีโอกาสก้าวหน้าชัดเจน": [
 "Seniors see your skill; clear chances for advancement",
 "上级赏识您的能力，晋升机会明显"
@@ -6118,6 +6122,10 @@
 "พุธ": [
 "Wednesday",
 "星期三"
+],
+"พุธกลางคืน (หลัง 18:00 น.)": [
+"Wednesday night (after 6 pm)",
+"星期三晚上（18:00 后）"
 ],
 "พุ่งไปข้างหน้าด้วยความคิดที่ชัดเจนและเด็ดเดี่ยว": [
 "Charge ahead with clear and decisive thinking",
@@ -13106,6 +13114,10 @@
 "เสริมรักใช้สี": [
 "Boost love with colour",
 "增强爱情运的颜色"
+],
+"เสริมสุขภาพ": [
+"Boost health",
+"提升健康"
 ],
 "เสริมเงิน": [
 "Boost money",

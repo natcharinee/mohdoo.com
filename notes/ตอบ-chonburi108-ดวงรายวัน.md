@@ -21,14 +21,15 @@ Authorization: Bearer <partner key>
 |---|---|
 | `bySign[12]` | `sign` · `name{th,en,zh}` · `teaser{th,en,zh}` (≤140 ตัวอักษร) · `scores{work,money,love,health}` 1–5 · `luckyColors[]` · `luckyNumbers[]` · `deepLink` |
 | `byWeekday[7]` | `weekday` (`sun`…`sat`) · ฟิลด์เดียวกับ `bySign` · คนเกิดวันพุธกลางคืน (ราหู) ใช้ดวงของ `wed` เพราะมีดวงตามวันเกิดแค่ 7 วันตามที่ขอ |
-| `dayColors` | `work[]` `money[]` `love[]` `avoid[]` |
+| `dayColors` | สีเสื้อมงคลวันนี้ตามทักษา: `work[]` (เดช) `money[]` (ศรี) `love[]` (บริวาร) `patron[]` ผู้ใหญ่อุปถัมภ์ (มนตรี) `health[]` (อายุ) `avoid[]` (กาลกิณี) |
+| `dayColorsNight` | (เฉพาะวันพุธ) สีของพุธกลางคืน หลัง 18:00 น. (ทักษาราหู) · ฟิลด์เดียวกับ `dayColors` |
 | `auspicious[]` | วันมงคลใน 30 วันข้างหน้า: `date` · `purposes[]` · `note{th,en,zh}` · `deepLink` |
 | `colors` | (เสริม) รหัสสี → `{ name, hex }` เช่น `"green": { "name": "เขียว", "hex": "#3fae6a" }` |
 | `purposes` | (เสริม) รหัสงาน → ชื่อตามภาษา |
 | `brand` | `name` · `logoUrl` (พื้นสว่าง) · `logoDarkUrl` (พื้นเข้ม) · `url` |
 | `cacheUntil` | ISO 8601 +07:00 |
 
-**รหัสสีทั้งหมด:** `red` `yellow` `pink` `green` `orange` `light_blue` `purple` `black` `gold`
+**รหัสสีทั้งหมด:** `red` `yellow` `pink` `green` `orange` `light_blue` `purple` `gray` `black` `gold`
 
 **ค่า `purposes` ทั้งหมด:** `wedding` (แต่งงาน) · `engagement` (หมั้น) · `move_house` (ขึ้นบ้านใหม่ / ย้ายบ้าน) · `open_shop` (เปิดร้าน / เปิดกิจการ) · `buy_car` (ออกรถ / ซื้อรถ) · `ordination` (บวช)
 
