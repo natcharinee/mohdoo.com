@@ -1459,7 +1459,7 @@ async function viewKB(arg) {
     if (!v.ok) { out.textContent = `⚠️ ${v.error}`; return; }
     const val = ($('kbTry')?.value || '').trim();
     if (id === 'palm') { out.textContent = `ตำรายาว ${v.data[0].text.length.toLocaleString('th-TH')} ตัวอักษร · ส่งให้แม่หมอ AI ทุกครั้งที่อ่านลายมือ/ข้อมือ`; return; }
-    if (!val && !['mahabote', 'mansions', 'stars'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
+    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
     const live = Object.fromEntries(ids.map((k) => [k, r.docs[k] ? { data: r.docs[k].data } : undefined]).filter(([, x]) => x));
     calc.setKB({ ...live, [id]: { data: v.data } });
     try {
@@ -1469,6 +1469,9 @@ async function viewKB(arg) {
       } else if (id === 'mahabote') {
         const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
         out.textContent = calc.mahaboteText(calc.mahabote(y, m, d));
+      } else if (id === 'sevennine') {
+        const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
+        out.textContent = calc.sevenNineText(calc.sevenNine(y, m, d, 12, 0)) || 'ไม่มีข้อมูลปฏิทินจันทรคติของวันนี้';
       } else if (id === 'mansions' || id === 'stars') {
         const y = Number($('kbTryYear').value) || 1990;
         out.textContent = calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear());
@@ -1516,6 +1519,7 @@ const KB_TRY = {
   planets: '<label>ชื่อ นามสกุล<input id="kbTry" placeholder="เช่น ปิยะ ทองดี"></label><label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   iching: '<label>คำถามทดลอง (คำถามเดิมได้ฉบับเดิม)<input id="kbTry" placeholder="เช่น ควรย้ายงานปีนี้ไหม"></label>',
   mahabote: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label>',
+  sevennine: '<label>วันเกิด (ทดลองที่เวลา 12:00 น.)<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   mansions: '<label>ปีเกิด (ค.ศ. ตามปีจีน)<input id="kbTryYear" type="number" value="1990"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
   palm: '<p class="muted small">ตำรานี้ไม่มีช่องทดลอง ลองอัปโหลดรูปฝ่ามือผ่านหน้าเว็บหลังบันทึก</p>',
 };
