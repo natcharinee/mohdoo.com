@@ -1469,7 +1469,7 @@ async function viewKB(arg) {
     const val = ($('kbTry')?.value || '').trim();
     if (id === 'palm') { out.textContent = `ตำรายาว ${v.data[0].text.length.toLocaleString('th-TH')} ตัวอักษร · ส่งให้แม่หมอ AI ทุกครั้งที่อ่านลายมือ/ข้อมือ`; return; }
     if (id === 'dreams') { out.textContent = `ตำราทำนายฝัน ${v.data.length} เรื่อง${val ? '' : ' · พิมพ์ความฝันเพื่อดูว่าตรงเรื่องไหน'}`; }
-    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
+    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars', 'qimenStars', 'qimenDoors'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
     const live = Object.fromEntries(ids.map((k) => [k, r.docs[k] ? { data: r.docs[k].data } : undefined]).filter(([, x]) => x));
     calc.setKB({ ...live, [id]: { data: v.data } });
     try {
@@ -1482,6 +1482,10 @@ async function viewKB(arg) {
       } else if (id === 'sevennine') {
         const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
         out.textContent = calc.sevenNineText(calc.sevenNine(y, m, d, 12, 0)) || 'ไม่มีข้อมูลปฏิทินจันทรคติของวันนี้';
+      } else if (id.startsWith('qimen')) {
+        const [y, m, d] = ($('kbTryDate').value || '2000-01-01').split('-').map(Number);
+        const [hh, mm] = ($('kbTryTime').value || '12:00').split(':').map(Number);
+        out.textContent = calc.qimenText(calc.qimen(y, m, d, hh, mm, { lateZi: 'next' }));
       } else if (id === 'mansions' || id === 'stars') {
         const y = Number($('kbTryYear').value) || 1990;
         out.textContent = calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear());
@@ -1532,12 +1536,14 @@ const KB_TRY = {
   iching: '<label>คำถามทดลอง (คำถามเดิมได้ฉบับเดิม)<input id="kbTry" placeholder="เช่น ควรย้ายงานปีนี้ไหม"></label>',
   mahabote: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   sevennine: '<label>วันเกิด (ทดลองที่เวลา 12:00 น.)<input id="kbTryDate" type="date" value="1990-08-15"></label>',
+  qimenStars: '<label>วันที่ (ผังของเวลานั้น)<input id="kbTryDate" type="date" value="2000-01-01"></label><label>เวลา (เวลาไทย)<input id="kbTryTime" type="time" value="12:00"></label><p class="muted small">ช่องทดลองนับ 23:00–23:59 เป็นวันถัดไปเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณช่วงนี้จนกว่าโหรจะเลือกสำนัก</p>',
   mansions: '<label>ปีเกิด (ค.ศ. ตามปีจีน)<input id="kbTryYear" type="number" value="1990"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
   dreams: '<label>เล่าความฝัน<input id="kbTry" placeholder="เช่น ฝันเห็นงูใหญ่เลื้อยเข้าบ้าน"></label>',
   palm: '<p class="muted small">ตำรานี้ไม่มีช่องทดลอง ลองอัปโหลดรูปฝ่ามือผ่านหน้าเว็บหลังบันทึก</p>',
 };
 KB_TRY.values = KB_TRY.planets;
 KB_TRY.stars = KB_TRY.mansions;
+KB_TRY.qimenDoors = KB_TRY.qimenStars;
 const KB_HELP = {
   dreams: 'ตำราที่ใช้ตอบทำนายฝันทั้งแบบไม่ใช้ AI และส่งให้แม่หมอ AI เป็นฐานตีความ · เพิ่ม/ลบ/แก้ได้ทุกเรื่อง (สูงสุด 400 เรื่อง) · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ทั้งหมด ควรให้โหรของทีมตรวจก่อนติ๊กว่าตรวจแล้ว',
   pairs: 'ใช้วิเคราะห์เบอร์โทร (7 หลักท้าย) ทะเบียนรถ และบ้านเลขที่ · ระดับดวงคิดจากสัดส่วนคู่ดีกับคู่ควรระวัง คู่สุดท้ายมีน้ำหนัก 1.5 เท่า · ความหมายจะส่งให้แม่หมอ AI ใช้อธิบาย (AI ไม่แต่งความหมายของคู่ที่ไม่มีในตาราง)',
