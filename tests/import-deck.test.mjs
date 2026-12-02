@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { importDeck } from '../tools/import-deck.mjs';
+import { importDeck, resizeArgs } from '../tools/import-deck.mjs';
 import { loadTarot } from '../tools/tarot-vm.mjs';
 
 const { FULL_DECK, cardId } = loadTarot();
@@ -33,17 +33,17 @@ test('imports only valid card ids and reports missing', async () => {
 });
 
 test('writes manifest keeping other decks', async () => {
-  const s = setup(['major-00.png', 'major-01.png'], { theme: { ratio: 1.5, cards: ['major-00'] } });
+  const s = setup(['major-00.png', 'major-01.png'], { amethyst: { ratio: 1.5, cards: ['major-00'] } });
   await importDeck({ deckId: 'classic', ...s, resize, readSize });
   const m = readManifest(s.manifest);
-  assert.deepEqual(m.theme, { ratio: 1.5, cards: ['major-00'] });
+  assert.deepEqual(m.amethyst, { ratio: 1.5, cards: ['major-00'] });
   assert.deepEqual(m.classic.cards, ['major-00', 'major-01']);
   assert.equal(m.classic.ratio, 1.5);
 });
 
 test('majorsReady when all 22 majors present', async () => {
   const s = setup(MAJORS.map((id) => `${id}.png`));
-  const r = await importDeck({ deckId: 'retro', ...s, resize, readSize });
+  const r = await importDeck({ deckId: 'doodles', ...s, resize, readSize });
   assert.equal(r.majorsReady, true);
   assert.equal(r.fullReady, false);
 });
@@ -63,10 +63,27 @@ test('manifest records a content version that changes when art changes', async (
   assert.notEqual(readManifest(s.manifest).classic.v, v1);
 });
 
-test('warns about duplicate card ids and art narrower than 480px', async () => {
+test('warns about duplicate card ids and art narrower than 300px', async () => {
   const s = setup(['major-00.png', 'major-00.jpg', 'major-01.png']);
-  const sizes = async (f) => (f.includes(`${path.sep}src${path.sep}`) ? (f.endsWith('major-01.png') ? { w: 300, h: 450 } : { w: 1024, h: 1536 }) : { w: 2, h: 3 });
-  const r = await importDeck({ deckId: 'theme', ...s, resize, readSize: sizes });
+  const sizes = async (f) => (f.includes(`${path.sep}src${path.sep}`) ? (f.endsWith('major-01.png') ? { w: 250, h: 375 } : { w: 1024, h: 1536 }) : { w: 2, h: 3 });
+  const r = await importDeck({ deckId: 'amethyst', ...s, resize, readSize: sizes });
   assert.deepEqual(r.duplicates, ['major-00']);
   assert.deepEqual(r.small, ['major-01']);
+});
+
+test('reads folder-style sources (major/19-the-sun.png, cups/13-queen-of-cups.png)', async () => {
+  const s = setup([]);
+  for (const f of ['major/19-the-sun.png', 'cups/13-queen-of-cups.png', 'swords/01-ace-of-swords.png', 'wands/11-page-of-wands.png', 'major/notes.txt']) {
+    fs.mkdirSync(path.join(s.src, path.dirname(f)), { recursive: true });
+    fs.writeFileSync(path.join(s.src, f), 'x');
+  }
+  const r = await importDeck({ deckId: 'love', ...s, resize, readSize });
+  assert.deepEqual([...r.imported].sort(), ['cups-queen', 'major-19', 'swords-01', 'wands-page']);
+  assert.deepEqual(r.skipped, ['major/notes.txt']);
+});
+
+test('never upscales: only images wider than 480px are resampled', () => {
+  assert.ok(!resizeArgs(341).includes('--resampleWidth'));
+  assert.deepEqual(resizeArgs(958).slice(0, 2), ['--resampleWidth', '480']);
+  assert.ok(resizeArgs(341).includes('jpeg'));
 });

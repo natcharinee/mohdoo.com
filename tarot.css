@@ -149,36 +149,23 @@ body { overflow-x: hidden; }
 .reading .en { margin-top: -2px; }
 
 /* ---------- สำรับไพ่ที่มีภาพ (tarot-decks.js) · งานศิลป์คงสีเดิมทั้งโหมดมืดและสว่าง ---------- */
-.face.front.has-art { padding: 0; gap: 0; background: #0b0620; }
-.face.front.has-art img.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-body[data-deck="classic"] .face.front.has-art { background: #f3ecd9; }
-body[data-deck="classic"] .face.front.has-art img.art { object-fit: contain; }
-.face .lbl-num, .face .lbl-name { position: absolute; left: 0; right: 0; text-align: center; line-height: 1.2; pointer-events: none; }
-.face .lbl-num { top: 4%; font-family: "Cinzel Decorative", serif; font-size: calc(var(--w) * .09); }
-.face .lbl-name { bottom: 3%; margin: 0 8%; padding: 2% 4%; border-radius: 999px; font-size: calc(var(--w) * .095); font-weight: 500; }
-body[data-deck="theme"] .face .lbl-num { color: #f5c96b; text-shadow: 0 0 6px #0b0620; }
-body[data-deck="theme"] .face .lbl-name { color: #f5c96b; background: rgba(11, 6, 32, .78); border: 1px solid rgba(245, 201, 107, .6); }
-body[data-deck="retro"] .face .lbl-num { color: #2e2a26; }
-body[data-deck="retro"] .face .lbl-name { color: #2e2a26; background: #f3e9d2; border: 1px solid #2e2a26; }
+/* ภาพมีเลขและชื่อไพ่พิมพ์อยู่แล้ว → contain (ไม่ครอปจนชื่อหาย) บนพื้นสีเดียวกับขอบภาพของแต่ละสำรับ */
+.face.front.has-art { padding: 0; gap: 0; background: #f6efe0; }
+.face.front.has-art img.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+body[data-deck="amethyst"] .face.front.has-art { background: #2a1446; }
+body[data-deck="classic"] .face.front.has-art { background: #efe3c4; }
+body[data-deck="doodles"] .face.front.has-art, body[data-deck="love"] .face.front.has-art { background: #fffdf7; }
+body[data-deck="whiskers"] .face.front.has-art { background: #f3ead6; }
 
 /* หลังไพ่ต่อสำรับ: ลายสมมาตรเมื่อหมุน 180° (ดูจากหลังไพ่ไม่ออกว่าใบไหนกลับหัว) */
-.face.back.back-theme, .card-face.back-theme {
+.face.back.back-amethyst, .card-face.back-amethyst {
   background:
     radial-gradient(circle, transparent 17%, rgba(245, 201, 107, .75) 18%, transparent 20%),
     radial-gradient(circle, transparent 31%, rgba(245, 201, 107, .45) 32%, transparent 33.5%),
     repeating-conic-gradient(rgba(245, 201, 107, .16) 0 6deg, transparent 6deg 15deg),
-    radial-gradient(circle, #1b1150, #0b0620 70%);
+    radial-gradient(circle, #3b1a63, #1a0a33 70%);
 }
-.face.back.back-theme::before { content: "✦"; }
-.face.back.back-retro, .card-face.back-retro {
-  border-color: #2e2a26;
-  box-shadow: inset 0 0 0 4px #f3e9d2, inset 0 0 0 5px #2e2a26;
-  background:
-    radial-gradient(circle, #f2a93b 0 13%, #2e2a26 13.5% 14.5%, transparent 15%),
-    radial-gradient(circle, transparent 0 33%, #3f7f7a 34%),
-    repeating-conic-gradient(#e7b04a 0 9deg, #3f7f7a 9deg 30deg);
-}
-.face.back.back-retro::before, .face.back.back-classic::before { content: none; }
+.face.back.back-amethyst::before { content: "✦"; }
 .face.back.back-classic, .card-face.back-classic {
   border-color: #c9b98f;
   box-shadow: inset 0 0 0 4px #efe6cf, inset 0 0 0 5px #8a7a52;
@@ -187,6 +174,43 @@ body[data-deck="retro"] .face .lbl-name { color: #2e2a26; background: #f3e9d2; b
     repeating-linear-gradient(-45deg, rgba(239, 230, 207, .35) 0 1px, transparent 1px 9px),
     #1f3a6b;
 }
+.face.back.back-picnic, .card-face.back-picnic {
+  border-color: #f6efe0;
+  box-shadow: inset 0 0 0 4px #f6efe0;
+  background:
+    radial-gradient(circle, #f9e7b0 0 12%, transparent 13%),
+    radial-gradient(circle, transparent 0 24%, rgba(249, 231, 176, .55) 25% 26%, transparent 27%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 10px, transparent 10px 20px),
+    #9c86c4;
+}
+.face.back.back-doodles, .card-face.back-doodles {
+  border-color: #2e2a26;
+  box-shadow: inset 0 0 0 4px #fffdf7, inset 0 0 0 5px #2e2a26;
+  background:
+    radial-gradient(circle, #ffd84d 0 13%, #2e2a26 13.5% 14.5%, transparent 15%),
+    radial-gradient(circle, transparent 0 33%, #fff1a8 34%),
+    repeating-conic-gradient(#ffd84d 0 9deg, #fff1a8 9deg 30deg);
+}
+.face.back.back-whiskers, .card-face.back-whiskers {
+  border-color: #c9b98f;
+  box-shadow: inset 0 0 0 4px #f3ead6, inset 0 0 0 5px #8a7a52;
+  background:
+    radial-gradient(circle, #f3d58a 0 10%, transparent 11%),
+    radial-gradient(circle, transparent 0 20%, rgba(243, 213, 138, .6) 21% 22%, transparent 23%),
+    radial-gradient(rgba(243, 234, 214, .5) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    #2d3550;
+}
+.face.back.back-love, .card-face.back-love {
+  border-color: #f4a6c0;
+  box-shadow: inset 0 0 0 4px #fffdf7, inset 0 0 0 5px #f4a6c0;
+  background:
+    radial-gradient(circle, #ff6f91 0 11%, transparent 12%),
+    radial-gradient(circle, transparent 0 22%, #ffd1dc 23% 25%, transparent 26%),
+    radial-gradient(#ffffff 1.2px, transparent 1.8px) 0 0 / 16px 16px,
+    #ffb3c7;
+}
+.face.back.back-classic::before, .face.back.back-picnic::before, .face.back.back-doodles::before,
+.face.back.back-whiskers::before, .face.back.back-love::before { content: none; }
 
 /* ตัวเลือกสำรับ */
 .deck-picker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 14px auto 20px; }

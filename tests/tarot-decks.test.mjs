@@ -39,36 +39,39 @@ test('deckReady needs 22 majors for major mode and 78 for full', () => {
 
 test('chooseDeck prefers saved, then theme, then first ready', () => {
   const choose = fn('chooseDeck');
-  const all = { theme: { ratio: 1.5, cards: ids }, classic: { ratio: 1.7, cards: ids } };
+  const all = { amethyst: { ratio: 1.5, cards: ids }, classic: { ratio: 1.7, cards: ids } };
   assert.equal(choose('full', memStore({ mohdooDeck: 'classic' }), all).id, 'classic');
-  assert.equal(choose('full', memStore(), all).id, 'theme');
+  assert.equal(choose('full', memStore(), all).id, 'amethyst');
   assert.equal(choose('full', memStore(), { classic: { ratio: 1.7, cards: ids } }).id, 'classic');
 });
 
 test('chooseDeck falls back when saved deck unavailable in mode', () => {
-  const m = { retro: { ratio: 1.5, cards: majors }, theme: { ratio: 1.5, cards: ids } };
-  assert.equal(fn('chooseDeck')('full', memStore({ mohdooDeck: 'retro' }), m).id, 'theme');
-  assert.equal(fn('chooseDeck')('major', memStore({ mohdooDeck: 'retro' }), m).id, 'retro');
+  const m = { doodles: { ratio: 1.5, cards: majors }, amethyst: { ratio: 1.5, cards: ids } };
+  assert.equal(fn('chooseDeck')('full', memStore({ mohdooDeck: 'doodles' }), m).id, 'amethyst');
+  assert.equal(fn('chooseDeck')('major', memStore({ mohdooDeck: 'doodles' }), m).id, 'doodles');
 });
 
 test('chooseDeck tolerates throwing storage', () => {
   const bad = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
-  assert.equal(fn('chooseDeck')('full', bad, { theme: { ratio: 1.5, cards: ids } }).id, 'theme');
-  assert.doesNotThrow(() => fn('saveDeck')('retro', bad));
+  assert.equal(fn('chooseDeck')('full', bad, { amethyst: { ratio: 1.5, cards: ids } }).id, 'amethyst');
+  assert.doesNotThrow(() => fn('saveDeck')('doodles', bad));
   const s = memStore();
-  fn('saveDeck')('retro', s);
-  assert.equal(s.getItem('mohdooDeck'), 'retro');
+  fn('saveDeck')('doodles', s);
+  assert.equal(s.getItem('mohdooDeck'), 'doodles');
 });
 
 test('cardImageUrl and deckRatio', () => {
-  assert.equal(fn('cardImageUrl')('classic', find('The Sun')), '/assets/decks/classic/major-19.jpg');
+  assert.equal(fn('cardImageUrl')('classic', find('The Sun'), {}), '/assets/decks/classic/major-19.jpg');
   assert.equal(fn('deckRatio')('classic', { classic: { ratio: 1.72, cards: [] } }), 1.72);
-  assert.equal(fn('deckRatio')('retro', {}), 1.5);
+  assert.equal(fn('deckRatio')('doodles', {}), 1.5);
 });
 
-test('TAROT_DECKS order, names and label flags', () => {
+test('TAROT_DECKS: 6 decks in display order, names, no overlay labels (names are in the art)', () => {
   const d = fn('TAROT_DECKS');
-  assert.deepEqual(JSON.parse(JSON.stringify(d.map((x) => [x.id, x.name, x.label]))), [['theme', 'ธีมหมอดู', true], ['retro', 'เรโทร', true], ['classic', 'ทาโรต์ดั้งเดิม', false]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(d.map((x) => [x.id, x.name, x.label]))), [
+    ['amethyst', 'อเมทิสต์ อาร์คานา', false], ['classic', 'ทาโรต์คลาสสิก', false], ['picnic', 'ปิกนิกใต้แสงจันทร์', false],
+    ['doodles', 'ดูเดิลสดใส', false], ['whiskers', 'แมวจันทรา', false], ['love', 'ทาโรต์ความรัก', false]]);
+  assert.equal(fn('chooseDeck')('full', memStore(), Object.fromEntries(d.map((x) => [x.id, { ratio: 1.5, cards: ids }]))).id, 'amethyst');
 });
 
 // ---------- หน้า tarot ใช้โมดูลสำรับ ----------
@@ -100,7 +103,7 @@ test('tarot.html has both deck pickers', () => {
 
 test('deck names are translatable', () => {
   const dict = JSON.parse(fs.readFileSync('i18n/dict.json', 'utf8'));
-  for (const k of ['ธีมหมอดู', 'เรโทร', 'ทาโรต์ดั้งเดิม', 'เลือกสำรับไพ่']) {
+  for (const k of ['อเมทิสต์ อาร์คานา', 'ทาโรต์คลาสสิก', 'ปิกนิกใต้แสงจันทร์', 'ดูเดิลสดใส', 'แมวจันทรา', 'ทาโรต์ความรัก', 'เลือกสำรับไพ่']) {
     assert.ok(Array.isArray(dict[k]) && dict[k][0] && dict[k][1], k);
   }
 });
@@ -117,14 +120,14 @@ test('card image URL carries the deck version so replaced art is not served stal
 // ---------- คีย์บอร์ดและการสลับโหมด ----------
 test('nextDeckId moves with arrow/Home/End keys and wraps', () => {
   const next = fn('nextDeckId');
-  const ids = ['theme', 'retro', 'classic'];
-  assert.equal(next(ids, 'theme', 'ArrowRight'), 'retro');
-  assert.equal(next(ids, 'classic', 'ArrowDown'), 'theme');
-  assert.equal(next(ids, 'theme', 'ArrowLeft'), 'classic');
-  assert.equal(next(ids, 'retro', 'ArrowUp'), 'theme');
-  assert.equal(next(ids, 'retro', 'Home'), 'theme');
-  assert.equal(next(ids, 'theme', 'End'), 'classic');
-  assert.equal(next(ids, 'theme', 'Enter'), null);
+  const ids = ['amethyst', 'doodles', 'classic'];
+  assert.equal(next(ids, 'amethyst', 'ArrowRight'), 'doodles');
+  assert.equal(next(ids, 'classic', 'ArrowDown'), 'amethyst');
+  assert.equal(next(ids, 'amethyst', 'ArrowLeft'), 'classic');
+  assert.equal(next(ids, 'doodles', 'ArrowUp'), 'amethyst');
+  assert.equal(next(ids, 'doodles', 'Home'), 'amethyst');
+  assert.equal(next(ids, 'amethyst', 'End'), 'classic');
+  assert.equal(next(ids, 'amethyst', 'Enter'), null);
 });
 
 test('picker keeps keyboard focus: roving tabindex, arrow keys, no rebuild on pick', () => {
@@ -139,4 +142,9 @@ test('switching 78/22 mode re-chooses the deck so a saved deck comes back', () =
   const js2 = fs.readFileSync('tarot.js', 'utf8');
   const listener = js2.slice(js2.indexOf("document.querySelectorAll('input[name=\"deck\"]')"));
   assert.ok(!/deckReady\(state\.deck\.id/.test(listener.slice(0, 300)), 'mode change must not keep a still-ready deck over the saved one');
+});
+
+test('every deck has its own card back style', () => {
+  const css = fs.readFileSync('tarot.css', 'utf8');
+  for (const d of fn('TAROT_DECKS')) assert.match(css, new RegExp(`\\.face\\.back\\.back-${d.id}\\b`), d.id);
 });
