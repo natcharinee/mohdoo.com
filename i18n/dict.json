@@ -14911,18 +14911,6 @@
 "Pay by PromptPay QR and start chatting right away · No auto-renewal: it simply ends when the period is over, and you renew only if you want to",
 "使用 PromptPay 二维码付款后即可开始对话 · 不会自动续订：到期自动结束，需要时再续订"
 ],
-"ดวงทุกเช้าอ่านได้ที่หมอดู.com และรับแจ้งเตือนบนมือถือได้ (ปิดได้ที่การตั้งค่า) · ตอนนี้ยังไม่ส่งทาง LINE · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต": [
-"Read your morning horoscope on หมอดู.com and get phone notifications (turn off in Settings) · Not sent via LINE for now · Predictions are for entertainment and life guidance",
-"每天早晨的运势可在网站阅读，也可接收手机通知（可在设置中关闭）· 目前不通过 LINE 发送 · 预测仅供娱乐和人生参考"
-],
-"ดวงประจำวันส่งทาง LINE ไหม": [
-"Is the daily horoscope sent via LINE?",
-"每日运势会通过 LINE 发送吗？"
-],
-"ตอนนี้ดวงทุกเช้าอ่านได้ที่หมอดู.com และรับแจ้งเตือนบนมือถือได้ถ้าคุณเปิดไว้ ยังไม่ส่งข้อความดวงทาง LINE การเพิ่ม LINE ทางการของเราเป็นเพื่อนมีไว้ติดต่อทีมงานเท่านั้น และเราจะไม่ส่งโปรโมชันทาง LINE โดยไม่ขอความยินยอมก่อน": [
-"For now, the morning horoscope is read on หมอดู.com, with phone notifications if you turn them on. We do not send horoscope messages via LINE yet. Adding our official LINE account is only for contacting the team, and we will not send promotions via LINE without asking your consent first.",
-"目前每天早晨的运势在网站阅读，开启后可接收手机通知，暂不通过 LINE 发送运势消息。添加我们的 LINE 官方账号仅用于联系团队，未经您同意，我们不会通过 LINE 发送促销信息。"
-],
 "หยุดรับดวงหรือเลิกใช้สมาชิกได้อย่างไร": [
 "How do I stop the horoscope or end my membership?",
 "如何停止接收运势或结束会员？"
@@ -14930,5 +14918,9 @@
 "สมาชิกไม่ต่ออายุอัตโนมัติ เมื่อครบกำหนดจะหยุดส่งดวงเอง ไม่ต้องกดยกเลิก ถ้าไม่อยากให้แจ้งเตือนเด้งบนมือถือ ปิดได้ที่หน้า “ตั้งค่า” ทันที": [
 "Membership does not renew automatically. When it ends, the daily horoscope stops by itself with nothing to cancel. If you do not want phone notifications, turn them off in Settings at any time.",
 "会员不会自动续订，到期后每日运势自动停止，无需取消。如不想收到手机通知，可随时在“设置”中关闭。"
+],
+"ดวงทุกเช้าอ่านได้ที่หมอดู.com และรับแจ้งเตือนบนมือถือได้ (ปิดได้ที่การตั้งค่า) · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต": [
+"Read your morning horoscope on หมอดู.com and get phone notifications (turn off in Settings) · Predictions are for entertainment and life guidance",
+"每天早晨的运势可在网站阅读，也可接收手机通知（可在设置中关闭）· 预测仅供娱乐和人生参考"
 ]
 }
