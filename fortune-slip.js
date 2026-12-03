@@ -79,7 +79,8 @@ function slipFromEntry(h) {
     const blocks = h.cards.slice(0, 4).map((c) => ({ tag: c.pos, icon: c.sym, title: `${c.th}${c.rev ? ' (กลับหัว)' : ''}`, sub: c.en, text: c.text }));
     TAROT_FILL[score >= 4 ? 'good' : 'bad'].slice(0, 4 - blocks.length)
       .forEach(([icon, title, text]) => blocks.push({ tag: 'คำแนะนำ', icon, title, text }));
-    return { ...base, service: 'ไพ่ทาโรต์', blocks, score, summary: h.summary, cards: h.cards };
+    return { ...base, service: 'ไพ่ทาโรต์', blocks, score, summary: h.summary, cards: h.cards.map((c) => ({ ...c, img: c.img || deckCardImg(h.deck, c.en) })),
+      ratio: h.ratio, cardsLine: h.deckName ? `สำรับ ${h.deckName}` : '' };
   }
   if (h.kind === 'siamsi') {
     return { ...base, service: 'เสี่ยงเซียมซี', score: SIAMSI_SCORE[h.lv] || 3, cardsLine: `ใบที่ ${h.no} · ระดับ${h.lv}`, summary: `ใบที่ ${h.no} ระดับ “${h.lv}” · ${h.meaning}`,
@@ -194,7 +195,7 @@ function slipHTML(s) {
     <header class="sl-head">
       <div class="sl-logo" translate="no"><span class="sl-moon">☾</span>หมอดู<span>.com</span></div>
       <p class="sl-type">ใบผลดวง · FORTUNE RECEIPT</p>
-      ${s.cards ? cardRowHTML(s.cards) : SLIP_ART.ball}
+      ${s.cards ? cardRowHTML(s.cards, s.ratio) : SLIP_ART.ball}
     </header>
     <div class="sl-item">
       <small>${esc(s.service)}</small>
@@ -330,9 +331,21 @@ function cardFaceHTML(c, cls = '') {
       <span class="sl-card-en ${(c.en || '').length > 13 ? 'long' : ''}">${esc((c.en || '').toUpperCase())}</span>
     </span></span>`;
 }
-function cardRowHTML(cards) {
-  return `<div class="sl-cardrow n${Math.min(cards.length, 3)}">${cards.slice(0, 3).map((c, i) => `<figure style="--r:${cards.length === 1 ? 0 : (i - (cards.length - 1) / 2) * 7}deg">
-      ${cardFaceHTML(c)}
+// ภาพไพ่จากสำรับที่ลูกค้าเลือก (ประวัติเก่าที่ยังไม่ได้เก็บลิงก์ภาพ: สร้างจากชื่อสำรับ + ชื่อไพ่ เหมือน cardId ใน tarot-decks.js)
+const MAJOR_ORDER = Object.keys(MAJOR_NUM);
+const RANK_FILE = { Ace: '01', Two: '02', Three: '03', Four: '04', Five: '05', Six: '06', Seven: '07', Eight: '08', Nine: '09', Ten: '10', Page: 'page', Knight: 'knight', Queen: 'queen', King: 'king' };
+function deckCardImg(deck, en) {
+  if (!deck || !/^[a-z]+$/.test(deck)) return null;
+  const i = MAJOR_ORDER.indexOf(en);
+  if (i >= 0) return `/assets/decks/${deck}/major-${String(i).padStart(2, '0')}.jpg`;
+  const m = String(en || '').match(/^(\w+) of (Wands|Cups|Swords|Pentacles)$/);
+  return m && RANK_FILE[m[1]] ? `/assets/decks/${deck}/${m[2].toLowerCase()}-${RANK_FILE[m[1]]}.jpg` : null;
+}
+// ไพ่ที่มีภาพจริง: ภาพหน้าไพ่ของสำรับนั้น (กลับหัวตามที่เปิดได้) · ไม่มีภาพ → หน้าไพ่ลายเส้นแบบเดิม
+const cardArtHTML = (c) => `<span class="sl-card sl-photo ${c.rev ? 'rev' : ''}" aria-hidden="true"><span class="sl-card-in"><img src="${esc(c.img)}" alt="" decoding="async"></span></span>`;
+function cardRowHTML(cards, ratio) {
+  return `<div class="sl-cardrow n${Math.min(cards.length, 3)}"${ratio ? ` style="--ratio:${Number(ratio) || 1.5}"` : ''}>${cards.slice(0, 3).map((c, i) => `<figure style="--r:${cards.length === 1 ? 0 : (i - (cards.length - 1) / 2) * 7}deg">
+      ${c.img ? cardArtHTML(c) : cardFaceHTML(c)}
       <figcaption><small>${esc(c.pos)}</small><b>${esc(c.th)}</b>${c.rev ? '<em>กลับหัว</em>' : ''}</figcaption></figure>`).join('')}</div>`;
 }
 

@@ -278,7 +278,9 @@ function showReading() {
   sum.style.setProperty('--delay', `${0.4 + drawn.length * 0.25}s`);
   sum.innerHTML = `<p class="sum-head">✦ <strong>แม่หมอสรุปให้</strong> ✦</p>${result.summary.map((s) => `<p><strong>${s.title}</strong> · ${s.text}</p>`).join('')}`;
 
-  say('นี่คือคำทำนายของคุณ อ่านด้านล่างได้เลยนะ');
+  const revs = drawn.filter((d) => d.reversed).length;
+  $('revNote').hidden = !revs;
+  say(revs ? 'นี่คือคำทำนายของคุณ ไพ่ที่ออกกลับหัวเป็นส่วนหนึ่งของคำทำนาย แม่หมออธิบายไว้ด้านล่างนะ' : 'นี่คือคำทำนายของคุณ อ่านด้านล่างได้เลยนะ');
   $('changeDeckBtn').hidden = true;
   $('stepResult').hidden = false;
   $('stepHint').textContent = 'คำทำนายของคุณ';
@@ -288,7 +290,10 @@ function showReading() {
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'mohdoo-reading', entry: {
       kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, deck: state.deck ? state.deck.id : null,
-      cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: result.cards[i].text })),
+      deckName: state.deck ? state.deck.name : '', ratio: cardRatio(),
+      // ภาพไพ่จริงจากสำรับที่ลูกค้าเลือก → ใบผลดวงแสดงไพ่ใบเดียวกับที่เปิดได้
+      cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: result.cards[i].text,
+        img: state.deck ? cardImageUrl(state.deck.id, d.card) : null })),
       summary: result.summary.map((s) => `${s.title}: ${s.text}`).join(' '),
     } }, location.origin);
     $('slipBtn').hidden = false;

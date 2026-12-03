@@ -2259,3 +2259,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 #policyDialog.readonly footer [data-policy-close] { flex: 1; }
 .pf-note a { color: var(--gold-2); text-decoration: underline; text-underline-offset: 2px; }
 .pf-note a:hover, .pf-note a:focus-visible { color: var(--gold); }
+
+/* ใบผลดวง: ภาพไพ่จริงจากสำรับที่ลูกค้าเลือก */
+.sl-card.sl-photo { height: calc(var(--cw) * var(--ratio, 1.5)); background: #1e0b4c; overflow: hidden; }
+.sl-card.sl-photo .sl-card-in { overflow: hidden; border-radius: 9px; }
+.sl-card.sl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
