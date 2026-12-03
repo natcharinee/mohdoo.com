@@ -84,7 +84,7 @@ $('loginForm').addEventListener('submit', run(async (e) => {
       const r = await api('auth/otp', { method: 'POST', body: { phone: loginPhone } });
       $('stepPhone').hidden = true;
       $('stepCode').hidden = false;
-      $('codeTo').textContent = `ส่งรหัสไปที่ ${loginPhone} แล้ว${r.demo ? ' (โหมดทดลอง: 123456)' : ''}`;
+      $('codeTo').textContent = `ส่งรหัสไปที่ ${loginPhone} แล้ว${r.demo ? ' (โหมดทดลอง: ใช้รหัสทดลองของทีม)' : ''}`;
       f.code.focus();
     } else {
       await api('auth/verify', { method: 'POST', body: { phone: loginPhone, code: f.code.value } });
@@ -220,7 +220,7 @@ function configChips(c) {
   const chip = (ok, warn, label, txt) => `<span class="chip ${ok ? 'ok' : warn ? 'warn' : 'bad'}">${label}: ${txt}</span>`;
   return `<div class="chips">
     ${chip(c.db === 'postgres', true, 'ฐานข้อมูล', c.db === 'postgres' ? 'Postgres' : 'ไฟล์ทดลอง')}
-    ${chip(c.otp === 'twilio', c.otp === 'demo', 'OTP', { twilio: 'SMS จริง', demo: 'ทดลอง 123456', off: 'ปิด' }[c.otp])}
+    ${chip(c.otp === 'twilio', c.otp === 'demo', 'OTP', { twilio: 'SMS จริง', demo: 'รหัสทดลอง', off: 'ปิด' }[c.otp])}
     ${chip(c.pay === 'omise', c.pay === 'demo', 'ชำระเงิน', { omise: 'PromptPay (Omise)', demo: 'ทดลอง', off: 'ปิด' }[c.pay])}
     ${chip(c.storage === 'blob', true, 'ไฟล์รูป', c.storage === 'blob' ? 'Vercel Blob' : 'ในเครื่อง')}
     ${chip(c.push, true, 'แจ้งเตือน Push', c.push ? 'พร้อม' : 'ยังไม่ตั้ง')}

@@ -36,7 +36,7 @@ function client() {
   call.file = async (url) => (await fetch(ORIGIN + url, { headers: { cookie } })).status;
   call.login = async (phone, name) => {
     await call('auth/otp', { phone });
-    assert.equal((await call('auth/verify', { phone, code: '123456' })).status, 200);
+    assert.equal((await call('auth/verify', { phone, code: '100900' })).status, 200);
     if (name) await call('me', { profile: { name, first: name, birthdate: '1990-01-01' } }, 'PUT');
   };
   return call;

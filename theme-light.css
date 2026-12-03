@@ -194,7 +194,6 @@ html[data-theme="light"] .sci-chip { border-color: rgba(124, 43, 171, 0.3); back
 html[data-theme="light"] .seer-av.photo { background-color: rgb(238, 236, 245); }
 html[data-theme="light"] .feat-card { background-image: linear-gradient(170deg, rgba(110, 50, 190, .55), rgba(248, 247, 251, 0.9)); }
 html[data-theme="light"] .seer-hero { background-image: radial-gradient(90% 80% at 50% 0%, rgba(124, 46, 184, 0.35), transparent 70%); }
-html[data-theme="light"] .otp-demo { color: rgb(116, 76, 6); background-color: rgba(198, 123, 16, 0.068); border: 1px dashed rgba(170, 113, 14, 0.4); }
 html[data-theme="light"] .otp-error { color: rgb(161, 23, 42); }
 html[data-theme="light"] .ai-orb { background-image: radial-gradient(circle at 35% 30%, #fff, #d9b8ff 35%, #7a2fd0 75%, rgb(237, 233, 243)); box-shadow: 0 0 30px rgba(79, 56, 148, 0.36), 0 0 70px rgba(79, 56, 148, 0.158); }
 html[data-theme="light"] .ai-perks li { background-color: rgba(67, 45, 134, 0.025); border: 1px solid rgba(124, 43, 171, 0.15); }

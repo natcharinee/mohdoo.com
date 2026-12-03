@@ -39,7 +39,7 @@ function client() {
   };
   call.login = async (phone, name) => {
     await call('auth/otp', { phone });
-    const r = await call('auth/verify', { phone, code: '123456' });
+    const r = await call('auth/verify', { phone, code: '100900' });
     assert.equal(r.status, 200, JSON.stringify(r));
     if (name) await call('me', { profile: { name, first: name, birthdate: '1990-01-01' } }, 'PUT');
     return r;
@@ -75,11 +75,11 @@ test('ทีมงาน: คุกกี้ 7 วัน · คุกกี้�
   await loginAdmin();
   const r = await fetch(BASE + 'auth/otp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: '+66812345678' }) });
   assert.equal(r.status, 200);
-  const v = await fetch(BASE + 'auth/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: '+66812345678', code: '123456' }) });
+  const v = await fetch(BASE + 'auth/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: '+66812345678', code: '100900' }) });
   assert.match(v.headers.get('set-cookie'), /Max-Age=604800/);
   const c = await fetch(BASE + 'auth/otp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: '+66820000009' }) });
   assert.equal(c.status, 200);
-  const cv = await fetch(BASE + 'auth/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: '+66820000009', code: '123456' }) });
+  const cv = await fetch(BASE + 'auth/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: '+66820000009', code: '100900' }) });
   assert.match(cv.headers.get('set-cookie'), /Max-Age=5184000/);
 
   // ปลอมคุกกี้ผู้ดูแลที่ออกเมื่อ 8 วันก่อน (เซ็นด้วยกุญแจในโฟลเดอร์ข้อมูลทดสอบ) → ต้องถูกปฏิเสธ

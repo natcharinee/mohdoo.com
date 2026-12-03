@@ -7,7 +7,7 @@ import { HttpError, fail, send, bodyOf, str, int, ipOf } from './_lib/http.js';
 import { rateLimit, cleanRate } from './_lib/ratelimit.js';
 import { MIN_PAY, COUPON_SCOPES, COUPON_MAX, normCode, getCoupon, evalCoupon, applyDiscount, checkCouponLimits, reserveCoupon, releaseCoupon, couponUsed } from './_lib/coupon.js';
 import { aiDay, bkkDay, ALERT_USD, CAP_USD } from './_lib/aiusage.js';
-import { startSession, endSession, sessionUser, needUser, needRole, normPhone, sendOtp, checkOtp, userForPhone, ROLES, STAFF, BACKOFFICE, DEMO_CODE } from './_lib/auth.js';
+import { startSession, endSession, sessionUser, needUser, needRole, normPhone, sendOtp, checkOtp, userForPhone, ROLES, STAFF, BACKOFFICE } from './_lib/auth.js';
 import { priceOf, catalog, addMonth, KIND_NAME, syncSeerProfiles, resetSeerProfiles, publicSiteCfg, PRICE_RANGE, CUSTOM_MAX, CUSTOM_KINDS, FIELD_TYPES } from './_lib/catalog.js';
 import { createPayment, paymentStatus, chargeIdFromEvent, refundPayment } from './_lib/pay.js';
 import { saveFile, readFile, deleteFile, parseDataUrl, PUBLIC_FOLDERS } from './_lib/storage.js';
@@ -222,7 +222,7 @@ on('GET', 'health', async () => {
     ok: true, version: 1, db: store.kind, otp: config.otp, pay: config.pay, storage: config.storage,
     ...(config.prod ? {} : { diag: { vercel_env: process.env.VERCEL_ENV || null, commit: String(process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null, prod: config.prod, session_secret_set: !!process.env.SESSION_SECRET, preview_secret_set: !!process.env.PREVIEW_SESSION_SECRET } }), // ไล่ปัญหาตัวแปรบน Vercel (แสดงแค่ true/false ไม่มีค่าจริง)
     session_key: config.sessionSecret ? 'env' : 'temp', // 'temp' = ไม่มีกุญแจจากตัวแปร (สุ่มเป็นไฟล์ชั่วคราว → เซสชันหลุดข้ามเครื่องบน Vercel)
-    push: config.vapid ? config.vapid.pub : null, ai: config.ai, demo_code: config.otp === 'demo' ? DEMO_CODE : undefined,
+    push: config.vapid ? config.vapid.pub : null, ai: config.ai,
     human_open: [...(await humanOpen())], // ศาสตร์ที่ตอนนี้มีหมอดูจริงรับงาน (หน้าเว็บใช้เปิดประเภทที่ซ่อนไว้)
   };
 });
