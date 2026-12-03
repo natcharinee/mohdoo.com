@@ -1469,7 +1469,7 @@ async function viewKB(arg) {
     const val = ($('kbTry')?.value || '').trim();
     if (id === 'palm') { out.textContent = `ตำรายาว ${v.data[0].text.length.toLocaleString('th-TH')} ตัวอักษร · ส่งให้แม่หมอ AI ทุกครั้งที่อ่านลายมือ/ข้อมือ`; return; }
     if (id === 'dreams') { out.textContent = `ตำราทำนายฝัน ${v.data.length} เรื่อง${val ? '' : ' · พิมพ์ความฝันเพื่อดูว่าตรงเรื่องไหน'}`; }
-    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars', 'ziweiPalaces', 'ziweiStars', 'ziweiSihua'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
+    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars', 'baziGods', 'baziStages', 'baziShensha', 'baziRelations', 'ziweiPalaces', 'ziweiStars', 'ziweiSihua'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
     const live = Object.fromEntries(ids.map((k) => [k, r.docs[k] ? { data: r.docs[k].data } : undefined]).filter(([, x]) => x));
     calc.setKB({ ...live, [id]: { data: v.data } });
     try {
@@ -1482,6 +1482,9 @@ async function viewKB(arg) {
       } else if (id === 'sevennine') {
         const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
         out.textContent = calc.sevenNineText(calc.sevenNine(y, m, d, 12, 0)) || 'ไม่มีข้อมูลปฏิทินจันทรคติของวันนี้';
+      } else if (id.startsWith('bazi')) {
+        const c = calc.computeChart({ birthdate: $('kbTryDate').value || '1990-08-15', birthtime: $('kbTryTime').value || '', gender: $('kbTrySex').value });
+        out.textContent = c ? calc.baziDeepText(c.baziDeep) : 'วันเกิดไม่ถูกต้อง';
       } else if (id.startsWith('ziwei')) {
         const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
         const hr = Number($('kbTryHour').value);
@@ -1539,6 +1542,7 @@ const KB_TRY = {
   iching: '<label>คำถามทดลอง (คำถามเดิมได้ฉบับเดิม)<input id="kbTry" placeholder="เช่น ควรย้ายงานปีนี้ไหม"></label>',
   mahabote: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   sevennine: '<label>วันเกิด (ทดลองที่เวลา 12:00 น.)<input id="kbTryDate" type="date" value="1990-08-15"></label>',
+  baziGods: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label><label>เวลาเกิด (เว้นว่างได้)<input id="kbTryTime" type="time" value="12:00"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
   ziweiPalaces: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label><label>ชั่วยามเกิด<select id="kbTryHour"><option value="0">子 23:00–00:59 (ทดลองเป็น 00:00)</option><option value="1">丑 01:00–02:59</option><option value="3">寅 03:00–04:59</option><option value="5">卯 05:00–06:59</option><option value="7">辰 07:00–08:59</option><option value="9">巳 09:00–10:59</option><option value="12" selected>午 11:00–12:59</option><option value="13">未 13:00–14:59</option><option value="15">申 15:00–16:59</option><option value="17">酉 17:00–18:59</option><option value="19">戌 19:00–20:59</option><option value="21">亥 21:00–22:59</option><option value="99">ไม่ทราบเวลา</option></select></label><label>เพศ<select id="kbTrySex"><option value="M">ชาย</option><option value="F">หญิง</option></select></label><p class="muted small">ช่องทดลองใช้เดือนอธิกแบบ "เดือนเดียวกัน" และชวดดึกนับวันถัดไปเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณสองกรณีนี้จนกว่าโหรจะเลือกสำนัก</p>',
   mansions: '<label>ปีเกิด (ค.ศ. ตามปีจีน)<input id="kbTryYear" type="number" value="1990"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
   dreams: '<label>เล่าความฝัน<input id="kbTry" placeholder="เช่น ฝันเห็นงูใหญ่เลื้อยเข้าบ้าน"></label>',
@@ -1546,6 +1550,7 @@ const KB_TRY = {
 };
 KB_TRY.values = KB_TRY.planets;
 KB_TRY.stars = KB_TRY.mansions;
+KB_TRY.baziStages = KB_TRY.baziShensha = KB_TRY.baziRelations = KB_TRY.baziGods;
 KB_TRY.ziweiStars = KB_TRY.ziweiPalaces;
 KB_TRY.ziweiSihua = KB_TRY.ziweiPalaces;
 const KB_HELP = {
