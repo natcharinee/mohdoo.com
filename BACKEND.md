@@ -26,8 +26,9 @@ ADMIN_PHONES=+66812345678 npm run dev
 | เข้าสู่ระบบ | `SESSION_SECRET` (สุ่มยาว 32 ตัวขึ้นไป) | บน production จะเข้าสู่ระบบไม่ได้ |
 | เข้าสู่ระบบบน Preview | `PREVIEW_SESSION_SECRET` (ตั้งเฉพาะ environment Preview · ใช้เมื่อไม่มี `SESSION_SECRET`) | Preview สุ่มกุญแจเป็นไฟล์ชั่วคราวต่อเครื่อง → คำขอถัดไปที่ตกคนละเครื่องปฏิเสธเซสชัน ทำให้ต้องสมัคร/เข้าสู่ระบบใหม่ทุกครั้ง |
 | ผู้ดูแล | `ADMIN_PHONES` เช่น `+66812345678,+66898765432` | ไม่มีใครเข้าหลังบ้านได้ |
-| SMS OTP | `TWILIO_ACCOUNT_SID` `TWILIO_AUTH_TOKEN` `TWILIO_VERIFY_SID` | ปิด (หรือตั้ง `OTP_DEMO=1` เพื่อใช้รหัส 123456) |
+| SMS OTP | `TWILIO_ACCOUNT_SID` `TWILIO_AUTH_TOKEN` `TWILIO_VERIFY_SID` | เครื่อง dev/Preview: ปิด (หรือตั้ง `OTP_DEMO=1` เพื่อใช้รหัส 123456) · เว็บจริง: ดูแถว `DEMO_OFF` |
 | ชำระเงิน PromptPay | `OMISE_SECRET_KEY` | ปิด (หรือตั้ง `PAY_DEMO=1`) |
+| ปิดโหมดทดลองบนเว็บจริง | `DEMO_OFF=1` | **ช่วงก่อนเปิดตัว เว็บจริงเปิดโหมดทดลองให้ทุกคน** (OTP 123456 · กดจ่ายทดลอง) · ต่อ Twilio/Omise แล้วส่วนนั้นใช้ของจริงเอง · เบอร์ผู้ดูแล/ทีมงาน/หมอดูเข้าด้วยรหัสทดลองไม่ได้ · **ก่อนเปิดตัวจริงต้องตั้ง `DEMO_OFF=1`** |
 | รูปภาพ / วิดีโอ | `BLOB_READ_WRITE_TOKEN` (Vercel Blob) | เก็บใน `/tmp` ซึ่งหายได้ |
 | แจ้งเตือน Push | `VAPID_PUBLIC_KEY` `VAPID_PRIVATE_KEY` `VAPID_SUBJECT` | แจ้งเตือนเฉพาะในเว็บ |
 | งานประจำวัน | `CRON_SECRET` | Cron เรียกไม่ได้ (กดรันเองได้ในหน้า "ประกาศ") |
