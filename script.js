@@ -576,7 +576,7 @@ function revealSite() {
   // เข้าเว็บแล้ว: ยังไม่ล็อกอิน → เปิดหน้าสมัคร/เข้าสู่ระบบทันที
   if (hashAuth) setTimeout(() => openSheet(location.hash.slice(1)), 600);
 
-  setTimeout(() => { vRun = false; intro.classList.add('gone'); }, 1000);
+  setTimeout(() => { vRun = false; intro.classList.add('gone'); }, 650);
 }
 
 let opened = false;
@@ -592,8 +592,8 @@ function openGate() {
   const stage = $('gateStage');
   const sr = stage.getBoundingClientRect();
   stage.style.transformOrigin = `${door.left + door.width / 2 - sr.left}px ${door.top + door.height * 0.55 - sr.top}px`;
-  setTimeout(() => intro.classList.add('zooming'), 700);
-  setTimeout(revealSite, 1700);
+  setTimeout(() => intro.classList.add('zooming'), 350);
+  setTimeout(revealSite, 1000);
 }
 function skipGate() {
   if (opened) return;
@@ -602,7 +602,6 @@ function skipGate() {
   revealSite();
 }
 document.querySelector('.door').addEventListener('click', openGate);
-$('skipIntro').addEventListener('click', skipGate);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !opened) skipGate(); });
 
 // เปิดประตูไปแล้วในรอบนี้ หรือมาจากลิงก์สมัคร/เข้าสู่ระบบ → ไม่ต้องรออินโทร
@@ -616,7 +615,7 @@ if (seen || hashAuth) {
   if (hashAuth) setTimeout(() => openSheet(location.hash.slice(1)), 500);
 } else {
   // วงเวทหมุนสักครู่ แล้วเข้าเว็บเอง (ผู้ใช้ไม่ต้องกด)
-  setTimeout(openGate, 2800);
+  setTimeout(openGate, 1400);
 }
 
 
