@@ -1508,7 +1508,9 @@ async function viewKB(arg) {
         out.textContent = calc.meihuaText(calc.meihuaByTime(y, m, d, hh, mm, { leapRule: 'same', lateZi: 'next' })) || 'ไม่มีข้อมูลปฏิทินจันทรคติจีนของวันนี้ (รองรับ ค.ศ. 1901–2100)';
       } else if (id === 'mansions' || id === 'stars') {
         const y = Number($('kbTryYear').value) || 1990;
-        out.textContent = calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear());
+        const nw = new Date();
+        const fl = calc.flyingStarsText(calc.flyingNow(nw.getFullYear(), nw.getMonth() + 1, nw.getDate(), nw.getHours(), nw.getMinutes(), { dayRule: 'nearest' }));
+        out.textContent = `${calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear())}\n${fl}\n(ช่องทดลองเปิดดาวเหินรายวันเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณรายวันจนกว่าซินแสจะเลือกสำนัก)`;
       } else if (id === 'dreams') {
         out.textContent = calc.dreamText(val) || 'ไม่พบคำที่ตรงกับตำรา (ระบบจะตอบแบบทั่วไปหรือให้ AI ตีความเอง)';
       } else if (id === 'pairs') {
