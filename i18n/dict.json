@@ -4015,6 +4015,10 @@
 "Si Phum Subdistrict, Mueang Chiang Mai District, Chiang Mai",
 "清迈府直辖县诗蓬区"
 ],
+"ตำแหน่ง)": [
+"position)",
+"位置）"
+],
 "ตำแหน่งโต๊ะหรือห้องที่อยากให้ดู": [
 "Desk or room to read",
 "想看的座位或房间"
@@ -4898,6 +4902,10 @@
 "นอนให้เป็นเวลาสักสัปดาห์ แล้วจะรู้สึกว่าดวงด้านอื่นดีขึ้นตามไปด้วย": [
 "Keep a regular sleep schedule for a week, and you'll feel other areas of your fortune improve too.",
 "坚持规律作息一周，你会感到其他方面的运势也随之变好。"
+],
+"นอนไม่หลับ": [
+"insomnia",
+"失眠"
 ],
 "นักคิด": [
 "The Thinker",
@@ -8027,6 +8035,10 @@
 "Decrease quantity",
 "减少数量"
 ],
+"ลดน้ำหนัก": [
+"losing weight",
+"减肥"
+],
 "ลบ": [
 "Delete",
 "删除"
@@ -8130,6 +8142,10 @@
 "ลองเติมด้วยกิจกรรมที่ช่วยให้": [
 "Try adding activities that help",
 "试试加入有助于"
+],
+"ลอตเตอรี่": [
+"lottery",
+"彩票"
 ],
 "ละเอียด รอบคอบ ช่างสังเกต ทำงานเนี้ยบ": [
 "Detail-oriented, careful, observant, meticulous at work",
@@ -9575,6 +9591,10 @@
 "One-sentence summary",
 "一句话总结"
 ],
+"สรุปเรื่อง": [
+"Summary: ",
+"总结："
+],
 "สร้อยข้อมือหินสีประจำวันเกิด": [
 "Birth-day gemstone bracelet",
 "出生日宝石手链"
@@ -9798,6 +9818,10 @@
 "สำหรับคุณ": [
 "For",
 "致"
+],
+"สำหรับเรื่อง": [
+"For ",
+"关于"
 ],
 "สำเนารูปในแฟ้มดวงบนระบบ": [
 "Fortune file photo copies on the system",
@@ -11974,6 +11998,10 @@
 "เจ้าตัวรู้และยินยอมให้ใช้วันเกิดเพื่อดูดวงบนหมอดู.com (ไม่ใช้รูปถ่ายของคนอื่น)": [
 "This person knows and agrees to their birth date being used for readings on Mohdoo.com (no photos of others)",
 "本人知情并同意在Mohdoo.com使用其生日算命（不使用他人照片）"
+],
+"เจ้านาย": [
+"boss",
+"老板"
 ],
 "เจ้าปู่เจ้าย่า": [
 "Chao Pu Chao Ya (ancestral guardian spirits)",
@@ -14362,6 +14390,10 @@
 "ในศาสตร์ทาโรต์ ไพ่ที่ออกกลับหัว (Reversed) เป็นส่วนหนึ่งของคำทำนาย ไม่ใช่ความผิดพลาด ไพ่ใบเดียวกันจะมีความหมายต่างกันตามทิศที่ออกมา": [
 "In tarot, a card that comes out upside down (reversed) is part of the reading, not a mistake. The same card means different things depending on which way it faces.",
 "在塔罗中，倒过来的牌（逆位）是解读的一部分，并不是错误。同一张牌会因正逆方向不同而有不同含义。"
+],
+"ในเรื่อง": [
+"In terms of ",
+"在"
 ],
 "ในเรื่องนี้ ตัวคุณกำลังอยู่ในพลังที่ดี": [
 "In this matter, you yourself have good energy:",
