@@ -38,7 +38,7 @@ function client() {
   call.file = async (url) => (await fetch(ORIGIN + url, { headers: { cookie } })).status;
   call.login = async (phone, name) => {
     await call('auth/otp', { phone });
-    assert.equal((await call('auth/verify', { phone, code: '123456' })).status, 200);
+    assert.equal((await call('auth/verify', { phone, code: '100900' })).status, 200);
     if (name) await call('me', { profile: { name, first: name, birthdate: '1990-01-01' } }, 'PUT');
   };
   return call;
@@ -102,7 +102,7 @@ test('ถอนความยินยอม = ลบไฟล์ทั้ง�
   assert.equal(bin.profile_photos.photos[0].slot, 'body');
   const phone = '+66899990061';
   await cust('auth/otp', { phone }); // ยืนยันตัวตนอีกครั้งก่อนลบ
-  const del = await cust('me', { phone, code: '123456' }, 'DELETE');
+  const del = await cust('me', { phone, code: '100900' }, 'DELETE');
   assert.equal(del.status, 200, JSON.stringify(del));
   assert.equal(onDisk(g.url), false); // ลบบัญชีแล้วไฟล์หายจากที่เก็บจริง
 });

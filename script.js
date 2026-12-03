@@ -266,7 +266,7 @@ $('avatarBtn').addEventListener('click', toggleAccount);
 $('tabAccount').addEventListener('click', toggleAccount);
 applyUser();
 
-const DEMO_OTP = '123456'; // ระบบทดสอบ — เปลี่ยนเป็นการส่ง/ตรวจ OTP จากระบบหลังบ้านเมื่อพร้อม
+const DEMO_OTP = '100900'; // รหัสทดลอง (เฉพาะเครื่องทดสอบที่ไม่มีหลังบ้าน) · ทีมรู้กันเอง ไม่แสดงบนหน้าเว็บ
 let pendingPhone = '';
 let resendTimer = null;
 // ---------- เบอร์โทร: เลือกประเทศ + เบอร์ไม่ต้องมี 0 นำหน้า → เก็บเป็น +รหัสประเทศ (เช่น +66812345678) ----------
@@ -315,7 +315,6 @@ $('phoneForm').addEventListener('submit', async (e) => {
   if (!okLen) { toast($('phoneCc').value === '66' ? 'กรุณากรอกเบอร์มือถือ 9 หลัก (ไม่ต้องใส่ 0 ข้างหน้า)' : 'กรุณากรอกเบอร์มือถือให้ถูกต้อง'); return; }
   // มีระบบหลังบ้าน → ส่ง OTP จริงผ่านเซิร์ฟเวอร์ (เซิร์ฟเวอร์บอกว่าเบอร์นี้มีบัญชีแล้วหรือยัง)
   let hasAccount = !!findAccount(pendingPhone);
-  let demoOtp = true;
   if (typeof serverReady !== 'undefined') await serverReady; // ไม่มี server-sync.js → โหมดทดลองต่อได้
   if (window.SERVICE_CLOSED) { // เว็บจริงที่หลังบ้านยังไม่พร้อม: ไม่เปิดโหมดทดลองให้คนทั่วไป
     $('phoneNotice').textContent = CLOSED_MSG;
@@ -327,7 +326,6 @@ $('phoneForm').addEventListener('submit', async (e) => {
     try {
       const r = await srvSendOtp(pendingPhone, authMode);
       hasAccount = r.exists && !r.sent;
-      demoOtp = !!r.demo;
     } catch (err) { toast(err.message); return; } finally { delete e.target.dataset.busy; }
   }
   // สมัครด้วยเบอร์ที่มีบัญชีแล้ว → ไม่ให้สมัครซ้ำ เปลี่ยนเป็นเข้าสู่ระบบ
@@ -347,7 +345,7 @@ $('phoneForm').addEventListener('submit', async (e) => {
   $('otpForm').reset();
   startResend();
   showStep('otp');
-  toast(`ส่งรหัส OTP ไปที่ ${prettyPhone(pendingPhone)} แล้ว${demoOtp ? ` (ทดสอบ: ${DEMO_OTP})` : ''}`);
+  toast(`ส่งรหัส OTP ไปที่ ${prettyPhone(pendingPhone)} แล้ว`);
 });
 function startResend() {
   let left = 60;
@@ -365,11 +363,11 @@ function startResend() {
 }
 $('otpResend').addEventListener('click', async () => {
   if (window.SERVER) {
-    try { const r = await srvSendOtp(pendingPhone, 'login'); startResend(); toast(`ส่งรหัสใหม่แล้ว${r.demo ? ` (ทดสอบ: ${DEMO_OTP})` : ''}`); } catch (err) { toast(err.message); }
+    try { const r = await srvSendOtp(pendingPhone, 'login'); startResend(); toast('ส่งรหัสใหม่แล้ว'); } catch (err) { toast(err.message); }
     return;
   }
   startResend();
-  toast(`ส่งรหัสใหม่แล้ว (ทดสอบ: ${DEMO_OTP})`);
+  toast('ส่งรหัสใหม่แล้ว');
 });
 $('otpChange').addEventListener('click', () => { clearInterval(resendTimer); showStep('phone'); });
 $('otpForm').otp.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); $('otpError').hidden = true; });

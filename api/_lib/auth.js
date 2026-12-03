@@ -10,7 +10,7 @@ const COOKIE = 'md_s';
 const SESSION_DAYS = 60;
 // ทีมงาน/ผู้ดูแลทำคืนเงิน เปลี่ยนสิทธิ์ ส่งประกาศได้ → อยู่ในระบบได้สั้นกว่า (เครื่องหายจะเสี่ยงน้อยลง)
 export const TEAM_SESSION_DAYS = 7;
-export const DEMO_CODE = '123456';
+export const DEMO_CODE = '100900'; // รหัส OTP โหมดทดลอง · ทีมรู้กันเอง ไม่แสดงบนหน้าเว็บ
 export const ROLES = ['customer', 'seer', 'staff', 'admin'];
 export const STAFF = ['seer', 'staff', 'admin'];
 export const BACKOFFICE = ['staff', 'admin']; // หมอดูไม่เข้าหลังบ้าน · ตอบคำถามผ่านหน้าเว็บ (/api/v1/seer/...)
@@ -89,7 +89,7 @@ async function twilio(pathname, form) {
 export async function sendOtp(phone) {
   if (config.otp === 'off') fail(503, 'otp_not_configured');
   const store = await db();
-  // เว็บจริงโหมดทดลอง: ใครก็รู้รหัส 123456 → เบอร์ผู้ดูแล/ทีมงาน/หมอดูห้ามเข้าด้วยรหัสทดลอง (รอ SMS จริง)
+  // เว็บจริงโหมดทดลอง: ใครรู้รหัสทดลองก็เข้าได้ → เบอร์ผู้ดูแล/ทีมงาน/หมอดูห้ามเข้าด้วยรหัสทดลอง (รอ SMS จริง)
   if (config.otp === 'demo' && config.prod) {
     const u = await store.byKey('user', phone);
     if (config.adminPhones.includes(phone) || (u && STAFF.includes(u.role))) fail(403, 'staff_needs_sms');

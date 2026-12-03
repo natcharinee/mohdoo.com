@@ -33,7 +33,7 @@ function client() {
   };
   call.login = async (phone, name) => {
     await call('auth/otp', { phone });
-    const r = await call('auth/verify', { phone, code: '123456' });
+    const r = await call('auth/verify', { phone, code: '100900' });
     assert.equal(r.status, 200, JSON.stringify(r));
     if (name) await call('me', { profile: { name, first: name, birthdate: '1990-01-01' } }, 'PUT');
     return r;

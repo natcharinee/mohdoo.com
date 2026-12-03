@@ -785,9 +785,7 @@ body.app-ui .table-svg { height: 214px; bottom: auto; }
 .seer-cat span { padding: 3px 12px; border-radius: 999px; font-size: .78rem; border: 1px solid; }
 
 /* ============ OTP ============ */
-.otp-note, .otp-demo { font-size: .76rem; color: var(--muted); text-align: center; }
-.otp-demo { padding: 6px 10px; border-radius: 10px; color: #ffcf8a; background: rgba(255, 207, 138, .08); border: 1px dashed rgba(255, 207, 138, .4); }
-.otp-demo b { letter-spacing: .15em; }
+.otp-note { font-size: .76rem; color: var(--muted); text-align: center; }
 .otp-sent { font-size: .85rem; color: var(--muted); text-align: center; }
 .otp-sent b { color: var(--gold-2); }
 .otp-sent .link, .otp-resend { background: none; border: 0; color: var(--gold); font-size: .82rem; text-decoration: underline; cursor: pointer; }
