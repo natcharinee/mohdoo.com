@@ -95,10 +95,12 @@ test('no inline image error handler (CSP)', () => {
 });
 
 // ---------- ตัวเลือกสำรับ ----------
-test('tarot.html has both deck pickers', () => {
+test('tarot.html: deck gallery comes before the seer table', () => {
   const step = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
-  assert.match(step('stepSpread'), /id="deckPicker"/);
-  assert.match(step('stepDraw'), /id="deckPickerDraw"/);
+  assert.match(step('stepDeck'), /id="deckGallery"/);
+  assert.match(step('stepDeck'), /id="toTableBtn"/);
+  assert.match(step('stepDraw'), /id="seerSay"/);
+  assert.ok(html.indexOf('id="stepDeck"') < html.indexOf('id="stepDraw"'));
 });
 
 test('deck names are translatable', () => {
@@ -109,8 +111,8 @@ test('deck names are translatable', () => {
 });
 
 // ---------- แก้จากการตรวจทั้ง branch ----------
-test('empty deck picker takes no space ([hidden] beats display:flex)', () => {
-  assert.match(fs.readFileSync('tarot.css', 'utf8'), /\.deck-picker\[hidden\]\s*\{\s*display:\s*none/);
+test('empty deck gallery takes no space ([hidden] beats display:grid)', () => {
+  assert.match(fs.readFileSync('tarot.css', 'utf8'), /\.deck-gallery\[hidden\]\s*\{\s*display:\s*none/);
 });
 
 test('card image URL carries the deck version so replaced art is not served stale', () => {

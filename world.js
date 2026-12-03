@@ -101,12 +101,12 @@ function pkgRow(id, optName = '') {
   const tiers = p.prices.map((t) => `<li><span>${esc(t.label)}</span><b>${t.price == null ? 'ตามใบเสนอราคา' : baht(t.price)}</b></li>`).join('');
   const title = optName && !p.name.includes(optName) ? `${p.name} · ${optName}` : p.name;
   return `<div class="w-pkg">
-    <div class="w-pkg-head"><span>${p.icon}</span><b>${esc(title)}</b>${p.open ? '<em class="badge-s open">จองได้</em>' : p.app ? '<em class="badge-s app">📱 บนแอป</em>' : '<em class="badge-s soon">รอเปิดจอง</em>'}</div>
+    <div class="w-pkg-head"><span>${p.icon}</span><b>${esc(title)}</b>${p.open ? '' : p.app ? '<em class="badge-s app">📱 บนแอป</em>' : '<em class="badge-s soon">รอเปิดจอง</em>'}</div>
     <p class="w-pkg-get">${esc(p.get)}</p>
     <ul class="w-tiers">${tiers}<li><span>เวลาส่งผล</span><b class="${p.delivery ? '' : 'tbd'}">${esc(p.delivery || 'รอระบุ')}</b></li></ul>
     <div class="w-pkg-actions">
       <button class="btn-ghost" data-pkg="${id}">ดูรายละเอียด</button>
-      ${p.open ? `<button class="btn-gold" data-book="${id}" data-title="${esc(title)}">จองบริการ</button>` : ''}
+      ${p.open ? `<button class="btn-gold" data-book="${id}" data-title="${esc(title)}">ทำนายดวง</button>` : ''}
     </div>
   </div>`;
 }
@@ -244,7 +244,7 @@ function openPackage(id) {
       ${p.note ? `<dt>หมายเหตุ</dt><dd>${esc(p.note)}</dd>` : ''}
     </dl>
     ${p.open
-      ? `<button class="btn-gold full" data-book="${p.id}" data-title="${esc(p.name)}">จองบริการ ›</button>`
+      ? `<button class="btn-gold full" data-book="${p.id}" data-title="${esc(p.name)}">ทำนายดวง ›</button>`
       : p.app ? appCTA()
       : '<button class="btn-ghost full" data-notify>แจ้งเตือนฉันเมื่อเปิดจอง</button>'}
     <p class="book-foot">ผู้ให้บริการ ขอบเขต เวลาส่ง และราคาจริงรอทีมยืนยัน · โหมดทดลอง ยังไม่มีการเก็บเงินจริง</p>`;
