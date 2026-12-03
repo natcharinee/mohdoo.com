@@ -278,3 +278,10 @@ body[data-deck="whiskers"] .face.front.has-art { background: #f3ead6; }
   .seer-pic { width: 170px; }
   .cloth .deck-area { height: 190px; }
 }
+
+/* หมายเหตุไพ่กลับหัว: อธิบายให้คนที่ไม่คุ้นกับทาโรต์ */
+.rev-note { max-width: 720px; margin: 0 auto 18px; padding: 14px 18px; border-radius: 16px; text-align: left;
+  background: rgba(255, 179, 138, .08); border: 1px solid rgba(255, 179, 138, .45); color: var(--text); font-size: .9rem; line-height: 1.7; font-weight: 300; }
+.rev-note[hidden] { display: none; }
+.rev-note b { display: block; color: #ffb38a; font-weight: 500; margin-bottom: 4px; }
+.rev-note p + p { margin-top: 6px; }

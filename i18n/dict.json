@@ -4567,6 +4567,10 @@
 "Keep doing your best at what's in front of you, and the opportunities waiting for you will arrive sooner.",
 "坚持把眼前的事做到最好，等待你的机会会来得更快。"
 ],
+"ทำไมไพ่บางใบถึงออกกลับหัว?": [
+"Why are some cards upside down?",
+"为什么有些牌是倒过来的？"
+],
 "ทิศของอาคาร": [
 "Building orientation",
 "建筑朝向"
@@ -5006,6 +5010,10 @@
 "นี่คือคำทำนายของคุณ อ่านด้านล่างได้เลยนะ": [
 "Here is your reading. You can read it below.",
 "这是你的解读，请往下阅读。"
+],
+"นี่คือคำทำนายของคุณ ไพ่ที่ออกกลับหัวเป็นส่วนหนึ่งของคำทำนาย แม่หมออธิบายไว้ด้านล่างนะ": [
+"Here is your reading. Upside-down cards are part of the reading; the seer explains below.",
+"这是你的解读。倒过来的牌也是解读的一部分，占卜师在下方做了说明。"
 ],
 "นโยบายการคืนเงิน": [
 "Refund policy",
@@ -9775,6 +9783,10 @@
 "Office",
 "办公室"
 ],
+"สำรับ": [
+"Deck:",
+"牌组："
+],
 "สำรับไพ่": [
 "Deck",
 "牌组"
@@ -14347,6 +14359,10 @@
 "on important days",
 "（重要日子）"
 ],
+"ในศาสตร์ทาโรต์ ไพ่ที่ออกกลับหัว (Reversed) เป็นส่วนหนึ่งของคำทำนาย ไม่ใช่ความผิดพลาด ไพ่ใบเดียวกันจะมีความหมายต่างกันตามทิศที่ออกมา": [
+"In tarot, a card that comes out upside down (reversed) is part of the reading, not a mistake. The same card means different things depending on which way it faces.",
+"在塔罗中，倒过来的牌（逆位）是解读的一部分，并不是错误。同一张牌会因正逆方向不同而有不同含义。"
+],
 "ในเรื่องนี้ ตัวคุณกำลังอยู่ในพลังที่ดี": [
 "In this matter, you yourself have good energy:",
 "在这件事上，你自身的能量良好："
@@ -14650,6 +14666,10 @@
 "ไพ่กลับหัว": [
 "Reversed card",
 "逆位牌"
+],
+"ไพ่กลับหัวมักหมายถึงพลังของไพ่ใบนั้นที่ยังติดขัด ล่าช้า หรือเป็นคำเตือนให้ระวัง ไม่ได้แปลว่าร้ายเสมอไป ให้ใช้เป็นสัญญาณว่าเรื่องไหนควรปรับหรือใส่ใจเป็นพิเศษ": [
+"A reversed card often means that card’s energy is blocked, delayed, or a warning. It isn’t always bad; treat it as a sign of what to adjust or pay extra attention to.",
+"逆位牌通常表示该牌的能量受阻、延迟，或是一种提醒。它不一定是坏事，可以把它当作需要调整或特别留意的信号。"
 ],
 "ไพ่กำลัง": [
 "The cards are",
