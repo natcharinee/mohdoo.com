@@ -73,7 +73,20 @@ function cardReading(pos, d, isLast, total) {
   return { pos, lead, text };
 }
 
-function readTarot(spread, drawn, question = '') {
+// เรื่องที่ถาม: เดาจากคำถามที่พิมพ์ (ลูกค้าเลือกเองได้บนหน้าไพ่) · ไม่เข้าเรื่องไหน = ภาพรวม
+const TAROT_TOPICS = ['ภาพรวม', 'ความรัก', 'การงาน', 'การเงิน', 'สุขภาพ'];
+const TOPIC_WORDS = [
+  ['ความรัก', /รัก|แฟน|คู่|โสด|แต่งงาน|คนคุย|ความสัมพันธ์|คิดถึง|เขา(?:จะ|คิด|รู้สึก|ชอบ)|ชอบ(?:เรา|ฉัน)|คืนดี|เลิก/],
+  ['การงาน', /งาน|อาชีพ|เลื่อน(?:ขั้น|ตำแหน่ง)|สัมภาษณ์|ธุรกิจ|ลาออก|เจ้านาย|หัวหน้า|ออฟฟิศ|บริษัท|ร้าน|สอบ|เรียน/],
+  ['การเงิน', /เงิน|หนี้|ลงทุน|รวย|โชคลาภ|หวย|ลอตเตอรี่|รายได้|ขายของ|ค้าขาย|กู้|ผ่อน/],
+  ['สุขภาพ', /สุขภาพ|ป่วย|โรค|ผ่าตัด|หาย(?:ป่วย|ดี)|ร่างกาย|นอนไม่หลับ|ลดน้ำหนัก/],
+];
+function topicOf(question = '') {
+  const hit = TOPIC_WORDS.find(([, re]) => re.test(String(question)));
+  return hit ? hit[0] : 'ภาพรวม';
+}
+
+function readTarot(spread, drawn, question = '', topic = 'ภาพรวม') {
   const n = drawn.length;
   const cards = drawn.map((d, i) => cardReading(spread.positions[i], d, i === n - 1, n));
   const summary = [];
@@ -84,7 +97,8 @@ function readTarot(spread, drawn, question = '') {
     : ratio >= 0.5 ? 'พลังงานโดยรวมค่อนข้างดี แต่มีบางจุดที่ต้องใส่ใจ ใช้ไพ่กลับหัวเป็นคำเตือนเพื่อปรับตัว'
     : ratio > 0 ? 'ไพ่กำลังชวนให้ทบทวน ยังมีอุปสรรคบางอย่าง แต่ไพ่ตั้งที่ปรากฏคือแสงนำทางของคุณ'
     : 'ช่วงนี้ไพ่ขอให้ช้าลงและฟังใจตัวเอง สิ่งที่ติดขัดเป็นเพียงช่วงหนึ่ง ทุกอย่างจะคลี่คลายเมื่อถึงเวลา';
-  summary.push({ title: 'ภาพรวมพลังงาน', text: (question ? `สำหรับคำถาม “${question}” ` : '') + tone });
+  const about = question ? `สำหรับคำถาม “${question}” ` : topic && topic !== 'ภาพรวม' ? `สำหรับเรื่อง${topic} ` : '';
+  summary.push({ title: 'ภาพรวมพลังงาน', text: about + tone });
 
   // 2) น้ำหนักของเรื่อง: จำนวนไพ่ชุดใหญ่ · ธาตุที่เด่น
   const majors = drawn.filter((d) => d.card.suit === 'Major').length;

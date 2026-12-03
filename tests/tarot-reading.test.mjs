@@ -61,3 +61,19 @@ test('every card in the deck reads without throwing in every position', () => {
     }
   }
 });
+
+test('topicOf guesses the topic from the typed question', () => {
+  const topicOf = T.get('topicOf');
+  assert.equal(topicOf('แฟนเก่าจะกลับมาไหม'), 'ความรัก');
+  assert.equal(topicOf('งานใหม่ปีหน้าจะไปได้ดีไหม'), 'การงาน');
+  assert.equal(topicOf('ช่วงนี้จะมีโชคลาภไหม'), 'การเงิน');
+  assert.equal(topicOf('สุขภาพแม่จะดีขึ้นไหม'), 'สุขภาพ');
+  assert.equal(topicOf(''), 'ภาพรวม');
+  assert.equal(topicOf('ปีนี้ดวงเป็นอย่างไร'), 'ภาพรวม');
+});
+
+test('readTarot names the chosen topic when there is no typed question', () => {
+  const r = read(one, [c('The Lovers')], '', 'ความรัก');
+  assert.match(r.summary[0].text, /^สำหรับเรื่องความรัก/);
+  assert.doesNotMatch(read(one, [c('The Lovers')], '', 'ภาพรวม').summary[0].text, /สำหรับเรื่อง/);
+});
