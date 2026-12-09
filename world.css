@@ -204,18 +204,10 @@
 .wl-head::after { content: ""; flex: 1; height: 1px; margin-left: 6px; background: linear-gradient(90deg, rgba(245, 201, 107, .45), transparent); }
 
 /* ============ ดูดวงตามประเภท ============ */
-.wt-card .wc-tx { align-items: center; text-align: center; }
-.wt-card .wc-tx b { font-size: 1.15rem; }
-.wt-card .wc-tx small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; color: #d9c4ff; line-height: 1.55; }
 .wl-full { grid-column: 1 / -1; }
 @media (min-width: 700px) {
-  .wt-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 16px; }
-  .wt-card { flex-direction: row; text-align: left; }
-  .wt-card .wc-tx { align-items: flex-start; text-align: left; padding-left: 0; border-left: 0; }
-  .wt-card .wc-left { width: auto; }
   .wl-full { grid-template-columns: repeat(2, 1fr); }
 }
-@media (min-width: 1000px) { .wt-grid { grid-template-columns: repeat(3, 1fr) !important; } }
 .world-mode[hidden] { display: none; }
 
 /* ============ ตามข้อกำหนดเมนู: ตัวกรองเรื่องที่อยากถาม · หมวดย่อย · หมวดที่เกี่ยวข้อง ============ */
@@ -243,52 +235,67 @@
 .world-dlg .wc-back { margin-bottom: 4px; }
 @media (min-width: 700px) { .ws-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
 
-/* ============ การ์ดหมวดศาสตร์ (หน้า "ดูดวงตามประเภท") · จัดใหม่: ชิดซ้าย สูงเท่ากัน อ่านง่าย ============ */
+/* ============ การ์ดหมวดศาสตร์ (หน้า "ดูดวงตามประเภท") ============
+   1 การ์ด = 1 แถว: ไอคอนสีประจำหมวด + ชื่อ + คำอธิบายเต็ม (ไม่ตัดด้วย …) + ศาสตร์ในหมวด · สีประจำหมวดอยู่ที่ไอคอน ป้าย และแสงจาง ๆ มุมการ์ด */
+.wc-grid.wt-grid { grid-template-columns: 1fr; gap: 12px; }
+.wt-card { --ac: #c77dff; --ac-ink: #e9cfff; }
+.wt-card[data-go-cat="cards"] { --ac: #c77dff; --ac-ink: #ebd2ff; }              /* อเมทิสต์ */
+.wt-card[data-go-cat="astrology"] { --ac: #7ea4ff; --ac-ink: #d3e0ff; }          /* ไพลิน */
+.wt-card[data-go-cat="numerology"] { --ac: #5fd8c6; --ac-ink: #c8f7ef; }         /* เทอร์ควอยซ์ */
+.wt-card[data-go-cat="body-reading"] { --ac: #ff8fbc; --ac-ink: #ffd5e6; }       /* โรสควอตซ์ */
+.wt-card[data-go-cat="names"] { --ac: #f7b267; --ac-ink: #ffe3bf; }              /* อำพัน */
+.wt-card[data-go-cat="numbers"] { --ac: #78dcff; --ac-ink: #cdf1ff; }            /* ฟ้าใส */
+.wt-card[data-go-cat="spaces"] { --ac: #6fd89c; --ac-ink: #cdf6dd; }             /* หยก */
+.wt-card[data-go-cat="auspicious-dates"] { --ac: #ffb347; --ac-ink: #ffe1b0; }   /* หญ้าฝรั่น */
+.wt-card[data-go-cat="divination"] { --ac: #ef7d62; --ac-ink: #ffd2c6; }         /* ชาด */
+.wt-card[data-go-cat="intuitive-reading"] { --ac: #a98cff; --ac-ink: #e0d6ff; }  /* คราม */
 .wc-grid.wt-grid .wt-card {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px;
-  height: 100%; padding: 18px 16px 16px; text-align: left; border-radius: 20px;
-  background: linear-gradient(180deg, rgba(62, 30, 120, .72), rgba(24, 10, 56, .88));
-  border: 1px solid rgba(227, 179, 255, .16);
-  box-shadow: inset 0 1px 0 rgba(255, 231, 168, .16), 0 8px 22px rgba(8, 2, 24, .35);
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: row; align-items: flex-start; gap: 14px;
+  height: 100%; padding: 16px 42px 16px 16px; text-align: left; border-radius: 20px;
+  background:
+    radial-gradient(110% 100% at 0% 0%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 62%),
+    linear-gradient(180deg, rgba(58, 28, 112, .72), rgba(22, 9, 52, .9));
+  border: 1px solid color-mix(in srgb, var(--ac) 24%, rgba(227, 179, 255, .08));
+  box-shadow: inset 0 1px 0 rgba(255, 231, 168, .14), 0 8px 22px rgba(8, 2, 24, .35);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
 }
-.wc-grid.wt-grid .wt-card::after { display: none; }
-.wc-grid.wt-grid .wt-card .wc-bg { font-size: 5.5rem; right: -6px; bottom: -14px; opacity: .06; transform: rotate(-10deg); }
-.wc-grid.wt-grid .wt-card .wc-left { width: auto; align-items: flex-start; }
+.wc-grid.wt-grid .wt-card::after, .wc-grid.wt-grid .wt-card .wc-bg { display: none; }
+.wc-grid.wt-grid .wt-card .wc-left { flex: none; width: auto; align-items: flex-start; }
 .wc-grid.wt-grid .wt-card .wc-flag {
-  width: 52px; height: 52px; font-size: 1.7rem; border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255, 231, 168, .18), rgba(123, 77, 255, .28));
-  border: 1px solid rgba(245, 201, 107, .45); box-shadow: none;
+  width: 52px; height: 52px; font-size: 1.6rem; border-radius: 16px; color: var(--ac-ink);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 34%, transparent), color-mix(in srgb, var(--ac) 8%, transparent));
+  border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ac) 22%, transparent);
 }
-.wc-grid.wt-grid .wt-card .wc-tx { align-items: flex-start; text-align: left; gap: 6px; padding: 0; border: 0; width: 100%; }
-.wc-grid.wt-grid .wt-card .wc-tx b { font-size: 1.12rem; font-weight: 600; line-height: 1.35; text-shadow: none; }
-.wc-grid.wt-grid .wt-card .wc-tx small { font-size: .82rem; line-height: 1.55; color: #cdbdf0; min-height: 3.1em; }
-.wc-grid.wt-grid .wt-card .wc-sci { justify-content: flex-start; gap: 5px; margin-top: 4px; width: 100%; }
+.wc-grid.wt-grid .wt-card .wc-tx { flex: 1; min-width: 0; align-items: flex-start; text-align: left; gap: 4px; padding: 0; border: 0; }
+.wc-grid.wt-grid .wt-card .wc-tx b { font-size: 1.1rem; font-weight: 600; line-height: 1.4; text-shadow: none; text-wrap: balance; }
+.wc-grid.wt-grid .wt-card .wc-tx small { display: block; font-size: .84rem; line-height: 1.6; color: #d2c3f2; min-height: 3.2em; overflow: visible; } /* เผื่อ 2 บรรทัดให้การ์ดสูงเท่ากัน */
+.wc-grid.wt-grid .wt-card .wc-sci { justify-content: flex-start; gap: 5px; margin-top: 6px; width: 100%; }
 .wc-grid.wt-grid .wt-card .wc-sci i {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 3px 9px; font-size: .72rem; color: #e4d6ff; background: rgba(255, 255, 255, .06); border-color: rgba(227, 179, 255, .16);
+  padding: 3px 10px; font-size: .74rem; color: #eadcff; background: rgba(255, 255, 255, .05);
+  border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
 }
-.wc-grid.wt-grid .wt-card .wc-sci i.more { color: var(--gold-2); border-color: rgba(245, 201, 107, .4); background: rgba(245, 201, 107, .08); }
-.wt-go {
-  position: absolute; top: 16px; right: 14px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
-  font-size: 1.35rem; line-height: 1; color: var(--gold); border: 1px solid rgba(245, 201, 107, .35); transition: transform .2s, background .2s;
+.wc-grid.wt-grid .wt-card .wc-sci i.more { color: var(--ac-ink); background: color-mix(in srgb, var(--ac) 14%, transparent); border-color: color-mix(in srgb, var(--ac) 50%, transparent); }
+.wt-go { position: absolute; top: 50%; right: 14px; width: auto; height: auto; display: block; border: 0; background: none; font-size: 1.7rem; line-height: 1; color: var(--ac-ink); opacity: .85; transform: translateY(-50%); transition: transform .2s, opacity .2s; }
+.wc-grid.wt-grid .wt-card:hover, .wc-grid.wt-grid .wt-card:focus-visible {
+  transform: translateY(-2px); border-color: color-mix(in srgb, var(--ac) 60%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 231, 168, .22), 0 12px 30px color-mix(in srgb, var(--ac) 28%, transparent);
 }
-.wc-grid.wt-grid .wt-card:hover, .wc-grid.wt-grid .wt-card:focus-visible { border-color: rgba(245, 201, 107, .6); box-shadow: inset 0 1px 0 rgba(255, 231, 168, .25), 0 12px 30px rgba(177, 76, 255, .3); }
-.wc-grid.wt-grid .wt-card:hover .wt-go { transform: translateX(2px); background: rgba(245, 201, 107, .14); }
+.wc-grid.wt-grid .wt-card:hover .wt-go { transform: translateY(-50%) translateX(3px); opacity: 1; }
 .wc-grid.wt-grid .wt-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .wt-go, .wc-grid.wt-grid .wt-card { transition: none; } .wc-grid.wt-grid .wt-card:hover { transform: none; } }
+/* มือถือโชว์ 1 ศาสตร์ + จำนวนที่เหลือ · จอกว้างโชว์ 3 ศาสตร์ */
+.wc-grid.wt-grid .wt-card .wc-sci i.d, .wc-grid.wt-grid .wt-card .wc-sci i.more.d { display: none; }
 @media (min-width: 700px) {
-  .wc-grid.wt-grid .wt-card { flex-direction: column; text-align: left; padding: 22px 20px 20px; gap: 16px; }
-  .wc-grid.wt-grid .wt-card .wc-tx { align-items: flex-start; text-align: left; }
-  .wc-grid.wt-grid .wt-card .wc-flag { width: 60px; height: 60px; font-size: 2rem; border-radius: 18px; }
-  .wc-grid.wt-grid .wt-card .wc-tx b { font-size: 1.25rem; }
+  .wc-grid.wt-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .wc-grid.wt-grid .wt-card { padding: 20px 46px 20px 20px; gap: 16px; }
+  .wc-grid.wt-grid .wt-card .wc-flag { width: 58px; height: 58px; font-size: 1.8rem; }
+  .wc-grid.wt-grid .wt-card .wc-tx b { font-size: 1.18rem; }
   .wc-grid.wt-grid .wt-card .wc-tx small { font-size: .88rem; }
   .wc-grid.wt-grid .wt-card .wc-sci i { font-size: .78rem; }
-  .wt-go { top: 20px; right: 18px; }
-}
-@media (prefers-reduced-motion: reduce) { .wt-go, .wc-grid.wt-grid .wt-card { transition: none; } }
-/* มือถือ (การ์ด 2 คอลัมน์แคบ): โชว์แท็กเดียว + จำนวนที่เหลือ · จอกว้างโชว์ 3 แท็ก */
-.wc-grid.wt-grid .wt-card .wc-sci i.d { display: none; }
-.wc-grid.wt-grid .wt-card .wc-sci i.more.d { display: none; }
-@media (min-width: 700px) {
   .wc-grid.wt-grid .wt-card .wc-sci i.d { display: inline-block; }
+  .wc-grid.wt-grid .wt-card .wc-sci i.more.d { display: inline-block; }
   .wc-grid.wt-grid .wt-card .wc-sci i.more.m { display: none; }
 }

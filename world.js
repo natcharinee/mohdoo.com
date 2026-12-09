@@ -58,10 +58,13 @@ const heading = (icon, title, sub) => `<div class="wl-head"><span>${icon}</span>
 
 function categoryCard(c) {
   const tags = c.subs.map((x) => x.name);
-  return `<button class="wc-card wt-card" data-go-cat="${c.id}"><span class="wc-bg" aria-hidden="true">${c.icon}</span>
+  // มือถือโชว์ 1 ศาสตร์ + จำนวนที่เหลือ (.m) ให้การ์ดสูงเท่ากัน · จอกว้างโชว์ 3 ศาสตร์ + จำนวนที่เหลือ (.d) · ดู CSS "การ์ดหมวดศาสตร์"
+  const chips = tags.slice(0, 3).map((n, i) => `<i${i ? ' class="d"' : ''}>${esc(n)}</i>`).join('');
+  const more = (tags.length > 3 ? `<i class="more d">+${tags.length - 3}</i>` : '') + (tags.length > 1 ? `<i class="more m">+${tags.length - 1}</i>` : '');
+  return `<button class="wc-card wt-card" data-go-cat="${c.id}">
     <span class="wc-left"><span class="wc-flag">${c.icon}</span></span>
     <span class="wc-tx"><b>${esc(c.name)}</b><small>${esc(c.desc)}</small>
-      <span class="wc-sci">${tags.slice(0, 3).map((n, i) => `<i${i ? ' class="d"' : ''}>${esc(n)}</i>`).join('')}${tags.length > 3 ? `<i class="more d">+${tags.length - 3}</i>` : ''}${tags.length > 1 ? `<i class="more m">+${tags.length - 1}</i>` : ''}</span></span><span class="wt-go" aria-hidden="true">›</span></button>`;
+      <span class="wc-sci">${chips}${more}</span></span><span class="wt-go" aria-hidden="true">›</span></button>`;
 }
 function subCard(c, x, i) {
   const pk = x.pkg.filter(pkgFits);
