@@ -228,7 +228,7 @@ function openPackage(id) {
   $('wdBody').innerHTML = `
     ${from ? `<button class="wc-back" data-back-sci="${from.id}">‹ ${esc(from.th)}</button>` : ''}
     <div class="book-head"><div class="book-icon">${p.icon}</div><h2 id="wdTitle">${esc(p.name)}</h2>
-      <p class="w-intl">${p.open ? '<span class="badge-s open">เปิดจอง</span>' : p.app ? '<span class="badge-s app">📱 ใช้บริการบนแอป</span>' : '<span class="badge-s soon">รอเปิดจอง</span>'}</p></div>
+      <p class="w-intl">${p.open ? '' : p.app ? '<span class="badge-s app">📱 ใช้บริการบนแอป</span>' : '<span class="badge-s soon">รอเปิดจอง</span>'}</p></div>
     <dl class="book-detail">
       <dt>รายละเอียด</dt><dd>${esc(p.about)}</dd>
       <dt>สิ่งที่ได้รับ</dt><dd>${esc(p.get)}</dd>
