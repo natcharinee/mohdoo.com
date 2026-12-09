@@ -16,6 +16,13 @@ const SERVICES = [
     link: 'tarot.html?spread=love',
   },
   {
+    id: 'work-tarot', icon: '💼', name: 'ดูดวงการงาน', open: true, phase: 1,
+    about: 'เปิดไพ่ทาโรต์ 3 ใบ ดูสถานการณ์งานตอนนี้ อุปสรรคและโอกาส และแนวทางข้างหน้า',
+    get: 'คำทำนายการงานจากไพ่ 3 ใบ พร้อมสรุปภาพรวม อ่านได้ทันที',
+    prices: [{ label: 'ไพ่ 3 ใบ', price: SERVICE_PRICE }],
+    link: 'tarot.html?spread=work',
+  },
+  {
     id: 'daily-free', icon: '☀️', name: 'ดูดวงวันนี้', open: true, phase: 1,
     about: 'ตั้งจิตแล้วเปิดไพ่ทาโรต์ 1 ใบ รับคำแนะนำสำหรับวันนี้',
     get: 'คำทำนายประจำวันจากไพ่ 1 ใบ อ่านได้ทันที',
@@ -145,7 +152,7 @@ const SERVICES = [
 const SCIENCES = [
   { id: 'tarot', icon: '🃏', name: 'ไพ่ทาโรต์ / ไพ่ยิปซี',
     how: 'อ่านสัญลักษณ์และตำแหน่งของไพ่ตามคำถาม',
-    uses: 'ถาม 1 เรื่อง · เปิดไพ่รายวัน · นัดคุย', services: ['tarot-ask', 'daily-free', 'love-free', 'fortune'] },
+    uses: 'ถาม 1 เรื่อง · เปิดไพ่รายวัน · นัดคุย', services: ['tarot-ask', 'daily-free', 'love-free', 'work-tarot', 'fortune'] },
   { id: 'oracle', icon: '🌙', name: 'ไพ่ออราเคิล / ไพ่พรหมญาณ',
     how: 'ใช้ความหมายตามชุดไพ่หรือแนวทางของผู้พยากรณ์',
     uses: 'ถาม 1 เรื่อง · อ่านภาพรวม', services: ['fortune'] },
@@ -190,8 +197,8 @@ const SCIENCES = [
 // =====================================================================
 SERVICES.push(
   { id: 'tarot-ask', icon: '🃏', name: 'ถามไพ่ 1 เรื่อง', open: true, phase: 1,
-    about: 'ตั้งคำถาม 1 เรื่อง เลือกสำรับไพ่ แล้วเลือกไพ่ 3 ใบเองบนโต๊ะแม่หมอ', get: 'คำทำนายไพ่ 3 ใบ (ตอนนี้ · กำลังจะเกิด · ผลลัพธ์) พร้อมสรุปภาพรวม อ่านได้ทันที',
-    prices: [{ label: 'ไพ่ 3 ใบ · ถาม 1 เรื่อง', price: SERVICE_PRICE }],
+    about: 'ถามเรื่องอะไรก็ได้ 1 เรื่อง เลือกสำรับไพ่ แล้วเลือกไพ่ 3 ใบเองบนโต๊ะแม่หมอ', get: 'ถามได้ทุกเรื่อง ได้คำทำนายไพ่ 3 ใบ (ตอนนี้ · กำลังจะเกิด · ผลลัพธ์) พร้อมสรุปภาพรวม อ่านได้ทันที',
+    prices: [{ label: 'ไพ่ 3 ใบ · ถามอะไรก็ได้ 1 เรื่อง', price: SERVICE_PRICE }],
     link: 'tarot.html?spread=three' },
   { id: 'thai-30', icon: '🪷', name: 'อ่านดวงไทย 30 นาที', open: false, app: true, phase: 2,
     about: 'นัดปรึกษาส่วนตัวกับหมอดูโหราศาสตร์ไทย ใช้วัน เวลา และสถานที่เกิด', get: 'นัดปรึกษาส่วนตัว 30 นาที',
@@ -235,8 +242,8 @@ const TOPICS = [
 ];
 const ALL_TOPICS = TOPICS.map((t) => t.id);
 const PKG_META = {
-  'love-free': { topics: ['love'], delivery: 'ทันที' }, 'daily-free': { topics: ['life'], delivery: 'ทันที' },
-  'siamsi': { topics: ['life'], delivery: 'ทันที' }, 'fortune': { topics: ALL_TOPICS }, 'iching': { topics: ALL_TOPICS }, 'tarot-ask': { topics: ALL_TOPICS },
+  'love-free': { topics: ['love'], delivery: 'ทันที' }, 'work-tarot': { topics: ['work'], delivery: 'ทันที' }, 'daily-free': { topics: ['life'], delivery: 'ทันที' },
+  'siamsi': { topics: ['life'], delivery: 'ทันที' }, 'fortune': { topics: ALL_TOPICS }, 'iching': { topics: ALL_TOPICS }, 'tarot-ask': { topics: ALL_TOPICS, delivery: 'ทันที' },
   'thai-30': { topics: ALL_TOPICS }, 'chart-30': { topics: ALL_TOPICS }, 'couple': { topics: ['love', 'family'] },
   'babyname': { topics: ['family'] }, 'rename': { topics: ['life', 'work'] }, 'surname': { topics: ['family', 'life'] },
   'name-check': { topics: ['life', 'work'] },

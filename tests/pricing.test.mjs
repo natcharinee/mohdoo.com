@@ -59,6 +59,7 @@ test('ราคาหลัก ราคาเฉพาะบริการ ส
   assert.equal(cfg.service_price, 40);
   assert.equal(cfg.ai_price, 150);
   assert.equal((await order({ key: 'love-free' })).order.amount, 40);
+  assert.equal((await order({ key: 'work-tarot' })).order.amount, 40); // ดูดวงการงาน ราคาเดียวกับเมนูไพ่อื่น
 
   // ลูกค้าแก้ไม่ได้
   assert.equal((await cust('admin/pricing')).status, 403);
