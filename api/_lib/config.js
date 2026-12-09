@@ -19,8 +19,12 @@ const sharedDb = env.DATABASE_URL || env.POSTGRES_URL || '';
 const previewDb = env.PREVIEW_DATABASE_URL || '';
 const dbUrl = prod ? sharedDb : previewDb || (env.VERCEL ? '' : sharedDb);
 
+// ภูมิภาคของฐานข้อมูล (ดึงเฉพาะชื่อภูมิภาคจากชื่อโฮสต์ เช่น ap-southeast-1) ไว้เทียบกับภูมิภาคของฟังก์ชันบน Vercel
+const dbRegion = (/\.([a-z]{2}-[a-z]+-\d+)\.[a-z.]*neon\.tech/i.exec(dbUrl) || [])[1] || null;
+
 export const config = {
   prod,
+  dbRegion,
   onVercel: !!env.VERCEL,
   dbBlocked: !prod && !!env.VERCEL && !previewDb && !!sharedDb,
   db: dbUrl ? 'postgres' : 'file',

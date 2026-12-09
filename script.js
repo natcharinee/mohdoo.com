@@ -315,8 +315,15 @@ $('phoneForm').addEventListener('submit', async (e) => {
   if (!okLen) { toast($('phoneCc').value === '66' ? 'กรุณากรอกเบอร์มือถือ 9 หลัก (ไม่ต้องใส่ 0 ข้างหน้า)' : 'กรุณากรอกเบอร์มือถือให้ถูกต้อง'); return; }
   // มีระบบหลังบ้าน → ส่ง OTP จริงผ่านเซิร์ฟเวอร์ (เซิร์ฟเวอร์บอกว่าเบอร์นี้มีบัญชีแล้วหรือยัง)
   let hasAccount = !!findAccount(pendingPhone);
+  // ปุ่มบอกว่ากำลังส่งทันทีที่กด (รอเซิร์ฟเวอร์ได้ไม่กี่วินาที ไม่ให้เหมือนปุ่มค้าง)
+  const sendBtn = e.target.querySelector('button[type="submit"]');
+  const idleText = sendBtn.textContent;
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'กำลังส่งรหัส…';
+  const restore = () => { sendBtn.disabled = false; sendBtn.textContent = idleText; };
   if (typeof serverReady !== 'undefined') await serverReady; // ไม่มี server-sync.js → โหมดทดลองต่อได้
   if (window.SERVICE_CLOSED) { // เว็บจริงที่หลังบ้านยังไม่พร้อม: ไม่เปิดโหมดทดลองให้คนทั่วไป
+    restore();
     $('phoneNotice').textContent = CLOSED_MSG;
     $('phoneNotice').hidden = false;
     return;
@@ -326,8 +333,9 @@ $('phoneForm').addEventListener('submit', async (e) => {
     try {
       const r = await srvSendOtp(pendingPhone, authMode);
       hasAccount = r.exists && !r.sent;
-    } catch (err) { toast(err.message); return; } finally { delete e.target.dataset.busy; }
+    } catch (err) { restore(); toast(err.message); return; } finally { delete e.target.dataset.busy; }
   }
+  restore();
   // สมัครด้วยเบอร์ที่มีบัญชีแล้ว → ไม่ให้สมัครซ้ำ เปลี่ยนเป็นเข้าสู่ระบบ
   if (authMode === 'register' && hasAccount) {
     const phone = e.target.phone.value;

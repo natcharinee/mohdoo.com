@@ -123,17 +123,21 @@ export function publicSiteCfg() {
 }
 
 // อ่านจากฐานข้อมูลใหม่ทุก 30 วินาที (โปรไฟล์หมอดู + ราคาและบริการ) หรือทันทีหลังผู้ดูแลแก้ (resetCatalog)
-const seerSync = { at: 0, p: null };
+// เคยโหลดแล้วแต่เกิน 30 วินาที → ใช้ข้อมูลเดิมตอบไปก่อน แล้วโหลดใหม่เบื้องหลัง (คำขอไม่ต้องรอฐานข้อมูลที่อยู่ไกล) · ผู้ดูแลเพิ่งแก้ (resetCatalog) → รอข้อมูลใหม่ก่อนตอบ
+const seerSync = { at: 0, p: null, loaded: false, force: false };
 export async function syncCatalog(store) {
   if (Date.now() - seerSync.at < 30_000) return;
   seerSync.p ||= Promise.all([store.list('seerprof', { limit: 1000 }), store.get('sitecfg', 'main')]).then(([{ rows }, cfg]) => {
     applySeerEdits(load(), rows);
     applySiteCfg(load(), cfg);
     seerSync.at = Date.now();
+    seerSync.loaded = true;
+    seerSync.force = false;
   }).finally(() => { seerSync.p = null; });
+  if (seerSync.loaded && !seerSync.force) { seerSync.p.catch(() => {}); return; }
   await seerSync.p;
 }
-export const resetCatalog = () => { seerSync.at = 0; };
+export const resetCatalog = () => { seerSync.at = 0; seerSync.force = true; };
 export const syncSeerProfiles = syncCatalog;
 export const resetSeerProfiles = resetCatalog;
 

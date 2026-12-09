@@ -220,6 +220,7 @@ on('GET', 'health', async () => {
   const store = await db();
   return {
     ok: true, version: 1, db: store.kind, otp: config.otp, pay: config.pay, storage: config.storage,
+    region: { fn: process.env.VERCEL_REGION || null, db: config.dbRegion }, // ใช้ดูว่าฟังก์ชันกับฐานข้อมูลอยู่ภูมิภาคเดียวกันไหม (ช้าเพราะอยู่ไกลกัน)
     ...(config.prod ? {} : { diag: { vercel_env: process.env.VERCEL_ENV || null, commit: String(process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null, prod: config.prod, session_secret_set: !!process.env.SESSION_SECRET, preview_secret_set: !!process.env.PREVIEW_SESSION_SECRET } }), // ไล่ปัญหาตัวแปรบน Vercel (แสดงแค่ true/false ไม่มีค่าจริง)
     session_key: config.sessionSecret ? 'env' : 'temp', // 'temp' = ไม่มีกุญแจจากตัวแปร (สุ่มเป็นไฟล์ชั่วคราว → เซสชันหลุดข้ามเครื่องบน Vercel)
     push: config.vapid ? config.vapid.pub : null, ai: config.ai,
@@ -258,14 +259,20 @@ on('GET', 'partner/daily', async (req, res) => {
 on('POST', 'auth/otp', async (req) => {
   const b = bodyOf(req);
   const phone = normPhone(b.phone);
-  await rateLimit(`otp-ip:${ipOf(req)}`, 30, 10 * 60e3); // เครือข่ายมือถือไทยใช้ IP ร่วมกัน · ต่อเบอร์จำกัด 1 ครั้ง/นาทีอยู่แล้ว
-  const exists = !!(await (await db()).byKey('user', phone))?.profile;
+  const store = await db();
+  // รอบเดียว: เพดานต่อ IP + อ่านบัญชีของเบอร์ + อ่านรหัสที่ส่งไปล่าสุด (ฐานข้อมูลอยู่ไกลเซิร์ฟเวอร์ ทุกรอบ query ช้า จึงรวมเท่าที่ไม่กระทบลำดับตรวจเพดาน)
+  const [, user, prev] = await Promise.all([
+    rateLimit(`otp-ip:${ipOf(req)}`, 30, 10 * 60e3), // เครือข่ายมือถือไทยใช้ IP ร่วมกัน · ต่อเบอร์จำกัด 1 ครั้ง/นาทีอยู่แล้ว
+    store.byKey('user', phone),
+    store.get('otp', phone),
+  ]);
+  const exists = !!user?.profile;
   // สมัครด้วยเบอร์ที่มีบัญชีแล้ว → ให้หน้าเว็บเปลี่ยนเป็นเข้าสู่ระบบ (ยังไม่ส่ง SMS)
   if (b.mode === 'register' && exists) return { exists: true, sent: false };
   // ค่า SMS: ต่อเบอร์ไม่เกิน 8 ครั้ง/วัน · ทั้งระบบไม่เกิน OTP_HOURLY_CAP (ค่าเริ่มต้น 300) ครั้ง/ชม. กันถูกยิงจนบิลบาน
   await rateLimit(`otp-phone:${phone}`, 8, 864e5);
   await rateLimit('otp-all', config.otpHourlyCap, 3600e3);
-  const r = await sendOtp(phone);
+  const r = await sendOtp(phone, { user, otp: prev });
   return { exists, sent: true, demo: r.demo || undefined };
 });
 on('POST', 'auth/verify', async (req, res) => {
