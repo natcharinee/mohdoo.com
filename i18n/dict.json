@@ -7475,6 +7475,10 @@
 "Incorrect code, please try again",
 "验证码错误，请重试"
 ],
+"รอคำตอบจากหมอดู": [
+"Awaiting the seer’s reply",
+"等待命理师回复"
+],
 "รอชำระเงิน": [
 "Awaiting payment",
 "待付款"
@@ -9834,6 +9838,10 @@
 "สรุปภาพรวม": [
 "Summary",
 "总结"
+],
+"สรุปรวม": [
+"Overall summary",
+"综合总结"
 ],
 "สรุปรวมจากทุกศาสตร์": [
 "Summary from every science",

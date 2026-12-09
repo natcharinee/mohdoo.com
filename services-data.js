@@ -275,5 +275,6 @@ if (SITE_OVR && SITE_OVR.custom_services) SITE_OVR.custom_services.forEach((c) =
 SERVICES.forEach((s) => {
   const m = PKG_META[s.id] || {};
   s.topics = m.topics || (s.id.startsWith('fs-') || s.id === 'fengshui' ? ['money', 'family', 'life'] : (s.group === 'merit' ? ['life', 'family'] : ALL_TOPICS));
-  s.delivery = s.custom ? s.duration || null : m.delivery || null;
+  // ทุกบริการรู้ผลทันที ยกเว้นที่ต้องรอหมอดูตัวจริง (นัดปรึกษา/ลงพื้นที่ = app) · บริการที่ผู้ดูแลเพิ่มเอง ใช้ระยะเวลาที่ตั้งไว้
+  s.delivery = s.custom ? s.duration || null : m.delivery || (s.app ? 'รอคำตอบจากหมอดู' : 'ทันที');
 });
