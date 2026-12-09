@@ -71,7 +71,7 @@ function slipFromEntry(h) {
     const calc = h.calc || (window.MohdooCalc ? window.MohdooCalc.askScore(h, currentUser() || {}) : null);
     const score = calc ? calc.score : ASK_SCORES[seedOf(`${h.id}|${h.question}`) % ASK_SCORES.length];
     const asked = !!(h.data ? h.data.question : h.question);
-    return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, summary: askAnswer(h, score, calc) };
+    return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, sci: calc && calc.sci ? calc.sci : null, summary: askAnswer(h, score, calc) };
   }
   if (h.kind === 'tarot') {
     const ups = h.cards.filter((c) => !c.rev).length / h.cards.length;
@@ -202,11 +202,11 @@ function slipHTML(s) {
   return `<article class="slip"${deck ? ` data-deck="${deck}"` : ''} id="slipPaper">
     <header class="sl-head">
       <div class="sl-logo" translate="no"><span class="sl-moon">☾</span>หมอดู<span>.com</span></div>
-      <p class="sl-type">ใบผลดวง · FORTUNE RECEIPT</p>
+      <p class="sl-type">${s.sci && !isOther() ? `ใบผลดวง · ${esc(s.sci.name)}` : 'ใบผลดวง · FORTUNE RECEIPT'}</p>
       ${s.cards ? cardRowHTML(s.cards, s.ratio) : ''}
     </header>
     <div class="sl-verse">${s.text.verse.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
-    ${s.text.answer ? `<div class="sl-answer"><h4 class="sl-overall"><span>คำตอบของแม่หมอ</span></h4><p>${esc(clipText(s.text.answer, 240))}</p></div>` : ''}
+    ${s.text.answer ? `<div class="sl-answer"><h4 class="sl-overall"><span>คำตอบของแม่หมอ</span></h4><p>${esc(clipText(s.text.answer, s.sci ? 320 : 240))}</p></div>` : ''}
     <div class="sl-total">
       <h4 class="sl-overall"><span>${esc(s.text.overallTitle || 'สรุปรวม')}</span></h4>
       ${s.score ? `<div class="sl-overall-stars">${stars(s.score)}</div>` : ''}
@@ -379,6 +379,8 @@ function localAdvice(s, h) {
   return [t[seed % t.length], t[(seed + 1) % t.length], g[(seed >>> 3) % g.length]];
 }
 function localSlipText(s, h) {
+  // ใบผลดวงเฉพาะศาสตร์ (ปาจื้อ · จื่อเวย · อี้จิง · มหาโบตะ): ข้อความมาจากผลคำนวณของศาสตร์นั้น (ภาษาไทยเท่านั้น ภาษาอื่นใช้แบบกลาง)
+  if (h.kind === 'ask' && s.sci && !isOther()) return { verse: s.sci.verse, answer: s.sci.answer, topics: [], overall: s.sci.overall, overallTitle: `สรุป${s.sci.name}`, advice: s.sci.advice };
   const lv = Math.max(2, Math.min(5, s.score || 4));
   const seed = seedOf(h.id);
   const pick = (arr, salt) => arr[(seed >>> salt) % arr.length];
