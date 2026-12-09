@@ -1571,7 +1571,7 @@ body.app-ui .hello small { display: flex; align-items: center; justify-content: 
 
 /* กระดาษใบผลดวง */
 .slip { --ink: #2c1748; --gold-ink: #a8741c; --paper: #fbf4e3; --muted-ink: #6d5a86;
-  position: relative; margin: 0 auto 12px; padding: 26px 22px 30px; color: var(--ink); font-family: "Kanit", sans-serif; font-weight: 400;
+  position: relative; margin: 0 auto 12px; padding: 26px 22px 30px; color: var(--ink); font-family: "Google Sans", "Kanit", sans-serif; font-weight: 400;
   background: var(--paper) linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(240, 225, 190, .35)); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
 /* ขอบฟันเลื่อยบน-ล่างแบบใบเสร็จ */
 .slip::before, .slip::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background-repeat: repeat-x; background-size: 14px 10px; }
