@@ -72,17 +72,6 @@ function countryCard(x) {
     <span class="wc-left"><span class="wc-flag">${x.icon}</span><b>${esc(x.name)}</b></span>
     <span class="wc-tx"><span class="wc-sci">${names.map((n) => `<i>${esc(n)}</i>`).join('')}</span></span></button>`;
 }
-// แนะนำศาสตร์ที่ใช้ในหน้ารายการย่อย: เด่นเรื่องอะไร (อยู่บนสุด ก่อนเลือกเมนูที่อยากถาม)
-function sciIntro(list) {
-  return `<section class="sci-intro" aria-label="ศาสตร์นี้เด่นเรื่องอะไร">${list.map((s) => `
-    <div class="sci-item">
-      <div class="sci-top"><span class="svc-icon">${regionIcon(s)}</span>
-        <div><h3>${esc(s.th)}</h3><p class="w-intl">${esc(s.intl)}</p></div></div>
-      <p class="sci-short">${esc(s.short || s.desc)}</p>
-      ${s.good && s.good.length ? `<div class="sci-good"><small>เด่นเรื่อง</small>${s.good.map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}
-      <button class="sci-more" data-sci="${s.id}">อ่านรายละเอียดศาสตร์นี้ ›</button>
-    </div>`).join('')}</section>`;
-}
 function scienceCard(s, i) {
   const price = minPrice(s.packages);
   const hasPkg = !!(s.packages && s.packages.length);
@@ -152,14 +141,14 @@ function renderTypes() {
     return;
   }
   top.innerHTML = `<button class="wc-back" data-back>‹ ${esc(c.name)}</button>
-    <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><p class="wc-crumb">${esc(c.name)}</p><h2>${esc(sub.name)}</h2>${sub.note ? `<p>${esc(sub.note)}</p>` : ''}</div></div>${sciIntro(sub.sci.map(sciOf).filter(Boolean))}`;
+    <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><p class="wc-crumb">${esc(c.name)}</p><h2>${esc(sub.name)}</h2>${sub.note ? `<p>${esc(sub.note)}</p>` : ''}</div></div>`;
   // หน้ารายการย่อยไม่มีตัวกรองเรื่องที่ถาม: แสดงทุกเมนูของรายการนี้ ไม่ว่าเคยเลือกเรื่องค้างไว้จากหน้าก่อน
   const pk = sub.pkg;
   list.innerHTML =
     heading('🛎️', 'เลือกเมนูที่อยากถาม', sub.pkg.length ? `ค่าบริการ ${baht(SERVICE_PRICE)} · ราคาเดียวกันทุกเส้นทาง` : '') +
     (sub.pkg.length
       ? `<div class="w-pkgs wl-full">${pk.map((id) => pkgRow(id, c.subs.filter((x) => x.pkg.includes(id)).length > 1 ? sub.name : '')).join('')}</div>`
-      : '<p class="book-note wl-full">ยังไม่มีเมนูที่เปิดรับ อ่านหน้ารู้จักศาสตร์ด้านบนได้</p>');
+      : '<p class="book-note wl-full">ยังไม่มีเมนูที่เปิดรับ</p>');
 }
 
 // ดูดวงตามประเทศ: โซน → ประเทศ → ศาสตร์
@@ -239,7 +228,7 @@ function openPackage(id) {
   $('wdBody').innerHTML = `
     ${from ? `<button class="wc-back" data-back-sci="${from.id}">‹ ${esc(from.th)}</button>` : ''}
     <div class="book-head"><div class="book-icon">${p.icon}</div><h2 id="wdTitle">${esc(p.name)}</h2>
-      <p class="w-intl">${p.open ? '<span class="badge-s open">เปิดจอง</span>' : p.app ? '<span class="badge-s app">📱 ใช้บริการบนแอป</span>' : '<span class="badge-s soon">รอเปิดจอง</span>'}</p></div>
+      <p class="w-intl">${p.open ? '' : p.app ? '<span class="badge-s app">📱 ใช้บริการบนแอป</span>' : '<span class="badge-s soon">รอเปิดจอง</span>'}</p></div>
     <dl class="book-detail">
       <dt>รายละเอียด</dt><dd>${esc(p.about)}</dd>
       <dt>สิ่งที่ได้รับ</dt><dd>${esc(p.get)}</dd>
