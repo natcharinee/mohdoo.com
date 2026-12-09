@@ -49,7 +49,7 @@ test('ประโยคที่ลูกค้าเห็นจากกา�
   const ai = fs.readFileSync('ai.js', 'utf8');
   assert.match(slip, /const isOther = \(\) =>/);
   assert.match(slip, /function questionHtml/);
-  assert.ok((slip.match(/isOther\(\)/g) || []).length >= 5, 'fortune-slip.js ต้องแยกประโยคสำหรับภาษาอื่นหลายจุด');
+  assert.ok((slip.match(/isOther\(\)/g) || []).length >= 4, 'fortune-slip.js ต้องแยกประโยคสำหรับภาษาอื่นหลายจุด');
   assert.match(ai, /const other = \(window\.LANG \|\| 'th'\) !== 'th'/);
 });
 

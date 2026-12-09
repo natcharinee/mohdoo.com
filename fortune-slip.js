@@ -193,47 +193,27 @@ function clipText(t, max = SLIP_MAX) {
   return `${cut.slice(0, at > max * 0.5 ? at : max).replace(/[\s·:;,]+$/, '')}…`;
 }
 function slipHTML(s) {
-  const u = currentUser() || {};
-  const name = displayName(u, true);
-  const d = new Date(s.at || Date.now());
-  const today = typeof computeDaily === 'function' ? computeDaily(u, d) : null;
-  const lucky = s.lucky || (today ? { color: today.color.money, nums: today.lucky } : null);
   const stars = (n) => `<span class="sl-stars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
-  // ไพ่ทาโรต์: ใบผลดวงใช้โทนสีของสำรับที่ลูกค้าเลือก + ตกแต่งด้วยภาพไพ่ที่เปิดได้
+  // ไพ่ทาโรต์: ใบผลดวงใช้โทนสีของสำรับที่ลูกค้าเลือก
   const deck = s.deck && /^[a-z]+$/.test(s.deck) ? s.deck : '';
-  const arts = (s.cards || []).filter((c) => c.img).slice(0, 3);
-  return `<article class="slip${arts.length ? ' has-deco' : ''}" id="slipPaper"${deck ? ` data-deck="${deck}"` : ''}>
-    ${arts.length ? `<div class="sl-deco" aria-hidden="true">${arts.map((c, i) => `<img class="d${i}" src="${esc(c.img)}" alt="" decoding="async">`).join('')}</div>` : ''}
-    ${SLIP_ART.spark('sp1')}${SLIP_ART.spark('sp2')}
+  // ใบผลดวง = โลโก้ · กลอน · คำตอบแม่หมอ · สรุปรวม · ทางเสริมดวง (สั้นพอดี 1 จอมือถือ)
+  const total = clipText(s.text.overall || s.summary, 200);
+  return `<article class="slip"${deck ? ` data-deck="${deck}"` : ''} id="slipPaper">
     <header class="sl-head">
       <div class="sl-logo" translate="no"><span class="sl-moon">☾</span>หมอดู<span>.com</span></div>
       <p class="sl-type">ใบผลดวง · FORTUNE RECEIPT</p>
-      ${s.cards ? cardRowHTML(s.cards, s.ratio) : SLIP_ART.ball}
     </header>
-    <div class="sl-item">
-      <small>${esc(s.service)}</small>
-      <b>${esc(s.title)}</b>
-      ${s.question ? `<p>“${questionHtml(s.question)}”</p>` : ''}
-      ${name ? `<em>สำหรับคุณ <span translate="no">${esc(name)}</span></em>` : ''}
-    </div>
-    ${s.cardsLine ? `<p class="sl-cards">${esc(s.cardsLine)}</p>` : ''}
     <div class="sl-verse">${s.text.verse.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+    ${s.text.answer ? `<div class="sl-answer"><h4 class="sl-overall"><span>คำตอบของแม่หมอ</span></h4><p>${esc(clipText(s.text.answer, 240))}</p></div>` : ''}
     <div class="sl-total">
-      <h4 class="sl-overall"><span>${esc(s.text.overallTitle || 'ดวงโดยรวม')}</span></h4>
+      <h4 class="sl-overall"><span>${esc(s.text.overallTitle || 'สรุปรวม')}</span></h4>
       ${s.score ? `<div class="sl-overall-stars">${stars(s.score)}</div>` : ''}
-      <p>${esc(clipText(s.text.answer || s.text.overall || s.summary, s.text.answer ? 240 : SLIP_MAX))}</p>
+      ${total ? `<p>${esc(total)}</p>` : ''}
     </div>
     ${(s.text.advice || []).length ? `<div class="sl-advice"><h4 class="sl-overall"><span>ทางเสริมดวง</span></h4>
-      <ul>${s.text.advice.slice(0, 2).map((a) => `<li>${esc(clipText(a, 70))}</li>`).join('')}</ul></div>` : ''}
+      <ul>${s.text.advice.slice(0, 3).map((a) => `<li>${esc(clipText(a, 90))}</li>`).join('')}</ul></div>` : ''}
     ${s.season ? `<div class="sl-advice sl-season"><h4 class="sl-overall"><span>${esc(s.season.title)}</span></h4>
       <ul>${s.season.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><small>${esc(s.season.belief)}</small></div>` : ''}
-    ${lucky ? `<div class="sl-lucky">
-      ${lucky.colors ? `<div class="sl-colors"><small>สีเสริมดวงวันนี้</small><b>${lucky.colors.map(([k, c]) => `<span><i style="background:${HEX[c] || '#d4a64a'}"></i>${k}${isOther() ? ': ' : ''}${esc(c)}</span>`).join('')}</b></div>`
-        : `<div><small>สีเสริมดวง</small><b><i style="background:${HEX[lucky.color] || '#d4a64a'}"></i>สี${esc(lucky.color)}</b></div>`}
-      <div><small>เลขนำโชค</small><b>${lucky.nums.join(' · ')}</b></div>
-      ${lucky.avoid ? `<div class="sl-avoid"><small>สีที่ควรเลี่ยง</small><b><i style="background:${HEX[lucky.avoid] || '#888'}"></i>สี${esc(lucky.avoid)}</b></div>` : ''}
-    </div>` : ''}
-    ${arts.length ? '' : SLIP_ART.clouds}
   </article>`;
 }
 
