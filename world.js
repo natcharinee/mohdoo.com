@@ -57,14 +57,12 @@ const sciFits = (s) => fitTopic(s.topics);
 const heading = (icon, title, sub) => `<div class="wl-head"><span>${icon}</span><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 
 function categoryCard(c) {
-  const tags = c.subs.map((x) => x.name);
-  // มือถือโชว์ 1 ศาสตร์ + จำนวนที่เหลือ (.m) ให้การ์ดสูงเท่ากัน · จอกว้างโชว์ 3 ศาสตร์ + จำนวนที่เหลือ (.d) · ดู CSS "การ์ดหมวดศาสตร์"
-  const chips = tags.slice(0, 3).map((n, i) => `<i${i ? ' class="d"' : ''}>${esc(n)}</i>`).join('');
-  const more = (tags.length > 3 ? `<i class="more d">+${tags.length - 3}</i>` : '') + (tags.length > 1 ? `<i class="more m">+${tags.length - 1}</i>` : '');
+  // แสดงศาสตร์ในหมวดครบทุกตัว (ไม่ย่อเป็น +N)
+  const chips = c.subs.map((x) => `<i>${esc(x.name)}</i>`).join('');
   return `<button class="wc-card wt-card" data-go-cat="${c.id}">
     <span class="wc-left"><span class="wc-flag">${c.icon}</span></span>
     <span class="wc-tx"><b>${esc(c.name)}</b><small>${esc(c.desc)}</small>
-      <span class="wc-sci">${chips}${more}</span></span><span class="wt-go" aria-hidden="true">›</span></button>`;
+      <span class="wc-sci">${chips}</span></span><span class="wt-go" aria-hidden="true">›</span></button>`;
 }
 function subCard(c, x, i) {
   const pk = x.pkg.filter(pkgFits);
