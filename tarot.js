@@ -284,12 +284,56 @@ $('revealBtn').addEventListener('click', () => {
   setTimeout(showReading, drawn.length * 1100 + 500);
 });
 
+// คำตอบของแม่หมอ (จุดเดียวรวมทุกอย่าง): ตอบคำถามของลูกค้าให้ชัดก่อน (ใช่/ไม่ใช่ · เพราะอะไร · ต่อไปเป็นอย่างไร · ควรทำอะไร · ช่วงเวลา)
+// แล้วตามด้วยข้อสังเกตจากไพ่ทั้งชุด · ไพ่แต่ละใบอยู่ถัดลงไป
+function renderAnswer(result) {
+  const a = result.answer;
+  const box = $('answerCard');
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  box.className = `answer ${a.level}`;
+  box.textContent = '';
+  box.appendChild(el('small', 'a-label', 'คำตอบของแม่หมอ'));
+  box.lastChild.id = 'answerHead';
+  if (a.parts.length) { // ถามหลายข้อ → ตอบทีละข้อ
+    const list = el('ul', 'a-parts');
+    a.parts.forEach((p) => {
+      const li = el('li');
+      li.append(el('span', 'a-q', `“${p.q}”`), el('b', 'a-v', p.verdict));
+      if (p.note) li.appendChild(el('small', 'a-n', p.note));
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  } else {
+    box.appendChild(el('h2', 'a-v', a.verdict));
+    if (a.note) box.appendChild(el('p', 'a-n', a.note));
+  }
+  const ul = el('ul', 'a-lines');
+  a.lines.forEach((l) => {
+    const li = el('li');
+    li.append(el('b', '', l.label), el('span', '', l.text));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  if (result.notes.length) {
+    box.appendChild(el('small', 'a-label a-sub', 'ข้อสังเกตจากไพ่ทั้งชุด'));
+    const dl = el('ul', 'a-notes');
+    result.notes.forEach((n) => {
+      const li = el('li');
+      li.append(el('b', '', n.title), el('span', '', n.text));
+      dl.appendChild(li);
+    });
+    box.appendChild(dl);
+  }
+  box.hidden = false;
+}
+
 function showReading() {
   const { spread, drawn } = state;
   const q = $('question').value.trim();
   const result = readTarot(spread, drawn, q, currentTopic());
   $('yourQ').hidden = !q;
   $('yourQ').textContent = q ? `“${q}”` : '';
+  renderAnswer(result);
 
   const wrap = $('readings');
   wrap.innerHTML = '';
@@ -311,10 +355,6 @@ function showReading() {
     wrap.appendChild(item);
   });
 
-  const sum = $('summary');
-  sum.style.setProperty('--delay', `${0.4 + drawn.length * 0.25}s`);
-  sum.innerHTML = `<p class="sum-head">✦ <strong>แม่หมอสรุปให้</strong> ✦</p>${result.summary.map((s) => `<p><strong>${s.title}</strong> · ${s.text}</p>`).join('')}`;
-
   const revs = drawn.filter((d) => d.reversed).length;
   $('revNote').hidden = !revs;
   say(revs ? 'นี่คือคำทำนายของคุณ ไพ่ที่ออกกลับหัวเป็นส่วนหนึ่งของคำทำนาย แม่หมออธิบายไว้ด้านล่างนะ' : 'นี่คือคำทำนายของคุณ อ่านด้านล่างได้เลยนะ');
@@ -332,6 +372,7 @@ function showReading() {
       cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: result.cards[i].text,
         img: state.deck ? cardImageUrl(state.deck.id, d.card) : null })),
       summary: result.summary.map((s) => `${s.title}: ${s.text}`).join(' '),
+      answer: { level: result.answer.level, score: result.answer.score, headline: result.answer.headline, short: result.answer.short, lines: result.answer.lines },
     } }, location.origin);
     $('slipBtn').hidden = false;
   }

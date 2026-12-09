@@ -129,13 +129,7 @@ body { overflow-x: hidden; }
 .reading .suit { font-size: .78rem; color: var(--muted); letter-spacing: .05em; }
 .reading .kw { color: var(--gold); font-size: .88rem; }
 .reading p { color: var(--text); font-weight: 300; line-height: 1.7; }
-.summary {
-  margin: 26px auto 0; max-width: 720px; padding: 22px 24px; border-radius: 20px;
-  border: 1px solid var(--gold); background: rgba(245, 201, 107, .07);
-  color: var(--gold-2); line-height: 1.8; font-weight: 300;
-  opacity: 0; animation: rise .8s ease forwards; animation-delay: var(--delay, 1s);
-}
-.summary strong { font-weight: 500; color: #fff; }
+
 .disclaimer { margin-top: 26px; color: var(--muted); font-size: .78rem; opacity: .7; }
 
 @media (max-width: 560px) {
@@ -265,11 +259,6 @@ body[data-deck="whiskers"] .face.front.has-art { background: #f3ead6; }
 .slot-box.filled .tcard.flipped { filter: drop-shadow(0 0 14px rgba(245, 201, 107, .6)); }
 #changeDeckBtn[hidden] { display: none; }
 
-/* สรุปจากแม่หมอ: หลายย่อหน้า */
-.summary { text-align: left; }
-.summary p { margin: 0 0 10px; }
-.summary p:last-child { margin-bottom: 0; }
-.summary .sum-head { text-align: center; margin-bottom: 12px; }
 
 @media (max-width: 560px) {
   .deck-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -304,3 +293,31 @@ body[data-deck="whiskers"] .face.front.has-art { background: #f3ead6; }
 .q-recap button { padding: 2px 4px; background: none; border: 0; font: inherit; font-size: .85rem; color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .q-recap button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 .btn-gold:disabled { opacity: .45; cursor: not-allowed; filter: saturate(.6); }
+
+/* ---------- คำตอบของแม่หมอ: จุดเดียวรวมคำตอบ · เหตุผล · ข้อสังเกตจากไพ่ (บนสุดของผลการเปิดไพ่) ---------- */
+.answer { max-width: 720px; margin: 0 auto 24px; padding: 22px 24px; border-radius: 22px; text-align: left;
+  border: 1.5px solid var(--gold); background: linear-gradient(170deg, rgba(245, 201, 107, .14), rgba(245, 201, 107, .04)); box-shadow: 0 10px 40px rgba(245, 201, 107, .12); }
+.answer[hidden] { display: none; }
+.answer.yes, .answer.yesIf { border-color: rgba(143, 240, 181, .75); background: linear-gradient(170deg, rgba(143, 240, 181, .13), rgba(143, 240, 181, .03)); box-shadow: 0 10px 40px rgba(143, 240, 181, .1); }
+.answer.noNow, .answer.no { border-color: rgba(255, 179, 138, .75); background: linear-gradient(170deg, rgba(255, 179, 138, .13), rgba(255, 179, 138, .03)); box-shadow: 0 10px 40px rgba(255, 179, 138, .1); }
+.answer .a-label { display: block; font-size: .8rem; letter-spacing: .06em; color: var(--muted); }
+.answer .a-sub { margin-top: 20px; padding-top: 14px; border-top: 1px dashed rgba(245, 201, 107, .35); }
+/* คำตอบ: ตัวใหญ่ ชัด · ถามหลายข้อ = 1 ข้อต่อ 1 บล็อก */
+.answer h2.a-v { margin: 6px 0 4px; font-size: 1.7rem; font-weight: 700; line-height: 1.4; color: #fff; text-wrap: balance; }
+.answer .a-n { margin: 0 0 14px; font-size: .95rem; line-height: 1.7; color: var(--gold-2); }
+.answer .a-parts { list-style: none; display: grid; gap: 12px; margin: 10px 0 16px; padding: 0; }
+.answer .a-parts li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .22); }
+.answer .a-q { font-size: .88rem; line-height: 1.6; color: var(--muted); }
+.answer .a-parts .a-v { font-size: 1.3rem; font-weight: 700; line-height: 1.5; color: #fff; }
+.answer .a-parts .a-n { font-size: .88rem; line-height: 1.6; color: var(--gold-2); }
+.answer .a-lines, .answer .a-notes { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.answer .a-lines { margin-top: 6px; }
+.answer .a-notes { margin-top: 12px; }
+.answer li > b { font-weight: 500; color: var(--gold-2); }
+.answer .a-lines li, .answer .a-notes li { display: grid; grid-template-columns: 8.5em 1fr; gap: 4px 12px; font-size: .92rem; line-height: 1.7; font-weight: 300; color: var(--text); }
+.answer .a-parts li > b { display: block; }
+@media (max-width: 560px) {
+  .answer { padding: 18px 16px; }
+  .answer h2.a-v { font-size: 1.45rem; }
+  .answer .a-lines li, .answer .a-notes li { grid-template-columns: 1fr; gap: 0; }
+}

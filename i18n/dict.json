@@ -23,6 +23,10 @@
 "(demo",
 "（演示"
 ],
+"(ตามตำรา ไม่ใช่วันที่แน่นอน)": [
+"(per the textbooks, not an exact date)",
+"（依据典籍，并非确切日期）"
+],
 "(ต้องกรอก)": [
 "(required)",
 "（必填）"
@@ -62,6 +66,10 @@
 "(วันเกิด ไพ่ ตัวเลข) ให้รู้สึกว่าดูดวง “ของเขา” จริง ๆ": [
 "(birth date, cards, numbers) so it feels like truly “their” reading",
 "（生日、牌、数字），让客户感到这真的是“属于自己”的运势"
+],
+"(อาจช้ากว่านี้เล็กน้อย)": [
+"(may take a little longer)",
+"（可能稍有延迟）"
 ],
 "(แสดงเมื่อเลือก EN": [
 "(shown in EN",
@@ -446,6 +454,10 @@
 "กลับ": [
 "Back",
 "返回"
+],
+"กลับมา": [
+"come back",
+"回来"
 ],
 "กลับมากด": [
 "Come back and tap",
@@ -1103,6 +1115,10 @@
 " awaiting your answer",
 "个待您回答"
 ],
+"ข้อควรทราบ": [
+"Please note",
+"请注意"
+],
 "ข้อควรรู้": [
 "Good to know",
 "须知"
@@ -1214,6 +1230,10 @@
 "ข้อมูลใหม่ช่วยให้ตัดสินใจได้ หรือความกดดันถึงขีดสุด": [
 "New information helps you decide, or pressure reaches its peak",
 "新信息助你做决定，或压力达到顶点"
+],
+"ข้อสังเกตจากไพ่ทั้งชุด": [
+"Notes from the whole spread",
+"整组牌的观察"
 ],
 "ข้อเสนอหรือคำชวนที่โรแมนติก ทำตามหัวใจได้เลย": [
 "A romantic offer or invitation — follow your heart",
@@ -1354,6 +1374,10 @@
 "คลิกไอคอน": [
 "Click the icon",
 "点击图标"
+],
+"ควร": [
+"should",
+"应该"
 ],
 "ควรระวัง": [
 "Be careful",
@@ -2907,6 +2931,10 @@
 "Such is the way of real life, after all",
 "人生本来就如此"
 ],
+"ชี้ถึง": [
+"points to",
+"指向"
+],
 "ชื่อ": [
 "Name",
 "姓名"
@@ -3067,6 +3095,14 @@
 "Lately the energy of the element",
 "近期元素"
 ],
+"ช่วงนี้ยังติดขัด ควรให้ความสำคัญกับการดูแลตัวเอง": [
+"Things are stuck for now. Put looking after yourself first",
+"目前仍有阻滞，请把照顾自己放在首位"
+],
+"ช่วงนี้ยังไม่เอื้อ ควรพักและดูแลตัวเองให้มาก": [
+"Conditions are not favorable right now. Rest and take extra care of yourself",
+"目前条件不利，请多休息、好好照顾自己"
+],
 "ช่วงนี้ยังไม่ใช่จังหวะที่ดีที่สุด แนะนำให้ชะลอไว้ก่อน ใช้เวลานี้เตรียมตัวให้พร้อม แล้วโอกาสที่ดีกว่าจะมาในไม่ช้า": [
 "This isn't the best timing yet. Hold off for now and use this time to prepare. A better opportunity will come soon",
 "近期还不是最佳时机，建议暂缓，利用这段时间做好准备，更好的机会很快就会到来"
@@ -3130,6 +3166,10 @@
 "ช่วงเวลาแห่งความอุดมสมบูรณ์ ความสุขมาจากหลายทาง": [
 "A time of abundance, with happiness coming from many directions",
 "丰盛之时，幸福从四方而来"
+],
+"ช่วงเวลาโดยประมาณ": [
+"Approximate timing",
+"大致时间"
 ],
 "ช่วงใกล้สำเร็จ ต้องอดทนอีกนิด": [
 "being close to success, needing a little more patience",
@@ -3815,9 +3855,21 @@
 "Right now something is holding things up:",
 "目前有些事情受阻："
 ],
+"ตอนนี้ยัง": [
+"For now, still",
+"目前仍"
+],
+"ตอนนี้ยังติดขัด ยังไม่เป็นไปตามที่หวัง": [
+"It is stuck for now and not yet going as you hoped",
+"目前受阻，尚未如你所愿"
+],
 "ตอนนี้ยังไม่มีคำถามใหม่": [
 "No new questions right now",
 "目前没有新问题"
+],
+"ตอนนี้ยังไม่เอื้อ ควรชะลอและตั้งหลักก่อน": [
+"Conditions are not favorable right now. Slow down and regroup first",
+"目前条件不利，建议先放缓、重整旗鼓"
 ],
 "ตอนนี้เป็นโหมดทดลอง ข้อมูลทั้งหมดเก็บอยู่ในเครื่องนี้ จะหายถาวร": [
 "This is test mode: all your data is stored on this device and will be lost permanently.",
@@ -3842,6 +3894,14 @@
 "ตอบภายใน 24 ชั่วโมงหลังลูกค้าส่งคำถาม · กด “รับงาน” ก่อนเพื่อไม่ให้หมอดูท่านอื่นตอบซ้ำ": [
 "Answer within 24 hours of the customer's question · Tap “Accept” first so other fortune tellers don't answer it too",
 "须在客户提问后 24 小时内回答 · 请先点击“接单”，以免其他占卜师重复回答"
+],
+"ตอบว่า": [
+"Answer:",
+"回答："
+],
+"ตอบว่า “ตอนนี้ยัง": [
+"Answer: “For now, still ",
+"回答：“目前仍"
 ],
 "ตอบเป็นข้อความภายใน 24 ชม.": [
 "Answered in writing within 24 hours",
@@ -4023,6 +4083,10 @@
 "for this order only, not to identify you, and you can withdraw consent or delete the photos at any time",
 "仅用于本订单，不用于识别身份，您可随时撤回同意或删除照片"
 ],
+"ตามที่ถาม": [
+"as asked",
+"如你所问"
+],
 "ตามประเทศ / ภูมิภาค": [
 "By country / region",
 "按国家 / 地区"
@@ -4126,6 +4190,10 @@
 "ต้องระวังที่สุดวันนี้": [
 "Most to watch out for today",
 "今日最需注意"
+],
+"ต้องระวังเรื่อง": [
+"Watch out for",
+"需要留意"
 ],
 "ต้องสมัครสมาชิกก่อนไหม": [
 "Do I need to sign up first?",
@@ -4295,6 +4363,10 @@
 "If things continue this way, the outcome looks good:",
 "如果照这样发展，结果趋势良好："
 ],
+"ถ้าปรับตามคำแนะนำ": [
+"if you follow the advice",
+"如果按建议调整"
+],
 "ถ้ามีที่ใหม่ที่ชัดเจนแล้ว จังหวะนี้ขยับได้": [
 "If you already have a clear new place lined up, now is a good time to move.",
 "如果已经有明确的新去处，现在正是行动的好时机。"
@@ -4458,6 +4530,14 @@
 "ทำงานที่ค้างให้เสร็จก่อนรับงานใหม่": [
 "Finish pending work before taking on new tasks",
 "先完成手头工作，再接新任务"
+],
+"ทำต่อได้ แต่แก้จุดอ่อนก่อน": [
+"You can continue, but fix the weak point first",
+"可以继续，但先改善薄弱之处"
+],
+"ทำต่อได้ และอย่าชะล่าใจ": [
+"You can continue, and don’t get complacent",
+"可以继续，但不要掉以轻心"
 ],
 "ทำนายชื่อ": [
 "Name Reading",
@@ -4738,6 +4818,10 @@
 "ที่คุณถาม": [
 "you asked about",
 "您所问的"
+],
+"ที่ชี้ถึง": [
+"which points to",
+"指向"
 ],
 "ที่ดิน": [
 "Land",
@@ -5835,6 +5919,10 @@
 "The provider explains their interpretation according to their own beliefs",
 "服务者按其自身信仰说明解读方式"
 ],
+"ผ่าน": [
+"pass",
+"通过"
+],
 "ผ่านปัญหาไปด้วยกันแล้วจะรักกันมากขึ้น": [
 "Getting through problems together will deepen your love",
 "共渡难关，感情更深"
@@ -6495,6 +6583,14 @@
 "overall",
 "整体"
 ],
+"ภาพรวมของเรื่องนี้ไปในทางดีชัดเจน": [
+"The overall picture is clearly positive",
+"整体情况明显向好"
+],
+"ภาพรวมค่อนข้างดี แต่ยังมีจุดที่ต้องระวัง": [
+"Fairly good overall, but there are points to watch",
+"整体不错，但仍有需要留意之处"
+],
 "ภาพรวมชีวิต": [
 "Life overview",
 "人生整体"
@@ -6510,6 +6606,10 @@
 "ภาพรวมเป็นไปในทางที่ดี มีคนช่วยเหลือและมีโอกาสเข้ามาเรื่อย ๆ ขอเพียงตั้งใจทำสิ่งตรงหน้าให้ดีที่สุด ผลลัพธ์ที่สวยงามจะค่อย ๆ ปรากฏ": [
 "Overall things are heading in a good direction, with help and opportunities arriving steadily. Just do your best with what’s in front of you and beautiful results will gradually appear.",
 "整体趋势向好，贵人相助、机会不断。只要用心做好眼前的事，美好的结果会逐渐显现。"
+],
+"ภาพรวมไปในทางดีชัดเจน": [
+"The overall picture is clearly positive",
+"整体情况明显向好"
 ],
 "ภาพลวง · ความกังวล · จิตใต้สำนึก": [
 "Illusion · Anxiety · The subconscious",
@@ -6538,6 +6638,10 @@
 "ภายใน 3 วัน": [
 "within 3 days",
 "3 天内"
+],
+"ภายในไม่กี่วันถึง 2 สัปดาห์": [
+"within a few days to 2 weeks",
+"几天到两周内"
 ],
 "ภาระหนัก · ความรับผิดชอบ · ความเครียด": [
 "Heavy burden · Responsibility · Stress",
@@ -6839,6 +6943,10 @@
 "A decision awaits; hear the views of those around you first, then choose the steady path.",
 "有事需要决定，先听听身边人的意见，再选择稳妥的道路。"
 ],
+"มีแนวโน้มเกิดขึ้น": [
+"likely to happen",
+"很可能发生"
+],
 "มีแฟน": [
 "In a relationship",
 "有恋人"
@@ -6862,6 +6970,10 @@
 "มีโชคลาภและของขวัญ": [
 "Good fortune and gifts come your way",
 "有财运也有礼物"
+],
+"มีโอกาส": [
+"has a chance",
+"有机会"
 ],
 "มีโอกาสใหม่เข้ามา ถ้ากล้าลองจะได้ประสบการณ์ที่มีค่า": [
 "New opportunities arrive — dare to try and you'll gain valuable experience",
@@ -6987,6 +7099,14 @@
 "It's not the time to resign yet. Secure a new position first, then decide.",
 "现在还不宜辞职，先找到新去处再做决定。"
 ],
+"ยังไม่ต้องฝืน ตั้งหลักแล้วค่อยถามใหม่": [
+"No need to force it yet. Regroup, then ask again",
+"暂时不必强求，先稳住再重新问"
+],
+"ยังไม่ต้องฝืน ตั้งหลักแล้วปรับก่อน": [
+"No need to force it yet. Regroup and adjust first",
+"暂时不必强求，先稳住并调整"
+],
 "ยังไม่ต้องรีบตัดสินใจเรื่องใหญ่ เก็บข้อมูลให้ครบแล้วค่อยเลือก": [
 "No need to rush big decisions. Gather all the information first, then choose.",
 "不必急于做重大决定，先把信息收集齐全再选择。"
@@ -7051,6 +7171,14 @@
 "No places for this wish in this region yet. Try another region",
 "该地区暂无此类地点，请试试其他地区"
 ],
+"ยังไม่มีสัญญาณในระยะใกล้ · ลองถามใหม่อีก": [
+"No signs in the near term · try asking again in",
+"近期尚无迹象 · 可在以下时间后再问"
+],
+"ยังไม่มีสัญญาณในระยะใกล้ ลองถามใหม่อีก": [
+"No signs in the near term. Try asking again in",
+"近期尚无迹象，可在以下时间后再问"
+],
 "ยังไม่มีหมอดูในประเภทนี้": [
 "No fortune tellers in this type yet",
 "此类型暂无占卜师"
@@ -7082,6 +7210,14 @@
 "ยังไม่ใช่จังหวะที่ดีที่สุด ควรชะลอและเตรียมตัวก่อน": [
 "It's not the best timing yet. Slow down and prepare first.",
 "现在还不是最佳时机，宜放缓脚步、先做准备。"
+],
+"ยังไม่ใช่ช่วงนี้ · ให้รอไปอีก": [
+"Not this time · wait another",
+"现在还不是时候 · 再等"
+],
+"ยังไม่ใช่ช่วงนี้ ให้รอไปอีก": [
+"Not this time. Wait another",
+"现在还不是时候，再等"
 ],
 "ยังไม่ได้กรอกนามสกุล เพิ่มได้ที่หน้าบัญชี": [
 "No surname yet. Add it in your account",
@@ -7763,6 +7899,22 @@
 "Steady income flows in",
 "收入稳定进账"
 ],
+"ราว 1–3 เดือน": [
+"about 1–3 months",
+"约 1–3 个月"
+],
+"ราว 1–4 สัปดาห์": [
+"about 1–4 weeks",
+"约 1–4 周"
+],
+"ราว 3–12 เดือน": [
+"about 3–12 months",
+"约 3–12 个月"
+],
+"ราว 3–6 เดือน หรือเมื่อเรื่องสำคัญคลี่คลาย": [
+"about 3–6 months, or once the main matter resolves",
+"约 3–6 个月，或待重要事情明朗"
+],
 "ราศี": [
 "zodiac sign",
 "星座"
@@ -8075,6 +8227,10 @@
 "act while your passion is strong; don’t wait for everything to be perfect",
 "趁热情还在就行动，不必等到万事俱备"
 ],
+"ลงมือต่อเนื่องตามที่ตั้งใจ ไพ่เปิดทางให้แล้ว": [
+"Keep going as planned. The cards have opened the way",
+"按计划持续行动，牌面已为你打开道路"
+],
 "ลงแรงแต่ผลไม่คุ้ม ลองทบทวนทิศทาง": [
 "Effort without worthwhile results; reconsider your direction",
 "付出与回报不成正比，重新审视方向"
@@ -8178,6 +8334,10 @@
 "ลองค้นด้วยคำอื่น เช่น ความรัก ไพ่ทาโรต์ เบอร์มือถือ ชื่อ ฮวงจุ้ย": [
 "Try other keywords, e.g. love, Tarot, phone number, name, Feng Shui",
 "试试其他关键词，例如：爱情、塔罗牌、手机号码、姓名、风水"
+],
+"ลองถามใหม่อีก": [
+"Try asking again in",
+"可在以下时间后再问"
 ],
 "ลองมองเรื่องเดิมจากมุมใหม่ การหยุดรอชั่วคราวไม่ใช่ความล้มเหลว": [
 "Look at an old matter from a new angle; pausing is not failure",
@@ -9859,6 +10019,10 @@
 "Faith route",
 "信仰之路"
 ],
+"สาเหตุหลักมาจากไพ่": [
+"The main cause comes from the card",
+"主要原因来自这张牌"
+],
 "สำนักงาน": [
 "Office",
 "办公室"
@@ -9886,6 +10050,10 @@
 "สำเนารูปในแฟ้มดวงบนระบบ": [
 "Fortune file photo copies on the system",
 "系统上的运势档案照片副本"
+],
+"สำเร็จ": [
+"succeed",
+"成功"
 ],
 "สำเร็จตามเป้าหมาย มีชื่อเสียงดี": [
 "Goals achieved, with a fine reputation",
@@ -9962,6 +10130,10 @@
 "สิ่งที่กำลังเข้ามาในช่วงถัดไปเป็นพลังบวก": [
 "What’s coming next carries positive energy:",
 "接下来到来的是正能量："
+],
+"สิ่งที่ควรทำ": [
+"What to do",
+"建议做法"
 ],
 "สิ่งที่ควรระวัง": [
 "Watch out for",
@@ -10911,6 +11083,10 @@
 "What style of name would you like?",
 "想要什么风格的名字？"
 ],
+"อยู่ยาว": [
+"will last",
+"能长久"
+],
 "อยู่ในราศี": [
 "falls in",
 "属于"
@@ -10918,6 +11094,14 @@
 "อยู่ในหมวด": [
 "In category",
 "所属类别"
+],
+"อยู่ไม่ยาว": [
+"will not last",
+"不会长久"
+],
+"อย่าชะล่าใจ ทำต่อเนื่อง": [
+"Don’t be complacent; keep at it",
+"不要掉以轻心，持续努力"
 ],
 "อย่ารีบตอบรับข้อเสนอ ศึกษารายละเอียดก่อน": [
 "Don't rush to accept offers — study the details first",
@@ -10950,6 +11134,10 @@
 "อย่าเพิ่งพักความหวังที่ตั้งไว้": [
 "Do not set aside the hopes you hold",
 "莫将心愿轻放下"
+],
+"อย่าเพิ่งยึดติดกับทางนี้ ใช้เวลาไปกับทางเลือกอื่น หรือรอให้สถานการณ์เปลี่ยนแล้วค่อยถามใหม่": [
+"Don’t cling to this path yet. Spend your time on other options, or wait for things to change and ask again",
+"先别执着于这条路，把时间用在其他选择上，或等情况改变后再问"
 ],
 "อย่าใช้อารมณ์คุยเรื่องสำคัญ": [
 "Don't discuss important matters in anger",
@@ -11827,6 +12015,10 @@
 "Born",
 "出生"
 ],
+"เกิดขึ้นได้": [
+"can happen",
+"有可能发生"
+],
 "เกิดวัน": [
 "Born on",
 "出生于"
@@ -12699,6 +12891,10 @@
 "Phetchabun",
 "碧差汶"
 ],
+"เพราะ": [
+"Because",
+"因为"
+],
 "เพศ": [
 "Sex",
 "性别"
@@ -13015,9 +13211,17 @@
 "This matter carries more weight than everyday affairs",
 "这件事比日常琐事更有分量"
 ],
+"เรื่องนี้มีแนวโน้มเกิดขึ้น": [
+"This is likely to happen",
+"这件事很可能发生"
+],
 "เรื่องนี้ยังก้ำกึ่ง ผลจะออกมาดีหรือไม่ขึ้นกับการตัดสินใจของคุณเอง ค่อย ๆ ดูจังหวะ หาข้อมูลให้รอบด้านก่อนลงมือ": [
 "This one is still in the balance. Whether it turns out well depends on your own choices. Take it step by step and gather all the facts before you act",
 "此事尚在两可之间，结果好坏取决于你自己的决定。慢慢观察时机，行动前先全面了解情况"
+],
+"เรื่องนี้เกิดขึ้นได้": [
+"This can happen",
+"这件事有可能发生"
 ],
 "เรื่องร้ายผ่านไปแล้ว ต่อจากนี้มีเรื่องดีรออยู่": [
 "The bad times have passed — good things await from now on",
@@ -13787,6 +13991,10 @@
 "but some points need attention; treat reversed cards as warnings to adjust",
 "但有些地方需要留意，把逆位牌当作调整的提醒"
 ],
+"แต่มีเงื่อนไข": [
+"but with conditions",
+"但有条件"
+],
 "แต่รูปโหงวเฮ้ง/ลายมือในหน้าบัญชีเก็บไว้ในเครื่องนี้เท่านั้น จะถูกลบด้วย": [
 "However, the face/palm photos on the Account page are kept only on this device and will be deleted too.",
 "但账户页中的面相/手相照片只保存在本设备上，也会被删除。"
@@ -13810,6 +14018,14 @@
 "แนวเขียนคำทำนายของหมอดู.com": [
 "Mohdoo.com's reading guidelines",
 "Mohdoo.com 的预言撰写原则"
+],
+"แนวโน้มค่อนข้างดี แต่ต้องดูแลตัวเองอย่างต่อเนื่อง": [
+"A fairly good trend, but keep taking care of yourself",
+"趋势较好，但仍需持续照顾自己"
+],
+"แนวโน้มที่ดีมาก": [
+"A very good trend",
+"趋势非常好"
 ],
 "แนวโน้มเป็นไปในทางดี มีโอกาสสำเร็จมากกว่าครึ่ง ขอแค่เตรียมตัวให้พร้อมและไม่ประมาท ผลลัพธ์จะออกมาน่าพอใจ": [
 "The outlook is positive, with a better-than-even chance of success. Just prepare well and stay careful, and the results will be satisfying",
@@ -14042,6 +14258,10 @@
 "แล้ว ดูได้ที่หน้าบัญชี": [
 "already; see it on your account page",
 "了，可在账户页面查看"
+],
+"แล้วค่อยดูใหม่": [
+"then look again",
+"再重新看看"
 ],
 "แล้วชะตาจะคลี่คลายในไม่ช้า": [
 "And fate will soon untangle itself",
@@ -14287,6 +14507,10 @@
 "Financial opportunity · A solid start",
 "财务机遇 · 稳健的开始"
 ],
+"โอกาสน้อย": [
+"little chance",
+"机会不大"
+],
 "โอกาสหลุดมือ หรือวางแผนการเงินยังไม่รอบคอบ": [
 "Missed opportunities, or financial plans not yet thought through",
 "错失机会，或理财计划还不够周全"
@@ -14330,6 +14554,10 @@
 "ใจเย็นแต่หนักแน่น จะผ่านเรื่องยากได้": [
 "Calm but firm — you'll get through tough times",
 "沉着而坚定，能渡过难关"
+],
+"ใช่": [
+"Yes",
+"是"
 ],
 "ใช้": [
 "Use",
@@ -14691,6 +14919,10 @@
 "God of Wealth (Cai Shen)",
 "财神"
 ],
+"ได้": [
+"Yes",
+"可以"
+],
 "ได้ ศาสตร์ส่วนใหญ่ใช้วันเดือนปีเกิดก็พอ แต่ศาสตร์ที่ต้องใช้ลัคนาหรือยามเกิด เช่น ดวงจีน 4 เสา จะละเอียดน้อยลง ถ้ารู้เวลาเกิดคร่าว ๆ ใส่ไว้จะได้ผลแม่นขึ้น": [
 "Yes. Most practices only need your birth date, but those that rely on the ascendant or birth hour, such as Chinese Four Pillars, will be less detailed. If you know roughly when you were born, add it for a more accurate result.",
 "可以。大多数类别只需出生年月日即可，但依赖上升星座或出生时辰的类别（如八字）会不够细致。如果大致知道出生时间，请填写以获得更准确的结果。"
@@ -14851,6 +15083,22 @@
 "Full deck, 78 cards",
 "完整牌组 78 张"
 ],
+"ไพ่ชี้ว่าช่วงนี้ยังติดขัด ควรให้ความสำคัญกับการดูแลตัวเอง": [
+"The cards show things are stuck for now. Put looking after yourself first",
+"牌面显示目前仍有阻滞，请把照顾自己放在首位"
+],
+"ไพ่ชี้ว่าช่วงนี้ยังไม่เอื้อ ควรพักและดูแลตัวเองให้มาก": [
+"The cards show conditions are not favorable right now. Rest and take extra care of yourself",
+"牌面显示目前条件不利，请多休息、好好照顾自己"
+],
+"ไพ่ชี้แนวโน้มค่อนข้างดี แต่ยังต้องดูแลตัวเองอย่างต่อเนื่อง": [
+"The cards show a fairly good trend, but keep taking care of yourself",
+"牌面显示趋势较好，但仍需持续照顾自己"
+],
+"ไพ่ชี้แนวโน้มที่ดีมาก": [
+"The cards show a very good trend",
+"牌面显示趋势非常好"
+],
 "ไพ่ชุดใหญ่": [
 "Major Arcana",
 "大阿卡纳"
@@ -15003,6 +15251,10 @@
 "Special Decks",
 "特殊牌组"
 ],
+"ไพ่ส่วนใหญ่ชี้ไปทางเดียวกันชัดเจน": [
+"Most of the cards clearly point the same way",
+"大多数牌明确指向同一方向"
+],
 "ไพ่ออราเคิล": [
 "Oracle cards",
 "神谕卡"
@@ -15055,6 +15307,10 @@
 "The last card is upright. The road ahead is open for you.",
 "最后一张是正位，前方的路为你敞开。"
 ],
+"ไพ่ให้แนวโน้มและกำลังใจ ไม่ใช่การวินิจฉัยโรค หากกังวลหรือมีอาการ ควรปรึกษาแพทย์": [
+"The cards offer a trend and encouragement, not a medical diagnosis. If you are worried or have symptoms, please see a doctor",
+"牌面只提供趋势与鼓励，并非疾病诊断。如有担忧或症状，请咨询医生"
+],
 "ไพ่ไทยใช้ถามเรื่องใกล้ตัว ตอบตรงและเข้าใจง่าย": [
 "Thai cards for everyday questions, with direct, easy-to-understand answers",
 "泰国牌用于询问身边之事，回答直接易懂"
@@ -15095,13 +15351,25 @@
 "Invalid image file",
 "图片文件无效"
 ],
+"ไม่กลับมา": [
+"not come back",
+"不会回来"
+],
 "ไม่ขู่ให้กลัว ไม่ฟันธงเรื่องความตายหรือโรคร้าย และไม่ชวนซื้อของเพื่อแก้ดวง": [
 "No scare tactics, no definitive predictions about death or serious illness, and no pushing products to fix your fortune",
 "不恐吓、不断言生死或重病，也不劝人购物改运"
 ],
+"ไม่ควร": [
+"should not",
+"不应该"
+],
 "ไม่ชงกัน อยู่ด้วยกันได้ราบรื่น": [
 "No clash — you live together smoothly",
 "不相冲，相处顺利"
+],
+"ไม่ดี": [
+"not good",
+"不好"
 ],
 "ไม่ต่ออายุอัตโนมัติ": [
 "No automatic renewal",
@@ -15175,6 +15443,10 @@
 "Merit donations are not discounted",
 "功德捐款不适用优惠"
 ],
+"ไม่สำเร็จ": [
+"not succeed",
+"不成功"
+],
 "ไม่เกิน 3 ชุด": [
 "Up to 3 sets",
 "最多3组"
@@ -15195,6 +15467,10 @@
 "Not sure (read from the photo)",
 "不确定（请从照片判断）"
 ],
+"ไม่ใช่": [
+"No",
+"不是"
+],
 "ไม่ใช่การชำระเงินจริง": [
 "Not a real payment",
 "非真实付款"
@@ -15202,6 +15478,10 @@
 "ไม่ใช่ทุกอย่างจะเป็นอย่างที่เห็น ใช้สัญชาตญาณนำทางในความมืด": [
 "Not everything is as it seems; let intuition guide you through the dark",
 "并非一切都如表面所见，让直觉在黑暗中为你指引"
+],
+"ไม่ได้": [
+"No",
+"不可以"
 ],
 "ไม่ได้ยินเสียง ลองกดไมค์แล้วพูดอีกครั้งนะคะ": [
 "Couldn't hear you — tap the mic and speak again.",
