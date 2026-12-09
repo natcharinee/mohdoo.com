@@ -3099,6 +3099,10 @@
 "Things are stuck for now. Put looking after yourself first",
 "目前仍有阻滞，请把照顾自己放在首位"
 ],
+"ช่วงนี้ยังติดขัด ควรให้ความสำคัญกับการดูแลตัวเองก่อน": [
+"Things are stuck for now. Put looking after yourself first",
+"目前仍有阻滞，请先把照顾自己放在首位"
+],
 "ช่วงนี้ยังไม่เอื้อ ควรพักและดูแลตัวเองให้มาก": [
 "Conditions are not favorable right now. Rest and take extra care of yourself",
 "目前条件不利，请多休息、好好照顾自己"
@@ -3442,6 +3446,10 @@
 "ดวงเปิดทางเต็มที่ เป็นจังหวะที่ดีมากสำหรับเรื่องนี้": [
 "The way is wide open. A great time for this matter",
 "运势全面打开，此事正逢绝佳时机"
+],
+"ดวงเรื่องนี้": [
+"Your reading on this",
+"这件事的运势"
 ],
 "ดวงโดยรวม": [
 "Overall fortune",
@@ -3843,6 +3851,10 @@
 "Now · What’s coming · Outcome",
 "现在 · 即将发生 · 结果"
 ],
+"ตอนนี้จังหวะยังไม่เอื้อ ต้องรอและตั้งหลักก่อน": [
+"The timing is not favorable yet. Wait and regroup first",
+"目前时机还不顺，需要等待并先稳住"
+],
 "ตอนนี้มีคนถามเยอะมาก รอสักครู่แล้วลองใหม่นะคะ": [
 "Lots of people are asking right now — please wait a moment and try again.",
 "现在提问的人很多，请稍后再试。"
@@ -4154,6 +4166,10 @@
 "ตุลาคม": [
 "October",
 "十月"
+],
+"ต่อด้วยไพ่": [
+"followed by the card",
+"接着是"
 ],
 "ต่ออายุ": [
 "Renew",
@@ -4490,6 +4506,10 @@
 "ทางตัน · ลังเล · ไม่ยอมมองความจริง": [
 "Deadlock · Indecision · Refusing to see the truth",
 "僵局 · 犹豫 · 不愿面对真相"
+],
+"ทางนี้ยังไม่เปิดตามที่หวัง ควรตั้งหลักและมองทางเลือกอื่น": [
+"This path has not opened as hoped. Regroup and look at other options",
+"这条路暂时没有如愿打开，宜重整并考虑其他选择"
 ],
 "ทางสองแพร่งรออยู่ เลือกด้วยใจที่สงบ": [
 "A crossroads awaits; choose with a calm heart",
@@ -4834,6 +4854,14 @@
 "ที่ทำได้จริง ไม่ต้องเสียเงิน และปิดด้วยกำลังใจ": [
 "that are practical and free, ending with words of encouragement",
 "切实可行、无需花钱，并以鼓励的话作结"
+],
+"ที่บอกว่า": [
+"which says",
+"它的意思是"
+],
+"ที่สะท้อน": [
+"which reflects",
+"它反映出"
 ],
 "ที่อยู่จัดส่ง": [
 "Shipping address",
@@ -7103,6 +7131,10 @@
 "No need to force it yet. Regroup, then ask again",
 "暂时不必强求，先稳住再重新问"
 ],
+"ยังไม่ต้องฝืน ตั้งหลักแล้วค่อยเริ่มใหม่": [
+"No need to force it yet. Regroup, then start again",
+"暂时不必勉强，先稳住再重新开始"
+],
 "ยังไม่ต้องฝืน ตั้งหลักแล้วปรับก่อน": [
 "No need to force it yet. Regroup and adjust first",
 "暂时不必强求，先稳住并调整"
@@ -7206,6 +7238,10 @@
 "ยังไม่เปิดรับ": [
 "Not taking bookings",
 "暂不接受预约"
+],
+"ยังไม่เห็นสัญญาณในระยะใกล้ ลองถามใหม่อีก": [
+"No signs in the near term. Try asking again in",
+"近期尚无迹象，可在以下时间后再问"
 ],
 "ยังไม่ใช่จังหวะที่ดีที่สุด ควรชะลอและเตรียมตัวก่อน": [
 "It's not the best timing yet. Slow down and prepare first.",
@@ -10035,6 +10071,10 @@
 "Deck",
 "牌组"
 ],
+"สำหรับ": [
+"Regarding",
+"关于"
+],
 "สำหรับคำถาม": [
 "For the question",
 "关于问题"
@@ -11134,6 +11174,10 @@
 "อย่าเพิ่งพักความหวังที่ตั้งไว้": [
 "Do not set aside the hopes you hold",
 "莫将心愿轻放下"
+],
+"อย่าเพิ่งยึดติดกับทางนี้ ใช้เวลาไปกับทางเลือกอื่น หรือรอให้สถานการณ์เปลี่ยน": [
+"Do not cling to this path yet. Spend your time on other options, or wait for things to change",
+"暂勿执着于这条路，把时间用在其他选择上，或等待情况转变"
 ],
 "อย่าเพิ่งยึดติดกับทางนี้ ใช้เวลาไปกับทางเลือกอื่น หรือรอให้สถานการณ์เปลี่ยนแล้วค่อยถามใหม่": [
 "Don’t cling to this path yet. Spend your time on other options, or wait for things to change and ask again",
@@ -13103,6 +13147,10 @@
 "Start important tasks on the morning of your birth weekday, when your inner strength is at its best",
 "在与出生日相同的星期几早上开始重要的事，心力会格外充沛"
 ],
+"เริ่มจากไพ่": [
+"it starts with the card",
+"从这张牌开始："
+],
 "เริ่มดูดวง": [
 "Start reading",
 "开始算命"
@@ -13207,9 +13255,17 @@
 "Topics you've asked fortune tellers about",
 "曾向占卜师咨询的事"
 ],
+"เรื่องนี้ขยับได้": [
+"This can move forward",
+"这件事可以推进"
+],
 "เรื่องนี้มีน้ำหนักมากกว่าเรื่องในชีวิตประจำวันทั่วไป": [
 "This matter carries more weight than everyday affairs",
 "这件事比日常琐事更有分量"
+],
+"เรื่องนี้มีแนวโน้มคลี่คลาย": [
+"This is likely to resolve",
+"这件事有望明朗"
 ],
 "เรื่องนี้มีแนวโน้มเกิดขึ้น": [
 "This is likely to happen",
@@ -13222,6 +13278,10 @@
 "เรื่องนี้เกิดขึ้นได้": [
 "This can happen",
 "这件事有可能发生"
+],
+"เรื่องนี้ไปต่อได้ แต่ยังมีบางจุดที่ต้องปรับให้ลงตัว": [
+"This can go on, but a few points still need to be adjusted",
+"这件事可以继续，但仍有几处需要调整"
 ],
 "เรื่องร้ายผ่านไปแล้ว ต่อจากนี้มีเรื่องดีรออยู่": [
 "The bad times have passed — good things await from now on",
@@ -14247,6 +14307,10 @@
 "and the same element. If they're a different element, it doesn't mean you can't get along. You just need to learn each other's rhythm more",
 "以及相同五行。若对方属其他五行，也并非合不来，只是需要多磨合彼此的节奏"
 ],
+"และปลายทางคือไพ่": [
+"and the destination is the card",
+"而终点是"
+],
 "แล้ว": [
 "already",
 "了"
@@ -15091,6 +15155,10 @@
 "The cards show conditions are not favorable right now. Rest and take extra care of yourself",
 "牌面显示目前条件不利，请多休息、好好照顾自己"
 ],
+"ไพ่ชี้แนวโน้มค่อนข้างดี แต่ต้องดูแลตัวเองอย่างต่อเนื่อง": [
+"The cards show a fairly good trend, but keep taking care of yourself",
+"牌面显示趋势较好，但需要持续照顾自己"
+],
 "ไพ่ชี้แนวโน้มค่อนข้างดี แต่ยังต้องดูแลตัวเองอย่างต่อเนื่อง": [
 "The cards show a fairly good trend, but keep taking care of yourself",
 "牌面显示趋势较好，但仍需持续照顾自己"
@@ -15254,6 +15322,10 @@
 "ไพ่ส่วนใหญ่ชี้ไปทางเดียวกันชัดเจน": [
 "Most of the cards clearly point the same way",
 "大多数牌明确指向同一方向"
+],
+"ไพ่ส่วนใหญ่หนุนเรื่องนี้ ทิศทางเปิดกว้างและมีแรงส่ง": [
+"Most of the cards back this. The way is open and there is momentum",
+"大部分牌支持这件事，方向开阔且有推力"
 ],
 "ไพ่ออราเคิล": [
 "Oracle cards",

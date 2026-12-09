@@ -124,22 +124,15 @@ const YESNO_RE = /ไหม|มั้ย|มั๊ย|หรือ(?:เปล�
 const WHEN_RE = /เมื่อ(?:ไหร่|ไร|ใด)|ตอนไหน|ช่วง(?:ไหน)|กี่(?:เดือน|ปี|วัน)/; // คำถามเรื่องเวลา
 const WHY_RE = /ทำไม|เพราะ(?:อะไร)/;
 const questionKind = (q) => (WHEN_RE.test(q) ? 'when' : WHY_RE.test(q) ? 'why' : YESNO_RE.test(q) ? 'yesno' : 'how');
-const ANSWER_WORDS = [ // [รูปแบบในคำถาม, คำตอบฝั่งใช่, คำตอบฝั่งไม่]
-  [/ควร/, 'ควร', 'ไม่ควร'], [/โอกาส/, 'มีโอกาส', 'โอกาสน้อย'], [/อยู่(?:ยาว)|ยั่ง(?:ยืน)/, 'อยู่ยาว', 'อยู่ไม่ยาว'], [/ได้/, 'ได้', 'ไม่ได้'], [/ดีไหม|ดีมั้ย|ดีหรือ/, 'ควร', 'ไม่ควร'], [/สำเร็จ/, 'สำเร็จ', 'ไม่สำเร็จ'],
-  [/ผ่าน/, 'ผ่าน', 'ไม่ผ่าน'], [/กลับมา|คืนดี/, 'กลับมา', 'ไม่กลับมา'], [/ใช่/, 'ใช่', 'ไม่ใช่'], [/ดี/, 'ดี', 'ไม่ดี'],
-];
-// แยกคำถามที่ถามหลายข้อในประโยคเดียว เช่น “จะอยู่ยาวไหม มีโอกาสแต่งงานไหม” → 2 ข้อ (ตัดหลังคำลงท้ายแบบ ใช่/ไม่ใช่)
-const splitQuestions = (q) => String(q || '').replace(/\s+/g, ' ').trim().split(/(?<=ไหม|มั้ย|มั๊ย|หรือ(?:เปล่า|ไม่)|รึ(?:เปล่า)|ป่าว|\?)\s+/).map((x) => x.trim()).filter((x) => x.length >= 3);
-const answerWords = (q) => { const m = ANSWER_WORDS.find(([re]) => re.test(q)); return m ? [m[1], m[2]] : ['ใช่', 'ไม่ใช่']; };
-const SENSITIVE_RE = /ป่วย|โรค|มะเร็ง|ตาย|เสีย(?:ชีวิต)|ผ่าตัด|ตั้ง(?:ครรภ์)|ท้อง|แท้ง|รักษา/; // เรื่องสุขภาพ/ชีวิต: ไม่ฟันธง
+const SENSITIVE_RE = /ป่วย|โรค|มะเร็ง|ตาย|เสีย(?:ชีวิต)|ผ่าตัด|ตั้ง(?:ครรภ์)|ท้อง|แท้ง|รักษา/;
 const SUIT_TIME = { Wands: 'ราว 1–4 สัปดาห์', Swords: 'ภายในไม่กี่วันถึง 2 สัปดาห์', Cups: 'ราว 1–3 เดือน', Pentacles: 'ราว 3–12 เดือน', Major: 'ราว 3–6 เดือน หรือเมื่อเรื่องสำคัญคลี่คลาย' };
 const keysOf = (card, n = 2) => card.key.split(' · ').slice(0, n).join(' · ');
 const nameOf = (d) => `“${d.card.th}”${d.reversed ? ' (กลับหัว)' : ''}`;
 const timingOf = (d) => `${SUIT_TIME[d.card.suit] || SUIT_TIME.Major}${d.reversed ? ' (อาจช้ากว่านี้เล็กน้อย)' : ''}`;
 
-// answerTarot → { level: yes|yesIf|noNow|no, score 5–2, kind, headline, verdict, note, parts: [{ q, verdict, note }] (ถามหลายข้อ), lines: [{ label, text }], short, sensitive }
+// answerTarot → { level: yes|yesIf|noNow|no (ใช้ภายใน: ระดับดาว/โทน), score 5–2, kind, headline (ภาพรวมที่ตอบตรงคำถาม ไม่ฟันธงใช่/ไม่ใช่), lines: [{ label, text }], short, sensitive }
 function answerTarot(spread, drawn, question = '', topic = 'ภาพรวม') {
-  const q = String(question || '');
+  const q = String(question || '').replace(/\s+/g, ' ').trim();
   const n = drawn.length;
   const { level, v, w } = verdictOf(spread, drawn);
   const kind = q ? questionKind(q) : 'how';
@@ -147,66 +140,39 @@ function answerTarot(spread, drawn, question = '', topic = 'ภาพรวม')
   const weakIdx = v.indexOf(Math.min(...v));
   const weak = drawn[weakIdx];
   const strong = drawn[v.reduce((b, x, i) => (Math.abs(x * w[i]) > Math.abs(v[b] * w[b]) ? i : b), 0)];
-  const [yes, no] = answerWords(q);
   const sensitive = SENSITIVE_RE.test(q) || topic === 'สุขภาพ';
   const timing = timingOf(out);
   const hasWeak = v[weakIdx] < 0;
-  const cond = hasWeak ? `ต้องระวังเรื่อง ${keysOf(weak.card)}` : 'อย่าชะล่าใจ ทำต่อเนื่อง';
-  const why = `ไพ่ ${nameOf(hasWeak ? weak : out)} ชี้ถึง ${keysOf((hasWeak ? weak : out).card)}`;
+  const meaning = (d) => (d.reversed ? d.card.rev : d.card.up);
+  const about = q ? `เรื่อง “${q}”` : `เรื่อง${topic}`;
+  const good = level === 'yes' || level === 'yesIf';
+  // ภาพรวมที่ตอบตรงคำถาม (ไม่ใช้คำว่า ใช่/ไม่ใช่)
   let headline;
   if (sensitive) {
-    headline = { yes: 'ไพ่ชี้แนวโน้มที่ดีมาก', yesIf: 'ไพ่ชี้แนวโน้มค่อนข้างดี แต่ยังต้องดูแลตัวเองอย่างต่อเนื่อง', noNow: 'ไพ่ชี้ว่าช่วงนี้ยังติดขัด ควรให้ความสำคัญกับการดูแลตัวเอง', no: 'ไพ่ชี้ว่าช่วงนี้ยังไม่เอื้อ ควรพักและดูแลตัวเองให้มาก' }[level];
-  } else if (kind === 'yesno') {
-    headline = {
-      yes: `ตอบว่า “${yes}” · ไพ่ส่วนใหญ่ชี้ไปทางเดียวกันชัดเจน`, yesIf: `ตอบว่า “${yes}” แต่มีเงื่อนไข · ${cond}`,
-      noNow: `ตอบว่า “ตอนนี้ยัง${no}” · ${why}`, no: `ตอบว่า “${no}” ตามที่ถาม · ${why}`,
-    }[level];
+    headline = { yes: 'ไพ่ชี้แนวโน้มที่ดีมาก', yesIf: 'ไพ่ชี้แนวโน้มค่อนข้างดี แต่ต้องดูแลตัวเองอย่างต่อเนื่อง', noNow: 'ช่วงนี้ยังติดขัด ควรให้ความสำคัญกับการดูแลตัวเองก่อน', no: 'ช่วงนี้ยังไม่เอื้อ ควรพักและดูแลตัวเองให้มาก' }[level];
   } else if (kind === 'when') {
-    headline = {
-      yes: `เรื่องนี้มีแนวโน้มเกิดขึ้น ${timing}`, yesIf: `เรื่องนี้เกิดขึ้นได้ ${timing} ถ้าปรับตามคำแนะนำ`,
-      noNow: `ยังไม่ใช่ช่วงนี้ · ให้รอไปอีก ${timing} แล้วค่อยดูใหม่`, no: `ยังไม่มีสัญญาณในระยะใกล้ · ลองถามใหม่อีก ${timing}`,
-    }[level];
+    headline = { yes: `เรื่องนี้มีแนวโน้มคลี่คลาย ${timing}`, yesIf: `เรื่องนี้ขยับได้ ${timing} ถ้าปรับตามคำแนะนำ`, noNow: `ยังไม่ใช่ช่วงนี้ ให้รอไปอีก ${timing} แล้วค่อยดูใหม่`, no: `ยังไม่เห็นสัญญาณในระยะใกล้ ลองถามใหม่อีก ${timing}` }[level];
   } else if (kind === 'why') {
     headline = `สาเหตุหลักมาจากไพ่ ${nameOf(strong)} ที่ชี้ถึง ${keysOf(strong.card)}`;
   } else {
-    headline = {
-      yes: 'ภาพรวมของเรื่องนี้ไปในทางดีชัดเจน', yesIf: `ภาพรวมค่อนข้างดี แต่ยังมีจุดที่ต้องระวัง · ${cond}`,
-      noNow: `ตอนนี้ยังติดขัด ยังไม่เป็นไปตามที่หวัง · ${why}`, no: `ตอนนี้ยังไม่เอื้อ ควรชะลอและตั้งหลักก่อน · ${why}`,
-    }[level];
+    headline = { yes: 'ไพ่ส่วนใหญ่หนุนเรื่องนี้ ทิศทางเปิดกว้างและมีแรงส่ง', yesIf: 'เรื่องนี้ไปต่อได้ แต่ยังมีบางจุดที่ต้องปรับให้ลงตัว', noNow: 'ตอนนี้จังหวะยังไม่เอื้อ ต้องรอและตั้งหลักก่อน', no: 'ทางนี้ยังไม่เปิดตามที่หวัง ควรตั้งหลักและมองทางเลือกอื่น' }[level];
   }
-  // คำตอบสั้นของคำถามข้อหนึ่ง: verdict (คำตอบ) + note (เหตุผลสั้น ๆ)
-  const describe = (qq) => {
-    const k = qq ? questionKind(qq) : 'how';
-    const [yw, nw] = answerWords(qq);
-    if (sensitive) {
-      return { verdict: { yes: 'แนวโน้มที่ดีมาก', yesIf: 'แนวโน้มค่อนข้างดี แต่ต้องดูแลตัวเองอย่างต่อเนื่อง', noNow: 'ช่วงนี้ยังติดขัด ควรให้ความสำคัญกับการดูแลตัวเอง', no: 'ช่วงนี้ยังไม่เอื้อ ควรพักและดูแลตัวเองให้มาก' }[level], note: '' };
-    }
-    if (k === 'yesno') {
-      return { verdict: { yes: yw, yesIf: `${yw} แต่มีเงื่อนไข`, noNow: `ตอนนี้ยัง${nw}`, no: nw }[level], note: { yes: 'ไพ่ส่วนใหญ่ชี้ไปทางเดียวกันชัดเจน', yesIf: cond, noNow: why, no: why }[level] };
-    }
-    if (k === 'when') {
-      return { verdict: { yes: `มีแนวโน้มเกิดขึ้น ${timing}`, yesIf: `เกิดขึ้นได้ ${timing} ถ้าปรับตามคำแนะนำ`, noNow: `ยังไม่ใช่ช่วงนี้ ให้รอไปอีก ${timing}`, no: `ยังไม่มีสัญญาณในระยะใกล้ ลองถามใหม่อีก ${timing}` }[level], note: '' };
-    }
-    if (k === 'why') return { verdict: `สาเหตุหลักมาจากไพ่ ${nameOf(strong)}`, note: `ชี้ถึง ${keysOf(strong.card)}` };
-    return { verdict: { yes: 'ภาพรวมไปในทางดีชัดเจน', yesIf: 'ภาพรวมค่อนข้างดี แต่ยังมีจุดที่ต้องระวัง', noNow: 'ตอนนี้ยังติดขัด ยังไม่เป็นไปตามที่หวัง', no: 'ตอนนี้ยังไม่เอื้อ ควรชะลอและตั้งหลักก่อน' }[level], note: { yes: '', yesIf: cond, noNow: why, no: why }[level] };
-  };
-  const subs = sensitive ? [] : splitQuestions(q);
-  const parts = subs.length > 1 ? subs.map((sq) => ({ q: sq, ...describe(sq) })) : [];
-  const main = describe(q);
-  const weakText = hasWeak ? (weak.reversed ? weak.card.rev : weak.card.up) : '';
+  // เล่าดวงตามลำดับไพ่ ผูกกับคำถามของลูกค้า
+  const mid = drawn.slice(1, n - 1);
+  const story = n === 1
+    ? `สำหรับ${about} ไพ่ ${nameOf(out)} สะท้อน ${keysOf(out.card)} · ${meaning(out)}`
+    : `สำหรับ${about} เริ่มจากไพ่ ${nameOf(drawn[0])} ที่สะท้อน ${keysOf(drawn[0].card)}${mid.map((d) => ` ต่อด้วยไพ่ ${nameOf(d)} ที่ชี้ถึง ${keysOf(d.card)}`).join('')} และปลายทางคือไพ่ ${nameOf(out)} ที่บอกว่า ${meaning(out)}`;
+  const weakText = hasWeak ? meaning(weak) : '';
   const doText = {
     yes: 'ลงมือต่อเนื่องตามที่ตั้งใจ ไพ่เปิดทางให้แล้ว',
     yesIf: hasWeak ? `ทำต่อได้ แต่แก้จุดอ่อนก่อน: ${weakText}` : 'ทำต่อได้ และอย่าชะล่าใจ',
-    noNow: hasWeak ? `ยังไม่ต้องฝืน ตั้งหลักแล้วปรับก่อน: ${weakText}` : 'ยังไม่ต้องฝืน ตั้งหลักแล้วค่อยถามใหม่',
-    no: 'อย่าเพิ่งยึดติดกับทางนี้ ใช้เวลาไปกับทางเลือกอื่น หรือรอให้สถานการณ์เปลี่ยนแล้วค่อยถามใหม่',
+    noNow: hasWeak ? `ยังไม่ต้องฝืน ตั้งหลักแล้วปรับก่อน: ${weakText}` : 'ยังไม่ต้องฝืน ตั้งหลักแล้วค่อยเริ่มใหม่',
+    no: 'อย่าเพิ่งยึดติดกับทางนี้ ใช้เวลาไปกับทางเลือกอื่น หรือรอให้สถานการณ์เปลี่ยน',
   }[level];
-  const lines = [{ label: 'เพราะ', text: `ไพ่${n > 1 ? 'ผลลัพธ์' : ''} ${nameOf(out)} บอกว่า ${out.reversed ? out.card.rev : out.card.up}` }];
-  if (n > 2) lines.push({ label: spread.positions[1], text: `ไพ่ ${nameOf(drawn[1])} ชี้ถึง ${keysOf(drawn[1].card)}` });
-  lines.push({ label: 'สิ่งที่ควรทำ', text: doText });
+  const lines = [{ label: 'ดวงเรื่องนี้', text: story }, { label: 'สิ่งที่ควรทำ', text: doText }];
   if (sensitive) lines.push({ label: 'ข้อควรทราบ', text: 'ไพ่ให้แนวโน้มและกำลังใจ ไม่ใช่การวินิจฉัยโรค หากกังวลหรือมีอาการ ควรปรึกษาแพทย์' });
-  else if (kind !== 'when') lines.push({ label: level === 'yes' || level === 'yesIf' ? 'ช่วงเวลาโดยประมาณ' : 'ลองถามใหม่อีก', text: `${timing} (ตามตำรา ไม่ใช่วันที่แน่นอน)` });
-  if (parts.length) headline = parts.map((x) => `“${x.q}” ${x.verdict}`).join(' · '); // ถามหลายข้อ: ตอบทีละข้อ
-  return { level, score: { yes: 5, yesIf: 4, noNow: 3, no: 2 }[level], kind, headline, verdict: main.verdict, note: main.note, parts, lines, short: `${headline} · ${doText}`, sensitive };
+  else if (kind !== 'when') lines.push({ label: good ? 'ช่วงเวลาโดยประมาณ' : 'ลองถามใหม่อีก', text: `${timing} (ตามตำรา ไม่ใช่วันที่แน่นอน)` });
+  return { level, score: { yes: 5, yesIf: 4, noNow: 3, no: 2 }[level], kind, headline, lines, short: `${headline} · ${doText}`, sensitive };
 }
 
 function readTarot(spread, drawn, question = '', topic = 'ภาพรวม') {
