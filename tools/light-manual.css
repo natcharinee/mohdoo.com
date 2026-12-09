@@ -38,3 +38,18 @@ html[data-theme="light"] input::placeholder, html[data-theme="light"] textarea::
 /* ป้ายระดับคำทำนาย (พื้นสีอยู่ในกฎแยกตาม data-lv ตัวอักษรขาวจึงต้องคงไว้) · หมายเหตุท้ายคำทำนายที่โหมดมืดทำให้จาง */
 html[data-theme="light"] .lv { color: #fff; }
 html[data-theme="light"] .disclaimer { opacity: 1; }
+
+/* การ์ดหมวดศาสตร์: โหมดสว่างใช้โทนสีเข้มของแต่ละหมวด (--ac-ink) ให้ไอคอนและตัวอักษรอ่านชัดบนพื้นอ่อน */
+html[data-theme="light"] .wt-card { --ac-ink: #6a2fb0; }
+html[data-theme="light"] .wt-card[data-go-cat="cards"] { --ac-ink: #6a2fb0; }
+html[data-theme="light"] .wt-card[data-go-cat="astrology"] { --ac-ink: #2c4fc2; }
+html[data-theme="light"] .wt-card[data-go-cat="numerology"] { --ac-ink: #0f7566; }
+html[data-theme="light"] .wt-card[data-go-cat="body-reading"] { --ac-ink: #b8336f; }
+html[data-theme="light"] .wt-card[data-go-cat="names"] { --ac-ink: #9a5a14; }
+html[data-theme="light"] .wt-card[data-go-cat="numbers"] { --ac-ink: #146f9b; }
+html[data-theme="light"] .wt-card[data-go-cat="spaces"] { --ac-ink: #17713f; }
+html[data-theme="light"] .wt-card[data-go-cat="auspicious-dates"] { --ac-ink: #9a5a06; }
+html[data-theme="light"] .wt-card[data-go-cat="divination"] { --ac-ink: #b03a24; }
+html[data-theme="light"] .wt-card[data-go-cat="intuitive-reading"] { --ac-ink: #5238b8; }
+html[data-theme="light"] .wc-grid.wt-grid .wt-card .wc-flag { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 22%, #fff), color-mix(in srgb, var(--ac) 8%, #fff)); }
+html[data-theme="light"] .wt-go { color: var(--ac-ink); }
