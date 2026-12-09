@@ -15,7 +15,7 @@ const warnMark = (html) => ((window.LANG || 'th') !== 'th' ? html : html.replace
 const aiRenewFrom = (u) => (u && u.aiUntil && u.aiUntil > Date.now() ? u.aiUntil : Date.now());
 const AI_SUGGEST = ['ดวงความรักเดือนนี้เป็นอย่างไร', 'ควรเปลี่ยนงานช่วงนี้ไหม', 'สีมงคลและเลขนำโชคของฉัน', 'ดวงการเงินปีนี้', 'ฉันกับเขาเข้ากันได้ไหม'];
 
-const aiPanel = makePanel('aiPanel', 'ดูดวงประจำวัน');
+const aiPanel = makePanel('aiPanel', 'หมอดูประจำตัว');
 aiPanel.classList.add('ai-panel');
 const aiBody = aiPanel.querySelector('.panel-body');
 
