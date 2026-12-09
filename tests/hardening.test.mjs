@@ -86,29 +86,40 @@ test('Preview บน Vercel ที่ไม่มี PREVIEW_DATABASE_URL แต
   } finally { p.kill(); }
 });
 
-// ช่วงก่อนเปิดตัว: เว็บจริงเปิดโหมดทดลองเป็นค่าเริ่มต้น แต่เบอร์ผู้ดูแล/ทีมงานเข้าด้วยรหัสทดลองไม่ได้
-test('เว็บจริงโหมดทดลอง: ลูกค้าขอ OTP ทดลองได้ · เบอร์ผู้ดูแลถูกปฏิเสธ', async () => {
-  const port = 5277;
-  const base = `http://localhost:${port}/api/v1/`;
-  const p = spawn(process.execPath, ['dev-server.mjs'], {
-    env: { ...process.env, PORT: String(port), MOHDOO_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'mohdoo-demo-')), VERCEL_ENV: 'production',
-      SESSION_SECRET: 'z'.repeat(40), ANTHROPIC_API_KEY: '', DEMO_OFF: '', OTP_DEMO: '', PAY_DEMO: '', ADMIN_PHONES: '+66899999999',
-      TWILIO_ACCOUNT_SID: '', OMISE_SECRET_KEY: '' },
-    stdio: process.env.TEST_LOG ? 'inherit' : 'ignore',
-  });
-  try {
-    for (let i = 0; i < 50; i++) {
-      try { if ((await fetch(base + 'health')).ok) break; } catch (_) {}
-      await new Promise((r) => setTimeout(r, 100));
-    }
+// ช่วงก่อนเปิดตัว: เว็บจริงเปิดโหมดทดลองเป็นค่าเริ่มต้น · เบอร์ผู้ดูแล/ทีมงานใช้รหัสทดลองได้ด้วย (เจ้าของสั่ง เพื่อให้ทีมเทส)
+test('เว็บจริงโหมดทดลอง: ลูกค้าและเบอร์ผู้ดูแลขอ OTP ทดลองแล้วเข้าสู่ระบบได้ · DEMO_OFF=1 ปิดทั้งหมด', async () => {
+  const run = async (port, extra, fn) => {
+    const base = `http://localhost:${port}/api/v1/`;
+    const p = spawn(process.execPath, ['dev-server.mjs'], {
+      env: { ...process.env, PORT: String(port), MOHDOO_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'mohdoo-demo-')), VERCEL_ENV: 'production',
+        SESSION_SECRET: 'z'.repeat(40), ANTHROPIC_API_KEY: '', DEMO_OFF: '', OTP_DEMO: '', PAY_DEMO: '', ADMIN_PHONES: '+66899999999',
+        TWILIO_ACCOUNT_SID: '', OMISE_SECRET_KEY: '', ...extra },
+      stdio: process.env.TEST_LOG ? 'inherit' : 'ignore',
+    });
+    try {
+      for (let i = 0; i < 50; i++) {
+        try { if ((await fetch(base + 'health')).ok) break; } catch (_) {}
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      await fn(base);
+    } finally { p.kill(); }
+  };
+  const post = (base, route, body) => fetch(base + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  await run(5277, {}, async (base) => {
     const h = await (await fetch(base + 'health')).json();
     assert.equal(h.otp, 'demo');
     assert.equal(h.pay, 'demo');
     assert.equal(h.diag, undefined);
-    const otp = (phone) => fetch(base + 'auth/otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone }) });
-    assert.equal((await otp('0812345678')).status, 200);
-    const admin = await otp('0899999999');
-    assert.equal(admin.status, 403);
-    assert.equal((await admin.json()).error, 'staff_needs_sms');
-  } finally { p.kill(); }
+    assert.equal(h.demo_code, undefined);
+    assert.equal((await post(base, 'auth/otp', { phone: '0812345678' })).status, 200);
+    assert.equal((await post(base, 'auth/otp', { phone: '0899999999' })).status, 200); // เบอร์ผู้ดูแลใช้รหัสทดลองได้
+    const v = await post(base, 'auth/verify', { phone: '0899999999', code: '100900' });
+    assert.equal(v.status, 200);
+    assert.equal((await v.json()).user.role, 'admin');
+  });
+  await run(5278, { DEMO_OFF: '1' }, async (base) => {
+    const h = await (await fetch(base + 'health')).json();
+    assert.equal(h.otp, 'off');
+    assert.equal((await post(base, 'auth/otp', { phone: '0899999999' })).status, 503);
+  });
 });
