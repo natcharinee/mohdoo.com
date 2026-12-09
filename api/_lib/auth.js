@@ -90,11 +90,6 @@ async function twilio(pathname, form) {
 export async function sendOtp(phone, pre = {}) {
   if (config.otp === 'off') fail(503, 'otp_not_configured');
   const store = await db();
-  // เว็บจริงโหมดทดลอง: ใครรู้รหัสทดลองก็เข้าได้ → เบอร์ผู้ดูแล/ทีมงาน/หมอดูห้ามเข้าด้วยรหัสทดลอง (รอ SMS จริง)
-  if (config.otp === 'demo' && config.prod) {
-    const u = 'user' in pre ? pre.user : await store.byKey('user', phone);
-    if (config.adminPhones.includes(phone) || (u && STAFF.includes(u.role))) fail(403, 'staff_needs_sms');
-  }
   const o = 'otp' in pre ? pre.otp : await store.get('otp', phone);
   if (o && Date.now() - o.sent_at < 55e3) fail(429, 'wait', { wait: Math.ceil((60e3 - (Date.now() - o.sent_at)) / 1000) });
   if (config.otp === 'twilio') await twilio('Verifications', { To: phone, Channel: 'sms', Locale: 'th' });
