@@ -5,9 +5,13 @@ const flag = (v) => ['1', 'true', 'yes', 'on'].includes(String(v || '').toLowerC
 
 // บน Vercel ตัดสินจาก VERCEL_ENV เท่านั้น (Vercel ตั้ง NODE_ENV=production ให้ Preview ด้วย ถ้าดู NODE_ENV จะนับ Preview เป็นเว็บจริง)
 const prod = env.VERCEL_ENV ? env.VERCEL_ENV === 'production' : env.NODE_ENV === 'production';
-// โหมดทดลอง (OTP 123456 · กดจ่ายแล้วไม่เสียเงิน) ใช้ได้เฉพาะเครื่อง dev และ Preview · บนเว็บจริงไม่มีผลแม้เผลอตั้งไว้
-const demo = (v) => !prod && flag(v);
-if (prod && (flag(env.OTP_DEMO) || flag(env.PAY_DEMO))) console.warn('[config] OTP_DEMO / PAY_DEMO ถูกปิดบน production');
+// โหมดทดลอง (OTP รหัสทดลองของทีม · กดจ่ายแล้วไม่เสียเงิน)
+// - เครื่อง dev / Preview: เปิดด้วย OTP_DEMO / PAY_DEMO
+// - เว็บจริง: ช่วงก่อนเปิดตัว เจ้าของให้เปิดทดลองได้ทุกคน (3 ธ.ค. 2569) · ปิดด้วย DEMO_OFF=1
+//   ต่อ Twilio (SMS จริง) หรือ Omise (ชำระเงินจริง) เมื่อไร ส่วนนั้นใช้ของจริงทันที โหมดทดลองของส่วนนั้นปิดเอง
+//   เบอร์ผู้ดูแล/ทีมงาน/หมอดูใช้รหัสทดลองบนเว็บจริงได้ด้วย (เจ้าของสั่ง 9 ธ.ค. 2569 เพื่อให้ทีมเทสโดยไม่ต้องกรอกข้อมูลใหม่) · ปิดทั้งหมดด้วย DEMO_OFF=1
+const demo = (v) => (prod ? !flag(env.DEMO_OFF) : flag(v));
+if (prod && !flag(env.DEMO_OFF)) console.warn('[config] เว็บจริงเปิดโหมดทดลอง (OTP รหัสทดลอง / กดจ่ายทดลอง) · ปิดด้วย DEMO_OFF=1');
 
 // ฐานข้อมูล: Production ใช้ DATABASE_URL · Preview บน Vercel ต้องใช้ PREVIEW_DATABASE_URL (ฐานข้อมูลแยก) เท่านั้น
 // ถ้า Preview ไม่มี PREVIEW_DATABASE_URL แต่มี DATABASE_URL ของเว็บจริงติดมา (Neon integration ผูกทุก environment) → ปฏิเสธ ไม่แตะข้อมูลลูกค้าจริง (dbBlocked)

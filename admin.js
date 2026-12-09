@@ -84,7 +84,7 @@ $('loginForm').addEventListener('submit', run(async (e) => {
       const r = await api('auth/otp', { method: 'POST', body: { phone: loginPhone } });
       $('stepPhone').hidden = true;
       $('stepCode').hidden = false;
-      $('codeTo').textContent = `ส่งรหัสไปที่ ${loginPhone} แล้ว${r.demo ? ' (โหมดทดลอง: 123456)' : ''}`;
+      $('codeTo').textContent = `ส่งรหัสไปที่ ${loginPhone} แล้ว${r.demo ? ' (โหมดทดลอง: ใช้รหัสทดลองของทีม)' : ''}`;
       f.code.focus();
     } else {
       await api('auth/verify', { method: 'POST', body: { phone: loginPhone, code: f.code.value } });
@@ -220,7 +220,7 @@ function configChips(c) {
   const chip = (ok, warn, label, txt) => `<span class="chip ${ok ? 'ok' : warn ? 'warn' : 'bad'}">${label}: ${txt}</span>`;
   return `<div class="chips">
     ${chip(c.db === 'postgres', true, 'ฐานข้อมูล', c.db === 'postgres' ? 'Postgres' : 'ไฟล์ทดลอง')}
-    ${chip(c.otp === 'twilio', c.otp === 'demo', 'OTP', { twilio: 'SMS จริง', demo: 'ทดลอง 123456', off: 'ปิด' }[c.otp])}
+    ${chip(c.otp === 'twilio', c.otp === 'demo', 'OTP', { twilio: 'SMS จริง', demo: 'รหัสทดลอง', off: 'ปิด' }[c.otp])}
     ${chip(c.pay === 'omise', c.pay === 'demo', 'ชำระเงิน', { omise: 'PromptPay (Omise)', demo: 'ทดลอง', off: 'ปิด' }[c.pay])}
     ${chip(c.storage === 'blob', true, 'ไฟล์รูป', c.storage === 'blob' ? 'Vercel Blob' : 'ในเครื่อง')}
     ${chip(c.push, true, 'แจ้งเตือน Push', c.push ? 'พร้อม' : 'ยังไม่ตั้ง')}
@@ -1396,7 +1396,7 @@ async function viewKB(arg) {
       <section class="card"><h3>${esc(r.tables[id])}</h3><p>${status}</p>
         <div class="guide small" style="margin:8px 0 12px">${esc(KB_HELP[id] || r.schema?.[id]?.help || '')}</div>
         <form id="kbForm"><div class="tscroll" id="kbTable"></div>
-          ${id === 'pairs' ? '<button type="button" class="btn sm" id="kbAdd" style="margin-top:8px">+ เพิ่มคู่เลข</button>' : ''}
+          ${id === 'pairs' ? '<button type="button" class="btn sm" id="kbAdd" style="margin-top:8px">+ เพิ่มคู่เลข</button>' : id === 'dreams' ? '<button type="button" class="btn sm" id="kbAdd" style="margin-top:8px">+ เพิ่มเรื่องฝัน</button>' : ''}
           <label class="check" style="margin-top:14px"><input type="checkbox" name="reviewed" ${doc?.reviewed ? 'checked' : ''}> หมอดู/โหรของทีมตรวจตารางนี้แล้ว</label>
           <label>บันทึกการแก้ไข (ไม่บังคับ)<input name="note" maxlength="200" placeholder="เช่น ปรับคู่ 78 ตามตำราอาจารย์..."></label>
           <p class="err" id="kbErr" hidden></p>
@@ -1427,6 +1427,15 @@ async function viewKB(arg) {
           <td><input data-i="${i}" data-k="text" value="${esc(x.text)}" maxlength="120"></td>
           <td><button type="button" class="btn sm ghost" data-del="${i}" aria-label="ลบ">✕</button></td></tr>`).join('')}</table>
         <p class="muted small">คู่กลับหน้า-หลัง (เช่น 41) ใช้ความหมายของ 14 อัตโนมัติ ถ้าต้องการความหมายต่างกันให้เพิ่มแยก · คู่ที่ไม่มีในตาราง = กลาง ๆ</p>`;
+    } else if (id === 'dreams') {
+      const cats = calc?.DREAM_CATS || [];
+      table.innerHTML = `<table class="table"><tr><th>คำที่ใช้จับ (คั่นด้วย ,)</th><th>หมวด</th><th>ระดับ</th><th>คำทำนาย</th><th></th></tr>
+        ${rows.map((x, i) => `<tr><td><input data-i="${i}" data-k="keys" value="${esc(x.keys)}" maxlength="120"></td>
+          <td><select data-i="${i}" data-k="cat">${cats.map((c) => `<option ${x.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></td>
+          <td><select data-i="${i}" data-k="lv">${Object.entries(LV).map(([k, l]) => `<option value="${k}" ${x.lv === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+          <td><textarea data-i="${i}" data-k="mean" maxlength="300" rows="3" style="min-height:70px">${esc(x.mean)}</textarea></td>
+          <td><button type="button" class="btn sm ghost" data-del="${i}" aria-label="ลบ">✕</button></td></tr>`).join('')}</table>
+        <p class="muted small">${rows.length} เรื่อง · คำที่ใช้จับต้องยาว 2 ตัวอักษรขึ้นไปและห้ามซ้ำกับเรื่องอื่น · เขียนเป็นแนวโน้ม ไม่ฟันธงเรื่องความตายหรือโรคร้าย และไม่ใส่เลขเด็ด</p>`;
     } else if (id === 'planets') {
       table.innerHTML = `<table class="table"><tr><th>ดาว</th><th>สีประจำดาว</th><th>อักษรประจำดาว</th></tr>
         ${rows.map((x, i) => `<tr><td>${x.n} · ${esc(x.name)}</td><td><input data-i="${i}" data-k="color" value="${esc(x.color)}" maxlength="40"></td>
@@ -1449,7 +1458,7 @@ async function viewKB(arg) {
   draw();
   table.addEventListener('input', (e) => { const t = e.target; if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; tryIt(); } });
   table.addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) { rows.splice(+b.dataset.del, 1); draw(); tryIt(); } });
-  $('kbAdd')?.addEventListener('click', () => { rows.push({ pair: '', level: 'good', text: '' }); draw(); table.querySelector(`[data-i="${rows.length - 1}"]`)?.focus(); });
+  $('kbAdd')?.addEventListener('click', () => { rows.push(id === 'dreams' ? { keys: '', cat: 'เหตุการณ์', lv: 'neutral', mean: '' } : { pair: '', level: 'good', text: '' }); draw(); table.querySelector(`[data-i="${rows.length - 1}"]`)?.focus(); });
 
   // ทดลอง: ใช้ตารางที่กำลังแก้ (ถ้าผ่านการตรวจ) แล้วคืนค่าที่ใช้จริงทันที
   function tryIt() {
@@ -1459,7 +1468,8 @@ async function viewKB(arg) {
     if (!v.ok) { out.textContent = `⚠️ ${v.error}`; return; }
     const val = ($('kbTry')?.value || '').trim();
     if (id === 'palm') { out.textContent = `ตำรายาว ${v.data[0].text.length.toLocaleString('th-TH')} ตัวอักษร · ส่งให้แม่หมอ AI ทุกครั้งที่อ่านลายมือ/ข้อมือ`; return; }
-    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
+    if (id === 'dreams') { out.textContent = `ตำราทำนายฝัน ${v.data.length} เรื่อง${val ? '' : ' · พิมพ์ความฝันเพื่อดูว่าตรงเรื่องไหน'}`; }
+    if (!val && !['mahabote', 'sevennine', 'mansions', 'stars', 'numerologyNumbers', 'numerologyRoles', 'baziGods', 'baziStages', 'baziShensha', 'baziRelations', 'ziweiPalaces', 'ziweiStars', 'ziweiSihua', 'qimenStars', 'qimenDoors', 'meihuaTrigrams', 'meihuaRelations'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
     const live = Object.fromEntries(ids.map((k) => [k, r.docs[k] ? { data: r.docs[k].data } : undefined]).filter(([, x]) => x));
     calc.setKB({ ...live, [id]: { data: v.data } });
     try {
@@ -1472,9 +1482,37 @@ async function viewKB(arg) {
       } else if (id === 'sevennine') {
         const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
         out.textContent = calc.sevenNineText(calc.sevenNine(y, m, d, 12, 0)) || 'ไม่มีข้อมูลปฏิทินจันทรคติของวันนี้';
+      } else if (id.startsWith('qimen')) {
+        const [y, m, d] = ($('kbTryDate').value || '2000-01-01').split('-').map(Number);
+        const [hh, mm] = ($('kbTryTime').value || '12:00').split(':').map(Number);
+        out.textContent = calc.qimenText(calc.qimen(y, m, d, hh, mm, { lateZi: 'next' }));
+      } else if (id.startsWith('bazi')) {
+        const c = calc.computeChart({ birthdate: $('kbTryDate').value || '1990-08-15', birthtime: $('kbTryTime').value || '', gender: $('kbTrySex').value });
+        out.textContent = c ? calc.baziDeepText(c.baziDeep) : 'วันเกิดไม่ถูกต้อง';
+      } else if (id.startsWith('ziwei')) {
+        const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
+        const hr = Number($('kbTryHour').value);
+        const r = calc.ziwei(y, m, d, hr === 99 ? NaN : hr, 0, $('kbTrySex').value, { leapRule: 'same', lateZi: 'next' });
+        const now = new Date(), nl = calc.chineseLunar(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        const yr = r && nl ? calc.ziweiYearText(calc.ziweiYear(r, nl.year)) : '';
+        out.textContent = (calc.ziweiText(r) || 'ไม่มีข้อมูลปฏิทินจันทรคติจีนของวันนี้ (รองรับ ค.ศ. 1901–2100)') + (yr ? `\n${yr}` : '');
+      } else if (id.startsWith('numerology')) {
+        const [y, m, d] = ($('kbTryDate').value || '1990-08-15').split('-').map(Number);
+        const [fn, ...ln] = ($('kbTryName').value || '').trim().split(/\s+/);
+        const now = new Date();
+        const r = calc.numerologyDeep({ y, m, d, first: fn || '', last: ln.join(' ') }, { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() }, { yRule: $('kbTryY').value || null });
+        out.textContent = r ? calc.numerologyDeepText(r) : 'วันเกิดไม่ถูกต้อง';
+      } else if (id.startsWith('meihua')) {
+        const [y, m, d] = ($('kbTryDate').value || '2000-08-16').split('-').map(Number);
+        const [hh, mm] = ($('kbTryTime').value || '16:00').split(':').map(Number);
+        out.textContent = calc.meihuaText(calc.meihuaByTime(y, m, d, hh, mm, { leapRule: 'same', lateZi: 'next' })) || 'ไม่มีข้อมูลปฏิทินจันทรคติจีนของวันนี้ (รองรับ ค.ศ. 1901–2100)';
       } else if (id === 'mansions' || id === 'stars') {
         const y = Number($('kbTryYear').value) || 1990;
-        out.textContent = calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear());
+        const nw = new Date();
+        const fl = calc.flyingStarsText(calc.flyingNow(nw.getFullYear(), nw.getMonth() + 1, nw.getDate(), nw.getHours(), nw.getMinutes(), { dayRule: 'nearest' }));
+        out.textContent = `${calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear())}\n${fl}\n(ช่องทดลองเปิดดาวเหินรายวันเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณรายวันจนกว่าซินแสจะเลือกสำนัก)`;
+      } else if (id === 'dreams') {
+        out.textContent = calc.dreamText(val) || 'ไม่พบคำที่ตรงกับตำรา (ระบบจะตอบแบบทั่วไปหรือให้ AI ตีความเอง)';
       } else if (id === 'pairs') {
         const isPlate = /[ก-ฮ]/.test(val);
         const res = isPlate ? calc.analyzePlate(val) : calc.analyzeNumber(val, 'phone');
@@ -1487,7 +1525,7 @@ async function viewKB(arg) {
       }
     } finally { calc.setKB(live); }
   }
-  view.querySelectorAll('#kbTry, #kbTryDate, #kbTryYear, #kbTrySex').forEach((x) => x.addEventListener('input', tryIt));
+  view.querySelectorAll('#kbTry, #kbTryDate, #kbTryYear, #kbTrySex, #kbTryName, #kbTryY').forEach((x) => x.addEventListener('input', tryIt));
   tryIt();
 
   view.querySelectorAll('[data-kb]').forEach((b) => b.addEventListener('click', () => { location.hash = `kb/${b.dataset.kb}`; }));
@@ -1495,7 +1533,7 @@ async function viewKB(arg) {
   $('kbForm').addEventListener('submit', run(async (e) => {
     e.preventDefault();
     const f = e.target;
-    const data = id === 'pairs' ? rows.filter((x) => x.pair || x.text) : rows;
+    const data = id === 'pairs' ? rows.filter((x) => x.pair || x.text) : id === 'dreams' ? rows.filter((x) => x.keys || x.mean) : rows;
     if (calc) { const v = calc.validateTable(id, data); if (!v.ok) { showErr(v.error); return; } }
     showErr('');
     try {
@@ -1520,12 +1558,28 @@ const KB_TRY = {
   iching: '<label>คำถามทดลอง (คำถามเดิมได้ฉบับเดิม)<input id="kbTry" placeholder="เช่น ควรย้ายงานปีนี้ไหม"></label>',
   mahabote: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label>',
   sevennine: '<label>วันเกิด (ทดลองที่เวลา 12:00 น.)<input id="kbTryDate" type="date" value="1990-08-15"></label>',
+  qimenStars: '<label>วันที่ (ผังของเวลานั้น)<input id="kbTryDate" type="date" value="2000-01-01"></label><label>เวลา (เวลาไทย)<input id="kbTryTime" type="time" value="12:00"></label><p class="muted small">ช่องทดลองนับ 23:00–23:59 เป็นวันถัดไปเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณช่วงนี้จนกว่าโหรจะเลือกสำนัก</p>',
+  baziGods: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label><label>เวลาเกิด (เว้นว่างได้)<input id="kbTryTime" type="time" value="12:00"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
+  ziweiPalaces: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label><label>ชั่วยามเกิด<select id="kbTryHour"><option value="0">子 23:00–00:59 (ทดลองเป็น 00:00)</option><option value="1">丑 01:00–02:59</option><option value="3">寅 03:00–04:59</option><option value="5">卯 05:00–06:59</option><option value="7">辰 07:00–08:59</option><option value="9">巳 09:00–10:59</option><option value="12" selected>午 11:00–12:59</option><option value="13">未 13:00–14:59</option><option value="15">申 15:00–16:59</option><option value="17">酉 17:00–18:59</option><option value="19">戌 19:00–20:59</option><option value="21">亥 21:00–22:59</option><option value="99">ไม่ทราบเวลา</option></select></label><label>เพศ<select id="kbTrySex"><option value="M">ชาย</option><option value="F">หญิง</option></select></label><p class="muted small">ช่องทดลองใช้เดือนอธิกแบบ "เดือนเดียวกัน" และชวดดึกนับวันถัดไปเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณสองกรณีนี้จนกว่าโหรจะเลือกสำนัก</p>',
+  numerologyNumbers: '<label>วันเกิด<input id="kbTryDate" type="date" value="1990-08-15"></label><label>ชื่อ-นามสกุลภาษาอังกฤษ (เว้นว่างได้)<input id="kbTryName" placeholder="เช่น Barack Obama"></label><label>ตัวอักษร Y นับเป็น (ทดลองเท่านั้น)<select id="kbTryY"><option value="">ยังไม่เลือก (ระบบจริง)</option><option value="consonant">พยัญชนะ</option><option value="vowel">สระ</option></select></label>',
+  meihuaTrigrams: '<label>วันที่ถาม<input id="kbTryDate" type="date" value="2000-08-16"></label><label>เวลา (เวลาไทย)<input id="kbTryTime" type="time" value="16:00"></label><p class="muted small">ช่องทดลองใช้เดือนอธิกแบบ "เลขเดือนเดียวกัน" และนับ 23:00–23:59 เป็นวันถัดไปเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณสองกรณีนี้จนกว่าโหรจะเลือกสำนัก</p>',
   mansions: '<label>ปีเกิด (ค.ศ. ตามปีจีน)<input id="kbTryYear" type="number" value="1990"></label><label>เพศ<select id="kbTrySex"><option>ชาย</option><option>หญิง</option></select></label>',
+  dreams: '<label>เล่าความฝัน<input id="kbTry" placeholder="เช่น ฝันเห็นงูใหญ่เลื้อยเข้าบ้าน"></label>',
   palm: '<p class="muted small">ตำรานี้ไม่มีช่องทดลอง ลองอัปโหลดรูปฝ่ามือผ่านหน้าเว็บหลังบันทึก</p>',
 };
 KB_TRY.values = KB_TRY.planets;
 KB_TRY.stars = KB_TRY.mansions;
+KB_TRY.numerologyRoles = KB_TRY.numerologyNumbers;
+KB_TRY.meihuaRelations = KB_TRY.meihuaTrigrams;
+KB_TRY.qimenDoors = KB_TRY.qimenStars;
+KB_TRY.baziStages = KB_TRY.baziShensha = KB_TRY.baziRelations = KB_TRY.baziGods;
+KB_TRY.ziweiStars = KB_TRY.ziweiPalaces;
+KB_TRY.ziweiSihua = KB_TRY.ziweiPalaces;
 const KB_HELP = {
+  ziweiPalaces: 'ความหมาย 12 วังของจื่อเวยโต่วซู่ (紫微斗數) ส่งให้แม่หมอ AI พร้อมผังที่ระบบคำนวณ · ชื่อและลำดับวังล็อกไว้ · ผังคำนวณจากปฏิทินจันทรคติจีน · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ ควรให้โหรจื่อเวยของทีมตรวจก่อนติ๊กว่าตรวจแล้ว',
+  ziweiStars: 'ความหมายดาวหลัก 14 ดวง · ตำแหน่งดาวคำนวณอัตโนมัติ แก้ได้เฉพาะชื่อเรียกไทยและความหมาย · ระบบยังไม่คำนวณดาวไฟ/ดาวระฆัง ความสว่างดาว และสี่ฮั่วของปีก้าน 庚 戊 เพราะแต่ละสำนักต่างกัน · ช่องทดลองแสดงรอบดวงรายปี (大限 流年 小限) ของปีนี้ต่อท้ายด้วย',
+  ziweiSihua: 'ความหมายสี่ฮั่ว (化祿 化權 化科 化忌) ที่ส่งให้แม่หมอ AI · ตารางว่าก้านปีใดทำให้ดาวใดเป็นสี่ฮั่วล็อกไว้ในระบบ',
+  dreams: 'ตำราที่ใช้ตอบทำนายฝันทั้งแบบไม่ใช้ AI และส่งให้แม่หมอ AI เป็นฐานตีความ · เพิ่ม/ลบ/แก้ได้ทุกเรื่อง (สูงสุด 400 เรื่อง) · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ทั้งหมด ควรให้โหรของทีมตรวจก่อนติ๊กว่าตรวจแล้ว',
   pairs: 'ใช้วิเคราะห์เบอร์โทร (7 หลักท้าย) ทะเบียนรถ และบ้านเลขที่ · ระดับดวงคิดจากสัดส่วนคู่ดีกับคู่ควรระวัง คู่สุดท้ายมีน้ำหนัก 1.5 เท่า · ความหมายจะส่งให้แม่หมอ AI ใช้อธิบาย (AI ไม่แต่งความหมายของคู่ที่ไม่มีในตาราง)',
   planets: 'ใช้ทำทักษาและดูอักษรกาลกิณีในชื่อ · อักษร 1 ตัวอยู่ได้ดาวเดียว · สีใช้เป็นสีประจำวันเกิดและสีกาลกิณีในผลคำนวณ',
   values: 'ใช้คิดผลรวมชื่อ-นามสกุล และค่าตัวอักษรบนป้ายทะเบียน · อักษร 1 ตัวมีได้ค่าเดียว · อักษรที่ไม่มีในตาราง = 0',

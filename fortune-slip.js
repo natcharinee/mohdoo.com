@@ -46,7 +46,13 @@ const ANALYZE_ANSWER = {
   3: 'ให้พลังกลาง ๆ มีทั้งด้านที่หนุนและด้านที่ควรระวัง ถ้ามีตัวเลือกอื่น ลองเทียบดูก่อนตัดสินใจ',
   2: 'มีจุดที่ยังไม่ค่อยส่งเสริมดวงช่วงนี้ แนะนำให้พิจารณาปรับเปลี่ยน หรือเสริมด้วยสีและเลขมงคลประจำวันเกิด',
 };
-const askAnswer = (h, lv) => {
+const askAnswer = (h, lv, calc) => {
+  // ทำนายฝัน: ตอบจากตำราก่อน (ใช้ได้แม้ AI ปิดอยู่)
+  if (calc && calc.dream && calc.dream.length) {
+    const d = calc.dream[0];
+    const more = calc.dream.slice(1).map((x) => `“${x.hit}”: ${x.mean}`).join(' ');
+    return `${window.t('ฝันเห็น')} “${d.hit}” — ${d.mean}${more ? ` · ${more}` : ''}`;
+  }
   const L = Math.max(2, Math.min(5, lv));
   // ภาษาอื่น: ไม่ต่อประโยคจากชิ้นส่วน (ลำดับคำของ EN/中文 ต่างจากไทย แปลทีละชิ้นแล้วอ่านไม่เป็นประโยค) → ใช้ชื่อบริการ/หัวข้อบนใบอยู่แล้ว
   const other = (window.LANG || 'th') !== 'th';
@@ -65,7 +71,7 @@ function slipFromEntry(h) {
     const calc = h.calc || (window.MohdooCalc ? window.MohdooCalc.askScore(h, currentUser() || {}) : null);
     const score = calc ? calc.score : ASK_SCORES[seedOf(`${h.id}|${h.question}`) % ASK_SCORES.length];
     const asked = !!(h.data ? h.data.question : h.question);
-    return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, summary: askAnswer(h, score) };
+    return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, summary: askAnswer(h, score, calc) };
   }
   if (h.kind === 'tarot') {
     const ups = h.cards.filter((c) => !c.rev).length / h.cards.length;
@@ -73,7 +79,8 @@ function slipFromEntry(h) {
     const blocks = h.cards.slice(0, 4).map((c) => ({ tag: c.pos, icon: c.sym, title: `${c.th}${c.rev ? ' (กลับหัว)' : ''}`, sub: c.en, text: c.text }));
     TAROT_FILL[score >= 4 ? 'good' : 'bad'].slice(0, 4 - blocks.length)
       .forEach(([icon, title, text]) => blocks.push({ tag: 'คำแนะนำ', icon, title, text }));
-    return { ...base, service: 'ไพ่ทาโรต์', blocks, score, summary: h.summary, cards: h.cards };
+    return { ...base, service: 'ไพ่ทาโรต์', blocks, score, summary: h.summary, cards: h.cards.map((c) => ({ ...c, img: c.img || deckCardImg(h.deck, c.en) })),
+      ratio: h.ratio, deck: h.deck, cardsLine: h.deckName ? `สำรับ ${h.deckName}` : '' };
   }
   if (h.kind === 'siamsi') {
     return { ...base, service: 'เสี่ยงเซียมซี', score: SIAMSI_SCORE[h.lv] || 3, cardsLine: `ใบที่ ${h.no} · ระดับ${h.lv}`, summary: `ใบที่ ${h.no} ระดับ “${h.lv}” · ${h.meaning}`,
@@ -183,12 +190,16 @@ function slipHTML(s) {
   const today = typeof computeDaily === 'function' ? computeDaily(u, d) : null;
   const lucky = s.lucky || (today ? { color: today.color.money, nums: today.lucky } : null);
   const stars = (n) => `<span class="sl-stars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
-  return `<article class="slip" id="slipPaper">
+  // ไพ่ทาโรต์: ใบผลดวงใช้โทนสีของสำรับที่ลูกค้าเลือก + ตกแต่งด้วยภาพไพ่ที่เปิดได้
+  const deck = s.deck && /^[a-z]+$/.test(s.deck) ? s.deck : '';
+  const arts = (s.cards || []).filter((c) => c.img).slice(0, 3);
+  return `<article class="slip${arts.length ? ' has-deco' : ''}" id="slipPaper"${deck ? ` data-deck="${deck}"` : ''}>
+    ${arts.length ? `<div class="sl-deco" aria-hidden="true">${arts.map((c, i) => `<img class="d${i}" src="${esc(c.img)}" alt="" decoding="async">`).join('')}</div>` : ''}
     ${SLIP_ART.spark('sp1')}${SLIP_ART.spark('sp2')}
     <header class="sl-head">
       <div class="sl-logo" translate="no"><span class="sl-moon">☾</span>หมอดู<span>.com</span></div>
       <p class="sl-type">ใบผลดวง · FORTUNE RECEIPT</p>
-      ${s.cards ? cardRowHTML(s.cards) : SLIP_ART.ball}
+      ${s.cards ? cardRowHTML(s.cards, s.ratio) : SLIP_ART.ball}
     </header>
     <div class="sl-item">
       <small>${esc(s.service)}</small>
@@ -201,7 +212,7 @@ function slipHTML(s) {
     ${s.text.answer ? `<div class="sl-answer"><h4 class="sl-overall"><span>คำตอบของแม่หมอ</span></h4><p>${esc(s.text.answer)}</p></div>` : ''}
     <div class="sl-story">${s.text.topics.map((t) => `<p><b>${esc(t.label)}</b>${esc(t.text)}</p>`).join('')}</div>
     <div class="sl-total">
-      <h4 class="sl-overall"><span>ดวงโดยรวม</span></h4>
+      <h4 class="sl-overall"><span>${esc(s.text.overallTitle || 'ดวงโดยรวม')}</span></h4>
       ${s.score ? `<div class="sl-overall-stars">${stars(s.score)}</div>` : ''}
       <p>${esc(s.text.overall || s.summary)}</p>
     </div>
@@ -215,7 +226,7 @@ function slipHTML(s) {
       <div><small>เลขนำโชค</small><b>${lucky.nums.join(' · ')}</b></div>
       ${lucky.avoid ? `<div class="sl-avoid"><small>สีที่ควรเลี่ยง</small><b><i style="background:${HEX[lucky.avoid] || '#888'}"></i>สี${esc(lucky.avoid)}</b></div>` : ''}
     </div>` : ''}
-    ${SLIP_ART.clouds}
+    ${arts.length ? `<div class="sl-strip" aria-hidden="true">${arts.map((c) => `<span class="${c.rev ? 'rev' : ''}"><img src="${esc(c.img)}" alt="" decoding="async"></span>`).join('<i>✦</i>')}</div>` : SLIP_ART.clouds}
   </article>`;
 }
 
@@ -324,9 +335,21 @@ function cardFaceHTML(c, cls = '') {
       <span class="sl-card-en ${(c.en || '').length > 13 ? 'long' : ''}">${esc((c.en || '').toUpperCase())}</span>
     </span></span>`;
 }
-function cardRowHTML(cards) {
-  return `<div class="sl-cardrow n${Math.min(cards.length, 3)}">${cards.slice(0, 3).map((c, i) => `<figure style="--r:${cards.length === 1 ? 0 : (i - (cards.length - 1) / 2) * 7}deg">
-      ${cardFaceHTML(c)}
+// ภาพไพ่จากสำรับที่ลูกค้าเลือก (ประวัติเก่าที่ยังไม่ได้เก็บลิงก์ภาพ: สร้างจากชื่อสำรับ + ชื่อไพ่ เหมือน cardId ใน tarot-decks.js)
+const MAJOR_ORDER = Object.keys(MAJOR_NUM);
+const RANK_FILE = { Ace: '01', Two: '02', Three: '03', Four: '04', Five: '05', Six: '06', Seven: '07', Eight: '08', Nine: '09', Ten: '10', Page: 'page', Knight: 'knight', Queen: 'queen', King: 'king' };
+function deckCardImg(deck, en) {
+  if (!deck || !/^[a-z]+$/.test(deck)) return null;
+  const i = MAJOR_ORDER.indexOf(en);
+  if (i >= 0) return `/assets/decks/${deck}/major-${String(i).padStart(2, '0')}.jpg`;
+  const m = String(en || '').match(/^(\w+) of (Wands|Cups|Swords|Pentacles)$/);
+  return m && RANK_FILE[m[1]] ? `/assets/decks/${deck}/${m[2].toLowerCase()}-${RANK_FILE[m[1]]}.jpg` : null;
+}
+// ไพ่ที่มีภาพจริง: ภาพหน้าไพ่ของสำรับนั้น (กลับหัวตามที่เปิดได้) · ไม่มีภาพ → หน้าไพ่ลายเส้นแบบเดิม
+const cardArtHTML = (c) => `<span class="sl-card sl-photo ${c.rev ? 'rev' : ''}" aria-hidden="true"><span class="sl-card-in"><img src="${esc(c.img)}" alt="" decoding="async"></span></span>`;
+function cardRowHTML(cards, ratio) {
+  return `<div class="sl-cardrow n${Math.min(cards.length, 3)}"${ratio ? ` style="--ratio:${Number(ratio) || 1.5}"` : ''}>${cards.slice(0, 3).map((c, i) => `<figure style="--r:${cards.length === 1 ? 0 : (i - (cards.length - 1) / 2) * 7}deg">
+      ${c.img ? cardArtHTML(c) : cardFaceHTML(c)}
       <figcaption><small>${esc(c.pos)}</small><b>${esc(c.th)}</b>${c.rev ? '<em>กลับหัว</em>' : ''}</figcaption></figure>`).join('')}</div>`;
 }
 
@@ -354,11 +377,15 @@ function dailyAdvice(r) {
 }
 const slipAdvice = (s, h) => (h.kind === 'daily' && h.report ? dailyAdvice(h.report) : localAdvice(s, h));
 // ทางเสริมดวง 2–3 ข้อ: เรื่องที่ถาม (หรือเรื่องที่ดวงอ่อนสุด) + ภาพรวมตามระดับดวง
+// เรื่องที่ลูกค้าถาม (การงาน/ความรัก/การเงิน/สุขภาพ) → ใบผลดวงพูดเฉพาะเรื่องนั้น · ภาพรวม/เรื่องอื่น = ครบทุกเรื่อง
+const slipFocus = (h) => (h && SLIP_TOPICS.includes(h.topic) ? h.topic : null);
 function localAdvice(s, h) {
   const lv = Math.max(2, Math.min(5, s.score || 4));
   const seed = seedOf(`${h.id}advice`);
-  const topic = SLIP_TOPICS.includes(h.topic) ? h.topic : SLIP_TOPICS[seed % SLIP_TOPICS.length];
+  const focus = slipFocus(h);
+  const topic = focus || SLIP_TOPICS[seed % SLIP_TOPICS.length];
   const t = SLIP_ADVICE[topic];
+  if (focus) return [0, 1, 2].map((k) => t[(seed + k) % t.length]); // ถามเรื่องไหน ทางเสริมดวงเป็นเรื่องนั้นทั้งหมด
   const g = SLIP_ADVICE.ภาพรวม[lv];
   return [t[seed % t.length], t[(seed + 1) % t.length], g[(seed >>> 3) % g.length]];
 }
@@ -374,6 +401,14 @@ function localSlipText(s, h) {
     return two ? `${list[i]} ${list[(i + 1) % list.length]}` : list[i];
   };
   let topics = SLIP_TOPICS.map((label, i) => ({ label, text: bankTopic(label, lv, 3 + i * 2) }));
+  const focus = slipFocus(h);
+  if (h.kind === 'tarot' && focus) {
+    // ถามเรื่องเดียว: ไพ่แต่ละใบอ่านในมุมของเรื่องนั้น (ตามตำแหน่งไพ่) ไม่พูดเรื่องอื่น
+    topics = h.cards.map((c, i) => ({ label: `${c.pos} · ${focus}`,
+      text: `ไพ่${/^\d/.test(c.th) ? ' ' : ''}${c.th}${c.rev ? 'ที่ออกมากลับหัว' : ''}บอกว่า ${c.text} ในเรื่อง${focus} ${bankTopic(focus, lv, 3 + i * 2, false)}` }));
+    if (topics.length < 2) topics.push({ label: `เรื่อง${focus}`, text: bankTopic(focus, lv, 9) });
+    return { verse, topics, overall: `${s.summary} ${pick(SLIP_OVERALL[lv], 7)}`, overallTitle: `สรุปเรื่อง${focus}`, advice: localAdvice(s, h) };
+  }
   if (h.kind === 'tarot') {
     // เปิดแต่ละเรื่องด้วยไพ่ที่เปิดได้จริง (วนตามจำนวนไพ่)
     const AREA_ROLE = ['การงาน', 'ความรัก', 'การเงิน', 'สุขภาพ'];
@@ -410,10 +445,9 @@ function localSlipText(s, h) {
     topics = r.scores.slice(1, 5).map(([label, n]) => ({ label: `${label} ${'★'.repeat(n)}${'☆'.repeat(5 - n)}`, text: `${(AREA_TIP[label] || ['', ''])[n >= 4 ? 0 : 1]} · ${extra[label] || ''}` }));
     return { verse, topics, overall: `${r.summary.split(' · ')[0]} · เลขประจำวัน ${r.number.n} (${r.number.title})${isOther() ? ':' : ''} ${r.number.text}`, advice: dailyAdvice(r) };
   } else if (h.kind === 'ask') {
-    // เรื่องที่ถามขึ้นก่อน แล้วตามด้วยเรื่องอื่น
-    const first = SLIP_TOPICS.includes(h.topic) ? h.topic : null;
-    if (first) topics = [topics.find((t) => t.label === first), ...topics.filter((t) => t.label !== first)];
-    return { verse, answer: s.summary, topics, overall: pick(SLIP_OVERALL[lv], 7), advice: localAdvice(s, h) };
+    // ถามเรื่องเดียว: แสดงเฉพาะเรื่องนั้น · เรื่องอื่น (การเรียน ครอบครัว ฯลฯ) แสดงครบทุกเรื่อง
+    if (focus) topics = [{ label: focus, text: bankTopic(focus, lv, 3) }];
+    return { verse, answer: s.summary, topics, overall: pick(SLIP_OVERALL[lv], 7), overallTitle: focus ? `สรุปเรื่อง${focus}` : '', advice: localAdvice(s, h) };
   } else if (h.kind === 'personal' || h.kind === 'order') {
     topics = s.blocks.map((b) => ({ label: b.tag, text: h.gift === 'zodiac' ? b.text : `${b.title} · ${b.text}` }));
   }
@@ -421,7 +455,7 @@ function localSlipText(s, h) {
 }
 // รายละเอียดการดูดวงที่ส่งให้แม่หมอ AI แต่งใบ (ข้อความล้วน ไม่มีรูป)
 function slipDetail(s, h) {
-  if (h.kind === 'tarot') return `${h.title}\n${h.cards.map((c) => `${c.pos}: ${c.th} (${c.en})${c.rev ? ' กลับหัว' : ''} — ${c.text}`).join('\n')}\nภาพรวมไพ่: ${h.summary}`;
+  if (h.kind === 'tarot') return `${h.title}${slipFocus(h) ? `\nเรื่องที่ลูกค้าถาม: ${slipFocus(h)}` : ''}\n${h.cards.map((c) => `${c.pos}: ${c.th} (${c.en})${c.rev ? ' กลับหัว' : ''} — ${c.text}`).join('\n')}\nภาพรวมไพ่: ${h.summary}`;
   if (h.kind === 'siamsi') return `เซียมซีใบที่ ${h.no} ระดับ ${h.lv}\nกลอน: ${h.verse}\nความหมาย: ${h.meaning}\nการงาน: ${h.work}\nความรัก: ${h.love}\nการเงิน: ${h.money}`;
   if (h.kind === 'daily') {
     const r = h.report;
@@ -451,14 +485,16 @@ async function aiSlipText(s, h) {
     const r = await fetch('/api/slip', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'X-AI-Code': u.aiCode || '' },
-      body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, detail: slipDetail(s, h),
+      body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, topic: slipFocus(h) || '', detail: slipDetail(s, h),
         profile: { first: displayName(u), birthdate: u.birthdate, birthtime: u.birthtime, birthplace: u.birthplace, gender: u.gender, lang: window.LANG || 'th' } }),
     });
     clearTimeout(t);
     if (!r.ok) return null;
     const j = await r.json();
     if (!Array.isArray(j.verse) || !Array.isArray(j.topics) || !j.topics.length) return null;
-    return { verse: j.verse.slice(0, 4).map(String), answer: j.answer ? String(j.answer) : '', advice: Array.isArray(j.advice) ? j.advice.slice(0, 3).map(String) : [], topics: j.topics.slice(0, 4).map((x) => ({ label: String(x.label), text: String(x.text) })), overall: String(j.overall || ''), ai: true };
+    const focus = slipFocus(h);
+    return { verse: j.verse.slice(0, 4).map(String), answer: j.answer ? String(j.answer) : '', advice: Array.isArray(j.advice) ? j.advice.slice(0, 3).map(String) : [], topics: j.topics.slice(0, 4).map((x) => ({ label: String(x.label), text: String(x.text) })), overall: String(j.overall || ''),
+      overallTitle: focus ? `สรุปเรื่อง${focus}` : '', ai: true };
   } catch (_) { return null; } // ไม่มีเซิร์ฟเวอร์ AI / หมดเวลา → ใช้คลังกลอน
 }
 

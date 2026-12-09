@@ -423,7 +423,7 @@ const DECK_MANIFEST = {
   },
   "love": {
     "ratio": 1.501,
-    "v": "5f301128",
+    "v": "c00b8669",
     "cards": [
       "major-00",
       "major-01",

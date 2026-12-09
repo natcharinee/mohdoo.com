@@ -1,5 +1,5 @@
 // ===== เซิร์ฟเวอร์สำหรับพัฒนาในเครื่อง: หน้าเว็บ + /api/* แบบเดียวกับ Vercel =====
-// ใช้: npm run dev   (ค่าเริ่มต้น: OTP_DEMO=1 PAY_DEMO=1 ADMIN_PHONES=+66812345678 · รหัส OTP ทดลอง 123456 · ข้อมูลอยู่ใน .data/)
+// ใช้: npm run dev   (ค่าเริ่มต้น: OTP_DEMO=1 PAY_DEMO=1 ADMIN_PHONES=+66812345678 · รหัส OTP ทดลองของทีม (DEMO_CODE ใน api/_lib/auth.js) · ข้อมูลอยู่ใน .data/)
 // ADMIN_PHONES=+66812345678 npm run dev  → เบอร์นี้เข้า admin.html ได้
 import http from 'node:http';
 import fs from 'node:fs';

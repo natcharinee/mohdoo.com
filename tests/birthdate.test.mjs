@@ -33,7 +33,7 @@ function client() {
   };
   call.login = async (phone) => {
     await call('auth/otp', { phone });
-    assert.equal((await call('auth/verify', { phone, code: '123456' })).status, 200);
+    assert.equal((await call('auth/verify', { phone, code: '100900' })).status, 200);
   };
   return call;
 }

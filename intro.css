@@ -5,7 +5,7 @@
   display: block; overflow: hidden;
   background:
     radial-gradient(60% 50% at 50% 55%, #3a1577 0%, #1a0840 45%, #07031a 80%);
-  transition: opacity .9s ease, visibility .9s;
+  transition: opacity .6s ease, visibility .6s;
 }
 .gate-intro.gone { display: none; }
 
@@ -18,20 +18,13 @@
   animation: spin 90s linear infinite;
 }
 
-.skip {
-  position: absolute; top: max(16px, env(safe-area-inset-top)); right: 18px; z-index: 5;
-  padding: 7px 14px; border-radius: 999px; font-size: .85rem; color: var(--muted);
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(227, 179, 255, .25);
-  opacity: 0; animation: fadeIn .6s ease 1s forwards;
-}
-.skip:hover { color: #fff; border-color: var(--lilac); }
 @keyframes fadeIn { to { opacity: 1; } }
 
 .gate-stage {
   position: relative; z-index: 2; height: 100vh; height: 100dvh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(4px, 1.5vh, 16px); padding: 16px;
-  transition: transform 1.2s cubic-bezier(.7, 0, .4, 1), opacity 1.1s ease;
+  transition: transform .75s cubic-bezier(.7, 0, .4, 1), opacity .7s ease;
 }
 
 /* ---------- หัวเรื่อง ---------- */
@@ -53,9 +46,9 @@
 
 .sigil { transform: translate(-50%, -50%); opacity: 0; }
 .sigil svg { width: 100%; height: 100%; display: block; }
-.sigil.big { width: calc(var(--g) * 1.08); height: calc(var(--g) * 1.08); animation: sigilIn 1.6s cubic-bezier(.2, .9, .3, 1) .3s forwards; }
+.sigil.big { width: calc(var(--g) * 1.08); height: calc(var(--g) * 1.08); animation: sigilIn 1s cubic-bezier(.2, .9, .3, 1) .05s forwards; }
 .sigil.big svg { animation: spin 70s linear infinite; }
-.sigil.mid { width: calc(var(--g) * .78); height: calc(var(--g) * .78); animation: sigilIn 1.6s cubic-bezier(.2, .9, .3, 1) .55s forwards; }
+.sigil.mid { width: calc(var(--g) * .78); height: calc(var(--g) * .78); animation: sigilIn 1s cubic-bezier(.2, .9, .3, 1) .2s forwards; }
 .sigil.mid svg { animation: spin 40s linear infinite reverse; }
 @keyframes sigilIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(-90deg); } to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); } }
 .sg-line { fill: none; stroke: #e3b3ff; stroke-width: .5; opacity: .75; }
@@ -65,10 +58,10 @@
 
 .zodiac-ring {
   width: calc(var(--g) * .98); height: calc(var(--g) * .98); transform: translate(-50%, -50%);
-  opacity: 0; animation: fadeIn 1s ease .9s forwards;
+  opacity: 0; animation: fadeIn .6s ease .35s forwards;
 }
 .zodiac-ring text { fill: var(--gold); font-size: 17px; letter-spacing: 4px; font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif; filter: drop-shadow(0 0 5px rgba(245, 201, 107, .9)); }
-.zodiac-ring { animation: fadeIn 1s ease .9s forwards, spinC 60s linear infinite; }
+.zodiac-ring { animation: fadeIn .6s ease .35s forwards, spinC 60s linear infinite; }
 @keyframes spinC { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 
 /* ไพ่โคจรรอบประตู */
@@ -178,10 +171,9 @@
 .gate-intro.tap .touch i:nth-child(3) { animation-delay: .24s; }
 @keyframes tapRing { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(6); } }
 
-.gate-flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, #ffe7f7 35%, rgba(255, 196, 239, .6) 60%, transparent 85%); transition: opacity .7s ease; }
+.gate-flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, #ffe7f7 35%, rgba(255, 196, 239, .6) 60%, transparent 85%); transition: opacity .45s ease; }
 
 /* ---------- ลำดับการเปิด ---------- */
-.gate-intro.opening .skip { opacity: 0 !important; pointer-events: none; animation: none; }
 .gate-intro.opening .leaf.left { transform: rotateY(-108deg); }
 .gate-intro.opening .leaf.right { transform: rotateY(108deg); }
 .gate-intro.opening .seam, .gate-intro.opening .door-eye { opacity: 0; transition: opacity .4s; }
@@ -207,12 +199,12 @@
 .gate { width: var(--g); height: var(--g); }
 .gate-core { width: calc(var(--g) * .3); height: calc(var(--g) * .3); transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 244, 214, .9), rgba(255, 196, 239, .45) 40%, rgba(177, 76, 255, .2) 65%, transparent 72%);
-  opacity: 0; animation: coreIn 1.4s ease .6s forwards, corePulse 2.4s ease-in-out 2s infinite; }
+  opacity: 0; animation: coreIn .8s ease .25s forwards, corePulse 2.4s ease-in-out 1.05s infinite; }
 @keyframes coreIn { to { opacity: .85; } }
 @keyframes corePulse { 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
 /* ตอนเปิด: วงเวทเร่งหมุน สว่างขึ้น แล้วซูมเข้าหาแสงกลางวง */
 .gate-intro.opening .sigil.big svg { animation-duration: 4s; }
 .gate-intro.opening .sigil.mid svg { animation-duration: 2.6s; }
-.gate-intro.opening .sigil { filter: drop-shadow(0 0 10px #ff9ae4) brightness(1.4); transition: filter .6s; }
-.gate-intro.opening .gate-core { transform: translate(-50%, -50%) scale(1.8); opacity: 1; transition: transform .8s ease; animation: none; }
+.gate-intro.opening .sigil { filter: drop-shadow(0 0 10px #ff9ae4) brightness(1.4); transition: filter .4s; }
+.gate-intro.opening .gate-core { transform: translate(-50%, -50%) scale(1.8); opacity: 1; transition: transform .5s ease; animation: none; }
 .gate .gate-core { inset: auto; left: 50%; top: 50%; right: auto; bottom: auto; box-shadow: none; overflow: visible; }

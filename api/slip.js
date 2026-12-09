@@ -41,7 +41,7 @@ const client = new Anthropic(); // อ่าน ANTHROPIC_API_KEY จาก envi
 
 
 // ดึง JSON ก้อนแรกออกจากคำตอบ (กันกรณีมีข้อความหรือ ``` ห่อ)
-function parseSlip(text) {
+function parseSlip(text, focus = '') {
   const a = text.indexOf('{');
   const b = text.lastIndexOf('}');
   if (a < 0 || b <= a) return null;
@@ -52,7 +52,7 @@ function parseSlip(text) {
       .map((t) => ({ label: String(t?.label || '').trim().slice(0, 20), text: String(t?.text || '').trim().slice(0, 700) }))
       .filter((t) => t.label && t.text).slice(0, 4);
     const overall = String(j.overall || '').trim().slice(0, 900);
-    if (verse.length < 2 || topics.length < 4 || !overall) return null;
+    if (verse.length < 2 || topics.length < (focus ? 2 : 4) || !overall) return null;
     const advice = (Array.isArray(j.advice) ? j.advice : []).map((a) => String(a).trim().slice(0, 200)).filter(Boolean).slice(0, 3);
     return { verse, answer: String(j.answer || '').trim().slice(0, 700), topics, overall, advice };
   } catch (_) { return null; }
@@ -69,11 +69,13 @@ export default async function handler(req, res) {
   const detail = String(body.detail || '').slice(0, 3000);
   if (!detail.trim()) return res.status(400).json({ error: 'bad_request' });
   const p = body.profile || {};
+  const focus = ['การงาน', 'ความรัก', 'การเงิน', 'สุขภาพ'].includes(body.topic) ? body.topic : '';
   await loadKB(); // ตำราดูดวงล่าสุดที่ทีมแก้ในหลังบ้าน
   const info = [
     `บริการ: ${String(body.service || '').slice(0, 60)} · ${String(body.title || '').slice(0, 80)}`,
     body.score && `ระดับดวง: ${LEVEL[body.score] || ''} (${Number(body.score)}/5)`,
     body.question && `คำถามของลูกค้า: ${String(body.question).slice(0, 200)}`,
+    focus && `ลูกค้าถามเฉพาะเรื่อง${focus}: ใบผลดวงทั้งใบต้องพูดถึงเรื่อง${focus}เท่านั้น ห้ามเขียนเรื่องอื่น · topics ให้เป็น 3 หัวข้อย่อยของเรื่อง${focus} (เช่น ตามตำแหน่งไพ่ หรือมุมต่าง ๆ ของเรื่องนี้) label ขึ้นต้นด้วยเรื่องนั้น · overall คือสรุปเรื่อง${focus} · advice เป็นทางเสริมดวงเรื่อง${focus}`,
     p.first && `ชื่อลูกค้า: ${String(p.first).slice(0, 40)}`,
     p.birthdate && `วันเกิด: ${String(p.birthdate).slice(0, 10)}`,
     chartText(p), // ปีนักษัตร ราศี ทักษา ฯลฯ ที่ระบบคำนวณแล้ว
@@ -96,7 +98,7 @@ export default async function handler(req, res) {
     await recordAI('slip', response.model || 'claude-opus-5-5', response.usage);
     if (response.stop_reason === 'refusal') return res.status(422).json({ error: 'refused' });
     const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
-    const slip = parseSlip(text);
+    const slip = parseSlip(text, focus);
     if (!slip) return res.status(502).json({ error: 'bad_output' });
     return res.status(200).json(slip);
   } catch (error) {

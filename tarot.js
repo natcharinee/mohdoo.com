@@ -1,6 +1,8 @@
-// ===== หน้าไพ่ทาโรต์ =====
+// ===== หน้าไพ่ทาโรต์: เลือกรูปแบบ → ตั้งคำถาม + เลือกสำรับ → โต๊ะแม่หมอ (สับ · แผ่ · เลือก · เปิด) → คำทำนาย =====
 const $ = (id) => document.getElementById(id);
-const state = { spread: null, order: [], drawn: [], deck: null, locked: false };
+const state = { spread: null, order: [], drawn: [], deck: null, locked: false, topic: 'ภาพรวม', topicPicked: false };
+const params = new URLSearchParams(location.search);
+const preset = SPREADS.find((sp) => sp.id === params.get('spread')); // ลิงก์จากแพ็กเกจ เช่น ?spread=three → ข้ามขั้นเลือกรูปแบบ
 
 // ---------- สำรับไพ่ (tarot-decks.js) · ไม่มีสำรับที่ภาพครบ = หน้าไพ่แบบเดิม (อีโมจิ) ----------
 const deckMode = () => (document.querySelector('input[name="deck"]:checked')?.value === 'major' ? 'major' : 'full');
@@ -10,27 +12,31 @@ function applyDeck(deck) {
   document.body.dataset.deck = deck ? deck.id : '';
   document.querySelector('main.tarot').style.setProperty('--ratio', cardRatio());
 }
-// ตัวเลือกสำรับ: ขั้นเลือกรูปแบบ + ขั้นสับไพ่ (ลิงก์ ?spread=… ข้ามขั้นแรก) · เปลี่ยนได้จนกว่าจะเริ่มสับ
-function renderPicker() {
+const SAMPLE = [MAJOR_ARCANA[17], MAJOR_ARCANA[19], MAJOR_ARCANA[18]]; // ดวงดาว · ดวงอาทิตย์ · ดวงจันทร์ เป็นตัวอย่างหน้าไพ่
+
+// ตัวเลือกสำรับแบบแกลเลอรี: หลังไพ่ + ตัวอย่างหน้าไพ่ 3 ใบ + ชื่อ + คำอธิบาย
+function renderGallery() {
   const decks = availableDecks(deckMode());
+  const box = $('deckGallery');
+  box.hidden = !decks.length;
   const ids = decks.map((d) => d.id).join(',');
+  if (box.dataset.ids !== ids) {
+    box.dataset.ids = ids;
+    box.innerHTML = decks.map((d) => `
+      <button type="button" class="dg-item" role="radio" data-pick="${d.id}">
+        <span class="dg-fan" aria-hidden="true">
+          <span class="dg-card card-face back-${d.id}"></span>
+          ${SAMPLE.map((c, i) => `<img class="dg-card dg-face" style="--k:${i}" src="${cardImageUrl(d.id, c)}" alt="" loading="lazy" decoding="async">`).join('')}
+        </span>
+        <span class="dg-name">${d.name}</span>
+        <span class="dg-desc">${d.desc || ''}</span>
+      </button>`).join('');
+  }
   const current = state.deck && decks.some((d) => d.id === state.deck.id) ? state.deck.id : decks[0] && decks[0].id;
-  ['deckPicker', 'deckPickerDraw'].forEach((id) => {
-    const box = $(id);
-    box.hidden = !decks.length;
-    // สร้างปุ่มใหม่เฉพาะเมื่อรายการสำรับเปลี่ยน · ไม่งั้นแก้แค่สถานะ (ปุ่มเดิมอยู่ → โฟกัสคีย์บอร์ดไม่หลุด)
-    if (box.dataset.ids !== ids) {
-      box.dataset.ids = ids;
-      box.innerHTML = decks.length ? `<span class="dp-label">เลือกสำรับไพ่</span>${decks.map((d) => `
-        <button type="button" role="radio" data-pick="${d.id}">
-          <span class="card-face dp-back back-${d.id}" aria-hidden="true"></span><span class="dp-name">${d.name}</span></button>`).join('')}` : '';
-    }
-    box.querySelectorAll('button[data-pick]').forEach((b) => {
-      const on = b.dataset.pick === current;
-      b.setAttribute('aria-checked', String(on));
-      b.setAttribute('tabindex', on ? '0' : '-1'); // roving tabindex: Tab เข้ามาที่สำรับที่เลือก แล้วใช้ลูกศรเลื่อน
-      b.disabled = state.locked;
-    });
+  box.querySelectorAll('button[data-pick]').forEach((b) => {
+    const on = b.dataset.pick === current;
+    b.setAttribute('aria-checked', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1'); // roving tabindex: Tab เข้ามาที่สำรับที่เลือก แล้วใช้ลูกศรเลื่อน
   });
 }
 function pickDeck(id) {
@@ -38,25 +44,22 @@ function pickDeck(id) {
   if (!deck || state.locked) return;
   applyDeck(deck);
   saveDeck(deck.id);
-  document.querySelectorAll('#deck .face.back').forEach((b) => (b.className = `face back back-${deck.id}`));
-  renderPicker();
+  renderGallery();
 }
-['deckPicker', 'deckPickerDraw'].forEach((id) => {
-  const box = $(id);
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-pick]');
-    if (b) pickDeck(b.dataset.pick);
-  });
-  box.addEventListener('keydown', (e) => {
-    const b = e.target.closest('button[data-pick]');
-    const ids = [...box.querySelectorAll('button[data-pick]')].map((x) => x.dataset.pick);
-    const next = b && nextDeckId(ids, b.dataset.pick, e.key);
-    if (!next) return;
-    e.preventDefault();
-    pickDeck(next);
-    box.querySelector(`button[data-pick="${next}"]`).focus();
-  });
+$('deckGallery').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-pick]');
+  if (b) pickDeck(b.dataset.pick);
 });
+$('deckGallery').addEventListener('keydown', (e) => {
+  const b = e.target.closest('button[data-pick]');
+  const ids = [...$('deckGallery').querySelectorAll('button[data-pick]')].map((x) => x.dataset.pick);
+  const next = b && nextDeckId(ids, b.dataset.pick, e.key);
+  if (!next) return;
+  e.preventDefault();
+  pickDeck(next);
+  $('deckGallery').querySelector(`button[data-pick="${next}"]`).focus();
+});
+
 const emojiFront = (card) => `<span class="num">${card.num}</span><span class="sym">${card.sym}</span><span class="name">${card.en.toUpperCase()}</span>`;
 
 function cardEl({ card, reversed } = {}, extra = '') {
@@ -78,11 +81,12 @@ function cardEl({ card, reversed } = {}, extra = '') {
   return el;
 }
 
-function showStep(id, hint) {
-  ['stepSpread', 'stepDraw', 'stepResult'].forEach((s) => ($(s).hidden = s !== id));
+function showStep(id, hint, keep = []) {
+  ['stepSpread', 'stepDeck', 'stepDraw', 'stepResult'].forEach((s) => ($(s).hidden = s !== id && !keep.includes(s)));
   if (hint) $('stepHint').textContent = hint;
   scrollTo({ top: 0, behavior: 'smooth' });
 }
+const say = (text) => { $('seerSay').textContent = text; $('seerSay').classList.remove('pop'); void $('seerSay').offsetWidth; $('seerSay').classList.add('pop'); };
 
 function shuffled(arr) {
   const a = [...arr];
@@ -101,12 +105,54 @@ SPREADS.forEach((sp) => {
     <span class="ds">${sp.desc}</span><span class="cnt">${sp.positions.length} ใบ</span>`;
   b.addEventListener('click', (e) => {
     burst(e.clientX, e.clientY, 30, 160);
-    startDraw(sp);
+    goDeck(sp);
   });
   $('spreads').appendChild(b);
 });
 
-// ---------- ขั้น 2: สับและจั่ว ----------
+// ---------- ขั้น 2: ตั้งคำถาม + เรื่องที่ถาม + เลือกสำรับ ----------
+// ดวงความรัก = เรื่องความรักเสมอ (ไม่ต้องเลือก) · แบบอื่น: เดาจากคำถามจนกว่าลูกค้าจะกดเลือกเอง
+function setTopic(t, picked = false) {
+  state.topic = TAROT_TOPICS.includes(t) ? t : 'ภาพรวม';
+  if (picked) state.topicPicked = true;
+  $('topicPick').querySelectorAll('button[data-topic]').forEach((b) => {
+    const on = b.dataset.topic === state.topic;
+    b.setAttribute('aria-checked', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
+}
+$('topicPick').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-topic]');
+  if (b) setTopic(b.dataset.topic, true);
+});
+$('topicPick').addEventListener('keydown', (e) => {
+  const b = e.target.closest('button[data-topic]');
+  const ids = [...$('topicPick').querySelectorAll('button[data-topic]')].map((x) => x.dataset.topic);
+  const next = b && nextDeckId(ids, b.dataset.topic, e.key);
+  if (!next) return;
+  e.preventDefault();
+  setTopic(next, true);
+  $('topicPick').querySelector(`button[data-topic="${next}"]`).focus();
+});
+$('question').addEventListener('input', () => { if (!state.topicPicked) setTopic(topicOf($('question').value)); });
+
+function goDeck(sp) {
+  if (sp) state.spread = sp;
+  state.locked = false;
+  const love = state.spread.id === 'love';
+  $('topicPick').hidden = love;
+  if (love) setTopic('ความรัก');
+  else if (!state.topicPicked) setTopic(topicOf($('question').value));
+  renderGallery();
+  showStep('stepDeck', `${state.spread.name} · ตั้งคำถามในใจ แล้วเลือกสำรับไพ่ที่ถูกใจ`);
+}
+$('toTableBtn').addEventListener('click', (e) => {
+  burst(e.clientX, e.clientY, 30, 160);
+  startDraw(state.spread);
+});
+$('changeDeckBtn').addEventListener('click', () => goDeck());
+
+// ---------- ขั้น 3: โต๊ะแม่หมอ ----------
 function startDraw(sp) {
   state.spread = sp;
   state.drawn = [];
@@ -133,28 +179,29 @@ function startDraw(sp) {
   $('fan').parentElement.style.height = '';
   $('shuffleBtn').hidden = false;
   $('shuffleBtn').disabled = false;
+  $('changeDeckBtn').hidden = !availableDecks(deckMode()).length;
   state.locked = false;
-  renderPicker();
   $('revealBtn').hidden = true;
 
-  showStep('stepDraw', 'ตั้งจิตให้สงบ นึกถึงคำถาม แล้วกดสับไพ่');
+  showStep('stepDraw', 'โต๊ะของแม่หมอ');
+  const q = $('question').value.trim();
+  say(q ? `แม่หมอรับคำถาม “${q}” ไว้แล้ว ตั้งจิตให้สงบ แล้วให้แม่หมอสับไพ่ได้เลย` : 'ยินดีต้อนรับสู่โต๊ะของแม่หมอ ตั้งจิตนึกถึงเรื่องที่อยากรู้ แล้วให้แม่หมอสับไพ่ได้เลย');
 }
 
 $('shuffleBtn').addEventListener('click', () => {
   $('shuffleBtn').disabled = true;
+  $('changeDeckBtn').hidden = true;
   state.locked = true;
-  renderPicker();
-  $('stepHint').textContent = 'กำลังสับไพ่…';
+  say(`แม่หมอกำลังสับไพ่${state.deck ? ` ${state.deck.name}` : ''} ให้… ตั้งจิตไว้นะ`);
   const deck = $('deck');
   deck.classList.add('shuffling');
   setTimeout(() => {
     deck.classList.add('gone');
     $('shuffleBtn').hidden = true;
-    const deckChoice = document.querySelector('input[name="deck"]:checked').value;
-    state.order = shuffled(deckChoice === 'major' ? MAJOR_ARCANA : FULL_DECK).map((card) => ({ card, reversed: Math.random() < 0.3 }));
+    state.order = shuffled(deckMode() === 'major' ? MAJOR_ARCANA : FULL_DECK).map((card) => ({ card, reversed: Math.random() < 0.3 }));
     dealFan();
     const n = state.spread.positions.length;
-    $('stepHint').textContent = `เลือกไพ่ ${n} ใบ ตามที่ใจคุณรู้สึก`;
+    say(`แม่หมอแผ่ไพ่ไว้บนโต๊ะแล้ว เลือกมา ${n} ใบตามที่ใจรู้สึกนะ`);
   }, 1400);
 });
 
@@ -162,9 +209,9 @@ function dealFan() {
   const fan = $('fan');
   fan.innerHTML = '';
   const total = state.order.length;
-  const w = Math.max(52, Math.min(84, innerWidth * 0.09));
+  const w = Math.max(44, Math.min(72, fan.clientWidth * 0.11));
   const h = w * cardRatio();
-  const radius = h * 7; // วงโค้งกว้าง ไพ่ไม่ห้อยหลุดกรอบ
+  const radius = h * 7; // วงโค้งกว้าง ไพ่ไม่ห้อยหลุดผ้าปูโต๊ะ
   const avail = fan.clientWidth / 2 - w;
   const maxAng = Math.min(40, (Math.asin(Math.min(1, avail / (radius - h / 2))) * 180) / Math.PI);
   const drop = radius * (1 - Math.cos((maxAng * Math.PI) / 180));
@@ -197,26 +244,42 @@ function pick(i, el, e) {
 
   const draw = state.order[i];
   state.drawn.push(draw);
-  const box = $('slots').children[state.drawn.length - 1].querySelector('.slot-box');
+  const idx = state.drawn.length - 1;
+  const box = $('slots').children[idx].querySelector('.slot-box');
   box.textContent = '';
   box.classList.add('filled');
-  box.appendChild(cardEl(draw));
+  box.appendChild(cardEl(draw)); // วางคว่ำไว้ก่อน เปิดตอนกด “เปิดไพ่”
 
   const left = need - state.drawn.length;
   if (left > 0) {
-    $('stepHint').textContent = `เลือกอีก ${left} ใบ`;
+    say(`ใบนี้แม่หมอวางไว้ที่ “${state.spread.positions[idx]}” · เลือกอีก ${left} ใบ`);
   } else {
     $('fan').classList.add('done');
-    setTimeout(() => ($('fan').parentElement.style.height = '20px'), 500);
-    $('stepHint').textContent = 'ไพ่ของคุณพร้อมแล้ว…';
+    setTimeout(() => ($('fan').parentElement.style.height = '0px'), 500);
+    say(need > 1 ? 'ครบแล้ว แม่หมอจะเปิดไพ่ให้ทีละใบนะ' : 'ได้ไพ่ของคุณแล้ว แม่หมอจะเปิดให้ดูนะ');
     setTimeout(() => ($('revealBtn').hidden = false), 500);
   }
 }
 
-// ---------- ขั้น 3: เปิดไพ่ ----------
+// ---------- ขั้น 4: แม่หมอเปิดไพ่บนโต๊ะทีละใบ แล้วอ่านคำทำนาย ----------
 $('revealBtn').addEventListener('click', () => {
+  $('revealBtn').hidden = true;
+  const { spread, drawn } = state;
+  const slots = [...$('slots').children];
+  drawn.forEach((d, idx) => setTimeout(() => {
+    const card = slots[idx].querySelector('.tcard');
+    card.classList.add('flipped');
+    const r = card.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 30, 180);
+    say(`“${spread.positions[idx]}” · ${d.card.th}${d.reversed ? ' (กลับหัว)' : ''}`);
+  }, idx * 1100));
+  setTimeout(showReading, drawn.length * 1100 + 500);
+});
+
+function showReading() {
   const { spread, drawn } = state;
   const q = $('question').value.trim();
+  const result = readTarot(spread, drawn, q, state.topic);
   $('yourQ').hidden = !q;
   $('yourQ').textContent = q ? `“${q}”` : '';
 
@@ -225,8 +288,9 @@ $('revealBtn').addEventListener('click', () => {
   drawn.forEach((d, idx) => {
     const item = document.createElement('article');
     item.className = 'reading';
-    item.style.setProperty('--delay', `${idx * 0.35}s`);
+    item.style.setProperty('--delay', `${idx * 0.25}s`);
     const card = cardEl(d);
+    card.classList.add('flipped');
     item.innerHTML = `<span class="pos">${spread.positions[idx]}</span>`;
     item.appendChild(card);
     item.insertAdjacentHTML('beforeend', `
@@ -235,39 +299,35 @@ $('revealBtn').addEventListener('click', () => {
       <span class="badge ${d.reversed ? 'rev' : 'up'}">${d.reversed ? 'ไพ่กลับหัว' : 'ไพ่ตั้ง'}</span>
       <span class="suit">${suitLabel(d.card)}</span>
       <span class="kw">${d.card.key}</span>
-      <p>${d.reversed ? d.card.rev : d.card.up}</p>`);
+      <p>${result.cards[idx].text}</p>`);
     wrap.appendChild(item);
-    setTimeout(() => {
-      card.classList.add('flipped');
-      const r = card.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height / 2, 30, 180);
-    }, 600 + idx * 450);
   });
 
-  const ups = drawn.filter((d) => !d.reversed).length;
-  const ratio = ups / drawn.length;
-  const tone =
-    ratio === 1 ? 'พลังงานของไพ่โดยรวม <strong>สดใสมาก</strong> จักรวาลกำลังสนับสนุนเส้นทางที่คุณเลือก เดินหน้าอย่างมั่นใจได้เลย'
-    : ratio >= 0.5 ? 'พลังงานโดยรวม <strong>ค่อนข้างดี</strong> แต่มีบางจุดที่ต้องใส่ใจ ลองใช้ไพ่กลับหัวเป็นคำเตือนเพื่อปรับตัว'
-    : ratio > 0 ? 'ไพ่กำลัง <strong>ชวนให้ทบทวน</strong> ยังมีอุปสรรคบางอย่าง แต่ไพ่ตั้งที่ปรากฏคือแสงนำทางของคุณ'
-    : 'ช่วงนี้ไพ่ <strong>ขอให้ช้าลงและฟังใจตัวเอง</strong> สิ่งที่ติดขัดเป็นเพียงช่วงหนึ่ง ทุกอย่างจะคลี่คลายเมื่อถึงเวลา';
   const sum = $('summary');
-  const extra = suitInsight(drawn);
-  sum.style.setProperty('--delay', `${0.8 + drawn.length * 0.45}s`);
-  sum.innerHTML = `✦ <strong>สรุปภาพรวม</strong> ✦<br>${tone}${extra ? `<br><br>${extra}` : ''}`;
+  sum.style.setProperty('--delay', `${0.4 + drawn.length * 0.25}s`);
+  sum.innerHTML = `<p class="sum-head">✦ <strong>แม่หมอสรุปให้</strong> ✦</p>${result.summary.map((s) => `<p><strong>${s.title}</strong> · ${s.text}</p>`).join('')}`;
 
-  showStep('stepResult', 'คำทำนายของคุณ');
+  const revs = drawn.filter((d) => d.reversed).length;
+  $('revNote').hidden = !revs;
+  say(revs ? 'นี่คือคำทำนายของคุณ ไพ่ที่ออกกลับหัวเป็นส่วนหนึ่งของคำทำนาย แม่หมออธิบายไว้ด้านล่างนะ' : 'นี่คือคำทำนายของคุณ อ่านด้านล่างได้เลยนะ');
+  $('changeDeckBtn').hidden = true;
+  $('stepResult').hidden = false;
+  $('stepHint').textContent = 'คำทำนายของคุณ';
+  setTimeout(() => $('stepResult').scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
 
   // เปิดอยู่ในโทรศัพท์ของหน้าแรก → ส่งผลไปบันทึกใน “ประวัติการดูดวง” ของโปรไฟล์
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'mohdoo-reading', entry: {
-      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, deck: state.deck ? state.deck.id : null,
-      cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: d.reversed ? d.card.rev : d.card.up })),
-      summary: tone.replace(/<[^>]+>/g, ''),
+      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, topic: state.topic, deck: state.deck ? state.deck.id : null,
+      deckName: state.deck ? state.deck.name : '', ratio: cardRatio(),
+      // ภาพไพ่จริงจากสำรับที่ลูกค้าเลือก → ใบผลดวงแสดงไพ่ใบเดียวกับที่เปิดได้
+      cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: result.cards[i].text,
+        img: state.deck ? cardImageUrl(state.deck.id, d.card) : null })),
+      summary: result.summary.map((s) => `${s.title}: ${s.text}`).join(' '),
     } }, location.origin);
     $('slipBtn').hidden = false;
   }
-});
+}
 
 function suitLabel(card) {
   if (card.suit === 'Major') return 'ไพ่ชุดใหญ่ · MAJOR ARCANA';
@@ -275,45 +335,28 @@ function suitLabel(card) {
   return `ชุด${s.th} · ธาตุ${s.element}`;
 }
 
-// อ่านภาพรวมจากชุดไพ่ที่ออก
-function suitInsight(drawn) {
-  const majors = drawn.filter((d) => d.card.suit === 'Major').length;
-  if (drawn.length > 1 && majors === drawn.length) {
-    return '✦ ไพ่ทุกใบเป็น <strong>ไพ่ชุดใหญ่</strong> แสดงว่าเรื่องนี้เป็นบทเรียนสำคัญหรือจุดเปลี่ยนของชีวิต';
-  }
-  if (drawn.length > 1 && majors >= 2) {
-    return '✦ มี <strong>ไพ่ชุดใหญ่หลายใบ</strong> เรื่องนี้มีน้ำหนักมากกว่าเรื่องในชีวิตประจำวันทั่วไป';
-  }
-  const counts = {};
-  drawn.forEach((d) => { if (d.card.suit !== 'Major') counts[d.card.suit] = (counts[d.card.suit] || 0) + 1; });
-  const [top, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || [];
-  if (!top || (drawn.length > 1 && n < 2)) return '';
-  const s = MINOR_SUITS.find((x) => x.en === top);
-  return `✦ พลังของ <strong>ชุด${s.th} (ธาตุ${s.element})</strong> โดดเด่น เรื่องนี้เกี่ยวข้องกับ${s.theme}`;
-}
-
-$('againBtn').addEventListener('click', (e) => {
+$('againBtn').addEventListener('click', () => {
   // ในโทรศัพท์: ดูอีกครั้ง = สั่งซื้อใหม่ (ชำระเงินก่อน)
   if (window.parent !== window) {
-    const sp = new URLSearchParams(location.search).get('spread');
+    const sp = params.get('spread');
     window.parent.postMessage({ type: 'mohdoo-checkout', href: `tarot.html${sp ? `?spread=${sp}` : ''}` }, location.origin);
     return;
   }
   $('question').value = '';
-  showStep('stepSpread', 'ตั้งคำถามในใจ แล้วเลือกรูปแบบการเปิดไพ่');
+  state.topicPicked = false;
+  if (preset) goDeck(preset);
+  else showStep('stepSpread', 'เลือกรูปแบบการเปิดไพ่');
 });
 
 // สำรับเริ่มต้น · เปลี่ยนโหมด 78/22 ใบแล้วสำรับเดิมไม่พร้อม → เลือกใหม่
 applyDeck(chooseDeck(deckMode()));
-renderPicker();
 document.querySelectorAll('input[name="deck"]').forEach((r) => r.addEventListener('change', () => {
   applyDeck(chooseDeck(deckMode())); // สำรับที่ลูกค้าเคยเลือก (ถ้าพร้อมในโหมดนี้) กลับมาเมื่อสลับโหมด
-  renderPicker();
+  renderGallery();
 }));
 
-// เปิดจากลิงก์ เช่น tarot.html?spread=love หรือ ?spread=one → ข้ามไปขั้นสับไพ่เลย
-const preset = SPREADS.find((sp) => sp.id === new URLSearchParams(location.search).get('spread'));
-if (preset) startDraw(preset);
+if (preset) goDeck(preset);
+else showStep('stepSpread');
 
 // ใบผลดวง (เปิดในหน้าแรก)
 $('slipBtn').addEventListener('click', () => window.parent.postMessage({ type: 'mohdoo-slip', kind: 'tarot' }, location.origin));

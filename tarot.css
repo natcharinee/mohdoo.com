@@ -212,17 +212,85 @@ body[data-deck="whiskers"] .face.front.has-art { background: #f3ead6; }
 .face.back.back-classic::before, .face.back.back-picnic::before, .face.back.back-doodles::before,
 .face.back.back-whiskers::before, .face.back.back-love::before { content: none; }
 
-/* ตัวเลือกสำรับ */
-.deck-picker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 14px auto 20px; }
-.deck-picker.mini { margin: 0 auto 12px; }
-.deck-picker[hidden] { display: none; }
-.deck-picker .dp-label { flex-basis: 100%; text-align: center; color: var(--muted); font-size: .85rem; }
-.deck-picker button {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 8px;
-  border-radius: 12px; border: 1px solid var(--line); background: rgba(30, 16, 70, .5); color: var(--text);
-  font: inherit; font-size: .9rem; cursor: pointer; transition: border-color .2s, box-shadow .2s;
+
+/* ---------- ขั้นเลือกสำรับ: แกลเลอรี ---------- */
+.deck-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto 8px; }
+.deck-gallery[hidden] { display: none; }
+.dg-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px 12px; border-radius: 18px;
+  border: 1px solid var(--line); background: linear-gradient(170deg, rgba(50, 25, 110, .6), rgba(15, 6, 40, .75));
+  color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s;
 }
-.deck-picker button[aria-checked="true"] { border-color: var(--gold); box-shadow: 0 0 14px rgba(245, 201, 107, .35); color: var(--gold-2); }
-.deck-picker button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.deck-picker button:disabled { opacity: .55; cursor: default; }
-.deck-picker .dp-back { display: inline-block; width: 22px; aspect-ratio: 2 / 3; border-radius: 4px; border: 1px solid rgba(245, 201, 107, .6); flex: none; }
+.dg-item:hover { transform: translateY(-3px); }
+.dg-item[aria-checked="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 10px 30px rgba(245, 201, 107, .25); }
+.dg-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.dg-fan { position: relative; width: 120px; height: 96px; margin-bottom: 6px; }
+.dg-card { position: absolute; left: 50%; bottom: 0; width: 50px; aspect-ratio: 2 / 3; border-radius: 6px; border: 1.5px solid rgba(245, 201, 107, .7);
+  transform-origin: 50% 120%; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); background-color: #f6efe0; }
+.dg-card.card-face { transform: translateX(-50%) rotate(-24deg); }
+.dg-face { object-fit: cover; transform: translateX(-50%) rotate(calc(-8deg + var(--k) * 16deg)); }
+.dg-item[aria-checked="true"] .dg-face { animation: dgLift .5s ease both; }
+@keyframes dgLift { from { transform: translateX(-50%) rotate(0deg); } }
+.dg-name { font-weight: 500; color: var(--gold-2); font-size: .95rem; }
+.dg-desc { font-size: .75rem; color: var(--muted); line-height: 1.45; font-weight: 300; }
+.dg-item[aria-checked="true"] .dg-name::before { content: "✓ "; color: var(--gold); }
+
+/* ---------- โต๊ะแม่หมอ ---------- */
+.seer-table { position: relative; max-width: 720px; margin: -6px auto 0; }
+.seer-figure { position: relative; height: 150px; display: flex; justify-content: center; pointer-events: none; }
+.seer-pic { width: 210px; height: auto; margin-top: -24px; filter: drop-shadow(0 0 22px rgba(160, 90, 255, .55)); animation: seerBreath 6s ease-in-out infinite; }
+@keyframes seerBreath { 50% { transform: translateY(-4px); } }
+.seer-say {
+  position: relative; z-index: 3; max-width: 520px; margin: -6px auto 12px; padding: 10px 16px; border-radius: 16px;
+  background: rgba(20, 8, 50, .82); border: 1px solid rgba(245, 201, 107, .45); color: #fff3d6; font-size: .92rem; line-height: 1.6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+.seer-say::before { content: ""; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg);
+  background: inherit; border-left: 1px solid rgba(245, 201, 107, .45); border-top: 1px solid rgba(245, 201, 107, .45); }
+.seer-say.pop { animation: sayPop .35s ease; }
+@keyframes sayPop { from { opacity: 0; transform: translateY(6px); } }
+.seer-say:empty { display: none; }
+.cloth {
+  position: relative; padding: 22px 12px 16px; border-radius: 28px 28px 22px 22px; overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, transparent 0 26%, rgba(245, 201, 107, .22) 26.4% 26.9%, transparent 27.3%),
+    radial-gradient(circle at 50% 40%, transparent 0 33%, rgba(245, 201, 107, .14) 33.3% 33.6%, transparent 34%),
+    radial-gradient(120% 90% at 50% 0%, #5b2392 0%, #3a1468 45%, #1f0a3d 100%);
+  border: 1px solid rgba(245, 201, 107, .55);
+  box-shadow: inset 0 0 0 6px rgba(20, 8, 50, .35), inset 0 0 0 7px rgba(245, 201, 107, .35), inset 0 -30px 60px rgba(0, 0, 0, .35), 0 20px 50px rgba(0, 0, 0, .4);
+}
+.cloth .slots { margin-bottom: 8px; }
+.cloth .deck-area { height: clamp(200px, 30vw, 280px); margin: 0 auto; overflow: visible; }
+.slot-box.filled .tcard.flipped { filter: drop-shadow(0 0 14px rgba(245, 201, 107, .6)); }
+#changeDeckBtn[hidden] { display: none; }
+
+/* สรุปจากแม่หมอ: หลายย่อหน้า */
+.summary { text-align: left; }
+.summary p { margin: 0 0 10px; }
+.summary p:last-child { margin-bottom: 0; }
+.summary .sum-head { text-align: center; margin-bottom: 12px; }
+
+@media (max-width: 560px) {
+  .deck-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dg-fan { width: 104px; height: 84px; }
+  .dg-card { width: 44px; }
+  .seer-figure { height: 120px; }
+  .seer-pic { width: 170px; }
+  .cloth .deck-area { height: 190px; }
+}
+
+/* หมายเหตุไพ่กลับหัว: อธิบายให้คนที่ไม่คุ้นกับทาโรต์ */
+.rev-note { max-width: 720px; margin: 0 auto 18px; padding: 14px 18px; border-radius: 16px; text-align: left;
+  background: rgba(255, 179, 138, .08); border: 1px solid rgba(255, 179, 138, .45); color: var(--text); font-size: .9rem; line-height: 1.7; font-weight: 300; }
+.rev-note[hidden] { display: none; }
+.rev-note b { display: block; color: #ffb38a; font-weight: 500; margin-bottom: 4px; }
+.rev-note p + p { margin-top: 6px; }
+
+/* เรื่องที่อยากถาม */
+.topic-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 560px; margin: -10px auto 22px; }
+.topic-pick[hidden] { display: none; }
+.topic-pick .tp-label { flex-basis: 100%; text-align: left; color: var(--muted); font-size: .9rem; }
+.topic-pick button { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(30, 16, 70, .5);
+  color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; transition: border-color .2s, background .2s; }
+.topic-pick button[aria-checked="true"] { border-color: var(--gold); background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #2a1503; font-weight: 600; }
+.topic-pick button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
