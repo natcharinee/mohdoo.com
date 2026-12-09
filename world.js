@@ -25,7 +25,6 @@ function readURL() {
   state.mode = q.get('mode') === 'method' ? 'method' : 'region';
   state.f = q.get('f') || 'all';
   state.sub = q.get('sub');
-  state.topic = q.get('topic') || 'all';
 }
 function go(patch, push = true) {
   Object.assign(state, patch);
@@ -34,7 +33,6 @@ function go(patch, push = true) {
   u.searchParams.set('mode', state.mode);
   if (state.f !== 'all') u.searchParams.set('f', state.f);
   if (state.sub != null) u.searchParams.set('sub', state.sub);
-  if (state.topic !== 'all') u.searchParams.set('topic', state.topic);
   history[push ? 'pushState' : 'replaceState'](null, '', u);
   render();
   if (push) scrollTo({ top: 0, behavior: 'smooth' });
@@ -48,12 +46,6 @@ const PAGE_HEAD = {
 };
 
 // ---------- ชิ้นส่วน ----------
-const topicChips = () => `<div class="wt-topics" role="tablist" aria-label="เรื่องที่อยากถาม"><small>เรื่องที่อยากถาม</small>${
-  [{ id: 'all', icon: '✦', name: 'ทั้งหมด' }, ...TOPICS].map((t) =>
-    `<button class="wt-topic" role="tab" data-topic="${t.id}" aria-selected="${state.topic === t.id}">${t.icon} ${esc(t.name)}</button>`).join('')}</div>`;
-const fitTopic = (topics) => state.topic === 'all' || (topics || []).includes(state.topic);
-const pkgFits = (id) => fitTopic(svcOf(id)?.topics);
-const sciFits = (s) => fitTopic(s.topics);
 const heading = (icon, title, sub) => `<div class="wl-head"><span>${icon}</span><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 
 function categoryCard(c) {
@@ -65,7 +57,7 @@ function categoryCard(c) {
       <span class="wc-sci">${chips}</span></span><span class="wt-go" aria-hidden="true">›</span></button>`;
 }
 function subCard(c, x, i) {
-  const pk = x.pkg.filter(pkgFits);
+  const pk = x.pkg;
   const price = minPrice(pk);
   const sci = x.sci.map(sciOf).filter(Boolean);
   return `<button class="ws-card" data-go-sub="${i}">
@@ -154,8 +146,8 @@ function renderTypes() {
   list.hidden = false;
   if (!sub) {
     top.innerHTML = `<button class="wc-back" data-back>‹ ทุกประเภท</button>
-      <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div></div>${topicChips()}`;
-    const subs = c.subs.map((x, i) => [x, i]).filter(([x]) => state.topic === 'all' || x.pkg.some(pkgFits) || x.sci.map(sciOf).filter(Boolean).some(sciFits));
+      <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div></div>`;
+    const subs = c.subs.map((x, i) => [x, i]);
     list.innerHTML = `<div class="ws-grid wl-full">${subs.length ? subs.map(([x, i]) => subCard(c, x, i)).join('') : '<p class="empty">ยังไม่มีรายการสำหรับเรื่องนี้</p>'}</div>`;
     return;
   }
@@ -172,18 +164,25 @@ function renderTypes() {
 
 // ดูดวงตามประเทศ: โซน → ประเทศ → ศาสตร์
 const COUNTRY_ZONES = [
-  { name: 'แนะนำ', icon: '✦', ids: ['thailand', 'china'], feature: true },
-  { name: 'เอเชีย', icon: '⛩️', ids: ['japan', 'korea', 'india', 'himalaya'] },
+  { name: 'เอเชีย', icon: '⛩️', ids: ['thailand', 'china', 'japan', 'korea', 'india', 'himalaya'] },
   { name: 'เพื่อนบ้านอาเซียน', icon: '🛕', ids: ['myanmar', 'laos', 'cambodia'] },
   { name: 'ตะวันตก ตะวันออกกลาง และแอฟริกา', icon: '🌐', ids: ['europe', 'turkey', 'arab-persian', 'west-africa', 'madagascar'] },
 ];
+// แนะนำ: ศาสตร์เด่น (ไทย 1 + ที่ฮิต) กดแล้วเปิดหน้าศาสตร์นั้นเลย แก้รายการได้ที่นี่
+const FEATURED_SCIENCES = ['thai-astro', 'bazi', 'saju', 'tarot'];
+function featuredCard(s) {
+  return `<button class="wc-card fs-card" data-sci="${s.id}"><span class="wc-bg" aria-hidden="true">${regionIcon(s)}</span>
+    <span class="wc-left"><span class="wc-flag">${regionIcon(s)}</span><b>${esc(s.th)}</b></span>
+    <span class="wc-tx"><small>${esc(s.short || s.desc)}</small><span class="wc-sci"><i>${esc(regionText(s))}</i></span></span></button>`;
+}
 function renderCountries() {
   const r = regionOf(state.f);
   const top = $('worldCountries');
   const list = $('worldList');
   const count = (id) => WORLD_SCIENCES.filter((s) => s.regions.includes(id)).length;
   if (!r) {
-    top.innerHTML = COUNTRY_ZONES.map((z) => {
+    const feat = FEATURED_SCIENCES.map((id) => WORLD_SCIENCES.find((x) => x.id === id)).filter(Boolean);
+    top.innerHTML = `<section class="wc-zone feature"><h3 class="wc-zh"><span>✦</span>แนะนำ</h3><div class="wc-grid">${feat.map(featuredCard).join('')}</div></section>` + COUNTRY_ZONES.map((z) => {
       const regions = z.ids.map(regionOf).filter((x) => x && count(x.id));
       if (!regions.length) return '';
       return `<section class="wc-zone ${z.feature ? 'feature' : ''} ${regions.length === 4 ? 'quad' : ''}">
@@ -196,9 +195,8 @@ function renderCountries() {
   const cats = [...new Set(sci.flatMap((s) => s.categoryIds))].map(catOf).filter(Boolean);
   top.innerHTML = `<button class="wc-back" data-back>‹ ทุกประเทศ</button>
     <div class="wc-hero"><span class="wc-flag">${r.icon}</span><div><h2>${esc(r.name)}</h2><p>${sci.map((s) => esc(s.th)).join(' · ')}</p></div></div>
-    ${cats.length ? `<div class="wc-cats"><small>หมวดที่เกี่ยวข้อง</small>${cats.map((c) => `<button data-go-cat="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}</div>` : ''}
-    ${topicChips()}`;
-  const shown = sci.filter(sciFits);
+    ${cats.length ? `<div class="wc-cats"><small>หมวดที่เกี่ยวข้อง</small>${cats.map((c) => `<button data-go-cat="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}</div>` : ''}`;
+  const shown = sci;
   list.hidden = false;
   list.innerHTML = shown.length ? shown.map(scienceCard).join('') : '<p class="empty wl-full">ไม่มีศาสตร์สำหรับเรื่องนี้ในประเทศนี้ ลองเลือก “ทั้งหมด”</p>';
 }
@@ -270,7 +268,7 @@ document.addEventListener('click', (e) => {
   const t = e.target;
   const back = t.closest('[data-back]');
   if (back) {
-    if (state.sub != null) go({ sub: null }); else go({ f: 'all', sub: null, topic: 'all' });
+    if (state.sub != null) go({ sub: null }); else go({ f: 'all', sub: null });
     return;
   }
   const gc = t.closest('[data-go-cat]');
@@ -278,9 +276,7 @@ document.addEventListener('click', (e) => {
   const gs = t.closest('[data-go-sub]');
   if (gs) { go({ sub: gs.dataset.goSub }); return; }
   const gr = t.closest('[data-go-region]');
-  if (gr) { go({ f: gr.dataset.goRegion, sub: null, topic: 'all' }); return; }
-  const tp = t.closest('[data-topic]');
-  if (tp) { go({ topic: tp.dataset.topic }, false); burst(e.clientX, e.clientY, 10, 60); return; }
+  if (gr) { go({ f: gr.dataset.goRegion, sub: null }); return; }
   const bs = t.closest('[data-back-sci]');
   if (bs) { openDetail(bs.dataset.backSci); return; }
   const sci = t.closest('[data-sci]');

@@ -211,10 +211,6 @@
 .world-mode[hidden] { display: none; }
 
 /* ============ ตามข้อกำหนดเมนู: ตัวกรองเรื่องที่อยากถาม · หมวดย่อย · หมวดที่เกี่ยวข้อง ============ */
-.wt-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; text-align: left; }
-.wt-topics small { width: 100%; font-size: .78rem; color: var(--muted); }
-.wt-topic { padding: 6px 12px; border-radius: 999px; font-size: .82rem; color: var(--text); background: rgba(255, 255, 255, .06); border: 1px solid rgba(227, 179, 255, .25); transition: background .2s, color .2s; }
-.wt-topic[aria-selected="true"] { color: #2a1503; font-weight: 600; background: linear-gradient(135deg, var(--gold-2), var(--gold)); border-color: transparent; }
 .ws-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .ws-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; padding: 16px; border-radius: 18px; color: var(--text);
   background: linear-gradient(165deg, rgba(80, 36, 150, .7), rgba(22, 9, 52, .9)); border: 1px solid rgba(227, 179, 255, .25); transition: transform .2s, border-color .2s; }
@@ -309,3 +305,11 @@
   .sci-top h3 { font-size: 1.3rem; }
   .sci-short { font-size: 1rem; }
 }
+
+/* แนะนำ: การ์ดศาสตร์ (กดเข้าหน้าศาสตร์เลย) */
+.wc-zone.feature .fs-card .wc-left { width: 84px; }
+.wc-zone.feature .fs-card .wc-flag { width: 64px; height: 64px; font-size: 2.6rem; }
+.wc-zone.feature .fs-card .wc-left b { font-size: 1.15rem; text-align: center; }
+.wc-zone.feature .fs-card .wc-tx { gap: 8px; }
+.wc-zone.feature .fs-card small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 700px) { .wc-zone.feature .fs-card .wc-left { width: 100px; } }

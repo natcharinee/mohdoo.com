@@ -75,7 +75,7 @@ function slipFromEntry(h) {
   }
   if (h.kind === 'tarot') {
     const ups = h.cards.filter((c) => !c.rev).length / h.cards.length;
-    const score = ups === 1 ? 5 : ups >= 0.5 ? 4 : ups > 0 ? 3 : 2;
+    const score = h.answer?.score || (ups === 1 ? 5 : ups >= 0.5 ? 4 : ups > 0 ? 3 : 2); // ระดับเดียวกับคำตอบของแม่หมอ (ประวัติเก่าใช้สัดส่วนไพ่ตั้ง)
     const blocks = h.cards.slice(0, 4).map((c) => ({ tag: c.pos, icon: c.sym, title: `${c.th}${c.rev ? ' (กลับหัว)' : ''}`, sub: c.en, text: c.text }));
     TAROT_FILL[score >= 4 ? 'good' : 'bad'].slice(0, 4 - blocks.length)
       .forEach(([icon, title, text]) => blocks.push({ tag: 'คำแนะนำ', icon, title, text }));
@@ -407,7 +407,7 @@ function localSlipText(s, h) {
     topics = h.cards.map((c, i) => ({ label: `${c.pos} · ${focus}`,
       text: `ไพ่${/^\d/.test(c.th) ? ' ' : ''}${c.th}${c.rev ? 'ที่ออกมากลับหัว' : ''}บอกว่า ${c.text} ในเรื่อง${focus} ${bankTopic(focus, lv, 3 + i * 2, false)}` }));
     if (topics.length < 2) topics.push({ label: `เรื่อง${focus}`, text: bankTopic(focus, lv, 9) });
-    return { verse, topics, overall: `${s.summary} ${pick(SLIP_OVERALL[lv], 7)}`, overallTitle: `สรุปเรื่อง${focus}`, advice: localAdvice(s, h) };
+    return { verse, answer: h.answer?.short || '', topics, overall: `${s.summary} ${pick(SLIP_OVERALL[lv], 7)}`, overallTitle: `สรุปเรื่อง${focus}`, advice: localAdvice(s, h) };
   }
   if (h.kind === 'tarot') {
     // เปิดแต่ละเรื่องด้วยไพ่ที่เปิดได้จริง (วนตามจำนวนไพ่)
@@ -451,11 +451,11 @@ function localSlipText(s, h) {
   } else if (h.kind === 'personal' || h.kind === 'order') {
     topics = s.blocks.map((b) => ({ label: b.tag, text: h.gift === 'zodiac' ? b.text : `${b.title} · ${b.text}` }));
   }
-  return { verse, topics, overall: `${s.summary} ${pick(SLIP_OVERALL[lv], 7)}`, advice: localAdvice(s, h) };
+  return { verse, ...(h.kind === 'tarot' && h.answer ? { answer: h.answer.short } : {}), topics, overall: `${s.summary} ${pick(SLIP_OVERALL[lv], 7)}`, advice: localAdvice(s, h) };
 }
 // รายละเอียดการดูดวงที่ส่งให้แม่หมอ AI แต่งใบ (ข้อความล้วน ไม่มีรูป)
 function slipDetail(s, h) {
-  if (h.kind === 'tarot') return `${h.title}${slipFocus(h) ? `\nเรื่องที่ลูกค้าถาม: ${slipFocus(h)}` : ''}\n${h.cards.map((c) => `${c.pos}: ${c.th} (${c.en})${c.rev ? ' กลับหัว' : ''} — ${c.text}`).join('\n')}\nภาพรวมไพ่: ${h.summary}`;
+  if (h.kind === 'tarot') return `${h.title}${slipFocus(h) ? `\nเรื่องที่ลูกค้าถาม: ${slipFocus(h)}` : ''}${h.answer ? `\nคำตอบที่ระบบสรุปจากไพ่ให้ลูกค้าแล้ว (ใบผลดวงต้องสอดคล้องกันและตอบให้ชัด ห้ามขัดแย้ง): ${h.answer.short}` : ''}\n${h.cards.map((c) => `${c.pos}: ${c.th} (${c.en})${c.rev ? ' กลับหัว' : ''} — ${c.text}`).join('\n')}\nภาพรวมไพ่: ${h.summary}`;
   if (h.kind === 'siamsi') return `เซียมซีใบที่ ${h.no} ระดับ ${h.lv}\nกลอน: ${h.verse}\nความหมาย: ${h.meaning}\nการงาน: ${h.work}\nความรัก: ${h.love}\nการเงิน: ${h.money}`;
   if (h.kind === 'daily') {
     const r = h.report;
@@ -524,6 +524,7 @@ async function openSlip(h) {
   if (token !== slipToken || slipEl.hidden) return;
   if (ai && !(ai.advice || []).length) ai.advice = slipAdvice(s, h); // AI ไม่ได้ให้ทางเสริมดวง → ใช้คลัง
   if (ai && h.kind === 'ask' && !ai.answer) ai.answer = s.summary; // AI ไม่ได้ตอบคำถามแยก → ใช้คำตอบตามระดับดวง
+  if (ai && h.kind === 'tarot' && h.answer) ai.answer = h.answer.short; // ใบผลดวงไพ่ใช้คำตอบเดียวกับหน้าผลการเปิดไพ่ (ไม่ให้ขัดกัน)
   if (ai) { updateHistory(h.id, { slipAI: ai }); s.text = ai; } else s.text = localSlipText(s, h);
   renderSlip(s);
 }
