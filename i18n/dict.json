@@ -143,10 +143,6 @@
 "1 bedroom",
 "一室"
 ],
-"1 เดือน · ดวงทุกเช้า + ถาม AI ไม่จำกัด": [
-"1 month · Daily morning reading + unlimited AI questions",
-"1 个月 · 每日早晨运势 + 无限次 AI 提问"
-],
 "1 เบอร์": [
 "1 number",
 "1个号码"
@@ -2823,10 +2819,6 @@
 "Male",
 "男"
 ],
-"ชำระด้วย QR แล้วเริ่มคุยได้ทันที · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต": [
-"Pay by QR and start chatting right away · Readings are for entertainment and life guidance",
-"扫码付款即可立即开聊 · 预测仅供娱乐及人生参考"
-],
 "ชำระผ่าน": [
 "Paid via",
 "支付方式"
@@ -4174,10 +4166,6 @@
 "ถามตัวเองว่าการชนะครั้งนี้คุ้มกับสิ่งที่เสียไปไหม": [
 "Ask yourself whether this win is worth what you've lost",
 "问问自己，这场胜利是否值得所付出的代价"
-],
-"ถามต่อได้ไม่จำกัด": [
-"Unlimited follow-up questions",
-"无限次追问"
 ],
 "ถามหมอดู": [
 "Ask a fortune teller",
@@ -9362,10 +9350,6 @@
 "สงสัยเรื่องไหน ถามแม่หมอ AI ต่อได้เลย": [
 "Curious about anything? Keep asking the AI Seer",
 "有任何疑问，继续问AI占卜师吧"
-],
-"สงสัยเรื่องไหนถามแม่หมอ AI ได้เลย ไม่จ่ายเพิ่ม": [
-"Ask the AI Seer anything — no extra charge",
-"有任何疑问都可问AI占卜师，无需额外付费"
 ],
 "สดใสมาก": [
 "Very bright",
@@ -15342,5 +15326,33 @@
 "🙏 จำนวนเงินทำบุญ": [
 "🙏 Merit donation amount",
 "🙏 功德金额"
+],
+"1 เดือน · ดวงทุกเช้า + ถาม AI วันละ 30 คำถาม": [
+"1 month · a horoscope every morning + 30 AI questions a day",
+"1 个月 · 每天早晨运势 + 每天向 AI 提问 30 次"
+],
+"ถามแม่หมอ AI วันละ 30 คำถาม": [
+"Ask the AI fortune teller up to 30 questions a day",
+"每天可向 AI 占卜师提问 30 次"
+],
+"สงสัยเรื่องไหนถามได้เลย ไม่จ่ายเพิ่ม": [
+"Ask about anything, no extra charge",
+"想问什么都可以，无需额外付费"
+],
+"ชำระด้วย QR พร้อมเพย์ แล้วเริ่มคุยได้ทันที · ไม่ต่ออายุอัตโนมัติ ครบกำหนดแล้วสิ้นสุดเอง ต่ออายุเมื่อคุณต้องการ": [
+"Pay by PromptPay QR and start chatting right away · No auto-renewal: it simply ends when the period is over, and you renew only if you want to",
+"使用 PromptPay 二维码付款后即可开始对话 · 不会自动续订：到期自动结束，需要时再续订"
+],
+"หยุดรับดวงหรือเลิกใช้สมาชิกได้อย่างไร": [
+"How do I stop the horoscope or end my membership?",
+"如何停止接收运势或结束会员？"
+],
+"สมาชิกไม่ต่ออายุอัตโนมัติ เมื่อครบกำหนดจะหยุดส่งดวงเอง ไม่ต้องกดยกเลิก ถ้าไม่อยากให้แจ้งเตือนเด้งบนมือถือ ปิดได้ที่หน้า “ตั้งค่า” ทันที": [
+"Membership does not renew automatically. When it ends, the daily horoscope stops by itself with nothing to cancel. If you do not want phone notifications, turn them off in Settings at any time.",
+"会员不会自动续订，到期后每日运势自动停止，无需取消。如不想收到手机通知，可随时在“设置”中关闭。"
+],
+"ดวงทุกเช้าอ่านได้ที่หมอดู.com และรับแจ้งเตือนบนมือถือได้ (ปิดได้ที่การตั้งค่า) · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต": [
+"Read your morning horoscope on หมอดู.com and get phone notifications (turn off in Settings) · Predictions are for entertainment and life guidance",
+"每天早晨的运势可在网站阅读，也可接收手机通知（可在设置中关闭）· 预测仅供娱乐和人生参考"
 ]
 }

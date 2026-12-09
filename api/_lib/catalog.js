@@ -157,7 +157,7 @@ export function priceOf({ key, tier = 0, donation, qty, variant }, opts = {}) {
   key = str(key, 60);
   tier = int(tier) || 0;
   let it;
-  if (key === 'ai-month') it = { key, kind: 'ai', title: 'ดูดวงประจำวัน รายเดือน', icon: '🔮', label: '1 เดือน · ดวงทุกเช้า + ถาม AI ไม่จำกัด', price: c.AI_PRICE };
+  if (key === 'ai-month') it = { key, kind: 'ai', title: 'ดูดวงประจำวัน รายเดือน', icon: '🔮', label: '1 เดือน · ดวงทุกเช้า + ถาม AI วันละ 30 คำถาม', price: c.AI_PRICE };
   else if (key === 'tarot') it = { key, kind: 'instant', title: 'ไพ่ทาโรต์', icon: '🃏', label: 'เปิดไพ่ 1 ครั้ง', price: c.CATEGORY_PRICE };
   else if (key.startsWith('shop:')) {
     const p = c.SHOP_ITEMS.find((x) => x.id === key.slice(5));

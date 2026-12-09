@@ -47,17 +47,18 @@ function renderAIPitch(u) {
     <ul class="ai-perks">
       <li><span>📜</span><div><b>รายงานดวงทุกวัน</b><small>เปิดมาเจอดวงวันนี้ทันที ภาพรวม งาน เงิน รัก สุขภาพ</small></div></li>
       <li><span>🔮</span><div><b>รวมทุกศาสตร์</b><small>ราศี เลขศาสตร์ สีมงคลตามวัน ไพ่ทาโรต์ และทักษา</small></div></li>
-      <li><span>♾️</span><div><b>ถามต่อได้ไม่จำกัด</b><small>สงสัยเรื่องไหนถามแม่หมอ AI ได้เลย ไม่จ่ายเพิ่ม</small></div></li>
+      <li><span>♾️</span><div><b>ถามแม่หมอ AI วันละ 30 คำถาม</b><small>สงสัยเรื่องไหนถามได้เลย ไม่จ่ายเพิ่ม</small></div></li>
       <li><span>🧬</span><div><b>รู้จักคุณ</b><small>ใช้วันเกิด เวลาเกิด และเรื่องที่สนใจจากโปรไฟล์</small></div></li>
       <li><span>⚡</span><div><b>ตอบทันที</b><small>ไม่ต้องรอคิวหมอดู</small></div></li>
     </ul>
     <div class="buy-row"><div><small>${expired ? 'สมาชิกหมดอายุแล้ว · ต่ออายุ' : 'สมาชิกรายเดือน'}</small><b>${AI_PRICE} ฿ <em>/ เดือน</em></b></div>
       <button class="btn-gold" id="aiSubscribe">${expired ? 'ต่ออายุ ›' : 'สมัครเลย ›'}</button></div>
     <p class="test-mode">🧪 โหมดทดลอง · ไม่มีการเก็บเงินจริง สมัครแล้วลองคุยได้เลย</p>
-    <p class="pay-note">ชำระด้วย QR แล้วเริ่มคุยได้ทันที · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต</p>`;
+    <p class="pay-note">ชำระด้วย QR พร้อมเพย์ แล้วเริ่มคุยได้ทันที · ไม่ต่ออายุอัตโนมัติ ครบกำหนดแล้วสิ้นสุดเอง ต่ออายุเมื่อคุณต้องการ</p>
+    <p class="pay-note">ดวงทุกเช้าอ่านได้ที่หมอดู.com และรับแจ้งเตือนบนมือถือได้ (ปิดได้ที่การตั้งค่า) · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต</p>`;
   $('aiSubscribe').addEventListener('click', () => startCheckout({
     key: 'ai-month', icon: '🔮', title: 'ดูดวงประจำวัน รายเดือน', sub: 'รายงานดวงทุกวันจากทุกศาสตร์ + ถามแม่หมอ AI',
-    tiers: [{ label: '1 เดือน · ดวงทุกเช้า + ถาม AI ไม่จำกัด', price: AI_PRICE }], aiPlan: true,
+    tiers: [{ label: '1 เดือน · ดวงทุกเช้า + ถาม AI วันละ 30 คำถาม', price: AI_PRICE }], aiPlan: true,
     next: { kind: 'ai' },
   }));
 }
