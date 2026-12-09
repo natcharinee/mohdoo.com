@@ -6,12 +6,12 @@
 // 6 สำรับจากภาพที่เจ้าของสร้าง (art/mordoo-tarot-all-6-decks/) · ทุกสำรับมีเลขและชื่อไพ่พิมพ์ในภาพแล้ว จึง label = false (เว็บไม่วาดทับ)
 // ลำดับ = ลำดับในตัวเลือก · อเมทิสต์ (ม่วงทองตรงธีมเว็บ) เป็นค่าเริ่มต้น
 const TAROT_DECKS = [
-  { id: 'amethyst', name: 'อเมทิสต์ อาร์คานา', desc: 'ม่วงทองลึกลับ ขลังแบบแม่หมอ', label: false },
   { id: 'classic', name: 'ทาโรต์คลาสสิก', desc: 'ภาพดั้งเดิม อ่านตามตำราได้ชัด', label: false },
-  { id: 'picnic', name: 'ปิกนิกใต้แสงจันทร์', desc: 'อบอุ่น ละมุน เหมือนนั่งคุยกับเพื่อน', label: false },
+  { id: 'amethyst', name: 'อเมทิสต์ อาร์คานา', desc: 'ม่วงทองลึกลับ ขลังแบบแม่หมอ', label: false },
   { id: 'doodles', name: 'ดูเดิลสดใส', desc: 'ลายเส้นสดใส อ่านง่าย สบายตา', label: false },
-  { id: 'whiskers', name: 'แมวจันทรา', desc: 'เหล่าแมวใต้แสงจันทร์ น่ารักและลึกลับ', label: false },
+  { id: 'picnic', name: 'ปิกนิกใต้แสงจันทร์', desc: 'อบอุ่น ละมุน เหมือนนั่งคุยกับเพื่อน', label: false },
   { id: 'love', name: 'ทาโรต์ความรัก', desc: 'โทนชมพูหวาน เหมาะกับเรื่องหัวใจ', label: false },
+  { id: 'whiskers', name: 'แมวจันทรา', desc: 'เหล่าแมวใต้แสงจันทร์ น่ารักและลึกลับ', label: false },
 ];
 const DECK_KEY = 'mohdooDeck';
 const DEFAULT_DECK = 'amethyst';

@@ -69,8 +69,8 @@ test('cardImageUrl and deckRatio', () => {
 test('TAROT_DECKS: 6 decks in display order, names, no overlay labels (names are in the art)', () => {
   const d = fn('TAROT_DECKS');
   assert.deepEqual(JSON.parse(JSON.stringify(d.map((x) => [x.id, x.name, x.label]))), [
-    ['amethyst', 'อเมทิสต์ อาร์คานา', false], ['classic', 'ทาโรต์คลาสสิก', false], ['picnic', 'ปิกนิกใต้แสงจันทร์', false],
-    ['doodles', 'ดูเดิลสดใส', false], ['whiskers', 'แมวจันทรา', false], ['love', 'ทาโรต์ความรัก', false]]);
+    ['classic', 'ทาโรต์คลาสสิก', false], ['amethyst', 'อเมทิสต์ อาร์คานา', false], ['doodles', 'ดูเดิลสดใส', false],
+    ['picnic', 'ปิกนิกใต้แสงจันทร์', false], ['love', 'ทาโรต์ความรัก', false], ['whiskers', 'แมวจันทรา', false]]);
   assert.equal(fn('chooseDeck')('full', memStore(), Object.fromEntries(d.map((x) => [x.id, { ratio: 1.5, cards: ids }]))).id, 'amethyst');
 });
 
