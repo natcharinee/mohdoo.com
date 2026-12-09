@@ -86,15 +86,16 @@ async function twilio(pathname, form) {
   return j;
 }
 
-export async function sendOtp(phone) {
+// pre = { user, otp } ที่ผู้เรียกอ่านจากฐานข้อมูลมาแล้ว (ประหยัดรอบ query · ฐานข้อมูลอยู่ไกลเซิร์ฟเวอร์ รอบละ ~0.2 วินาที)
+export async function sendOtp(phone, pre = {}) {
   if (config.otp === 'off') fail(503, 'otp_not_configured');
   const store = await db();
   // เว็บจริงโหมดทดลอง: ใครรู้รหัสทดลองก็เข้าได้ → เบอร์ผู้ดูแล/ทีมงาน/หมอดูห้ามเข้าด้วยรหัสทดลอง (รอ SMS จริง)
   if (config.otp === 'demo' && config.prod) {
-    const u = await store.byKey('user', phone);
+    const u = 'user' in pre ? pre.user : await store.byKey('user', phone);
     if (config.adminPhones.includes(phone) || (u && STAFF.includes(u.role))) fail(403, 'staff_needs_sms');
   }
-  const o = await store.get('otp', phone);
+  const o = 'otp' in pre ? pre.otp : await store.get('otp', phone);
   if (o && Date.now() - o.sent_at < 55e3) fail(429, 'wait', { wait: Math.ceil((60e3 - (Date.now() - o.sent_at)) / 1000) });
   if (config.otp === 'twilio') await twilio('Verifications', { To: phone, Channel: 'sms', Locale: 'th' });
   await store.put('otp', { id: phone, k: phone, hash: config.otp === 'demo' ? hashCode(phone, DEMO_CODE) : null, sent_at: Date.now(), exp: Date.now() + 5 * 60e3, tries: 0 });
