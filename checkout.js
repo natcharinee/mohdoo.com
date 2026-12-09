@@ -180,6 +180,8 @@ function itemFromHref(href) {
   if (page === 'tarot.html') {
     const sp = new URLSearchParams(href.split('?')[1] || '').get('spread');
     if (sp === 'love') return itemFromService('love-free');
+    if (sp === 'work') return itemFromService('work-tarot');
+    if (sp === 'three') return itemFromService('tarot-ask');
     if (sp === 'one') return itemFromService('daily-free');
     return itemFromType('cards', 0);
   }

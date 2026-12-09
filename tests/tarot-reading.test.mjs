@@ -77,3 +77,11 @@ test('readTarot names the chosen topic when there is no typed question', () => {
   assert.match(r.summary[0].text, /^สำหรับเรื่องความรัก/);
   assert.doesNotMatch(read(one, [c('The Lovers')], '', 'ภาพรวม').summary[0].text, /สำหรับเรื่อง/);
 });
+
+test('ทุกรูปแบบการเปิดไพ่มีคำนำตามตำแหน่งครบ · ดวงความรัก/ดวงการงานล็อกเรื่องไว้', () => {
+  const lens = T.get('POSITION_LENS');
+  for (const sp of SPREADS) for (const pos of sp.positions) assert.ok(lens[pos], `${sp.id}: ${pos}`);
+  assert.equal(SPREADS.find((x) => x.id === 'love').topic, 'ความรัก');
+  assert.equal(SPREADS.find((x) => x.id === 'work').topic, 'การงาน');
+  assert.equal(SPREADS.find((x) => x.id === 'work').positions.length, 3);
+});

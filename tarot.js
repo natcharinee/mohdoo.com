@@ -1,6 +1,6 @@
 // ===== หน้าไพ่ทาโรต์: เลือกรูปแบบ → ตั้งคำถาม + เลือกสำรับ → โต๊ะแม่หมอ (สับ · แผ่ · เลือก · เปิด) → คำทำนาย =====
 const $ = (id) => document.getElementById(id);
-const state = { spread: null, order: [], drawn: [], deck: null, locked: false, topic: 'ภาพรวม', topicPicked: false };
+const state = { spread: null, order: [], drawn: [], deck: null, locked: false };
 const params = new URLSearchParams(location.search);
 const preset = SPREADS.find((sp) => sp.id === params.get('spread')); // ลิงก์จากแพ็กเกจ เช่น ?spread=three → ข้ามขั้นเลือกรูปแบบ
 
@@ -82,7 +82,7 @@ function cardEl({ card, reversed } = {}, extra = '') {
 }
 
 function showStep(id, hint, keep = []) {
-  ['stepSpread', 'stepDeck', 'stepDraw', 'stepResult'].forEach((s) => ($(s).hidden = s !== id && !keep.includes(s)));
+  ['stepSpread', 'stepQuestion', 'stepDeck', 'stepDraw', 'stepResult'].forEach((s) => ($(s).hidden = s !== id && !keep.includes(s)));
   if (hint) $('stepHint').textContent = hint;
   scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -105,54 +105,62 @@ SPREADS.forEach((sp) => {
     <span class="ds">${sp.desc}</span><span class="cnt">${sp.positions.length} ใบ</span>`;
   b.addEventListener('click', (e) => {
     burst(e.clientX, e.clientY, 30, 160);
-    goDeck(sp);
+    goQuestion(sp);
   });
   $('spreads').appendChild(b);
 });
 
-// ---------- ขั้น 2: ตั้งคำถาม + เรื่องที่ถาม + เลือกสำรับ ----------
-// ดวงความรัก = เรื่องความรักเสมอ (ไม่ต้องเลือก) · แบบอื่น: เดาจากคำถามจนกว่าลูกค้าจะกดเลือกเอง
-function setTopic(t, picked = false) {
-  state.topic = TAROT_TOPICS.includes(t) ? t : 'ภาพรวม';
-  if (picked) state.topicPicked = true;
-  $('topicPick').querySelectorAll('button[data-topic]').forEach((b) => {
-    const on = b.dataset.topic === state.topic;
-    b.setAttribute('aria-checked', String(on));
-    b.setAttribute('tabindex', on ? '0' : '-1');
-  });
+// ---------- ขั้น 2: บอกแม่หมอก่อนว่าอยากถามเรื่องอะไร (ต้องกรอก) ----------
+// ไพ่ประจำวัน 1 ใบ ไม่มีคำถาม ข้ามขั้นนี้ไป
+const MIN_Q = 4;
+const needsQuestion = (sp) => sp.id !== 'one';
+const questionText = () => $('question').value.trim();
+const validQuestion = () => questionText().length >= MIN_Q;
+const Q_PLACEHOLDER = { // ตัวอย่างในช่องพิมพ์ ตามรูปแบบที่ล็อกเรื่องไว้ · นอกนั้นใช้ตัวอย่างภาพรวม
+  'ภาพรวม': 'เช่น ปีนี้ดวงโดยรวมของฉันเป็นอย่างไร?', 'ความรัก': 'เช่น เขาคิดกับฉันอย่างไร เราจะกลับมาคบกันไหม?',
+  'การงาน': 'เช่น งานใหม่ที่กำลังจะเริ่มจะเป็นอย่างไร?',
+};
+function updateQuestionUI() {
+  const n = questionText().length;
+  $('qHint').textContent = n === 0 ? 'ถามให้ชัด 1 เรื่อง แม่หมอจะอ่านไพ่ตอบเรื่องนี้ให้' : n < MIN_Q ? `พิมพ์เพิ่มอีกนิด (อย่างน้อย ${MIN_Q} ตัวอักษร)` : `${n}/120`;
+  $('toDeckBtn').disabled = !validQuestion();
 }
-$('topicPick').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-topic]');
-  if (b) setTopic(b.dataset.topic, true);
-});
-$('topicPick').addEventListener('keydown', (e) => {
-  const b = e.target.closest('button[data-topic]');
-  const ids = [...$('topicPick').querySelectorAll('button[data-topic]')].map((x) => x.dataset.topic);
-  const next = b && nextDeckId(ids, b.dataset.topic, e.key);
-  if (!next) return;
-  e.preventDefault();
-  setTopic(next, true);
-  $('topicPick').querySelector(`button[data-topic="${next}"]`).focus();
-});
-$('question').addEventListener('input', () => { if (!state.topicPicked) setTopic(topicOf($('question').value)); });
+// เรื่องที่ถาม: ดวงความรัก/ดวงการงานล็อกตามรูปแบบ · แบบอื่นระบบเดาจากคำถามที่พิมพ์ (ไม่มีตัวเลือกให้กด) · ไม่เข้าเรื่องไหน = ภาพรวม
+const currentTopic = () => state.spread?.topic || topicOf(questionText());
+$('question').addEventListener('input', updateQuestionUI);
 
-function goDeck(sp) {
+function goQuestion(sp) {
   if (sp) state.spread = sp;
   state.locked = false;
-  const love = state.spread.id === 'love';
-  $('topicPick').hidden = love;
-  if (love) setTopic('ความรัก');
-  else if (!state.topicPicked) setTopic(topicOf($('question').value));
-  renderGallery();
-  showStep('stepDeck', `${state.spread.name} · ตั้งคำถามในใจ แล้วเลือกสำรับไพ่ที่ถูกใจ`);
+  if (!needsQuestion(state.spread)) { $('question').value = ''; goDeck(); return; }
+  $('question').placeholder = Q_PLACEHOLDER[state.spread.topic || 'ภาพรวม'];
+  updateQuestionUI();
+  showStep('stepQuestion', `${state.spread.name} · บอกแม่หมอก่อนว่าอยากถามเรื่องอะไร`);
+  setTimeout(() => $('question').focus({ preventScroll: true }), 50);
 }
+$('questionForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (validQuestion()) goDeck();
+});
+
+// ---------- ขั้น 3: เลือกสำรับ ----------
+function goDeck() {
+  state.locked = false;
+  const q = needsQuestion(state.spread) ? questionText() : '';
+  $('qRecap').hidden = !q;
+  $('qRecapText').textContent = q ? `“${q}”` : '';
+  renderGallery();
+  showStep('stepDeck', `${state.spread.name} · เลือกสำรับไพ่ที่ถูกใจ`);
+}
+$('editQuestionBtn').addEventListener('click', () => goQuestion());
 $('toTableBtn').addEventListener('click', (e) => {
+  if (needsQuestion(state.spread) && !validQuestion()) { goQuestion(); return; } // กันข้ามขั้นตั้งคำถาม
   burst(e.clientX, e.clientY, 30, 160);
   startDraw(state.spread);
 });
 $('changeDeckBtn').addEventListener('click', () => goDeck());
 
-// ---------- ขั้น 3: โต๊ะแม่หมอ ----------
+// ---------- ขั้น 4: โต๊ะแม่หมอ ----------
 function startDraw(sp) {
   state.spread = sp;
   state.drawn = [];
@@ -279,7 +287,7 @@ $('revealBtn').addEventListener('click', () => {
 function showReading() {
   const { spread, drawn } = state;
   const q = $('question').value.trim();
-  const result = readTarot(spread, drawn, q, state.topic);
+  const result = readTarot(spread, drawn, q, currentTopic());
   $('yourQ').hidden = !q;
   $('yourQ').textContent = q ? `“${q}”` : '';
 
@@ -318,7 +326,7 @@ function showReading() {
   // เปิดอยู่ในโทรศัพท์ของหน้าแรก → ส่งผลไปบันทึกใน “ประวัติการดูดวง” ของโปรไฟล์
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'mohdoo-reading', entry: {
-      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, topic: state.topic, deck: state.deck ? state.deck.id : null,
+      kind: 'tarot', icon: '🃏', title: `ไพ่ทาโรต์ · ${spread.name}`, question: q, topic: currentTopic(), deck: state.deck ? state.deck.id : null,
       deckName: state.deck ? state.deck.name : '', ratio: cardRatio(),
       // ภาพไพ่จริงจากสำรับที่ลูกค้าเลือก → ใบผลดวงแสดงไพ่ใบเดียวกับที่เปิดได้
       cards: drawn.map((d, i) => ({ pos: spread.positions[i], th: d.card.th, en: d.card.en, sym: d.card.sym, rev: d.reversed, text: result.cards[i].text,
@@ -343,8 +351,7 @@ $('againBtn').addEventListener('click', () => {
     return;
   }
   $('question').value = '';
-  state.topicPicked = false;
-  if (preset) goDeck(preset);
+  if (preset) goQuestion(preset);
   else showStep('stepSpread', 'เลือกรูปแบบการเปิดไพ่');
 });
 
@@ -355,7 +362,7 @@ document.querySelectorAll('input[name="deck"]').forEach((r) => r.addEventListene
   renderGallery();
 }));
 
-if (preset) goDeck(preset);
+if (preset) goQuestion(preset);
 else showStep('stepSpread');
 
 // ใบผลดวง (เปิดในหน้าแรก)

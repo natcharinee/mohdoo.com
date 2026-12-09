@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="asset-v" content="theme-light.css=eb3309d21e;i18n/en.js=3afbddc133;i18n/zh.js=f5de4b1bdc">
+  <meta name="asset-v" content="theme-light.css=7e89893590;i18n/en.js=aa65321337;i18n/zh.js=b780af0ff7">
   <script src="i18n.js?v=bd48e4eaf9"></script>
   <script src="icons-data.js?v=376909e82f"></script>
   <script src="icons.js?v=a043898c4a"></script>
@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Kanit:wght@300;400;500;600&family=Charm:wght@700&display=swap" rel="stylesheet">
   <script src="theme.js?v=f53ed5f55d"></script>
   <link rel="stylesheet" href="style.css?v=a133aa286a">
-  <link rel="stylesheet" href="tarot.css?v=0a396f6b72">
+  <link rel="stylesheet" href="tarot.css?v=69e513760e">
 </head>
 <body class="ready">
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -54,20 +54,23 @@
       <div class="spreads" id="spreads"></div>
     </section>
 
-    <!-- ขั้นที่ 2: ตั้งคำถาม + เลือกสำรับ -->
+    <!-- ขั้นที่ 2: บอกแม่หมอก่อนว่าอยากถามเรื่องอะไร (ต้องกรอก · ยกเว้นไพ่ประจำวัน 1 ใบ) -->
+    <section class="step" id="stepQuestion" hidden>
+      <form class="q-form" id="questionForm" novalidate>
+        <label class="question" for="question">
+          <span>คำถามของคุณ <small>(ต้องกรอก)</small></span>
+          <textarea id="question" rows="3" maxlength="120" required aria-describedby="qHint" placeholder="เช่น งานใหม่ที่กำลังจะเริ่มจะเป็นอย่างไร?"></textarea>
+        </label>
+        <p class="q-hint" id="qHint"></p>
+        <div class="actions">
+          <button class="btn-gold big" id="toDeckBtn" type="submit" disabled>✦ ต่อไป เลือกสำรับไพ่ ✦</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ขั้นที่ 3: เลือกสำรับ -->
     <section class="step" id="stepDeck" hidden>
-      <label class="question">
-        <span>คำถามของคุณ <small>(ไม่บังคับ)</small></span>
-        <input id="question" type="text" maxlength="120" placeholder="เช่น งานใหม่ที่กำลังจะเริ่มจะเป็นอย่างไร?">
-      </label>
-      <div class="topic-pick" id="topicPick" role="radiogroup" aria-label="เรื่องที่อยากถาม">
-        <span class="tp-label">เรื่องที่อยากถาม</span>
-        <button type="button" role="radio" data-topic="ภาพรวม">✦ ภาพรวม</button>
-        <button type="button" role="radio" data-topic="ความรัก">💞 ความรัก</button>
-        <button type="button" role="radio" data-topic="การงาน">💼 การงาน</button>
-        <button type="button" role="radio" data-topic="การเงิน">💰 การเงิน</button>
-        <button type="button" role="radio" data-topic="สุขภาพ">🌿 สุขภาพ</button>
-      </div>
+      <p class="q-recap" id="qRecap" hidden><span>คำถามของคุณ</span><b id="qRecapText"></b><button type="button" id="editQuestionBtn">แก้ไข</button></p>
       <div class="deck-choice" role="radiogroup" aria-label="จำนวนไพ่ในสำรับ">
         <label><input type="radio" name="deck" value="full" checked><span>ไพ่ครบสำรับ 78 ใบ</span></label>
         <label><input type="radio" name="deck" value="major"><span>เฉพาะไพ่ชุดใหญ่ 22 ใบ</span></label>
@@ -78,7 +81,7 @@
       </div>
     </section>
 
-    <!-- ขั้นที่ 3: โต๊ะแม่หมอ สับ แผ่ และเลือกไพ่ -->
+    <!-- ขั้นที่ 4: โต๊ะแม่หมอ สับ แผ่ และเลือกไพ่ -->
     <section class="step" id="stepDraw" hidden>
       <div class="seer-table">
         <div class="seer-figure" aria-hidden="true">
@@ -122,10 +125,10 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="common.js?v=5e416d3dc0"></script>
-  <script src="tarot-data.js?v=2fa6ac6315"></script>
-  <script src="tarot-reading.js?v=56e6338f22"></script>
+  <script src="tarot-data.js?v=e3299c37c4"></script>
+  <script src="tarot-reading.js?v=04aeb79535"></script>
   <script src="assets/decks/manifest.js?v=3e59a7b6d6"></script>
   <script src="tarot-decks.js?v=8ca762d842"></script>
-  <script src="tarot.js?v=92abf3c8e1"></script>
+  <script src="tarot.js?v=11f14a44e3"></script>
 </body>
 </html>

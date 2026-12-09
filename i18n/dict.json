@@ -23,6 +23,10 @@
 "(demo",
 "（演示"
 ],
+"(ต้องกรอก)": [
+"(required)",
+"（必填）"
+],
 "(ถ้าทราบ)": [
 "(if known)",
 "（如知道）"
@@ -1979,6 +1983,10 @@
 "Prediction",
 "预言"
 ],
+"คำทำนายการงานจากไพ่ 3 ใบ พร้อมสรุปภาพรวม อ่านได้ทันที": [
+"A career reading from 3 cards with an overall summary, ready instantly",
+"三张牌的事业解读并附整体总结，立即可读"
+],
 "คำทำนายของคุณ": [
 "Your prediction",
 "你的签文"
@@ -2386,6 +2394,10 @@
 "งานคืบหน้าทีละขั้น ได้ผลดีในระยะยาว": [
 "Work progresses step by step, with good long-term results",
 "工作逐步推进，长远见成效"
+],
+"งานตอนนี้ · อุปสรรคและโอกาส · แนวทางข้างหน้า": [
+"Work now · Obstacles and opportunities · The way ahead",
+"现状 · 阻碍与机遇 · 前进方向"
 ],
 "งานตอบคำถาม": [
 "Question tasks",
@@ -3491,6 +3503,10 @@
 "Reading with",
 "占卜师："
 ],
+"ดูดวงการงาน": [
+"Career reading",
+"事业运势"
+],
 "ดูดวงข้อมือ": [
 "Wrist reading",
 "腕纹占卜"
@@ -3891,6 +3907,10 @@
 "Sample reading (optional)",
 "占卜示例（可选）"
 ],
+"ตัวอักษร)": [
+"characters)",
+"个字）"
+],
 "ตัวเลือก 3 วันหรือช่วงเวลา พร้อมเหตุผลและเงื่อนไขของแต่ละช่วง": [
 "3 date or time options, with the reasons and conditions for each",
 "3个日期或时段选项，附各自理由与条件"
@@ -4087,6 +4107,10 @@
 "Extend 1 more month",
 "再续 1 个月"
 ],
+"ต่อไป เลือกสำรับไพ่": [
+"Next: choose a deck",
+"下一步：选择牌组"
+],
 "ต่างกันแต่เรียนรู้จากกันได้มาก": [
 "Different, but you can learn a lot from each other",
 "彼此不同，却能互相学习很多"
@@ -4191,6 +4215,10 @@
 "Ask about",
 "询问"
 ],
+"ถามเรื่องอะไรก็ได้ 1 เรื่อง เลือกสำรับไพ่ แล้วเลือกไพ่ 3 ใบเองบนโต๊ะแม่หมอ": [
+"Ask about anything, one question. Choose a deck, then pick 3 cards yourself at the seer’s table",
+"任何问题都可以问一个，选择牌组，然后在占卜师的桌上亲自选三张牌"
+],
 "ถามแล้วรู้ผลทันที": [
 "Instant answer",
 "即问即答"
@@ -4198,6 +4226,14 @@
 "ถามใจตัวเองให้ชัดว่าต้องการอะไร": [
 "Ask your heart clearly what you really want",
 "清楚问问自己真正想要什么"
+],
+"ถามให้ชัด 1 เรื่อง แม่หมอจะอ่านไพ่ตอบเรื่องนี้ให้": [
+"Ask one clear question and the seer will read the cards for it",
+"问一个清晰的问题，占卜师会为此解读牌面"
+],
+"ถามได้ทุกเรื่อง ได้คำทำนายไพ่ 3 ใบ (ตอนนี้ · กำลังจะเกิด · ผลลัพธ์) พร้อมสรุปภาพรวม อ่านได้ทันที": [
+"Ask about anything. A 3-card reading (now · coming next · outcome) with an overall summary, ready instantly",
+"任何事都可以问。三张牌解读（现在 · 即将发生 · 结果）并附整体总结，立即可读"
 ],
 "ถามไพ่ 1 เรื่อง": [
 "Ask the cards 1 question",
@@ -5142,6 +5178,10 @@
 "บอกว่า": [
 "says:",
 "表示："
+],
+"บอกแม่หมอก่อนว่าอยากถามเรื่องอะไร": [
+"Tell the seer what you want to ask",
+"先告诉占卜师你想问什么"
 ],
 "บัญชี": [
 "Account",
@@ -6287,6 +6327,10 @@
 "Type or tap the mic to speak…",
 "输入文字或点麦克风说话…"
 ],
+"พิมพ์เพิ่มอีกนิด (อย่างน้อย": [
+"Type a little more (at least",
+"再多写一点（至少"
+],
 "พิษณุโลก": [
 "Phitsanulok",
 "彭世洛"
@@ -7010,6 +7054,10 @@
 "ยังไม่มีหมอดูในประเภทนี้": [
 "No fortune tellers in this type yet",
 "此类型暂无占卜师"
+],
+"ยังไม่มีเมนูที่เปิดรับ อ่านหน้ารู้จักศาสตร์ด้านบนได้": [
+"No menu is open yet. You can read about this science above.",
+"暂无开放的项目，可先阅读上方的学说介绍。"
 ],
 "ยังไม่มีแพ็กเกจที่เปิดรับ อ่านหน้ารู้จักศาสตร์ด้านล่างได้": [
 "No packages open yet. You can read the intro page below.",
@@ -9335,6 +9383,10 @@
 "This art has an intro page only and is not yet offered as a package on Mohdoo.com",
 "此命理术仅有介绍页，尚未在 Mohdoo.com 开放套餐"
 ],
+"ศาสตร์นี้เด่นเรื่องอะไร": [
+"What this practice is known for",
+"这门学说擅长什么"
+],
 "ศาสตร์แห่งเลข": [
 "The science of numbers",
 "数字之学"
@@ -9374,6 +9426,10 @@
 "สตูดิโอ": [
 "Studio",
 "开间"
+],
+"สถานการณ์งานตอนนี้": [
+"Work situation now",
+"目前的工作状况"
 ],
 "สถานการณ์ตอนนี้": [
 "Right now",
@@ -11503,6 +11559,10 @@
 "Present obstacles are temporary — wait for the moment and all will become clear",
 "眼前的阻碍只是暂时的，静待时机一切将会明朗"
 ],
+"อุปสรรคและโอกาส": [
+"Obstacles and opportunities",
+"阻碍与机遇"
+],
 "อุโบสถหินอ่อน": [
 "Marble ordination hall",
 "大理石戒堂"
@@ -11606,6 +11666,10 @@
 "อ่านรายละเอียด": [
 "Read the details",
 "阅读详情"
+],
+"อ่านรายละเอียดศาสตร์นี้": [
+"Read more about this practice",
+"阅读该学说详情"
 ],
 "อ่านรูป": [
 "Photo reading",
@@ -12103,6 +12167,10 @@
 "e.g. floor 12, room 1205",
 "例如 12楼 1205室"
 ],
+"เช่น ช่วงนี้ควรลงทุนเพิ่มไหม?": [
+"e.g. Should I invest more right now?",
+"例如：最近该不该加大投资？"
+],
 "เช่น ช่วงนี้งานติดขัด มีเรื่องขัดแย้งบ่อย": [
 "e.g. work has been stuck lately, frequent conflicts",
 "例如 最近工作不顺、常有争执"
@@ -12118,6 +12186,10 @@
 "เช่น นนทบุรี ติดถนนใหญ่": [
 "e.g. Nonthaburi, on a main road",
 "例如 暖武里，临大路"
+],
+"เช่น ปีนี้ดวงโดยรวมของฉันเป็นอย่างไร?": [
+"e.g. How does my year look overall?",
+"例如：我今年的整体运势如何？"
 ],
 "เช่น ปี่เซียะ กวนอิม ตู้ปลา": [
 "e.g. Pixiu, Guan Yin statue, aquarium",
@@ -12139,6 +12211,10 @@
 "e.g. conveys stability, easy to read, auspicious letters",
 "例如 寓意稳定、易读、含吉祥字母"
 ],
+"เช่น สุขภาพของฉันช่วงนี้จะดีขึ้นไหม?": [
+"e.g. Will my health get better soon?",
+"例如：我最近的健康会好转吗？"
+],
 "เช่น อยากได้ชื่อที่แปลว่าความสำเร็จ ออกเสียงง่าย": [
 "e.g. a name meaning success, easy to pronounce",
 "例如 寓意成功、容易发音的名字"
@@ -12154,6 +12230,10 @@
 "เช่น อาจารย์ภณ": [
 "e.g. Master Pon",
 "例如 Pon 老师"
+],
+"เช่น เขาคิดกับฉันอย่างไร เราจะกลับมาคบกันไหม?": [
+"e.g. How does he/she feel about me? Will we get back together?",
+"例如：对方怎么看我？我们会复合吗？"
 ],
 "เช่น เจ้าบ่าว 3 มี.ค. 2537 · เจ้าสาว 9 ก.ค. 2538": [
 "e.g. Groom 3 Mar 1994 · Bride 9 Jul 1995",
@@ -12539,6 +12619,10 @@
 "Draw 3 Tarot cards: you, the one on your mind, and the future of the relationship",
 "抽3张塔罗牌：您自己、您思念的人，以及这段关系的未来"
 ],
+"เปิดไพ่ทาโรต์ 3 ใบ ดูสถานการณ์งานตอนนี้ อุปสรรคและโอกาส และแนวทางข้างหน้า": [
+"Draw 3 tarot cards to see your work situation now, obstacles and opportunities, and the way ahead",
+"抽三张塔罗牌，看目前的工作状况、阻碍与机遇，以及前进的方向"
+],
 "เปิดไพ่ทาโรต์ออนไลน์ เลือกรูปแบบการเปิดไพ่ สับไพ่ จั่วไพ่ และอ่านคำทำนาย": [
 "Online tarot reading: choose a spread, shuffle, draw cards and read your fortune",
 "在线塔罗牌占卜：选择牌阵、洗牌、抽牌并解读预言"
@@ -12882,6 +12966,14 @@
 "เรื่อง": [
 "topic",
 "事项"
+],
+"เรื่องงานของคุณตอนนี้มีบางอย่างติดขัด": [
+"Something is holding your work up right now:",
+"你的工作目前有些受阻："
+],
+"เรื่องงานของคุณตอนนี้อยู่ในพลังที่ดี": [
+"Your work is in good energy right now:",
+"你的工作目前能量良好："
 ],
 "เรื่องต่าง ๆ จะเคลื่อนไหวเร็ว ข่าวดีหรือการเดินทางกำลังมา": [
 "Things will move fast; good news or travel is coming",
@@ -13247,6 +13339,10 @@
 "Choose a deck",
 "选择牌组"
 ],
+"เลือกสำรับไพ่ที่ถูกใจ": [
+"Choose a deck you like",
+"选择你喜欢的牌组"
+],
 "เลือกสิ่งที่ต้องการ": [
 "Choose what you need",
 "选择您的需求"
@@ -13270,6 +13366,10 @@
 "เลือกอีก": [
 "Choose",
 "再选"
+],
+"เลือกเมนูที่อยากถาม": [
+"Choose what you want to ask",
+"选择想问的项目"
 ],
 "เลือกเลขเหล่านี้เป็นเลขลงท้ายรหัส เบอร์ หรือวันนัดสำคัญ และพกของสี": [
 "Use these numbers as endings for passwords, phone numbers or important dates, and carry something in",
@@ -13607,6 +13707,10 @@
 "Tai Sui remedy and merit-making in Chinese tradition",
 "按华人传统化解太岁与做功德"
 ],
+"แก้ไข": [
+"Edit",
+"修改"
+],
 "แก้ไขข้อมูล": [
 "Edit details",
 "编辑资料"
@@ -13690,6 +13794,18 @@
 "แต่ละศาสตร์เหมาะกับเรื่องไหน กดอ่านรายละเอียดได้": [
 "See what each art is good for — tap for details",
 "各命理术适合哪些主题，点击查看详情"
+],
+"แนวทางข้างหน้า": [
+"The way ahead",
+"前进方向"
+],
+"แนวทางข้างหน้าของเรื่องงานต้องปรับตัวสักหน่อย": [
+"The way ahead for your work needs a little adjusting:",
+"工作的前进方向需要稍作调整："
+],
+"แนวทางข้างหน้าของเรื่องงานเป็นไปในทางที่ดี": [
+"The way ahead for your work looks good:",
+"工作的前进方向看起来不错："
 ],
 "แนวเขียนคำทำนายของหมอดู.com": [
 "Mohdoo.com's reading guidelines",
@@ -14407,6 +14523,14 @@
 "In this matter, there is something within you to look after:",
 "在这件事上，你自己有需要照顾的地方："
 ],
+"ในเรื่องอุปสรรคและโอกาส ไพ่ชี้ว่ามีโอกาสดี ๆ รออยู่": [
+"On obstacles and opportunities, the card points to good opportunities ahead:",
+"在阻碍与机遇方面，牌面显示有好机会在等你："
+],
+"ในเรื่องอุปสรรคและโอกาส ไพ่เตือนให้ระวังบางเรื่อง": [
+"On obstacles and opportunities, the card warns you to be careful about something:",
+"在阻碍与机遇方面，牌面提醒你要留意一些事："
+],
 "ใบ": [
 "cards",
 "张"
@@ -14674,6 +14798,10 @@
 "ไพ่ 3 ใบ · ถาม 1 เรื่อง": [
 "3 cards · 1 question",
 "三张牌 · 一个问题"
+],
+"ไพ่ 3 ใบ · ถามอะไรก็ได้ 1 เรื่อง": [
+"3 cards · ask about anything, 1 question",
+"三张牌 · 任何问题问一个"
 ],
 "ไพ่ 36 ใบ อ่านเหตุการณ์ใกล้ตัวแบบตรงไปตรงมา": [
 "36 cards for a straightforward read on everyday events",

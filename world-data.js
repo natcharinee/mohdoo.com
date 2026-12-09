@@ -110,7 +110,7 @@ const WORLD_SCIENCES = [
   // ---------- ยุโรป ----------
   { id: 'tarot', th: 'ไพ่ทาโรต์', intl: 'Tarot', region: 'อิตาลี / ยุโรป', regions: ['europe'], methods: ['cards'],
     desc: 'ไพ่ 78 ใบที่เริ่มจากเกมไพ่ในอิตาลีช่วงศตวรรษที่ 15 ก่อนนิยมใช้พยากรณ์ในยุโรป อ่านสัญลักษณ์และตำแหน่งของไพ่ตามคำถาม',
-    needs: ['คำถาม 1 เรื่อง'], packages: ['love-free', 'daily-free', 'fortune'] },
+    needs: ['คำถาม 1 เรื่อง'], packages: ['love-free', 'work-tarot', 'daily-free', 'fortune'] },
   { id: 'lenormand', th: 'ไพ่เลอนอร์ม็อง', intl: 'Lenormand', region: 'ยุโรป', regions: ['europe'], methods: ['cards'],
     desc: 'ไพ่ 36 ใบจากยุโรปศตวรรษที่ 19 ตั้งชื่อตามหมอดูชาวฝรั่งเศส อ่านไพ่ต่อกันเป็นประโยค ตอบเรื่องในชีวิตประจำวันได้ตรงไปตรงมา',
     needs: ['คำถาม 1 เรื่อง'] },
@@ -216,7 +216,7 @@ WORLD_SCIENCES.forEach((s) => { s.topics = [...new Set((s.good || []).map((g) =>
 // =====================================================================
 const NAV_CATEGORIES = [
   { id: 'cards', icon: '🃏', name: 'ไพ่ทำนาย', desc: 'เปิดไพ่ตอบคำถาม เห็นภาพเรื่องความรัก การงาน และทางเลือก', subs: [
-    { name: 'ไพ่ทาโรต์หรือไพ่ยิปซี', sci: ['tarot'], pkg: ['tarot-ask', 'love-free', 'daily-free'] },
+    { name: 'ไพ่ทาโรต์หรือไพ่ยิปซี', sci: ['tarot'], pkg: ['tarot-ask', 'love-free', 'work-tarot', 'daily-free'] },
     { name: 'ไพ่ออราเคิล', sci: ['oracle'], pkg: [] }, // ซ่อนการขายชั่วคราว: รอหมอดูที่มีสำรับจริง
     { name: 'ไพ่เลอนอร์ม็อง', sci: ['lenormand'], pkg: [] }, // ยังไม่มีตำรา 36 ใบ · แพ็กเกจทาโรต์ไม่ใช่ศาสตร์เดียวกัน
     { name: 'ไพ่พรหมญาณ', sci: ['brahma-cards'], pkg: [] }, // ซ่อนการขายชั่วคราว: รอหมอดูที่มีสำรับจริง

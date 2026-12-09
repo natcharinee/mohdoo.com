@@ -80,6 +80,17 @@ function countryCard(x) {
     <span class="wc-left"><span class="wc-flag">${x.icon}</span><b>${esc(x.name)}</b></span>
     <span class="wc-tx"><span class="wc-sci">${names.map((n) => `<i>${esc(n)}</i>`).join('')}</span></span></button>`;
 }
+// แนะนำศาสตร์ที่ใช้ในหน้ารายการย่อย: เด่นเรื่องอะไร (อยู่บนสุด ก่อนเลือกเมนูที่อยากถาม)
+function sciIntro(list) {
+  return `<section class="sci-intro" aria-label="ศาสตร์นี้เด่นเรื่องอะไร">${list.map((s) => `
+    <div class="sci-item">
+      <div class="sci-top"><span class="svc-icon">${regionIcon(s)}</span>
+        <div><h3>${esc(s.th)}</h3><p class="w-intl">${esc(s.intl)}</p></div></div>
+      <p class="sci-short">${esc(s.short || s.desc)}</p>
+      ${s.good && s.good.length ? `<div class="sci-good"><small>เด่นเรื่อง</small>${s.good.map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}
+      <button class="sci-more" data-sci="${s.id}">อ่านรายละเอียดศาสตร์นี้ ›</button>
+    </div>`).join('')}</section>`;
+}
 function scienceCard(s, i) {
   const price = minPrice(s.packages);
   const hasPkg = !!(s.packages && s.packages.length);
@@ -149,16 +160,14 @@ function renderTypes() {
     return;
   }
   top.innerHTML = `<button class="wc-back" data-back>‹ ${esc(c.name)}</button>
-    <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><p class="wc-crumb">${esc(c.name)}</p><h2>${esc(sub.name)}</h2>${sub.note ? `<p>${esc(sub.note)}</p>` : ''}</div></div>${topicChips()}`;
-  const pk = sub.pkg.filter(pkgFits);
-  const sci = sub.sci.map(sciOf).filter(Boolean);
-  const sciShown = sci.filter(sciFits);
+    <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><p class="wc-crumb">${esc(c.name)}</p><h2>${esc(sub.name)}</h2>${sub.note ? `<p>${esc(sub.note)}</p>` : ''}</div></div>${sciIntro(sub.sci.map(sciOf).filter(Boolean))}`;
+  // หน้ารายการย่อยไม่มีตัวกรองเรื่องที่ถาม: แสดงทุกเมนูของรายการนี้ ไม่ว่าเคยเลือกเรื่องค้างไว้จากหน้าก่อน
+  const pk = sub.pkg;
   list.innerHTML =
-    heading('🛎️', 'แพ็กเกจ', sub.pkg.length ? `ค่าบริการ ${baht(SERVICE_PRICE)} · ราคาเดียวกันทุกเส้นทาง` : '') +
+    heading('🛎️', 'เลือกเมนูที่อยากถาม', sub.pkg.length ? `ค่าบริการ ${baht(SERVICE_PRICE)} · ราคาเดียวกันทุกเส้นทาง` : '') +
     (sub.pkg.length
-      ? (pk.length ? `<div class="w-pkgs wl-full">${pk.map((id) => pkgRow(id, c.subs.filter((x) => x.pkg.includes(id)).length > 1 ? sub.name : '')).join('')}</div>` : '<p class="empty wl-full">ไม่มีแพ็กเกจสำหรับเรื่องนี้ ลองเลือก “ทั้งหมด”</p>')
-      : '<p class="book-note wl-full">ยังไม่มีแพ็กเกจที่เปิดรับ อ่านหน้ารู้จักศาสตร์ด้านล่างได้</p>') +
-    (sci.length ? heading('📚', 'ศาสตร์ที่ใช้', 'แต่ละศาสตร์เหมาะกับเรื่องไหน กดอ่านรายละเอียดได้') + (sciShown.length ? sciShown : sci).map(scienceCard).join('') : '');
+      ? `<div class="w-pkgs wl-full">${pk.map((id) => pkgRow(id, c.subs.filter((x) => x.pkg.includes(id)).length > 1 ? sub.name : '')).join('')}</div>`
+      : '<p class="book-note wl-full">ยังไม่มีเมนูที่เปิดรับ อ่านหน้ารู้จักศาสตร์ด้านบนได้</p>');
 }
 
 // ดูดวงตามประเทศ: โซน → ประเทศ → ศาสตร์
