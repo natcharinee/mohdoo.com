@@ -294,19 +294,7 @@ function renderAnswer(result) {
   box.textContent = '';
   box.appendChild(el('small', 'a-label', 'คำตอบของแม่หมอ'));
   box.lastChild.id = 'answerHead';
-  if (a.parts.length) { // ถามหลายข้อ → ตอบทีละข้อ
-    const list = el('ul', 'a-parts');
-    a.parts.forEach((p) => {
-      const li = el('li');
-      li.append(el('span', 'a-q', `“${p.q}”`), el('b', 'a-v', p.verdict));
-      if (p.note) li.appendChild(el('small', 'a-n', p.note));
-      list.appendChild(li);
-    });
-    box.appendChild(list);
-  } else {
-    box.appendChild(el('h2', 'a-v', a.verdict));
-    if (a.note) box.appendChild(el('p', 'a-n', a.note));
-  }
+  box.appendChild(el('h2', 'a-v', a.headline));
   const ul = el('ul', 'a-lines');
   a.lines.forEach((l) => {
     const li = el('li');

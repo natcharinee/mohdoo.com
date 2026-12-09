@@ -100,10 +100,10 @@ test('ตารางคะแนนไพ่ครบ 22 + 4×14 ใบ แล�
 test('ถามแบบ ใช่/ไม่ใช่: ไพ่ดี → ตอบ "ได้" ชัด · ไพ่ร้าย → ตอบ "ไม่ได้" ไม่ก้ำกึ่ง', () => {
   const good = answer(three, [c('The Lovers'), c('Three of Cups'), c('Ten of Cups')], 'จะได้แต่งงานไหม');
   assert.equal(good.level, 'yes');
-  assert.match(good.headline, /^ตอบว่า “ได้”/);
+  assert.match(good.headline, /หนุน|เปิดกว้าง/);
   const bad = answer(three, [c('Five of Cups'), c('The Tower'), c('Ten of Swords')], 'จะได้แต่งงานไหม');
   assert.equal(bad.level, 'no');
-  assert.match(bad.headline, /^ตอบว่า “ไม่ได้”/);
+  assert.match(bad.headline, /ไม่เปิด|ตั้งหลัก/);
 });
 
 test('ได้แต่มีเงื่อนไข / ตอนนี้ยังไม่ — ยังเป็นคำตอบที่ตัดสินแล้ว บอกเงื่อนไขหรือสิ่งที่ต้องทำ', () => {
@@ -111,7 +111,7 @@ test('ได้แต่มีเงื่อนไข / ตอนนี้ย�
   assert.ok(['yes', 'yesIf'].includes(cond.level));
   const notNow = answer(three, [c('Two of Swords'), c('The Moon'), c('Four of Pentacles')], 'จะได้ขึ้นเงินเดือนไหม');
   assert.ok(['noNow', 'no'].includes(notNow.level));
-  assert.match(notNow.headline, /ไม่ได้/);
+  assert.match(notNow.headline, /ยังไม่|ติดขัด|ตั้งหลัก/);
   assert.ok(notNow.lines.some((l) => l.label === 'สิ่งที่ควรทำ'));
 });
 
@@ -131,19 +131,19 @@ test('ไพ่กลับหัวกลับทิศ: ไพ่ดีกล
 
 test('ชนิดคำถาม: ควร/ดีไหม · เมื่อไหร่ · ทำไม · อย่างไร', () => {
   const d = [c('The Chariot'), c('Six of Cups'), c('The World')];
-  assert.match(answer(three, d, 'ลาออกดีไหม').headline, /“ควร”/);
+  assert.match(answer(three, d, 'ลาออกดีไหม').lines[0].text, /“ลาออกดีไหม”/);
   const when = answer(three, d, 'จะแต่งงานเมื่อไหร่');
   assert.equal(when.kind, 'when');
   assert.match(when.headline, /ราว 3–6 เดือน/); // ไพ่ผลลัพธ์เป็นไพ่ชุดใหญ่
   assert.equal(answer(three, d, 'ทำไมเขาไม่ตอบแชท').kind, 'why');
-  assert.match(answer(three, d, 'ปีนี้ดวงเป็นอย่างไร').headline, /ภาพรวม/);
+  assert.match(answer(three, d, 'ปีนี้ดวงเป็นอย่างไร').lines[0].text, /^สำหรับเรื่อง “ปีนี้ดวงเป็นอย่างไร”/);
   assert.ok(answer(three, d, 'ปีนี้ดวงเป็นอย่างไร').lines.some((l) => l.label === 'ช่วงเวลาโดยประมาณ'));
 });
 
 test('คำถามสุขภาพ: ไม่ฟันธงใช่/ไม่ใช่ และเตือนให้ปรึกษาแพทย์', () => {
   const r = answer(three, [c('Death'), c('The Tower'), c('Ten of Swords')], 'ผ่าตัดครั้งนี้จะหายไหม');
   assert.equal(r.sensitive, true);
-  assert.doesNotMatch(r.headline, /ตอบว่า “/);
+  assert.doesNotMatch(r.headline, /ตอบว่า/);
   assert.ok(r.lines.some((l) => l.label === 'ข้อควรทราบ' && /แพทย์/.test(l.text)));
   assert.ok(!r.lines.some((l) => l.label === 'ช่วงเวลาโดยประมาณ'));
 });
@@ -167,30 +167,22 @@ test('readTarot ส่งคำตอบมาด้วย และ "ภาพ�
   assert.match(r.summary[0].text, /ช้าลงและฟังใจตัวเอง/); // ระดับ "ไม่" ใช้ข้อความภาพรวมที่ตรงกัน
 });
 
-// ---------- คำตอบ + สรุปรวมจุดเดียว · ถามหลายข้อ ----------
-test('ถามหลายข้อในประโยคเดียว: ตอบทีละข้อ ด้วยคำตอบที่ตรงกับแต่ละข้อ', () => {
-  const split = T.get('splitQuestions');
-  assert.deepEqual(JSON.parse(JSON.stringify(split('ความรักตอนนี้ของฉัน จะอยู่ยาวไหม มีโอกาสแต่งงานไหม'))), ['ความรักตอนนี้ของฉัน จะอยู่ยาวไหม', 'มีโอกาสแต่งงานไหม']);
-  assert.equal(split('จะได้แต่งงานไหม').length, 1);
-  const r = answer(three, [c('The Lovers'), c('The Chariot'), c('The Sun')], 'ความรักตอนนี้ของฉัน จะอยู่ยาวไหม มีโอกาสแต่งงานไหม');
-  assert.equal(r.parts.length, 2);
-  assert.match(r.parts[0].verdict, /^อยู่ยาว/);
-  assert.match(r.parts[1].verdict, /^มีโอกาส/);
-  assert.equal(r.level, 'yes');
-  // ไพ่ร้าย: คำตอบฝั่ง "ไม่" ของแต่ละข้อ
-  const bad = answer(three, [c('Five of Cups'), c('The Tower'), c('Ten of Swords')], 'จะอยู่ยาวไหม มีโอกาสแต่งงานไหม');
-  assert.equal(bad.parts[0].verdict, 'อยู่ไม่ยาว');
-  assert.equal(bad.parts[1].verdict, 'โอกาสน้อย');
+// ---------- คำตอบเป็นการบรรยายดวง ผูกกับคำถาม (ไม่ฟันธงใช่/ไม่ใช่) ----------
+test('คำตอบเล่าดวงตามลำดับไพ่ และอ้างคำถามของลูกค้าตรง ๆ', () => {
+  const q = 'ความรักตอนนี้ของฉัน จะอยู่ยาวไหม มีโอกาสแต่งงานไหม';
+  const r = answer(three, [c('The Lovers'), c('The Chariot'), c('The Sun')], q);
+  const story = r.lines[0];
+  assert.equal(story.label, 'ดวงเรื่องนี้');
+  assert.ok(story.text.startsWith(`สำหรับเรื่อง “${q}”`));
+  assert.match(story.text, /เริ่มจากไพ่ “คู่รัก”.*ต่อด้วยไพ่ “รถศึก”.*ปลายทางคือไพ่ “ดวงอาทิตย์”/);
 });
 
-test('ข้อเดียว: มี verdict (คำตอบสั้น) และ note (เหตุผลสั้น) แยกกัน อ่านง่าย', () => {
-  const r = answer(three, [c('The Lovers'), c('The Chariot'), c('The Sun')], 'จะได้แต่งงานไหม');
-  assert.equal(r.verdict, 'ได้');
-  assert.equal(r.parts.length, 0);
-  const cond = answer(three, [c('The Star'), c('Five of Cups'), c('Nine of Cups')], 'จะได้งานใหม่ไหม');
-  if (cond.level === 'yesIf') { assert.match(cond.verdict, /^ได้ แต่มีเงื่อนไข$/); assert.match(cond.note, /^ต้องระวังเรื่อง/); }
-  const no = answer(three, [c('The Tower'), c('Five of Cups'), c('Ten of Swords')], 'จะได้ไหม');
-  assert.equal(no.verdict, 'ไม่ได้');
+test('ไม่มีคำตอบแบบ ใช่/ไม่ใช่/ได้/ไม่ได้ ในหัวคำตอบและใบผลดวงสรุป ทุกระดับ', () => {
+  for (const d of [[c('The Lovers'), c('The Chariot'), c('The Sun')], [c('The Star'), c('Five of Cups'), c('Nine of Cups')], [c('Two of Swords'), c('The Moon'), c('Four of Pentacles')], [c('Five of Cups'), c('The Tower'), c('Ten of Swords')]]) {
+    const r = answer(three, d, 'จะได้แต่งงานไหม');
+    assert.doesNotMatch(r.headline, /ตอบว่า|“ใช่”|ไม่ใช่|ไม่ได้|^ได้/);
+    assert.doesNotMatch(r.short, /ตอบว่า “/);
+  }
 });
 
 test('readTarot: notes = ข้อสังเกตจากไพ่ ไม่ซ้ำกับคำตอบ (ตัดภาพรวมพลังงาน/คำแนะนำออก)', () => {
