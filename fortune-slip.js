@@ -183,6 +183,15 @@ slipEl.setAttribute('aria-modal', 'true');
 slipEl.setAttribute('aria-label', 'ใบผลดวง');
 $('screen').appendChild(slipEl);
 
+// ใบผลดวงสั้นประมาณ 1 จอมือถือ: สรุปภาพรวม + แนวทางปรับ 2 ข้อ (ไม่แยกรายเรื่อง) · ตัดข้อความยาวที่ช่องว่างหรือ “ · ”
+const SLIP_MAX = 170;
+function clipText(t, max = SLIP_MAX) {
+  const x = String(t || '').replace(/\s+/g, ' ').trim();
+  if (x.length <= max) return x;
+  const cut = x.slice(0, max);
+  const at = Math.max(cut.lastIndexOf(' · '), cut.lastIndexOf(' '));
+  return `${cut.slice(0, at > max * 0.5 ? at : max).replace(/[\s·:;,]+$/, '')}…`;
+}
 function slipHTML(s) {
   const u = currentUser() || {};
   const name = displayName(u, true);
@@ -209,15 +218,13 @@ function slipHTML(s) {
     </div>
     ${s.cardsLine ? `<p class="sl-cards">${esc(s.cardsLine)}</p>` : ''}
     <div class="sl-verse">${s.text.verse.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
-    ${s.text.answer ? `<div class="sl-answer"><h4 class="sl-overall"><span>คำตอบของแม่หมอ</span></h4><p>${esc(s.text.answer)}</p></div>` : ''}
-    <div class="sl-story">${s.text.topics.map((t) => `<p><b>${esc(t.label)}</b>${esc(t.text)}</p>`).join('')}</div>
     <div class="sl-total">
       <h4 class="sl-overall"><span>${esc(s.text.overallTitle || 'ดวงโดยรวม')}</span></h4>
       ${s.score ? `<div class="sl-overall-stars">${stars(s.score)}</div>` : ''}
-      <p>${esc(s.text.overall || s.summary)}</p>
+      <p>${esc(clipText(s.text.answer || s.text.overall || s.summary, s.text.answer ? 240 : SLIP_MAX))}</p>
     </div>
     ${(s.text.advice || []).length ? `<div class="sl-advice"><h4 class="sl-overall"><span>ทางเสริมดวง</span></h4>
-      <ul>${s.text.advice.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+      <ul>${s.text.advice.slice(0, 2).map((a) => `<li>${esc(clipText(a, 70))}</li>`).join('')}</ul></div>` : ''}
     ${s.season ? `<div class="sl-advice sl-season"><h4 class="sl-overall"><span>${esc(s.season.title)}</span></h4>
       <ul>${s.season.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><small>${esc(s.season.belief)}</small></div>` : ''}
     ${lucky ? `<div class="sl-lucky">
@@ -226,7 +233,7 @@ function slipHTML(s) {
       <div><small>เลขนำโชค</small><b>${lucky.nums.join(' · ')}</b></div>
       ${lucky.avoid ? `<div class="sl-avoid"><small>สีที่ควรเลี่ยง</small><b><i style="background:${HEX[lucky.avoid] || '#888'}"></i>สี${esc(lucky.avoid)}</b></div>` : ''}
     </div>` : ''}
-    ${arts.length ? `<div class="sl-strip" aria-hidden="true">${arts.map((c) => `<span class="${c.rev ? 'rev' : ''}"><img src="${esc(c.img)}" alt="" decoding="async"></span>`).join('<i>✦</i>')}</div>` : SLIP_ART.clouds}
+    ${arts.length ? '' : SLIP_ART.clouds}
   </article>`;
 }
 
