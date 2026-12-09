@@ -197,11 +197,13 @@ function slipHTML(s) {
   // ไพ่ทาโรต์: ใบผลดวงใช้โทนสีของสำรับที่ลูกค้าเลือก
   const deck = s.deck && /^[a-z]+$/.test(s.deck) ? s.deck : '';
   // ใบผลดวง = โลโก้ · กลอน · คำตอบแม่หมอ · สรุปรวม · ทางเสริมดวง (สั้นพอดี 1 จอมือถือ)
-  const total = clipText(s.text.overall || s.summary, 200);
+  // สรุปไพ่: เอาเฉพาะภาพรวม (ตัดหัวข้อเสริมที่ต่อท้ายออก ไม่ให้ข้อความขาดกลางประโยค)
+  const total = clipText(String(s.text.overall || s.summary || '').replace(/^ภาพรวมพลังงาน:\s*/, '').split(/\s(?=(?:น้ำหนัก(?:ของเรื่อง)|การไหล(?:ของธาตุ)|ธาตุที่(?:โดดเด่น)|ไพ่แก่น(?:ของเรื่อง)|คำแนะนำ(?:จากแม่หมอ)):)/)[0], 200);
   return `<article class="slip"${deck ? ` data-deck="${deck}"` : ''} id="slipPaper">
     <header class="sl-head">
       <div class="sl-logo" translate="no"><span class="sl-moon">☾</span>หมอดู<span>.com</span></div>
       <p class="sl-type">ใบผลดวง · FORTUNE RECEIPT</p>
+      ${s.cards ? cardRowHTML(s.cards, s.ratio) : ''}
     </header>
     <div class="sl-verse">${s.text.verse.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
     ${s.text.answer ? `<div class="sl-answer"><h4 class="sl-overall"><span>คำตอบของแม่หมอ</span></h4><p>${esc(clipText(s.text.answer, 240))}</p></div>` : ''}
