@@ -879,7 +879,7 @@ body.app-ui .table-svg { height: 214px; bottom: auto; }
 .we-txt small { font-size: .72rem; color: var(--muted); line-height: 1.45; }
 .we-go { font-size: 1.5rem; color: var(--gold); }
 
-/* =====================================================================
+/* ==============================================================
    เว็บเต็มจอ: แท็บเล็ต / คอมพิวเตอร์ (ไม่มีกรอบโทรศัพท์แล้ว)
    ===================================================================== */
 .stage, .btn-side, .statusbar, .home-indicator { display: none !important; }
@@ -2365,3 +2365,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   /* เมนูหลักล่าง: จัดปุ่มให้อยู่กลางพื้นที่ฝั่งขวาของแถบซ้าย (ตรงกับกึ่งกลางรูปโต๊ะหมอดู) */
   body.app-ui .tabbar { --tab-m: max(28px, calc((100vw - var(--side-w) - 760px) / 2)); padding-inline: calc(var(--side-w) + var(--tab-m)) var(--tab-m); }
 }
+=======
+/* ปุ่มเปิด/ปิดเพลงพื้นหลัง (ใช้สไตล์เดียวกับปุ่มโหมดสว่าง/มืด) */
+.music-btn svg { display: block; }
+#app > .theme-btn.music-btn { right: calc(max(12px, var(--gut, 12px)) + 132px); }
