@@ -93,7 +93,7 @@
     b.addEventListener('click', () => {
       sideTab = t.dataset.tabId;
       showView();
-      if (views[sideTab] && !views[sideTab].childElementCount) t.click(); // ชุดเมนูว่าง (หมอดูประจำตัว) → เปิดหน้านั้นทางขวาทันที
+      if (sideTab === 'ai') t.click(); // หมอดูประจำตัวไม่มีรายการให้เลือก (มีแต่ข้อความอธิบาย) → เปิดหน้านั้นทางขวาทันที
     });
     nav.appendChild(b);
     return { b, t };
@@ -191,6 +191,12 @@
       box.hidden = !open;
       if (open && !box.childElementCount) {
         box.replaceChildren(...items().map((it) => {
+          if (it.info) { // ข้อความอธิบายเฉย ๆ ไม่ใช่ปุ่ม
+            const n = el('div', 'side-info');
+            n.append(el('span', 'side-em', it.icon), el('div', null));
+            n.lastChild.append(el('b', null, it.name), el('span', null, it.text));
+            return n;
+          }
           const b = el('button', 'side-link');
           b.type = 'button';
           const em = el('span', 'side-em', it.avatar ? null : it.icon);
@@ -225,14 +231,13 @@
       setTimeout(() => { const b = inPanel('mongkolPanel', `[data-mk="${k}"]`); if (b) b.click(); }, 120);
     },
   })));
-  // หมอดูประจำตัว: dropdown เดียว · ดวงของคุณวันนี้ + คำถามแนะนำ (กดแล้วเปิดหน้าทางขวาแล้วส่งคำถามให้เลย)
+  // หมอดูประจำตัว: dropdown เดียวกางไว้ · ข้อความบอกว่าเมนูนี้ทำอะไรได้ (ไม่ใช่ปุ่ม)
   const aiV = mkView('ai');
-  const aiGo = (fn) => () => { const p = $id('aiPanel'); if (!p || !p.classList.contains('open')) { const t = document.querySelector('.tab-center'); if (t) t.click(); } setTimeout(fn, 160); };
-  sideGroup(aiV, 'ai', '🔮', 'หมอดูประจำตัว', () => [{ icon: '📜', name: 'ดวงของคุณวันนี้', run: aiGo(() => {}) }].concat(
-    (typeof AI_SUGGEST !== 'undefined' ? AI_SUGGEST : []).map((q) => ({ icon: '✦', name: q, run: aiGo(() => {
-      const c = inPanel('aiPanel', `[data-ask="${q}"]`);
-      if (c) c.click(); else if (typeof ask === 'function') ask(q);
-    }) }))));
+  sideGroup(aiV, 'ai', '🔮', 'หมอดูประจำตัว', () => [
+    { info: true, icon: '🌙', name: 'ถามดวงได้ 24 ชั่วโมง', text: 'สงสัยเรื่องไหนถามแม่หมอ AI ได้เลย ไม่จ่ายเพิ่ม' },
+    { info: true, icon: '📜', name: 'รายงานดวงทุกวัน', text: 'ดึงจากข้อมูลวันเกิดของคุณ' },
+    { info: true, icon: '⚡', name: 'ตอบทันที', text: 'ไม่ต้องรอคิวหมอดู' },
+  ], true);
   // บัญชี: ทุกรายการอยู่ใน dropdown เดียว · กดแล้วเปิดแท็บบัญชีทางขวาก่อนแล้วจึงสั่งงาน
   const acV = mkView('account');
   const acGo = (fn) => () => { ensureTab('tabAccount', 'profilePanel'); setTimeout(fn, 160); };

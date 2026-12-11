@@ -476,6 +476,9 @@ html[data-theme="light"] .side-empty { border: 1px dashed rgba(124, 43, 171, 0.2
 @media (min-width: 960px) {
 html[data-theme="light"] .side-avatar .seer-av { box-shadow: 0 0 0 1.5px rgba(79, 56, 148, 0.248); }
 }
+@media (min-width: 960px) {
+html[data-theme="light"] .side-info { border: 1px solid rgba(124, 43, 171, 0.14); background-color: rgba(67, 45, 134, 0.015); }
+}
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }
