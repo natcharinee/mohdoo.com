@@ -138,6 +138,7 @@ function renderTypes() {
   const sub = c && state.sub != null ? c.subs[+state.sub] : null;
   const top = $('worldCountries');
   const list = $('worldList');
+  list.classList.remove('fold');
   if (!c) {
     top.innerHTML = `<div class="wc-grid wt-grid">${NAV_CATEGORIES.map(categoryCard).join('')}</div>`;
     list.hidden = true;
@@ -160,6 +161,20 @@ function renderTypes() {
     (sub.pkg.length
       ? `<div class="w-pkgs wl-full">${pk.map((id) => pkgRow(id, c.subs.filter((x) => x.pkg.includes(id)).length > 1 ? sub.name : '')).join('')}</div>`
       : '<p class="book-note wl-full">ยังไม่มีเมนูที่เปิดรับ</p>');
+  // บนคอม (หน้านี้อยู่ในกรอบขวา): ซ่อนรายการบริการไว้ก่อน ให้ลูกค้ากด "ทำนายดวง" แล้วจึงเลือกบริการ
+  if (sub.pkg.length && document.documentElement.classList.contains('in-side')) {
+    const sc = sciOf(sub.sci[0]);
+    const guide = SCIENCE_GUIDE[sub.sci[0]];
+    const isCards = c.id === 'cards';
+    // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาจากสำรับ amethyst เป็นพัด · ศาสตร์อื่นใช้รูปแม่หมอเดิม
+    const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/amethyst/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
+    const how = isCards && sub.sci[0] === 'tarot'
+      ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
+    list.insertAdjacentHTML('afterbegin', `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(sub.name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
+      <div class="wl-cta wl-full"><button class="btn-gold" data-reveal>ทำนายดวง</button></div>`);
+    list.classList.add('fold');
+    pickerSub = { c, sub };
+  }
 }
 
 // ดูดวงตามประเทศ: โซน → ประเทศ → ศาสตร์
@@ -230,6 +245,18 @@ function openDetail(id, opt = '') {
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
 }
+// ปุ่ม "ทำนายดวง" ของหน้าแนะนำศาสตร์ (บนคอม): เปิดหน้าต่างให้เลือกบริการ ไม่แสดงรายการค้างบนหน้า
+let pickerSub = null;
+function openServicePicker() {
+  if (!pickerSub) return;
+  const { c, sub } = pickerSub;
+  current = null;
+  $('wdBody').innerHTML = `<div class="book-head"><div class="book-icon">${c.icon}</div><h2 id="wdTitle">${esc(sub.name)}</h2></div>
+    ${heading('🛎️', 'เลือกเมนูที่อยากถาม', `ค่าบริการ ${baht(SERVICE_PRICE)} · ราคาเดียวกันทุกเส้นทาง`)}
+    <div class="w-pkgs">${sub.pkg.map((id) => pkgRow(id, c.subs.filter((x) => x.pkg.includes(id)).length > 1 ? sub.name : '')).join('')}</div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
 function openPackage(id) {
   const p = svcOf(id);
   if (!p) return;
@@ -283,6 +310,7 @@ document.addEventListener('click', (e) => {
   if (sci) { openDetail(sci.dataset.sci); return; }
   const opt = t.closest('[data-opt]');
   if (opt && current) { openDetail(current.id, opt.dataset.opt); return; }
+  if (t.closest('[data-reveal]')) { openServicePicker(); return; }
   const pkg = t.closest('[data-pkg]');
   if (pkg) { openPackage(pkg.dataset.pkg); return; }
   if (t.closest('[data-notify]')) { toast('เราจะแจ้งเตือนเมื่อเปิดจอง (ตัวอย่าง — ยังไม่เชื่อมระบบหลังบ้าน)'); return; }
