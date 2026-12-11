@@ -2343,7 +2343,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 /* ============ เดสก์ท็อป ≥960px: แถบซ้าย (เมนูดูดวงตามประเภท/ประเทศ + ปุ่มแจ้งเตือน โหมด ภาษา) · เมนูหลักยังอยู่แถบล่าง ============ */
 .side-menu, .side-about { display: none; }
 @media (min-width: 960px) {
-  :root { --side-w: clamp(320px, 29vw, 420px); --bar-h: 0px; }
+  :root { --side-w: clamp(340px, 30vw, 440px); --bar-h: 0px; }
   body.app-ui .side-menu {
     display: flex; flex-direction: column; gap: 4px; position: absolute; left: 0; top: 0; bottom: var(--bar-h); width: var(--side-w); z-index: 24;
     padding: 22px 14px 14px; overflow: hidden;
@@ -2422,7 +2422,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-tab:hover { background: none; }
   .side-tab .side-ico { width: 46px; height: 46px; border-radius: 50%; background: rgba(13, 7, 36, .55); border: 1px solid rgba(227, 179, 255, .28); transition: border-color .2s, box-shadow .2s; }
   .side-tab:hover .side-ico { border-color: rgba(245, 201, 107, .55); }
-  .side-tab .side-label { font-size: .7rem; line-height: 1.25; white-space: nowrap; color: var(--muted); }
+  .side-tab .side-label { max-width: 100%; padding: 0 3px; font-size: .7rem; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; color: var(--muted); }
+  html:lang(th) .side-tab .side-label { white-space: nowrap; max-width: none; padding: 0; } /* ภาษาไทยบรรทัดเดียว · EN/中文 ขึ้นบรรทัดใหม่ได้ */
   .side-tab.active { background: none; box-shadow: none; }
   .side-tab.active .side-ico { border-color: var(--gold); background: rgba(245, 201, 107, .14); box-shadow: 0 0 12px rgba(245, 201, 107, .25); }
   .side-tab.active .side-label { color: var(--gold-2); }
