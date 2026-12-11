@@ -66,24 +66,26 @@
     else if (want) audio.play().catch(() => {});
   });
 
-  const mount = () => {
-    // วางถัดจากปุ่มโหมดสว่าง/มืด (สมาชิก: อยู่ใน .top-actions · ผู้เยี่ยมชม: อยู่ใน #app)
+  // วางไว้ติดหน้าปุ่มโหมดสว่าง/มืด ในแถวเดียวกัน (สมาชิก: .top-actions · ผู้เยี่ยมชม: #app)
+  // ปุ่มโหมดอาจถูกย้ายเข้า .top-actions ทีหลัง (server-sync.js) → วางซ้ำตามตำแหน่งล่าสุดจนกว่าจะอยู่ใน .top-actions
+  const place = () => {
     const anchor = document.getElementById('themeBtn');
     if (!anchor) return false;
-    if (document.getElementById('musicBtn')) return true;
-    btn = document.createElement('button');
-    btn.id = 'musicBtn';
-    btn.type = 'button';
-    btn.className = 'theme-btn music-btn';
-    btn.addEventListener('click', toggle);
-    anchor.after(btn);
-    render(false);
-    if (want) resumeOnGesture();
-    return true;
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'musicBtn';
+      btn.type = 'button';
+      btn.className = 'theme-btn music-btn';
+      btn.addEventListener('click', toggle);
+      render(false);
+      if (want) resumeOnGesture();
+    }
+    if (btn.nextSibling !== anchor) anchor.before(btn);
+    return !!anchor.closest('.top-actions');
   };
-  // ปุ่มโหมดสว่าง/มืดถูกสร้างทีหลัง → รอจนกว่าจะมี
-  if (!mount()) {
-    const mo = new MutationObserver(() => { if (mount()) mo.disconnect(); });
+  if (!place()) {
+    const mo = new MutationObserver(() => { if (place()) mo.disconnect(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(() => mo.disconnect(), 20000); // ผู้เยี่ยมชมไม่มี .top-actions → เลิกรอ
   }
 })();
