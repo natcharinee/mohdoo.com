@@ -225,8 +225,14 @@
       setTimeout(() => { const b = inPanel('mongkolPanel', `[data-mk="${k}"]`); if (b) b.click(); }, 120);
     },
   })));
-  // หมอดูประจำตัว: ไม่มีเมนูย่อยในแถบซ้าย (คำบรรยายและคำถามแนะนำอยู่ฝั่งขวา) · กดปุ่มวงกลมแล้วเปิดหน้าทางขวาเลย
+  // หมอดูประจำตัว: dropdown เดียว · ดวงของคุณวันนี้ + คำถามแนะนำ (กดแล้วเปิดหน้าทางขวาแล้วส่งคำถามให้เลย)
   const aiV = mkView('ai');
+  const aiGo = (fn) => () => { const p = $id('aiPanel'); if (!p || !p.classList.contains('open')) { const t = document.querySelector('.tab-center'); if (t) t.click(); } setTimeout(fn, 160); };
+  sideGroup(aiV, 'ai', '🔮', 'หมอดูประจำตัว', () => [{ icon: '📜', name: 'ดวงของคุณวันนี้', run: aiGo(() => {}) }].concat(
+    (typeof AI_SUGGEST !== 'undefined' ? AI_SUGGEST : []).map((q) => ({ icon: '✦', name: q, run: aiGo(() => {
+      const c = inPanel('aiPanel', `[data-ask="${q}"]`);
+      if (c) c.click(); else if (typeof ask === 'function') ask(q);
+    }) }))));
   // บัญชี: ทุกรายการอยู่ใน dropdown เดียว · กดแล้วเปิดแท็บบัญชีทางขวาก่อนแล้วจึงสั่งงาน
   const acV = mkView('account');
   const acGo = (fn) => () => { ensureTab('tabAccount', 'profilePanel'); setTimeout(fn, 160); };
