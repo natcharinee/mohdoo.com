@@ -133,6 +133,7 @@ function render() {
 }
 
 // หน้าแนะนำศาสตร์ในกรอบขวา (บนคอม): พัดไพ่/รูปแม่หมอ · คำบรรยาย · เด่นเรื่อง · ขั้นตอน (ไพ่) · ปุ่มทำนายดวงเข้าชำระเงิน
+const FAN_DECK = { tarot: 'amethyst', oracle: 'picnic', lenormand: 'doodles', 'brahma-cards': 'classic' };
 // เลือกบริการสำหรับปุ่ม "ทำนายดวง": แพ็กเกจที่เปิดจองก่อน · ไม่มีก็ใช้ตัวที่ต้องทำผ่านแอป · ไม่มีเลยคืนค่า null
 function pickSvc(ids) {
   const l = ids.map(svcOf).filter(Boolean);
@@ -141,8 +142,9 @@ function pickSvc(ids) {
 function introHTML(sciId, name, isCards, svc, note) {
   const sc = sciOf(sciId);
   const guide = SCIENCE_GUIDE[sciId];
-  // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาจากสำรับ amethyst เป็นพัด · ศาสตร์อื่นใช้รูปแม่หมอเดิม
-  const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/amethyst/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
+  // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาเป็นพัด · แต่ละชนิดใช้สำรับต่างกันให้เห็นความต่าง (ชั่วคราว: ยืมสำรับทาโรต์ 6 แบบที่มีอยู่ไปก่อน) · ศาสตร์อื่นใช้รูปแม่หมอเดิม
+  const deck = FAN_DECK[sciId] || (sciId ? 'amethyst' : 'whiskers');
+  const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
   const how = isCards
     ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
   const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(svc.name)}">ทำนายดวง</button>`

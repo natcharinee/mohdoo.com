@@ -330,3 +330,7 @@ html.in-side .wl-intro p + p { margin-top: 6px; }
 html.in-side .wl-good { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
 html.in-side .wl-good b { font-weight: 500; color: var(--gold-2, #ffe7a8); font-size: .9rem; margin-right: 2px; }
 html.in-side .wl-good span { padding: 4px 12px; border-radius: 999px; font-size: .84rem; color: #2a1503; background: linear-gradient(135deg, #ffe7a8, #f5c96b); }
+
+/* คอลัมน์แคบ (ขนาดแอปมือถือ): พัดไพ่เล็กลงให้พอดีกว้าง ไม่ล้นจอ */
+html.in-side .wl-fan { height: 150px; margin-bottom: 30px; }
+html.in-side .wl-fan img { margin: 0 -6%; }
