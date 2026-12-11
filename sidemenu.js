@@ -84,12 +84,15 @@
     const titleOf = (n) => (n.querySelector ? (n.querySelector('.sec-head h3') || {}).textContent : '') || '';
     const cards = [...body.children].filter((n) => n.matches('.pf-card'));
     const hit = acSec && cards.some((n) => titleOf(n).trim() === acSec);
+    // ยังไม่ได้เลือกจากเมนูซ้าย = หน้าหลักของบัญชี (ส่วนหัวโปรไฟล์ สถิติ และข้อมูลส่วนตัว/ดวงชะตา) · เลือกแล้วแสดงเฉพาะหัวข้อนั้น
+    const home = cards.find((n) => titleOf(n).trim() === 'ข้อมูลดวงชะตา') || cards[0];
     [...body.children].forEach((n) => {
       let show = true;
-      if (wide) show = hit ? n.matches('.pf-card') && titleOf(n).trim() === acSec : n.matches('.pf-hero, .pf-stats');
+      if (wide) show = hit ? n.matches('.pf-card') && titleOf(n).trim() === acSec : n.matches('.pf-hero, .pf-stats') || n === home;
       n.style.display = show ? '' : 'none';
     });
-    Object.entries(acBtns).forEach(([k, b]) => b.classList.toggle('active', k === acSec));
+    const cur = hit ? acSec : 'ข้อมูลดวงชะตา';
+    Object.entries(acBtns).forEach(([k, b]) => b.classList.toggle('active', k === cur));
   };
   const scrollSec = (title) => {
     acSec = title;
