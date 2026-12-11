@@ -2343,7 +2343,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 /* ============ เดสก์ท็อป ≥960px: แถบซ้าย (เมนูดูดวงตามประเภท/ประเทศ + ปุ่มแจ้งเตือน โหมด ภาษา) · เมนูหลักยังอยู่แถบล่าง ============ */
 .side-menu, .side-about { display: none; }
 @media (min-width: 960px) {
-  :root { --side-w: 264px; --bar-h: 65px; }
+  :root { --side-w: clamp(320px, 29vw, 420px); --bar-h: 0px; }
   body.app-ui .side-menu {
     display: flex; flex-direction: column; gap: 4px; position: absolute; left: 0; top: 0; bottom: var(--bar-h); width: var(--side-w); z-index: 24;
     padding: 22px 14px 14px; overflow: hidden;
@@ -2379,33 +2379,25 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-about { position: relative; flex: none; display: none; width: 36px; height: 36px; margin: 0; padding: 0; justify-content: center; text-decoration: none; border-radius: 50%;
     background: rgba(13, 7, 36, .55); border: 1px solid rgba(227, 179, 255, .28); color: var(--gold-2); }
   body.app-ui .side-about { display: flex; }
+  body.app-ui .top-actions .side-about { width: 36px; height: 36px; }
   .side-about:hover { border-color: var(--gold); background: rgba(13, 7, 36, .55); color: var(--gold-2); }
   .side-about .side-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .side-about .side-ico { width: auto; }
-  .side-line { text-decoration: none; }
-  .side-line .side-ico img { width: 1.3rem; height: 1.3rem; display: block; }
   .side-about .side-ico svg { width: 19px; height: 19px; }
   .side-about svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  /* โหมดสว่าง/มืด + ภาษา → ล่างซ้ายของแถบเมนู · มุมขวาบนเหลือแจ้งเตือน (กับปุ่มเพลง) */
-  body.app-ui .top-actions { position: absolute; left: 0; right: auto; top: auto; bottom: calc(var(--bar-h) + 14px); width: var(--side-w); padding: 0 14px; display: flex; justify-content: center; align-items: center; gap: 8px; z-index: 30; pointer-events: none; }
-  body.app-ui .top-actions > * { pointer-events: auto; }
-  body.app-ui .top-actions > .note-bell { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(12px, var(--gut, 12px)); z-index: 6; }
-  body.app-ui #app .music-btn { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(max(12px, var(--gut, 12px)) + 44px); z-index: 6; }
-  /* หน้าบัญชี: ฟันเฟืองอยู่ขวาสุดของแผง → ชิดปุ่มเพลง/แจ้งเตือนเป็นแถวเดียว ห่างกัน 8px (ไม่ว่าจอกว้างแค่ไหน) */
-  body.app-ui:has(#profilePanel.open) .top-actions > .note-bell { right: 66px; }
-  body.app-ui:has(#profilePanel.open) #app .music-btn { right: 110px; }
+  /* ปุ่มโหมดสว่าง/มืด + ภาษา + แจ้งเตือน + เพลง อยู่มุมขวาบนแบบเดิม · ปุ่ม ? อยู่กึ่งกลางล่างของแถบซ้าย */
+  /* หน้าบัญชี: เว้นขวาสุดให้ฟันเฟือง · แถวปุ่มอยู่เหนือแผงเสมอ */
+  body.app-ui .top-actions { z-index: 30; }
+  body.app-ui:has(#profilePanel.open) .top-actions { right: 66px; }
   body.app-ui .top-actions > .lang-switch { position: relative; left: auto; bottom: auto; }
-  body.app-ui .top-actions .lang-menu { top: auto; bottom: calc(100% + 8px); right: 0; left: auto; }
-  body.app-ui .side-menu { padding-bottom: 58px; }
-  /* LINE ลงมาอยู่กับกลุ่มปุ่ม ? / โหมด / ภาษาด้านล่าง · ออกจากระบบอยู่ท้ายรายการเมนู */
-  .side-menu .side-line { flex: none; justify-content: center; }
   .side-scroll { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
   /* หมอดูแนะนำ: บนคอมแสดงเรียงเต็มความกว้าง ไม่ต้องเลื่อนข้างและไม่มีปุ่มลูกศร */
   body.app-ui .hs-wrap:has(> .seer-feat) > .hs-btn { display: none !important; }
   body.app-ui .seer-feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; scroll-snap-type: none; }
   body.app-ui .seer-feat .feat-card { width: auto; }
   /* แผงเลื่อน (หมอดู/มงคล): เว้นท้ายแผงให้พ้นปุ่มกลมกลางแถบล่าง */
-  body.app-ui .panel:not(.frame-panel) { padding-bottom: 56px; }
+  body.app-ui .panel, body.app-ui .frame-panel { bottom: 0; }
+  body.app-ui .panel:not(.frame-panel) { padding-bottom: 24px; }
   /* ปุ่ม ‹ กลับ ของทุกแผงชิดซ้าย */
   body.app-ui .panel-bar { padding-inline: 20px; }
   .side-view[hidden] { display: none; }
@@ -2413,7 +2405,37 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   button.side-link { width: 100%; border: 0; background: none; font: inherit; font-size: .86rem; text-align: left; cursor: pointer; }
   body.app-ui .mk-switch { display: none; }
   /* เมนูหลักล่าง: จัดปุ่มให้อยู่กลางพื้นที่ฝั่งขวาของแถบซ้าย (ตรงกับกึ่งกลางรูปโต๊ะหมอดู) */
-  body.app-ui .tabbar { --tab-m: max(28px, calc((100vw - var(--side-w) - 760px) / 2)); padding-inline: calc(var(--side-w) + var(--tab-m)) var(--tab-m); }
+  /* เมนูหลัก 5 ปุ่มย้ายไปแถบซ้าย: ซ่อนแถบล่างบนคอม (ยังอยู่ใน DOM ให้ปุ่มซ้ายสั่งงาน) */
+  body.app-ui .tabbar { display: none; }
+  /* ล่างสุดของแถบซ้าย: ชื่อชุดเมนูที่เลือก + ปุ่ม ? แล้วตามด้วยปุ่มวงกลม 5 ปุ่ม */
+  .side-foot { flex: none; padding-top: 10px; margin-top: 8px; border-top: 1px solid rgba(227, 179, 255, .14); }
+  .side-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 0; }
+  /* dropdown ซ้อน: หัวข้อระดับสองมีลูกศร รายการย่อยเยื้องเข้าไปอีกชั้น */
+  .side-sub-head { display: flex; align-items: center; gap: 10px; }
+  .side-sub-head .side-caret { width: 6px; height: 6px; }
+  .side-sub-head[aria-expanded="true"] { color: var(--gold-2); }
+  .side-sub-head[aria-expanded="true"] .side-caret { transform: translateY(2px) rotate(-135deg); }
+  .side-sub2 { margin: 0 0 6px 12px; }
+  .side-empty { padding: 6px 10px; font-size: .78rem; color: var(--muted); opacity: .8; }
+  .side-sub2 .side-link { font-size: .82rem; padding: 6px 10px; }
+  .side-tab { min-width: 0; overflow: visible; flex-direction: column; gap: 5px; padding: 2px 0 0; background: none; border: 0; border-radius: 12px; justify-content: flex-start; align-items: center; text-align: center; }
+  .side-tab:hover { background: none; }
+  .side-tab .side-ico { width: 46px; height: 46px; border-radius: 50%; background: rgba(13, 7, 36, .55); border: 1px solid rgba(227, 179, 255, .28); transition: border-color .2s, box-shadow .2s; }
+  .side-tab:hover .side-ico { border-color: rgba(245, 201, 107, .55); }
+  .side-tab .side-label { font-size: .7rem; line-height: 1.25; white-space: nowrap; color: var(--muted); }
+  .side-tab.active { background: none; box-shadow: none; }
+  .side-tab.active .side-ico { border-color: var(--gold); background: rgba(245, 201, 107, .14); box-shadow: 0 0 12px rgba(245, 201, 107, .25); }
+  .side-tab.active .side-label { color: var(--gold-2); }
+  .side-tab:focus-visible, .side-about:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .side-tab .side-tabico { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; filter: none; }
+  .side-tab .side-tabico svg { width: 100%; height: 100%; }
+  .side-tab .side-ico svg { width: 1.3rem; height: 1.3rem; }
+  .side-tab[data-tab-id="ai"] .side-tabico { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8, var(--gold) 55%, var(--gold-3)); box-shadow: 0 0 10px rgba(245, 201, 107, .5); }
+  .side-tab[data-tab-id="ai"] .side-tabico svg { width: 82%; height: 82%; }
+  .side-tab.active .tab-wheel svg, .side-tab.active .tab-seer svg { stroke: var(--gold); filter: drop-shadow(0 0 4px rgba(245, 201, 107, .6)); }
+  .side-tab.active .tab-wheel .tw-star, .side-tab.active .tab-seer .ts-star { fill: var(--gold-2); }
+  .side-tab.active .tab-seer .ts-ball { fill: rgba(177, 140, 255, .55); stroke: var(--gold-2); }
+  .side-link.active { color: var(--gold-2); background: rgba(227, 179, 255, .1); }
 }
 =======
 /* ปุ่มเปิด/ปิดเพลงพื้นหลัง (ใช้สไตล์เดียวกับปุ่มโหมดสว่าง/มืด) */
@@ -2438,3 +2460,41 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 ::-webkit-scrollbar-button:vertical:start:decrement { display: block; width: 12px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff6d8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b84a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points=%2212.0,2.0 14.6,8.4 21.5,8.9 16.3,13.4 17.9,20.1 12.0,16.5 6.1,20.1 7.7,13.4 2.5,8.9 9.4,8.4%22 fill=%22url(%23g)%22/%3E%3C/svg%3E") center / 11px no-repeat; }
 ::-webkit-scrollbar-button:vertical:end:increment { display: block; width: 12px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff6d8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b84a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z%22 fill=%22url(%23g)%22/%3E%3C/svg%3E") center / 11px no-repeat; }
 @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #b58cf0 rgba(40, 20, 90, .35); } }
+
+/* เมนูแถบซ้ายบนคอม: ทุกรายการเป็นกล่อง (การ์ดโปร่งแสงขอบม่วง · เปิดอยู่/เลือกอยู่ขอบทอง) */
+@media (min-width: 960px) {
+  .side-scroll { gap: 8px; padding: 2px 4px 6px 0; }
+  .side-view { gap: 8px; }
+  .side-view .side-head, .side-scroll > .side-logout {
+    padding: 12px 14px; border: 1px solid rgba(227, 179, 255, .22); border-radius: 14px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, .22), rgba(40, 20, 92, .42));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 4px 14px rgba(5, 2, 20, .35);
+    transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
+  }
+  .side-view .side-head:hover, .side-scroll > .side-logout:hover { border-color: rgba(245, 201, 107, .55); background: linear-gradient(135deg, rgba(139, 92, 246, .32), rgba(52, 26, 112, .5)); transform: translateY(-1px); }
+  .side-view .side-head[aria-expanded="true"], .side-view .side-head.active {
+    border-color: rgba(245, 201, 107, .6); color: var(--gold-2);
+    background: linear-gradient(135deg, rgba(245, 201, 107, .16), rgba(139, 92, 246, .26));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 16px rgba(245, 201, 107, .16);
+  }
+  .side-sub { gap: 6px; margin: 8px 0 4px; padding-left: 0; border-left: 0; }
+  .side-sub .side-link, .side-sub .side-sub-head {
+    padding: 9px 12px; border: 1px solid rgba(227, 179, 255, .16); border-radius: 12px;
+    background: rgba(255, 255, 255, .045); transition: border-color .2s, background .2s, color .2s;
+  }
+  .side-sub .side-link:hover { border-color: rgba(245, 201, 107, .5); background: rgba(139, 92, 246, .22); color: var(--text); }
+  .side-sub .side-sub-head[aria-expanded="true"], .side-sub .side-link.active { border-color: rgba(245, 201, 107, .5); background: rgba(245, 201, 107, .1); color: var(--gold-2); }
+  .side-sub2 { margin: 6px 0 2px 10px; gap: 5px; padding-left: 8px; border-left: 1px solid rgba(227, 179, 255, .2); }
+  .side-sub2 .side-link { padding: 7px 10px; border-radius: 10px; background: rgba(255, 255, 255, .03); }
+  .side-sub2 .side-sub2 { margin-left: 8px; }
+  .side-empty { padding: 8px 12px; border: 1px dashed rgba(227, 179, 255, .2); border-radius: 10px; }
+  .side-link.side-sub-head { width: 100%; }
+}
+
+/* รูปหมอดูในรายการแถบซ้าย */
+@media (min-width: 960px) {
+  .side-avatar { display: block; width: 36px; height: 36px; flex: none; }
+  .side-avatar .seer-av { width: 36px; height: 36px; box-shadow: 0 0 0 1.5px rgba(245, 201, 107, .55); }
+  .side-avatar .seer-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .side-avatar .seer-av i { font-size: 1.05rem; }
+}

@@ -1,5 +1,5 @@
 // ===== แถบเมนูซ้าย (เดสก์ท็อป ≥960px): ดูดวงตามประเภท / ตามประเทศ ย่อยเป็นรายการ =====
-// สร้างแถบซ้ายแยกจากเมนูล่าง (เมนูหลักยังอยู่แถบล่างเหมือนเดิม) · CSS ซ่อนแถบนี้ในจอแคบ
+// เมนูหลัก 5 ปุ่มอยู่ในแถบซ้าย (แถบล่างซ่อนบนจอกว้าง แต่ยังอยู่ใน DOM เป็นตัวสั่งงาน) · CSS ซ่อนแถบนี้ในจอแคบ
 // ข้อมูลหมวด/ประเทศมาจาก world-data.js (โหลดตอนกดเปิดครั้งแรก)
 (() => {
   const tabbar = document.querySelector('.tabbar');
@@ -13,9 +13,11 @@
   bar.appendChild(scroll);
   const GROUPS = [
     { id: 'method', emoji: '🔮', label: 'ดูดวงตามประเภท', all: 'world.html?mode=method',
-      items: () => NAV_CATEGORIES.map((c) => ({ href: `world.html?mode=method&f=${encodeURIComponent(c.id)}`, icon: c.icon, name: c.name })) },
+      items: () => NAV_CATEGORIES.map((c) => ({ href: `world.html?mode=method&f=${encodeURIComponent(c.id)}`, icon: c.icon, name: c.name,
+        kids: c.subs.map((x, i) => ({ href: `world.html?mode=method&f=${encodeURIComponent(c.id)}&sub=${i}`, name: x.name })) })) },
     { id: 'region', emoji: '🌏', label: 'ดูดวงตามประเทศ', all: 'world.html?mode=region',
-      items: () => WORLD_REGIONS.map((r) => ({ href: `world.html?mode=region&f=${encodeURIComponent(r.id)}`, icon: r.icon, name: r.name })) },
+      items: () => WORLD_REGIONS.map((r) => ({ href: `world.html?mode=region&f=${encodeURIComponent(r.id)}`, icon: r.icon, name: r.name,
+        kids: WORLD_SCIENCES.filter((s) => s.regions.includes(r.id)).map((s) => ({ href: `world.html?mode=region&f=${encodeURIComponent(r.id)}&sci=${encodeURIComponent(s.id)}`, name: s.th })) })) },
   ];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   let dataReady = typeof NAV_CATEGORIES !== 'undefined' && typeof WORLD_REGIONS !== 'undefined' ? Promise.resolve() : null;
@@ -26,15 +28,39 @@
     s.onerror = () => { dataReady = null; fail(); };
     document.head.appendChild(s);
   }));
-  const fill = (g, box) => {
-    box.replaceChildren(...g.items().map((it) => {
-      const a = el('a', 'side-link');
-      a.href = it.href;
-      a.dataset.tabId = 'home';
-      a.append(el('span', 'side-em', it.icon), el('span', null, it.name));
-      return a;
-    }));
+  const mkLink = (it) => {
+    const a = el('a', 'side-link');
+    a.href = it.href;
+    a.dataset.tabId = 'home';
+    a.append(...(it.icon ? [el('span', 'side-em', it.icon)] : []), el('span', null, it.name));
+    return a;
   };
+  // รายการซ้อนหลายชั้น (ประเภท → ศาสตร์ → บริการ / ประเทศ → ศาสตร์) เป็น dropdown ทุกชั้น
+  // กดหัวข้อแค่กางออก ฝั่งขวายังแสดงโต๊ะหมอดูจนกว่าลูกค้าจะเลือกบริการหรือศาสตร์ที่ปลายทาง
+  const build = (it, id) => {
+    if (it.href && !it.kids) return mkLink(it);
+    const wrap = el('div', 'side-group side-sub-group');
+    const head = el('button', 'side-link side-sub-head');
+    head.type = 'button';
+    head.setAttribute('aria-expanded', 'false');
+    const kids = el('div', 'side-sub side-sub2');
+    kids.id = id;
+    kids.hidden = true;
+    head.setAttribute('aria-controls', id);
+    head.append(...(it.icon ? [el('span', 'side-em', it.icon)] : []), el('span', null, it.name), el('i', 'side-caret'));
+    head.addEventListener('click', () => {
+      const open = head.getAttribute('aria-expanded') !== 'true';
+      head.setAttribute('aria-expanded', String(open));
+      kids.hidden = !open;
+      if (open && !kids.childElementCount) {
+        if (it.kids && it.kids.length) kids.replaceChildren(...it.kids.map((k, n) => build(k, `${id}-${n}`)));
+        else kids.appendChild(el('p', 'side-empty', it.empty || ''));
+      }
+    });
+    wrap.append(head, kids);
+    return wrap;
+  };
+  const fill = (g, box) => { box.replaceChildren(...g.items().map((it, n) => build(it, `${box.id}-${n}`))); };
   // โลโก้บนสุดของแถบซ้าย (ดึงจากโลโก้หน้าแรก) · กดแล้วกลับแท็บดูดวง
   const logo = el('button', 'side-logo');
   logo.type = 'button';
@@ -42,9 +68,45 @@
   const crown = document.querySelector('.app-title .logo-crown');
   if (crown) { const c = crown.cloneNode(true); c.querySelector('defs')?.remove(); c.classList.add('side-crown'); logo.appendChild(c); }
   logo.append(el('span', 'side-logo-th', 'หมอดู'), el('small', null, 'MOHDOO · TALE'));
-  logo.addEventListener('click', () => document.querySelector('.tabbar [data-tab-id="home"]')?.click());
+  logo.addEventListener('click', () => { sideTab = null; document.querySelector('.tabbar [data-tab-id="home"]')?.click(); showView(); });
   logo.setAttribute('translate', 'no');
   bar.insertBefore(logo, scroll); // โลโก้อยู่นอกส่วนเลื่อน ตรึงไว้บนสุด
+  // เมนูหลัก 5 ปุ่มวงกลมอยู่ล่างสุดของแถบซ้าย · กดแล้วเปลี่ยนเฉพาะชุดเมนู dropdown ด้านบน
+  // ฝั่งขวายังแสดงโต๊ะหมอดูต่อไปจนกว่าลูกค้าจะเลือกรายการใน dropdown (รายการสั่งงานผ่านปุ่มเดิมของแถบล่าง จึงใช้ตรรกะเดียวกับมือถือ)
+  const foot = el('div', 'side-foot');
+  const nav = el('nav', 'side-nav');
+  nav.setAttribute('aria-label', 'เมนูหลัก');
+  let sideTab = null; // แท็บที่ลูกค้ากดในแถบซ้ายแต่ยังไม่ได้เลือกรายการ (null = ตามแท็บที่เปิดอยู่จริง)
+  const curTab = () => { const c = tabbar.querySelector('[data-tab-id][aria-current="page"]'); return c ? c.dataset.tabId : 'home'; };
+  const navBtns = [...tabbar.querySelectorAll('[data-tab-id]')].map((t) => {
+    const b = el('button', 'side-head side-tab');
+    b.type = 'button';
+    b.dataset.tabId = t.dataset.tabId;
+    const src = t.querySelector('span');
+    const ico = el('span', 'side-ico');
+    if (src && src.querySelector('svg')) {
+      ico.appendChild(src.cloneNode(true));
+      ico.firstChild.classList.add('side-tabico'); // ไอคอนวงล้อ/แม่หมอ/ลูกแก้ว ใช้ SVG ชุดเดียวกับแถบล่าง
+    } else ico.textContent = src ? src.textContent : '';
+    const label = t.dataset.tabId === 'ai' ? 'หมอดูประจำตัว' : [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+    b.append(ico, el('span', 'side-label', label));
+    b.addEventListener('click', () => {
+      sideTab = t.dataset.tabId;
+      showView();
+      if (views[sideTab] && !views[sideTab].childElementCount) t.click(); // ชุดเมนูว่าง (หมอดูประจำตัว) → เปิดหน้านั้นทางขวาทันที
+    });
+    nav.appendChild(b);
+    return { b, t };
+  });
+  const syncNav = () => {
+    const id = sideTab || curTab();
+    navBtns.forEach(({ b }) => {
+      const on = b.dataset.tabId === id;
+      b.classList.toggle('active', on);
+      if (on) { b.setAttribute('aria-current', 'page'); } else b.removeAttribute('aria-current');
+    });
+  };
+  foot.append(nav);
   const views = {};
   const mkView = (id) => { const v = el('div', 'side-view'); v.dataset.view = id; views[id] = v; scroll.appendChild(v); return v; };
   const home = mkView('home');
@@ -131,10 +193,14 @@
         box.replaceChildren(...items().map((it) => {
           const b = el('button', 'side-link');
           b.type = 'button';
-          b.append(el('span', 'side-em', it.icon), el('span', null, it.name));
+          const em = el('span', 'side-em', it.avatar ? null : it.icon);
+          if (it.avatar) { em.classList.add('side-avatar'); em.innerHTML = it.avatar; } // รูปโปรไฟล์หมอดู (สร้างจาก seerAvatar ที่ escape แล้ว)
+          b.append(em, el('span', null, it.name));
           b.addEventListener('click', it.run);
+          if (it.key) acBtns[it.key] = b;
           return b;
         }));
+        applySec();
       }
     };
     head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
@@ -142,37 +208,29 @@
     wrap.append(head, box);
     view.appendChild(wrap);
   };
-  // หมอดู
+  const SIDE_HIDE_SEERS = ['a8717d6e', 'a3189621']; // หมอดูที่ไม่แสดงในรายชื่อแถบซ้าย (Ittiphon, M.Nott159 · ตามที่เจ้าของเว็บสั่ง · ยังอยู่ในหน้าหมอดู)
+  // หมอดู: เมนูใหญ่เดียว ย่อยเป็นรายชื่อหมอดูเรียงลงมา (กดชื่อ → เปิดโปรไฟล์หมอดูทางขวา)
   const seersV = mkView('seers');
-  sideGroup(seersV, 'seer-cat', '🔮', 'เลือกตามศาสตร์', () => CATEGORIES.map((c) => ({
-    icon: c.icon, name: c.name, run: () => { if (typeof openCat === 'function') openCat(c.id); },
-  })));
-  sideGroup(seersV, 'seer-topic', '🧭', 'เลือกตามเรื่องที่อยากรู้', () => SEER_TOPICS.map(([f, icon]) => ({
-    icon, name: f, run: () => {
+  sideGroup(seersV, 'seer-list', '🔮', 'หมอดู', () => (typeof SEERS !== 'undefined' ? SEERS : []).filter((s) => !SIDE_HIDE_SEERS.includes(s.id)).map((s) => ({
+    icon: '🔮', name: s.name, avatar: typeof seerAvatar === 'function' ? seerAvatar(s, 'sm') : '', run: () => {
       ensureTab('tabSeers', 'seersPanel');
-      const b = [...document.querySelectorAll('#seersPanel [data-strong]')].find((x) => x.dataset.strong === f);
-      if (b) b.click();
+      setTimeout(() => { if (typeof openSeer === 'function') openSeer(s.id); }, 120);
     },
   })));
   // มงคล
   const mkV = mkView('services');
-  [['service', '🪷', 'บริการมงคล'], ['items', '📿', 'วัตถุมงคล']].forEach(([k, icon, label]) => {
-    mkV.appendChild(sideBtn(icon, label, () => {
+  sideGroup(mkV, 'mk', '🪷', 'มงคล', () => [['service', '🪷', 'บริการมงคล'], ['items', '📿', 'วัตถุมงคล']].map(([k, icon, name]) => ({
+    icon, name, run: () => {
       ensureTab('tabMongkol', 'mongkolPanel');
-      const b = inPanel('mongkolPanel', `[data-mk="${k}"]`);
-      if (b) b.click();
-    }));
-  });
-  // หมอดูประจำตัว
-  const aiV = mkView('ai');
-  const aiGo = (fn) => () => { const p = $id('aiPanel'); if (!p || !p.classList.contains('open')) { const t = document.querySelector('.tab-center'); if (t) t.click(); } setTimeout(fn, 120); };
-  aiV.appendChild(sideBtn('📜', 'หมอดูประจำตัว', aiGo(() => { const h = inPanel('aiPanel', '.daily-head'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); })));
-  sideGroup(aiV, 'ai-ask', '✨', 'คำถามแนะนำ', () => (typeof AI_SUGGEST !== 'undefined' ? AI_SUGGEST : []).map((q) => ({
-    icon: '✦', name: q, run: aiGo(() => { const b = [...document.querySelectorAll('#aiPanel [data-ask]')].find((x) => x.dataset.ask === q); if (b) b.click(); }),
+      setTimeout(() => { const b = inPanel('mongkolPanel', `[data-mk="${k}"]`); if (b) b.click(); }, 120);
+    },
   })));
-  // บัญชี
+  // หมอดูประจำตัว: ไม่มีเมนูย่อยในแถบซ้าย (คำบรรยายและคำถามแนะนำอยู่ฝั่งขวา) · กดปุ่มวงกลมแล้วเปิดหน้าทางขวาเลย
+  const aiV = mkView('ai');
+  // บัญชี: ทุกรายการอยู่ใน dropdown เดียว · กดแล้วเปิดแท็บบัญชีทางขวาก่อนแล้วจึงสั่งงาน
   const acV = mkView('account');
-  [['✎', 'แก้ไขข้อมูล', () => { const b = $id('pfEdit'); if (b) b.click(); }],
+  const acGo = (fn) => () => { ensureTab('tabAccount', 'profilePanel'); setTimeout(fn, 160); };
+  sideGroup(acV, 'ac', '👤', 'บัญชี', () => [['✎', 'แก้ไขข้อมูล', () => { const b = $id('pfEdit'); if (b) b.click(); }],
     ['🌟', 'ข้อมูลดวงชะตา', () => scrollSec('ข้อมูลดวงชะตา')],
     ['🎟️', 'คูปองของฉัน', () => scrollSec('คูปองของฉัน')],
     ['🕘', 'ประวัติการดูดวง', () => scrollSec('ประวัติการดูดวง')],
@@ -180,30 +238,23 @@
     ['📦', 'ประวัติการซื้อสินค้า', () => scrollSec('ประวัติการซื้อสินค้า')],
     ['👤', 'ข้อมูลสำหรับหมอดูประจำตัว', () => scrollSec('ข้อมูลสำหรับหมอดูประจำตัว')],
     ['⚙️', 'ตั้งค่า', () => { const b = $id('pfGear'); if (b) b.click(); }],
-  ].forEach(([icon, label, run]) => { const b = sideBtn(icon, label, run); acBtns[label] = b; acV.appendChild(b); });
+  ].map(([icon, name, fn]) => ({ icon, name, key: name, run: acGo(fn) })));
   // ออกจากระบบ: อยู่ล่างสุดของแถบ (ใต้ LINE) เห็นเฉพาะตอนอยู่แท็บบัญชี
   const logoutBtn = sideBtn('🚪', 'ออกจากระบบ', () => { const b = $id('pfLogout'); if (b) b.click(); });
   logoutBtn.classList.add('side-logout');
-  // สลับชุดเมนูตามแท็บที่กำลังเปิด (ดูจาก aria-current บนเมนูล่าง)
-  const showView = () => {
-    const cur = tabbar.querySelector('[data-tab-id][aria-current="page"]');
-    const id = cur ? cur.dataset.tabId : 'home';
+  // สลับชุดเมนู: ตามที่ลูกค้ากดในแถบซ้าย (ถ้ามี) ไม่เช่นนั้นตามแท็บที่เปิดอยู่
+  function showView() {
+    const id = sideTab || curTab();
     const key = views[id] ? id : 'home';
     Object.entries(views).forEach(([k, v]) => { v.hidden = k !== key; });
     logoutBtn.hidden = key !== 'account';
-    if (key !== 'account' && acSec) { acSec = null; applySec(); }
-  };
+    if (curTab() !== 'account' && acSec) { acSec = null; applySec(); }
+    syncNav();
+  }
   showView();
-  new MutationObserver(showView).observe(tabbar, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
-  // ติดต่อเรา: ปุ่ม LINE ตรงๆ อยู่ทุกเมนู (ช่องทางเดียวตามหน้า contact.html · มีช่องทางอื่นแล้วค่อยเพิ่ม)
-  const lineLink = el('a', 'side-head side-line');
-  lineLink.href = 'https://line.me/R/ti/p/@mohdoo';
-  lineLink.target = '_blank';
-  lineLink.rel = 'noopener';
-  const lineIco = el('span', 'side-ico');
-  lineIco.innerHTML = '<img src="assets/line-logo.png" alt="" width="24" height="24" decoding="async">'; // โลโก้ LINE ทางการ (ไฟล์ที่เจ้าของเว็บให้มา)
-  lineLink.append(lineIco, el('span', 'side-label', 'LINE @mohdoo'));
-  bar.appendChild(lineLink);
+  // แท็บที่เปิดจริงเปลี่ยน (ลูกค้าเลือกรายการแล้ว) → กลับไปตามแท็บนั้น
+  new MutationObserver(() => { sideTab = null; showView(); }).observe(tabbar, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
+  new MutationObserver(syncNav).observe(nav, { childList: true, subtree: true, characterData: true });
   scroll.appendChild(logoutBtn);
   // ปุ่ม ? (เกี่ยวกับเรา · คำถามที่พบบ่อย) ย้ายมาอยู่ในแถบนี้ด้วยบนจอกว้าง
   const help = document.querySelector('.help-btn');
@@ -217,20 +268,20 @@
     const svg = help.querySelector('svg');
     if (svg) ico.appendChild(svg.cloneNode(true));
     a.append(ico, el('span', 'side-label', (help.getAttribute('aria-label') || '').split(' · ')[0]));
-    // วางในแถวเดียวกับปุ่มโหมดสว่าง/มืด + ภาษา (.top-actions ถูกสร้างทีหลังโดย server-sync.js → รอจนมี)
+    // วางในแถวปุ่มมุมขวาบนก่อนปุ่มโหมดสว่าง/มืด (.top-actions ถูกสร้างทีหลังโดย server-sync.js → รอจนมี)
     const place = () => {
       const row = document.querySelector('.top-actions');
-      if (!row) return false;
       const theme = document.getElementById('themeBtn');
-      if (a.parentNode !== row || (theme && theme.parentNode === row && a.nextSibling !== theme)) row.insertBefore(a, theme && theme.parentNode === row ? theme : row.firstChild);
-      return !!theme && theme.parentNode === row;
+      if (!row || !theme || theme.parentNode !== row) return false;
+      if (a.parentNode !== row || a.nextSibling !== theme) row.insertBefore(a, theme);
+      return true;
     };
-    bar.appendChild(a);
     if (!place()) {
       const mo = new MutationObserver(() => { if (place()) mo.disconnect(); });
       mo.observe(document.documentElement, { childList: true, subtree: true });
     }
   }
+  bar.appendChild(foot);
   tabbar.parentNode.insertBefore(bar, tabbar);
   // ให้แถบซ้ายจรดขอบบนของแถบเมนูล่างพอดี (ไม่เหลือช่องว่าง)
   const syncBar = () => document.documentElement.style.setProperty('--bar-h', tabbar.offsetHeight + 'px');
