@@ -132,6 +132,18 @@ function render() {
   state.mode === 'method' ? renderTypes() : renderCountries();
 }
 
+// หน้าแนะนำศาสตร์ในกรอบขวา (บนคอม): พัดไพ่/รูปแม่หมอ · คำบรรยาย · เด่นเรื่อง · ขั้นตอน (ไพ่) · ปุ่มทำนายดวงเข้าชำระเงิน
+function introHTML(sciId, name, isCards, svc, note) {
+  const sc = sciOf(sciId);
+  const guide = SCIENCE_GUIDE[sciId];
+  // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาจากสำรับ amethyst เป็นพัด · ศาสตร์อื่นใช้รูปแม่หมอเดิม
+  const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/amethyst/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
+  const how = isCards
+    ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
+  return `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
+      <div class="wl-cta wl-full"><button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(svc.name)}">ทำนายดวง</button></div>`;
+}
+
 // ดูดวงตามประเภท: หมวด → หมวดย่อย → แพ็กเกจ
 function renderTypes() {
   const c = catOf(state.f);
@@ -165,15 +177,7 @@ function renderTypes() {
   // ชั่วคราว: ไพ่ชนิดอื่นที่ยังไม่มีแพ็กเกจของตัวเอง ใช้ชุดเดียวกับไพ่ทาโรต์/ยิปซีไปก่อน (รอกำหนดเมนูของแต่ละไพ่ภายหลัง)
   const svcFirst = (sub.pkg.length || c.id !== 'cards' ? sub.pkg : c.subs[0].pkg).map(svcOf).find(Boolean);
   if (svcFirst && document.documentElement.classList.contains('in-side')) {
-    const sc = sciOf(sub.sci[0]);
-    const guide = SCIENCE_GUIDE[sub.sci[0]];
-    const isCards = c.id === 'cards';
-    // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาจากสำรับ amethyst เป็นพัด · ศาสตร์อื่นใช้รูปแม่หมอเดิม
-    const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/amethyst/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
-    const how = isCards
-      ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
-    list.insertAdjacentHTML('afterbegin', `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(sub.name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : sub.note ? `<p>${esc(sub.note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
-      <div class="wl-cta wl-full"><button class="btn-gold" data-book="${esc(svcFirst.id)}" data-title="${esc(svcFirst.name)}">ทำนายดวง</button></div>`);
+    list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note));
     list.classList.add('fold');
     list.querySelectorAll('.book-note').forEach((n) => n.remove());
   }
@@ -318,5 +322,16 @@ readURL();
 render();
 // ลิงก์ตรง เช่น world.html?mode=region&f=china&sci=fengshui&opt=คอนโด หรือ &pkg=fs-condo
 const q0 = new URLSearchParams(location.search);
-if (q0.get('sci')) openDetail(q0.get('sci'), q0.get('opt') || '');
+if (q0.get('sci')) {
+  // บนคอม (อยู่ในกรอบขวา) เลือกศาสตร์จากประเทศ: แสดงหน้าแนะนำเหมือนดูดวงตามประเภท · ศาสตร์ที่ยังไม่มีแพ็กเกจเปิดใช้หน้ารายละเอียดเดิม
+  const s0 = sciOf(q0.get('sci'));
+  const svc0 = s0 && !q0.get('opt') ? (s0.packages || []).map(svcOf).find((p) => p && p.open) : null;
+  if (svc0 && document.documentElement.classList.contains('in-side') && state.mode === 'region') {
+    const list = $('worldList');
+    $('worldCountries').innerHTML = `<button class="wc-back" data-back>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
+    list.hidden = false;
+    list.innerHTML = introHTML(s0.id, s0.th, false, svc0, '');
+    list.classList.add('fold');
+  } else openDetail(q0.get('sci'), q0.get('opt') || '');
+}
 else if (q0.get('pkg')) openPackage(q0.get('pkg'));
