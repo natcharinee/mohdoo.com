@@ -208,7 +208,7 @@ async function aiReadPhotos(kind, slots, topic) {
 
 async function runPhotoReading({ histId, kind, slots, topic, retry }) {
   const name = PHOTO_KIND_NAME[kind];
-  $('payBody').innerHTML = `<div class="pay-wait ai-reading-wait"><span class="ai-orb"><i>AI</i></span>
+  $('payBody').innerHTML = `<div class="pay-wait ai-reading-wait"><span class="ai-orb" aria-hidden="true"><i></i><b></b></span>
     <p>แม่หมอ AI กำลังอ่าน${name}ของคุณ…</p><small>ใช้เวลาประมาณ 10–30 วินาที</small></div>`;
   const r = await aiReadPhotos(kind, slots, topic);
   const foot = `<button class="btn-gold full" id="toProfile">ไปที่แฟ้มดวงในหน้าบัญชี</button>

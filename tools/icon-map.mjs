@@ -12,7 +12,7 @@ export const ICON_MAP = {
   '🚗': 'car', '🚐': 'van', '🪪': 'id-card', '🏷': 'tag', '🧿': 'eye', '👁': 'eye', '👂': 'ear',
   '🔢': 'hash', '🃏': 'spade', '🎴': 'spade', '📿': 'circle-dot-dashed', '🕊': 'bird', '🐉': 'wind', '🐍': 'worm',
   '🧭': 'compass', '☀': 'sun', '🌙': 'moon', '🌅': 'sunrise', '🎨': 'palette', '🧬': 'dna', '♾': 'infinity', '⚡': 'zap', '🧪': 'flask-conical',
-  '🎂': 'cake-slice', '🧧': 'gift', '🎁': 'gift', '🎟': 'ticket', '🖼': 'image', '📦': 'package', '📍': 'map-pin', '🔔': 'bell', '🛎': 'concierge-bell',
+  '🎂': 'cake-slice', '🧧': 'gift', '🎁': 'gift', '🎟': 'ticket', '🖼': 'image', '📦': 'package', '📍': 'map-pin', '🔔': 'bell', '🕘': 'history', '⚙': 'settings', '🚪': 'log-out', '🛎': 'concierge-bell',
   '🔒': 'lock', '🔑': 'key', '🗝': 'key-round', '⚠': 'triangle-alert', '☁': 'cloud', '⛰': 'mountain', '🏔': 'mountain', '🏝': 'tree-palm', '🛡': 'shield-check',
   '🎡': 'ferris-wheel', '☸': 'ship-wheel', '🔊': 'volume-2', '🎙': 'mic', '🧾': 'receipt', '🧮': 'calculator', '🔭': 'telescope', '👻': 'ghost',
   '☯': { raw: '<circle cx="12" cy="12" r="10"/><path d="M12 2a5 5 0 0 1 0 10 5 5 0 0 0 0 10"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/>' }, // หยิน-หยาง (Lucide ไม่มี)

@@ -7,6 +7,10 @@
   const bar = document.createElement('aside');
   bar.className = 'side-menu member-only';
   bar.setAttribute('aria-label', 'เมนูดูดวง');
+  // ส่วนเลื่อนของเมนู (รายการ + ออกจากระบบ · โลโก้ตรึงอยู่ด้านบน) แยกจากปุ่ม LINE และแถวปุ่มด้านล่าง ไม่ให้เลื่อนไปซ้อนกัน
+  const scroll = document.createElement('div');
+  scroll.className = 'side-scroll';
+  bar.appendChild(scroll);
   const GROUPS = [
     { id: 'method', emoji: '🔮', label: 'ดูดวงตามประเภท', all: 'world.html?mode=method',
       items: () => NAV_CATEGORIES.map((c) => ({ href: `world.html?mode=method&f=${encodeURIComponent(c.id)}`, icon: c.icon, name: c.name })) },
@@ -40,9 +44,9 @@
   logo.append(el('span', 'side-logo-th', 'หมอดู'), el('small', null, 'MOHDOO · TALE'));
   logo.addEventListener('click', () => document.querySelector('.tabbar [data-tab-id="home"]')?.click());
   logo.setAttribute('translate', 'no');
-  bar.appendChild(logo);
+  bar.insertBefore(logo, scroll); // โลโก้อยู่นอกส่วนเลื่อน ตรึงไว้บนสุด
   const views = {};
-  const mkView = (id) => { const v = el('div', 'side-view'); v.dataset.view = id; views[id] = v; bar.appendChild(v); return v; };
+  const mkView = (id) => { const v = el('div', 'side-view'); v.dataset.view = id; views[id] = v; scroll.appendChild(v); return v; };
   const home = mkView('home');
   const heads = [];
   GROUPS.forEach((g) => {
@@ -162,8 +166,7 @@
   // หมอดูประจำตัว
   const aiV = mkView('ai');
   const aiGo = (fn) => () => { const p = $id('aiPanel'); if (!p || !p.classList.contains('open')) { const t = document.querySelector('.tab-center'); if (t) t.click(); } setTimeout(fn, 120); };
-  aiV.appendChild(sideBtn('📜', 'ดวงของคุณวันนี้', aiGo(() => { const h = inPanel('aiPanel', '.daily-head'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); })));
-  aiV.appendChild(sideBtn('💬', 'ถามหมอดูประจำตัว', aiGo(() => { const f = inPanel('aiPanel', '#aiForm'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'end' }); const i = f.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true }); } })));
+  aiV.appendChild(sideBtn('📜', 'หมอดูประจำตัว', aiGo(() => { const h = inPanel('aiPanel', '.daily-head'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); })));
   sideGroup(aiV, 'ai-ask', '✨', 'คำถามแนะนำ', () => (typeof AI_SUGGEST !== 'undefined' ? AI_SUGGEST : []).map((q) => ({
     icon: '✦', name: q, run: aiGo(() => { const b = [...document.querySelectorAll('#aiPanel [data-ask]')].find((x) => x.dataset.ask === q); if (b) b.click(); }),
   })));
@@ -175,7 +178,7 @@
     ['🕘', 'ประวัติการดูดวง', () => scrollSec('ประวัติการดูดวง')],
     ['🙏', 'ประวัติบริการมงคล', () => scrollSec('ประวัติบริการมงคล')],
     ['📦', 'ประวัติการซื้อสินค้า', () => scrollSec('ประวัติการซื้อสินค้า')],
-    ['📷', 'ข้อมูลสำหรับหมอดูประจำตัว', () => scrollSec('ข้อมูลสำหรับหมอดูประจำตัว')],
+    ['👤', 'ข้อมูลสำหรับหมอดูประจำตัว', () => scrollSec('ข้อมูลสำหรับหมอดูประจำตัว')],
     ['⚙️', 'ตั้งค่า', () => { const b = $id('pfGear'); if (b) b.click(); }],
   ].forEach(([icon, label, run]) => { const b = sideBtn(icon, label, run); acBtns[label] = b; acV.appendChild(b); });
   // ออกจากระบบ: อยู่ล่างสุดของแถบ (ใต้ LINE) เห็นเฉพาะตอนอยู่แท็บบัญชี
@@ -201,7 +204,7 @@
   lineIco.innerHTML = '<img src="assets/line-logo.png" alt="" width="24" height="24" decoding="async">'; // โลโก้ LINE ทางการ (ไฟล์ที่เจ้าของเว็บให้มา)
   lineLink.append(lineIco, el('span', 'side-label', 'LINE @mohdoo'));
   bar.appendChild(lineLink);
-  bar.appendChild(logoutBtn);
+  scroll.appendChild(logoutBtn);
   // ปุ่ม ? (เกี่ยวกับเรา · คำถามที่พบบ่อย) ย้ายมาอยู่ในแถบนี้ด้วยบนจอกว้าง
   const help = document.querySelector('.help-btn');
   if (help) {

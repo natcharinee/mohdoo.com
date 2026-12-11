@@ -811,7 +811,19 @@ body.app-ui .table-svg { height: 214px; bottom: auto; }
 .ai-orb { position: relative; display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; margin-bottom: 10px;
   background: radial-gradient(circle at 35% 30%, #fff, #d9b8ff 35%, #7a2fd0 75%, #3b1470);
   box-shadow: 0 0 30px rgba(177, 76, 255, .8), 0 0 70px rgba(255, 122, 217, .35); animation: glow 3s ease-in-out infinite; }
-.ai-orb i { font-style: normal; font-weight: 800; font-size: 1.7rem; color: #2a0b55; }
+/* ลูกแก้วคริสตัล: ทรงแก้วใส · หมอกนิหารสีม่วงลอยวน · ดาวทอง · ประกายสะท้อนขอบแก้ว · ฐานตั้ง */
+.ai-orb { margin-bottom: 26px; overflow: visible;
+  background: radial-gradient(circle at 50% 58%, #a98af0 0%, #7c4fd8 48%, #4d2399 82%, #33166f 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .38), inset 0 10px 16px rgba(255, 255, 255, .22), inset 0 -10px 18px rgba(28, 8, 80, .6), 0 0 30px rgba(177, 76, 255, .7), 0 0 70px rgba(255, 122, 217, .3); }
+.ai-orb i { position: absolute; inset: 5%; border-radius: 50%; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3Cfilter id=%22b%22 x=%22-30%25%22 y=%22-30%25%22 width=%22160%25%22 height=%22160%25%22%3E%3CfeGaussianBlur stdDeviation=%222.4%22/%3E%3C/filter%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23d9c6ff%22 stop-opacity=%22.15%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23f4eaff%22 stop-opacity=%22.9%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b79bff%22 stop-opacity=%22.2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter=%22url(%23b)%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M30 84 C16 64 46 58 40 42 S64 24 56 8%22 stroke-width=%2210%22/%3E%3Cpath d=%22M64 88 C82 72 58 60 68 46 S86 36 76 20%22 stroke-width=%227%22 opacity=%22.8%22/%3E%3Cpath d=%22M16 54 C28 46 38 56 50 48 S66 50 72 56%22 stroke-width=%225%22 opacity=%22.7%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: orbSway 9s ease-in-out infinite alternate; }
+.ai-orb::before { content: ""; position: absolute; inset: 5%; border-radius: 50%; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff6d8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e0a93c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill=%22url(%23s)%22%3E%3Cpolygon points=%2233.0,30.0 34.6,33.8 38.7,34.1 35.6,36.8 36.5,40.9 33.0,38.7 29.5,40.9 30.4,36.8 27.3,34.1 31.4,33.8%22/%3E%3Cpolygon points=%2260.0,19.4 61.2,22.3 64.4,22.6 62.0,24.6 62.7,27.7 60.0,26.1 57.3,27.7 58.0,24.6 55.6,22.6 58.8,22.3%22/%3E%3Cpolygon points=%2272.0,43.6 73.7,47.7 78.1,48.0 74.7,50.9 75.8,55.2 72.0,52.9 68.2,55.2 69.3,50.9 65.9,48.0 70.3,47.7%22/%3E%3Cpolygon points=%2246.0,57.0 47.9,61.5 52.7,61.8 49.0,65.0 50.1,69.7 46.0,67.2 41.9,69.7 43.0,65.0 39.3,61.8 44.1,61.5%22/%3E%3Cpolygon points=%2226.0,56.4 27.0,58.7 29.4,58.9 27.5,60.5 28.1,62.9 26.0,61.6 23.9,62.9 24.5,60.5 22.6,58.9 25.0,58.7%22/%3E%3Cpolygon points=%2262.0,68.2 63.0,70.6 65.6,70.8 63.6,72.5 64.2,75.1 62.0,73.7 59.8,75.1 60.4,72.5 58.4,70.8 61.0,70.6%22/%3E%3Cpolygon points=%2250.0,36.8 50.8,38.8 53.0,39.0 51.4,40.4 51.9,42.6 50.0,41.4 48.1,42.6 48.6,40.4 47.0,39.0 49.2,38.8%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M20 36.6 Q20 40 23.4 40 Q20 40 20 43.4 Q20 40 16.6 40 Q20 40 20 36.6Z%22/%3E%3Cpath d=%22M78 31 Q78 34 81 34 Q78 34 78 37 Q78 34 75 34 Q78 34 78 31Z%22/%3E%3Cpath d=%22M40 21.4 Q40 24 42.6 24 Q40 24 40 26.6 Q40 24 37.4 24 Q40 24 40 21.4Z%22/%3E%3Cpath d=%22M66 61.2 Q66 64 68.8 64 Q66 64 66 66.8 Q66 64 63.2 64 Q66 64 66 61.2Z%22/%3E%3Cpath d=%22M30 73.6 Q30 76 32.4 76 Q30 76 30 78.4 Q30 76 27.6 76 Q30 76 30 73.6Z%22/%3E%3Ccircle cx=%2254%22 cy=%2254%22 r=%221%22/%3E%3Ccircle cx=%2238%22 cy=%2250%22 r=%220.8%22/%3E%3Ccircle cx=%2270%22 cy=%2240%22 r=%220.9%22/%3E%3Ccircle cx=%2224%22 cy=%2250%22 r=%220.8%22/%3E%3Ccircle cx=%2248%22 cy=%2278%22 r=%220.9%22/%3E%3Ccircle cx=%2276%22 cy=%2262%22 r=%220.8%22/%3E%3Ccircle cx=%2258%22 cy=%2236%22 r=%220.7%22/%3E%3Ccircle cx=%2234%22 cy=%2266%22 r=%220.7%22/%3E%3Ccircle cx=%2282%22 cy=%2248%22 r=%220.7%22/%3E%3Ccircle cx=%2244%22 cy=%2230%22 r=%220.7%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: orbTwinkle 2.8s ease-in-out infinite; }
+.ai-orb::after { content: ""; position: absolute; left: 12%; top: 8%; width: 40%; height: 22%; border-radius: 50%; pointer-events: none; transform: rotate(-38deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)); }
+.ai-orb b { position: absolute; left: 50%; bottom: -17px; width: 58%; height: 20px; transform: translateX(-50%); z-index: -1; border-radius: 6px 6px 12px 12px; pointer-events: none;
+  background: linear-gradient(180deg, #7b3fd0, #3a1578); box-shadow: inset 0 2px 0 rgba(255, 231, 168, .75), 0 6px 14px rgba(10, 2, 40, .6); }
+@keyframes orbSway { from { transform: rotate(-9deg) scale(1); } to { transform: rotate(9deg) scale(1.06); } }
+@keyframes orbTwinkle { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ai-orb i, .ai-orb::before { animation: none; } }
 .ai-hero h3 { font-size: 1.2rem; font-weight: 500; color: var(--gold-2); line-height: 1.5; }
 .ai-hero p { font-size: .84rem; color: var(--muted); line-height: 1.65; }
 .ai-perks { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
@@ -2334,7 +2346,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   :root { --side-w: 264px; --bar-h: 65px; }
   body.app-ui .side-menu {
     display: flex; flex-direction: column; gap: 4px; position: absolute; left: 0; top: 0; bottom: var(--bar-h); width: var(--side-w); z-index: 24;
-    padding: 22px 14px 14px; overflow-y: auto; scrollbar-width: thin;
+    padding: 22px 14px 14px; overflow: hidden;
     background: rgba(16, 8, 40, .82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-right: 1px solid rgba(227, 179, 255, .18);
   }
   .side-head {
@@ -2349,10 +2361,10 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-head[aria-expanded="true"] .side-caret { transform: translateY(2px) rotate(-135deg); }
   .side-logout[hidden] { display: none; }
   .side-head.active { color: var(--gold-2); background: rgba(227, 179, 255, .1); }
-  .side-logo { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 4px 0 14px; margin-bottom: 6px; border: 0; border-bottom: 1px solid rgba(227, 179, 255, .14); background: none; cursor: pointer; font: inherit; }
+  .side-logo { flex: none; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 4px 0 14px; margin-bottom: 6px; border: 0; border-bottom: 1px solid rgba(227, 179, 255, .14); background: none; cursor: pointer; font: inherit; }
   .side-logo .side-crown { width: 56px; height: 26px; margin-bottom: -10px; filter: drop-shadow(0 0 6px rgba(245, 201, 107, .7)); }
   .side-logo-th { font-family: "Charm", serif; font-weight: 700; font-size: 2.3rem; line-height: 1.5; padding: .1em .2em 0; background: linear-gradient(180deg, #fffaf0 0%, #ffe7a8 30%, #f5c96b 52%, #e3b3ff 78%, #b47cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(177, 76, 255, .7)); }
-  .side-logo small { font-family: "Cinzel Decorative", serif; font-size: .62rem; letter-spacing: .32em; color: #ffe7a8; margin-top: -2px; }
+  .side-logo small { font-family: "Cinzel Decorative", serif; font-size: .62rem; letter-spacing: .32em; color: #ffe7a8; margin-top: 12px; }
   .side-logo:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 10px; }
   .side-sub { display: grid; gap: 2px; margin: 2px 0 8px 24px; padding-left: 10px; border-left: 1px solid rgba(227, 179, 255, .2); }
   .side-sub[hidden] { display: none; }
@@ -2375,7 +2387,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-about .side-ico svg { width: 19px; height: 19px; }
   .side-about svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   /* โหมดสว่าง/มืด + ภาษา → ล่างซ้ายของแถบเมนู · มุมขวาบนเหลือแจ้งเตือน (กับปุ่มเพลง) */
-  body.app-ui .top-actions { position: absolute; left: 0; right: auto; top: auto; bottom: calc(var(--bar-h) + 14px); width: var(--side-w); padding: 0 14px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; z-index: 30; pointer-events: none; }
+  body.app-ui .top-actions { position: absolute; left: 0; right: auto; top: auto; bottom: calc(var(--bar-h) + 14px); width: var(--side-w); padding: 0 14px; display: flex; justify-content: center; align-items: center; gap: 8px; z-index: 30; pointer-events: none; }
   body.app-ui .top-actions > * { pointer-events: auto; }
   body.app-ui .top-actions > .note-bell { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(12px, var(--gut, 12px)); z-index: 6; }
   body.app-ui #app .music-btn { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(max(12px, var(--gut, 12px)) + 44px); z-index: 6; }
@@ -2384,7 +2396,14 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   body.app-ui:has(#profilePanel.open) #app .music-btn { right: 110px; }
   body.app-ui .top-actions > .lang-switch { position: relative; left: auto; bottom: auto; }
   body.app-ui .top-actions .lang-menu { top: auto; bottom: calc(100% + 8px); right: 0; left: auto; }
-  body.app-ui .side-menu { padding-bottom: 76px; }
+  body.app-ui .side-menu { padding-bottom: 58px; }
+  /* LINE ลงมาอยู่กับกลุ่มปุ่ม ? / โหมด / ภาษาด้านล่าง · ออกจากระบบอยู่ท้ายรายการเมนู */
+  .side-menu .side-line { flex: none; justify-content: center; }
+  .side-scroll { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+  /* หมอดูแนะนำ: บนคอมแสดงเรียงเต็มความกว้าง ไม่ต้องเลื่อนข้างและไม่มีปุ่มลูกศร */
+  body.app-ui .hs-wrap:has(> .seer-feat) > .hs-btn { display: none !important; }
+  body.app-ui .seer-feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; scroll-snap-type: none; }
+  body.app-ui .seer-feat .feat-card { width: auto; }
   /* แผงเลื่อน (หมอดู/มงคล): เว้นท้ายแผงให้พ้นปุ่มกลมกลางแถบล่าง */
   body.app-ui .panel:not(.frame-panel) { padding-bottom: 56px; }
   /* ปุ่ม ‹ กลับ ของทุกแผงชิดซ้าย */
@@ -2400,3 +2419,22 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 /* ปุ่มเปิด/ปิดเพลงพื้นหลัง (ใช้สไตล์เดียวกับปุ่มโหมดสว่าง/มืด) */
 .music-btn svg { display: block; }
 #app > .theme-btn.music-btn { right: calc(max(12px, var(--gut, 12px)) + 132px); }
+
+/* ถามก่อนออกจากหน้าแก้ไขข้อมูลที่ยังไม่ได้บันทึก */
+.leave-dlg { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(5, 2, 20, .68); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.leave-card { width: min(360px, 88%); padding: 22px 20px 18px; border-radius: 20px; text-align: center; background: #160a36; border: 1px solid rgba(227, 179, 255, .28); box-shadow: 0 20px 60px rgba(0, 0, 0, .55); }
+.leave-card h3 { font-size: 1.05rem; font-weight: 500; color: var(--gold-2); }
+.leave-card p { margin-top: 6px; font-size: .86rem; color: var(--muted); line-height: 1.6; }
+.leave-act { display: grid; gap: 8px; margin-top: 16px; }
+
+/* แถบเลื่อนสีม่วงอ่อนให้เข้ากับธีม (ส่วนที่ซ่อนแถบเลื่อนไว้เดิมยังซ่อนเหมือนเดิม) */
+::-webkit-scrollbar { width: 12px; height: 9px; }
+::-webkit-scrollbar-track { background: rgba(40, 20, 90, .35); border-radius: 9px; }
+::-webkit-scrollbar-thumb { border-radius: 9px; border: 2px solid transparent; background: linear-gradient(180deg, #e3c9ff, #a974f0 55%, #7f4fd0) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #f1dfff, #c394ff 55%, #9a66e6) padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+/* ปลายแถบเลื่อน: ดาวอยู่บน พระจันทร์อยู่ล่าง */
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-button:vertical:start:decrement { display: block; width: 12px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff6d8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b84a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points=%2212.0,2.0 14.6,8.4 21.5,8.9 16.3,13.4 17.9,20.1 12.0,16.5 6.1,20.1 7.7,13.4 2.5,8.9 9.4,8.4%22 fill=%22url(%23g)%22/%3E%3C/svg%3E") center / 11px no-repeat; }
+::-webkit-scrollbar-button:vertical:end:increment { display: block; width: 12px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff6d8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b84a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z%22 fill=%22url(%23g)%22/%3E%3C/svg%3E") center / 11px no-repeat; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #b58cf0 rgba(40, 20, 90, .35); } }

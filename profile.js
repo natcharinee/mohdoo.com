@@ -436,11 +436,56 @@ function openEdit() {
     saveUser(cur);
     applyUser();
     renderProfile();
+    editSnap = null;
     closePanel('editPanel');
     toast('บันทึกข้อมูลแล้ว ✦');
   });
   openPanel('editPanel');
+  setTimeout(() => { editSnap = editSnapshot(); }, 80); // จำค่าเริ่มต้นไว้เทียบว่ามีการแก้ไขหรือยัง (รอให้ช่องวันเกิดสร้างเสร็จ)
 }
+
+// ---------- ออกจากหน้าแก้ไขข้อมูล: ไม่บังคับบันทึก · ถ้ามีการแก้ไขค้างอยู่ค่อยถามก่อน ----------
+let editSnap = null;
+let leaveBypass = false;
+const editSnapshot = () => {
+  const f = $('editForm');
+  return f ? JSON.stringify([...new FormData(f)].map(([k, v]) => [k, String(v)])) : '';
+};
+function askLeaveEdit() {
+  return new Promise((done) => {
+    const o = document.createElement('div');
+    o.className = 'leave-dlg';
+    o.setAttribute('role', 'alertdialog');
+    o.setAttribute('aria-modal', 'true');
+    o.setAttribute('aria-labelledby', 'leaveTtl');
+    o.innerHTML = `<div class="leave-card"><h3 id="leaveTtl">มีข้อมูลที่ยังไม่ได้บันทึก</h3><p>ต้องการบันทึกการแก้ไขก่อนไปหน้าอื่นไหม</p>
+      <div class="leave-act"><button type="button" class="btn-gold" data-c="save">บันทึกก่อน</button><button type="button" class="btn-ghost" data-c="discard">ไม่บันทึก</button><button type="button" class="btn-ghost" data-c="cancel">กลับไปแก้ไข</button></div></div>`;
+    const end = (c) => { o.remove(); document.removeEventListener('keydown', onKey, true); done(c); };
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end('cancel'); } };
+    o.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) end(b.dataset.c); else if (e.target === o) end('cancel'); });
+    document.addEventListener('keydown', onKey, true);
+    $('screen').appendChild(o);
+    o.querySelector('[data-c="save"]').focus();
+  });
+}
+document.addEventListener('click', (e) => {
+  if (leaveBypass || !editPanel.classList.contains('open')) return;
+  const t = e.target.closest('.side-menu button, .side-menu a:not([target="_blank"]), .tabbar [data-tab-id]');
+  if (!t) return;
+  if (editSnap === null || editSnapshot() === editSnap) { closePanel('editPanel'); return; } // ยังไม่ได้แก้ → ไปหน้าอื่นได้ทันที
+  e.preventDefault();
+  e.stopPropagation();
+  askLeaveEdit().then((c) => {
+    if (c === 'cancel') return;
+    if (c === 'save') {
+      $('editForm').requestSubmit();
+      if (editPanel.classList.contains('open')) return; // กรอกไม่ครบ (เช่น ยังไม่ใส่ชื่อ) → อยู่หน้าเดิมให้แก้ต่อ
+    } else closePanel('editPanel');
+    leaveBypass = true;
+    t.click();
+    leaveBypass = false;
+  });
+}, true);
 
 // ---------- รับผลการดูดวงจากหน้าไพ่ / เซียมซี (ใน iframe) ----------
 addEventListener('message', (e) => {
