@@ -133,6 +133,11 @@ function render() {
 }
 
 // หน้าแนะนำศาสตร์ในกรอบขวา (บนคอม): พัดไพ่/รูปแม่หมอ · คำบรรยาย · เด่นเรื่อง · ขั้นตอน (ไพ่) · ปุ่มทำนายดวงเข้าชำระเงิน
+// เลือกบริการสำหรับปุ่ม "ทำนายดวง": แพ็กเกจที่เปิดจองก่อน · ไม่มีก็ใช้ตัวที่ต้องทำผ่านแอป · ไม่มีเลยคืนค่า null
+function pickSvc(ids) {
+  const l = ids.map(svcOf).filter(Boolean);
+  return l.find((p) => p.open) || l.find((p) => p.app) || null;
+}
 function introHTML(sciId, name, isCards, svc, note) {
   const sc = sciOf(sciId);
   const guide = SCIENCE_GUIDE[sciId];
@@ -140,8 +145,11 @@ function introHTML(sciId, name, isCards, svc, note) {
   const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/amethyst/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
   const how = isCards
     ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
+  const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(svc.name)}">ทำนายดวง</button>`
+    : svc ? '<button class="btn-gold" data-app-only>ทำนายดวงได้บน app</button>'
+    : '<button class="btn-gold" data-notify>แจ้งเตือนเมื่อเปิดให้บริการ</button>';
   return `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
-      <div class="wl-cta wl-full"><button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(svc.name)}">ทำนายดวง</button></div>`;
+      <div class="wl-cta wl-full">${cta}</div>`;
 }
 
 // ดูดวงตามประเภท: หมวด → หมวดย่อย → แพ็กเกจ
@@ -175,8 +183,8 @@ function renderTypes() {
       : '<p class="book-note wl-full">ยังไม่มีเมนูที่เปิดรับ</p>');
   // บนคอม (หน้านี้อยู่ในกรอบขวา): ซ่อนรายการบริการ · ปุ่ม "ทำนายดวง" เข้าขั้นตอนชำระเงินของบริการแรกทันที (เรื่องที่จะถามให้เลือกในขั้นตอนถัดไป)
   // ชั่วคราว: ไพ่ชนิดอื่นที่ยังไม่มีแพ็กเกจของตัวเอง ใช้ชุดเดียวกับไพ่ทาโรต์/ยิปซีไปก่อน (รอกำหนดเมนูของแต่ละไพ่ภายหลัง)
-  const svcFirst = (sub.pkg.length || c.id !== 'cards' ? sub.pkg : c.subs[0].pkg).map(svcOf).find(Boolean);
-  if (svcFirst && document.documentElement.classList.contains('in-side')) {
+  const svcFirst = pickSvc(sub.pkg.length ? sub.pkg : c.id === 'cards' ? c.subs[0].pkg : (sciOf(sub.sci[0])?.packages || []));
+  if (document.documentElement.classList.contains('in-side')) {
     list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note));
     list.classList.add('fold');
     list.querySelectorAll('.book-note').forEach((n) => n.remove());
@@ -306,6 +314,7 @@ document.addEventListener('click', (e) => {
   if (opt && current) { openDetail(current.id, opt.dataset.opt); return; }
   const pkg = t.closest('[data-pkg]');
   if (pkg) { openPackage(pkg.dataset.pkg); return; }
+  if (t.closest('[data-app-only]')) { $('wdBody').innerHTML = `<div class="book-head"><div class="book-icon">📱</div><h2 id="wdTitle">ทำนายดวงได้บน app</h2></div>${appCTA()}`; if (!dlg.open) dlg.showModal(); return; }
   if (t.closest('[data-notify]')) { toast('เราจะแจ้งเตือนเมื่อเปิดจอง (ตัวอย่าง — ยังไม่เชื่อมระบบหลังบ้าน)'); return; }
   const book = t.closest('[data-book]');
   if (book) {
@@ -325,12 +334,11 @@ const q0 = new URLSearchParams(location.search);
 if (q0.get('sci')) {
   // บนคอม (อยู่ในกรอบขวา) เลือกศาสตร์จากประเทศ: แสดงหน้าแนะนำเหมือนดูดวงตามประเภท · ศาสตร์ที่ยังไม่มีแพ็กเกจเปิดใช้หน้ารายละเอียดเดิม
   const s0 = sciOf(q0.get('sci'));
-  const svc0 = s0 && !q0.get('opt') ? (s0.packages || []).map(svcOf).find((p) => p && p.open) : null;
-  if (svc0 && document.documentElement.classList.contains('in-side') && state.mode === 'region') {
+  if (s0 && document.documentElement.classList.contains('in-side') && state.mode === 'region') {
     const list = $('worldList');
     $('worldCountries').innerHTML = `<button class="wc-back" data-back>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
     list.hidden = false;
-    list.innerHTML = introHTML(s0.id, s0.th, false, svc0, '');
+    list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '');
     list.classList.add('fold');
   } else openDetail(q0.get('sci'), q0.get('opt') || '');
 }
