@@ -162,18 +162,20 @@ function renderTypes() {
       ? `<div class="w-pkgs wl-full">${pk.map((id) => pkgRow(id, c.subs.filter((x) => x.pkg.includes(id)).length > 1 ? sub.name : '')).join('')}</div>`
       : '<p class="book-note wl-full">ยังไม่มีเมนูที่เปิดรับ</p>');
   // บนคอม (หน้านี้อยู่ในกรอบขวา): ซ่อนรายการบริการ · ปุ่ม "ทำนายดวง" เข้าขั้นตอนชำระเงินของบริการแรกทันที (เรื่องที่จะถามให้เลือกในขั้นตอนถัดไป)
-  const svcFirst = sub.pkg.map(svcOf).find(Boolean);
+  // ชั่วคราว: ไพ่ชนิดอื่นที่ยังไม่มีแพ็กเกจของตัวเอง ใช้ชุดเดียวกับไพ่ทาโรต์/ยิปซีไปก่อน (รอกำหนดเมนูของแต่ละไพ่ภายหลัง)
+  const svcFirst = (sub.pkg.length || c.id !== 'cards' ? sub.pkg : c.subs[0].pkg).map(svcOf).find(Boolean);
   if (svcFirst && document.documentElement.classList.contains('in-side')) {
     const sc = sciOf(sub.sci[0]);
     const guide = SCIENCE_GUIDE[sub.sci[0]];
     const isCards = c.id === 'cards';
     // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาจากสำรับ amethyst เป็นพัด · ศาสตร์อื่นใช้รูปแม่หมอเดิม
     const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/amethyst/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
-    const how = isCards && sub.sci[0] === 'tarot'
+    const how = isCards
       ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
-    list.insertAdjacentHTML('afterbegin', `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(sub.name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
+    list.insertAdjacentHTML('afterbegin', `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(sub.name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : sub.note ? `<p>${esc(sub.note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
       <div class="wl-cta wl-full"><button class="btn-gold" data-book="${esc(svcFirst.id)}" data-title="${esc(svcFirst.name)}">ทำนายดวง</button></div>`);
     list.classList.add('fold');
+    list.querySelectorAll('.book-note').forEach((n) => n.remove());
   }
 }
 
