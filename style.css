@@ -447,3 +447,6 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .flag-split img { width: 50%; height: 100%; object-fit: cover; }
 .wc-flag .region-art, .wc-flag .flag-split, .wc-bg .region-art, .wc-bg .flag-split, .svc-icon .region-art, .svc-icon .flag-split { margin: 0; }
 .wc-flag .region-art, .wc-flag .flag-split { width: 1em; height: 1em; }
+
+/* จอคอมพิวเตอร์: เว้นท้ายหน้าที่ฝังในหน้าแรก ให้พ้นปุ่มกลมกลางแถบล่าง */
+.embedded.in-side body { padding-bottom: 48px; }

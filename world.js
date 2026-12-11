@@ -12,6 +12,17 @@ const methodName = (id) => WORLD_METHODS.find((m) => m.id === id)?.name || id;
 const regionIcon = (s) => regionOf(s.regions[0])?.icon || '🌐';
 const regionText = (s) => (s.regions.length ? s.regions.map((r) => regionOf(r)?.name).filter(Boolean).join(' · ') : 'หลายภูมิภาค / รอข้อมูลยืนยัน');
 const inPhone = window.parent !== window;
+// หน้าแรกบนคอมพิวเตอร์มีเมนูย่อยอยู่แถบซ้ายแล้ว → ซ่อนปุ่มกลับ/หัวเรื่อง/รายการย่อยในหน้านี้ (CSS: html.in-side)
+function markSideShell() {
+  let on = false;
+  try {
+    const m = inPhone && window.parent.document.querySelector('.side-menu');
+    on = !!m && window.parent.getComputedStyle(m).display !== 'none';
+  } catch (_) { /* คนละ origin: ใช้แบบเดิม */ }
+  document.documentElement.classList.toggle('in-side', on);
+}
+markSideShell();
+addEventListener('resize', markSideShell);
 const baht = (n) => `${Number(n).toLocaleString('th-TH')} ฿`;
 function minPrice(ids = []) {
   const p = ids.flatMap((id) => (svcOf(id)?.prices || []).filter((x) => x.price != null && !x.soon).map((x) => x.price));
