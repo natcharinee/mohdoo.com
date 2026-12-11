@@ -450,3 +450,7 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
 /* จอคอมพิวเตอร์: เว้นท้ายหน้าที่ฝังในหน้าแรก ให้พ้นปุ่มกลมกลางแถบล่าง */
 .embedded.in-side body { padding-bottom: 48px; }
+
+/* คอม: หน้าใช้บริการในกรอบขวา (ศาสตร์ดูดวง · บริการ · ไพ่ · เซียมซี) จัดเป็นคอลัมน์แคบกลางจอ ขนาดเดียวกับหน้าในแอปมือถือ */
+html.in-side .page, html.in-side .tarot { max-width: 468px; }
+html.in-side .page-title { font-size: 3rem; } /* หัวเรื่องขนาดเท่าแอปมือถือ (เดิมโตตามความกว้างจอ) */
