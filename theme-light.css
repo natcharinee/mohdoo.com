@@ -421,6 +421,16 @@ html[data-theme="light"] .st-row.danger .st-ico { color: rgb(161, 23, 51); backg
 html[data-theme="light"] .st-row.danger .st-tx b { color: rgb(161, 23, 51); }
 html[data-theme="light"] .st-logout { color: rgb(161, 23, 50); background-color: rgba(184, 46, 80, 0.1); border: 1px solid rgba(171, 43, 75, 0.35); }
 html[data-theme="light"] .st-logout:hover { background-color: rgba(184, 46, 80, 0.18); }
+@media (min-width: 960px) {
+html[data-theme="light"] body.app-ui .side-menu { background-color: rgba(248, 247, 251, 0.82); border-right: 1px solid rgba(124, 43, 171, 0.18); }
+html[data-theme="light"] .side-head { border: 0; background: none; }
+html[data-theme="light"] .side-head:hover { background-color: rgba(133, 46, 184, 0.09); }
+html[data-theme="light"] .side-sub { border-left: 1px solid rgba(124, 43, 171, 0.2); }
+html[data-theme="light"] .side-link:hover { background-color: rgba(133, 46, 184, 0.09); }
+html[data-theme="light"] .side-about { border-top: 1px solid rgba(124, 43, 171, 0.14); }
+html[data-theme="light"] .side-about svg { fill: none; }
+html[data-theme="light"] button.side-link { border: 0; background: none; }
+}
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }

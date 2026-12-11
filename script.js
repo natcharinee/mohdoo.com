@@ -713,7 +713,8 @@ function fitHome() {
   const bar = document.querySelector('.tabbar');
   if (!app || !scene) return;
   const member = document.body.classList.contains('app-ui');
-  app.style.paddingBottom = `${member && bar ? bar.offsetHeight + 12 : 24}px`;
+  // จอกว้าง: ปุ่มหมอดูประจำตัวตรงกลางโผล่เหนือแถบเมนู → เว้นเพิ่มไม่ให้ทับข้อความทักทาย
+  app.style.paddingBottom = `${member && bar ? bar.offsetHeight + (innerWidth >= 700 ? 44 : 12) : 24}px`;
   scene.style.setProperty('--sz', 1);
   const h1 = scene.getBoundingClientRect().height;
   const others = app.scrollHeight - h1;
