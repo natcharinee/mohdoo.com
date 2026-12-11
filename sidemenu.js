@@ -54,7 +54,6 @@
       }
     };
     head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
-    if (!home.childElementCount) setOpen(true); // กางเฉพาะกลุ่มแรก (กลุ่มถัดไปรายการยาว กางแล้วล้นจอ) · กดกางเองได้
     heads.push({ head, box });
     wrap.append(head, box);
     home.appendChild(wrap);
@@ -76,7 +75,7 @@
     b.addEventListener('click', onClick);
     return b;
   };
-  const sideGroup = (view, id, icon, label, items, openFirst = true) => {
+  const sideGroup = (view, id, icon, label, items, openFirst = false) => {
     const wrap = el('div', 'side-group');
     const head = el('button', 'side-head');
     head.type = 'button';
@@ -100,7 +99,7 @@
       }
     };
     head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
-    if (openFirst && !view.querySelector('.side-group')) setOpen(true); // กางเฉพาะกลุ่มแรกของแต่ละเมนู
+    if (openFirst && !view.querySelector('.side-group')) setOpen(true);
     wrap.append(head, box);
     view.appendChild(wrap);
   };
@@ -160,7 +159,7 @@
   lineLink.target = '_blank';
   lineLink.rel = 'noopener';
   const lineIco = el('span', 'side-ico');
-  lineIco.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#06C755" stroke="none"/><path d="M12 5.2c-3.9 0-7 2.4-7 5.5 0 2.7 2.4 5 5.7 5.4.3.1.7.2.8.5.1.2 0 .6 0 .8l-.1.7c0 .2-.2.9.8.5s5.1-3 6.9-5.1c1.3-1.4 1.9-2.9 1.9-4.2 0-3-3.1-5.4-7-5.4z" fill="#fff" stroke="none"/></svg>';
+  lineIco.innerHTML = '<img src="assets/line-logo.png" alt="" width="24" height="24" decoding="async">'; // โลโก้ LINE ทางการ (ไฟล์ที่เจ้าของเว็บให้มา)
   lineLink.append(lineIco, el('span', 'side-label', 'LINE @mohdoo'));
   bar.appendChild(lineLink);
   // ปุ่ม ? (เกี่ยวกับเรา · คำถามที่พบบ่อย) ย้ายมาอยู่ในแถบนี้ด้วยบนจอกว้าง

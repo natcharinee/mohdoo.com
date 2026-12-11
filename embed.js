@@ -13,6 +13,14 @@
     return;
   }
   document.documentElement.classList.add('embedded');
+  // หน้าแรกบนคอมพิวเตอร์ (มีแถบเมนูซ้าย): ให้ class in-side เพื่อเว้นที่ท้ายหน้า ไม่ให้ปุ่มกลมกลางแถบล่างบังเนื้อหา
+  var markSide = function () {
+    var on = false;
+    try { var m = window.parent.document.querySelector('.side-menu'); on = !!m && window.parent.getComputedStyle(m).display !== 'none'; } catch (_) {}
+    document.documentElement.classList.toggle('in-side', on);
+  };
+  markSide();
+  window.addEventListener('resize', markSide);
   var post = function (msg) { window.parent.postMessage(msg, location.origin); };
   // หน้าไพ่ / เซียมซี ต้องชำระเงินก่อน (มี ?paid=...) ไม่งั้นส่งกลับไปขั้นตอนชำระเงิน
   if ((page === 'tarot.html' || page === 'siamsi.html') && !/[?&]paid=/.test(location.search)) {

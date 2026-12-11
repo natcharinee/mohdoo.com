@@ -287,3 +287,6 @@
 .wc-zone.feature .fs-card .wc-tx { gap: 8px; }
 .wc-zone.feature .fs-card small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (min-width: 700px) { .wc-zone.feature .fs-card .wc-left { width: 100px; } }
+
+/* หน้าแรกบนคอมพิวเตอร์ (มีเมนูย่อยแถบซ้าย): ตัดปุ่มกลับและหัวเรื่องออก (การ์ดหมวดย่อยยังแสดงที่จอ) */
+html.in-side [data-back], html.in-side .wc-hero, html.in-side .page-head .subtitle { display: none; }
