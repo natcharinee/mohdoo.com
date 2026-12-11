@@ -427,7 +427,8 @@ html[data-theme="light"] .side-head { border: 0; background: none; }
 html[data-theme="light"] .side-head:hover { background-color: rgba(133, 46, 184, 0.09); }
 html[data-theme="light"] .side-sub { border-left: 1px solid rgba(124, 43, 171, 0.2); }
 html[data-theme="light"] .side-link:hover { background-color: rgba(133, 46, 184, 0.09); }
-html[data-theme="light"] .side-about { border-top: 1px solid rgba(124, 43, 171, 0.14); }
+html[data-theme="light"] .side-about { background-color: rgba(248, 248, 251, 0.55); border: 1px solid rgba(124, 43, 171, 0.28); }
+html[data-theme="light"] .side-about:hover { background-color: rgba(248, 248, 251, 0.55); }
 html[data-theme="light"] .side-about svg { fill: none; }
 html[data-theme="light"] button.side-link { border: 0; background: none; }
 }
