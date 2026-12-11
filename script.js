@@ -634,6 +634,7 @@ const frame = $('appFrame');
 function openFrame(href) {
   if (!isAppPage(href)) return;
   $('frameTitle').textContent = APP_PAGES[pageOf(href)];
+  $('framePanel').dataset.page = pageOf(href);
   frame.src = href;
   openPanel('framePanel');
 }
@@ -644,6 +645,7 @@ function closeFrame() {
 // ชื่อบนแถบ = ชื่อหน้าที่กำลังแสดง (หน้าย่อยกดลิงก์ไปหน้าอื่นได้ภายในโทรศัพท์)
 frame.addEventListener('load', () => {
   try {
+    $('framePanel').dataset.page = pageOf(frame.src);
     const t = frame.contentDocument.title.split(' — ')[0];
     if (t && frame.src !== 'about:blank') $('frameTitle').textContent = t;
   } catch (_) {}

@@ -2523,3 +2523,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .mk-all { display: none; }
 }
+
+/* คอม: หน้าศาสตร์ดูดวงทั่วโลก (ดูดวงตามประเภท/ประเทศ) ไม่แสดงชื่อหน้าบนแถบหัว · ปุ่มกลับและปุ่มมุมขวายังอยู่ที่เดิม */
+@media (min-width: 960px) {
+  #framePanel[data-page="world.html"] #frameTitle { visibility: hidden; }
+}
