@@ -2326,3 +2326,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 .slip[data-deck]:not([data-deck="amethyst"]) .sl-spark path { fill: var(--gold-ink); stroke: none; }
 .slip[data-deck]:not([data-deck="amethyst"]) .sl-card { box-shadow: 0 8px 18px rgba(0, 0, 0, .22); }
 .slip[data-deck]:not([data-deck="amethyst"]) .sl-card.sl-photo { background: var(--paper); }
+
+/* ปุ่มเปิด/ปิดเพลงพื้นหลัง (ใช้สไตล์เดียวกับปุ่มโหมดสว่าง/มืด) */
+.music-btn svg { display: block; }
+#app > .theme-btn.music-btn { right: calc(max(12px, var(--gut, 12px)) + 132px); }
