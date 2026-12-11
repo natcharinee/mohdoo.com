@@ -2351,7 +2351,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-head.active { color: var(--gold-2); background: rgba(227, 179, 255, .1); }
   .side-logo { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 4px 0 14px; margin-bottom: 6px; border: 0; border-bottom: 1px solid rgba(227, 179, 255, .14); background: none; cursor: pointer; font: inherit; }
   .side-logo .side-crown { width: 56px; height: 26px; margin-bottom: -10px; filter: drop-shadow(0 0 6px rgba(245, 201, 107, .7)); }
-  .side-logo-th { font-size: 2.3rem; line-height: 1.5; padding: .1em .2em 0; background: linear-gradient(180deg, #fffaf0 0%, #ffe7a8 30%, #f5c96b 52%, #e3b3ff 78%, #b47cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(177, 76, 255, .7)); }
+  .side-logo-th { font-family: "Charm", serif; font-weight: 700; font-size: 2.3rem; line-height: 1.5; padding: .1em .2em 0; background: linear-gradient(180deg, #fffaf0 0%, #ffe7a8 30%, #f5c96b 52%, #e3b3ff 78%, #b47cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(177, 76, 255, .7)); }
   .side-logo small { font-family: "Cinzel Decorative", serif; font-size: .62rem; letter-spacing: .32em; color: #ffe7a8; margin-top: -2px; }
   .side-logo:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 10px; }
   .side-sub { display: grid; gap: 2px; margin: 2px 0 8px 24px; padding-left: 10px; border-left: 1px solid rgba(227, 179, 255, .2); }
