@@ -7883,9 +7883,9 @@
 "Merit-making items",
 "功德项目"
 ],
-"รายงานดวงของคุณทุกวัน ดึงจากทุกศาสตร์ด้วยข้อมูลเกิดของคุณ พร้อมถามแม่หมอ AI ได้ตลอด 24 ชั่วโมง": [
-"Your fortune report every day, drawn from every science using your birth data, plus 24-hour access to the AI Seer",
-"每日为你生成运势报告，依据你的出生资料综合各门命理，并可24小时咨询AI占卜师"
+"รายงานดวงของคุณทุกวัน ดึงจากทุกศาสตร์ด้วยข้อมูลเกิดของคุณ พร้อมถามแม่หมอได้ตลอด 24 ชั่วโมง": [
+"Your fortune report every day, drawn from every science using your birth data, plus 24-hour access to the Seer",
+"每日为你生成运势报告，依据你的出生资料综合各门命理，并可24小时咨询占卜师"
 ],
 "รายงานดวงทุกวัน": [
 "Daily fortune report",
@@ -15838,5 +15838,25 @@
 "🙏 จำนวนเงินทำบุญ": [
 "🙏 Merit donation amount",
 "🙏 功德金额"
+],
+"มีข้อมูลที่ยังไม่ได้บันทึก": [
+"Unsaved changes",
+"有尚未保存的资料"
+],
+"ต้องการบันทึกการแก้ไขก่อนไปหน้าอื่นไหม": [
+"Save your changes before leaving this page?",
+"离开前要先保存修改吗？"
+],
+"บันทึกก่อน": [
+"Save first",
+"先保存"
+],
+"ไม่บันทึก": [
+"Don't save",
+"不保存"
+],
+"กลับไปแก้ไข": [
+"Back to editing",
+"返回继续编辑"
 ]
 }

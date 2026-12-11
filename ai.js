@@ -40,9 +40,9 @@ function renderAIPitch(u) {
   const expired = u && u.aiUntil && u.aiUntil <= Date.now();
   aiBody.innerHTML = `
     <div class="ai-hero">
-      <span class="ai-orb"><i>AI</i></span>
+      <span class="ai-orb" aria-hidden="true"><i></i><b></b></span>
       <h3>ดูดวงประจำวัน รายเดือน</h3>
-      <p>รายงานดวงของคุณทุกวัน ดึงจากทุกศาสตร์ด้วยข้อมูลเกิดของคุณ พร้อมถามแม่หมอ AI ได้ตลอด 24 ชั่วโมง</p>
+      <p>รายงานดวงของคุณทุกวัน ดึงจากทุกศาสตร์ด้วยข้อมูลเกิดของคุณ พร้อมถามแม่หมอได้ตลอด 24 ชั่วโมง</p>
     </div>
     <ul class="ai-perks">
       <li><span>📜</span><div><b>รายงานดวงทุกวัน</b><small>เปิดมาเจอดวงวันนี้ทันที ภาพรวม งาน เงิน รัก สุขภาพ</small></div></li>
