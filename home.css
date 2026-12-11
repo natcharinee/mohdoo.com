@@ -2329,7 +2329,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 
 
 /* ============ เดสก์ท็อป ≥960px: แถบซ้าย (เมนูดูดวงตามประเภท/ประเทศ + ปุ่มแจ้งเตือน โหมด ภาษา) · เมนูหลักยังอยู่แถบล่าง ============ */
-.side-menu { display: none; }
+.side-menu, .side-about { display: none; }
 @media (min-width: 960px) {
   :root { --side-w: 264px; --bar-h: 65px; }
   body.app-ui .side-menu {
@@ -2356,8 +2356,23 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   body.app-ui .panel, body.app-ui .frame-panel { left: var(--side-w); }
   body.app-ui .pick-grid { display: none; }
   body.app-ui .help-btn { display: none; }
-  .side-about { text-decoration: none; margin-top: 8px; border-top: 1px solid rgba(227, 179, 255, .14); border-radius: 0 0 12px 12px; padding-top: 14px; }
+  /* ปุ่ม "เกี่ยวกับเรา" เป็นปุ่มวงกลม อยู่แถวเดียวกับปุ่มโหมด/ภาษา (ซ้ายสุดของแถว) */
+  .side-about { position: relative; flex: none; display: none; width: 36px; height: 36px; margin: 0; padding: 0; justify-content: center; text-decoration: none; border-radius: 50%;
+    background: rgba(13, 7, 36, .55); border: 1px solid rgba(227, 179, 255, .28); color: var(--gold-2); }
+  body.app-ui .side-about { display: flex; }
+  .side-about:hover { border-color: var(--gold); background: rgba(13, 7, 36, .55); color: var(--gold-2); }
+  .side-about .side-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .side-about .side-ico { width: auto; }
+  .side-about .side-ico svg { width: 19px; height: 19px; }
   .side-about svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* โหมดสว่าง/มืด + ภาษา → ล่างซ้ายของแถบเมนู · มุมขวาบนเหลือแจ้งเตือน (กับปุ่มเพลง) */
+  body.app-ui .top-actions { position: absolute; left: 0; right: auto; top: auto; bottom: calc(var(--bar-h) + 14px); width: var(--side-w); padding: 0 14px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; z-index: 30; pointer-events: none; }
+  body.app-ui .top-actions > * { pointer-events: auto; }
+  body.app-ui .top-actions > .note-bell { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(12px, var(--gut, 12px)); z-index: 6; }
+  body.app-ui #app .music-btn { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(max(12px, var(--gut, 12px)) + 44px); z-index: 6; }
+  body.app-ui .top-actions > .lang-switch { position: relative; left: auto; bottom: auto; }
+  body.app-ui .top-actions .lang-menu { top: auto; bottom: calc(100% + 8px); right: 0; left: auto; }
+  body.app-ui .side-menu { padding-bottom: 76px; }
   .side-view[hidden] { display: none; }
   .side-view { display: flex; flex-direction: column; gap: 4px; }
   button.side-link { width: 100%; border: 0; background: none; font: inherit; font-size: .86rem; text-align: left; cursor: pointer; }

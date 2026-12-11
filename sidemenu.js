@@ -54,7 +54,7 @@
       }
     };
     head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
-    setOpen(true); // เปิดไว้ตั้งแต่แรก ลูกค้าจะเห็นบริการทั้งหมด ปิดเองได้
+    if (!home.childElementCount) setOpen(true); // กางเฉพาะกลุ่มแรก (กลุ่มถัดไปรายการยาว กางแล้วล้นจอ) · กดกางเองได้
     heads.push({ head, box });
     wrap.append(head, box);
     home.appendChild(wrap);
@@ -76,7 +76,7 @@
     b.addEventListener('click', onClick);
     return b;
   };
-  const sideGroup = (view, id, icon, label, items) => {
+  const sideGroup = (view, id, icon, label, items, openFirst = true) => {
     const wrap = el('div', 'side-group');
     const head = el('button', 'side-head');
     head.type = 'button';
@@ -100,7 +100,7 @@
       }
     };
     head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
-    setOpen(true); // เปิดไว้ตั้งแต่แรก
+    if (openFirst && !view.querySelector('.side-group')) setOpen(true); // กางเฉพาะกลุ่มแรกของแต่ละเมนู
     wrap.append(head, box);
     view.appendChild(wrap);
   };
@@ -154,16 +154,40 @@
   };
   showView();
   new MutationObserver(showView).observe(tabbar, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
+  // ติดต่อเรา: ปุ่ม LINE ตรงๆ อยู่ทุกเมนู (ช่องทางเดียวตามหน้า contact.html · มีช่องทางอื่นแล้วค่อยเพิ่ม)
+  const lineLink = el('a', 'side-head side-line');
+  lineLink.href = 'https://line.me/R/ti/p/@mohdoo';
+  lineLink.target = '_blank';
+  lineLink.rel = 'noopener';
+  const lineIco = el('span', 'side-ico');
+  lineIco.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#06C755" stroke="none"/><path d="M12 5.2c-3.9 0-7 2.4-7 5.5 0 2.7 2.4 5 5.7 5.4.3.1.7.2.8.5.1.2 0 .6 0 .8l-.1.7c0 .2-.2.9.8.5s5.1-3 6.9-5.1c1.3-1.4 1.9-2.9 1.9-4.2 0-3-3.1-5.4-7-5.4z" fill="#fff" stroke="none"/></svg>';
+  lineLink.append(lineIco, el('span', 'side-label', 'LINE @mohdoo'));
+  bar.appendChild(lineLink);
   // ปุ่ม ? (เกี่ยวกับเรา · คำถามที่พบบ่อย) ย้ายมาอยู่ในแถบนี้ด้วยบนจอกว้าง
   const help = document.querySelector('.help-btn');
   if (help) {
     const a = el('a', 'side-head side-about');
     a.href = help.getAttribute('href');
+    const aboutLabel = (help.getAttribute('aria-label') || '').split(' · ')[0];
+    a.title = aboutLabel; // ปุ่มวงกลม ไม่มีข้อความ → ใช้ tooltip + aria-label
+    a.setAttribute('aria-label', aboutLabel);
     const ico = el('span', 'side-ico');
     const svg = help.querySelector('svg');
     if (svg) ico.appendChild(svg.cloneNode(true));
     a.append(ico, el('span', 'side-label', (help.getAttribute('aria-label') || '').split(' · ')[0]));
+    // วางในแถวเดียวกับปุ่มโหมดสว่าง/มืด + ภาษา (.top-actions ถูกสร้างทีหลังโดย server-sync.js → รอจนมี)
+    const place = () => {
+      const row = document.querySelector('.top-actions');
+      if (!row) return false;
+      const theme = document.getElementById('themeBtn');
+      if (a.parentNode !== row || (theme && theme.parentNode === row && a.nextSibling !== theme)) row.insertBefore(a, theme && theme.parentNode === row ? theme : row.firstChild);
+      return !!theme && theme.parentNode === row;
+    };
     bar.appendChild(a);
+    if (!place()) {
+      const mo = new MutationObserver(() => { if (place()) mo.disconnect(); });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    }
   }
   tabbar.parentNode.insertBefore(bar, tabbar);
   // ให้แถบซ้ายจรดขอบบนของแถบเมนูล่างพอดี (ไม่เหลือช่องว่าง)
