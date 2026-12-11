@@ -31,6 +31,16 @@
       return a;
     }));
   };
+  // โลโก้บนสุดของแถบซ้าย (ดึงจากโลโก้หน้าแรก) · กดแล้วกลับแท็บดูดวง
+  const logo = el('button', 'side-logo');
+  logo.type = 'button';
+  logo.setAttribute('aria-label', 'หมอดู MOHDOO · TALE');
+  const crown = document.querySelector('.app-title .logo-crown');
+  if (crown) { const c = crown.cloneNode(true); c.querySelector('defs')?.remove(); c.classList.add('side-crown'); logo.appendChild(c); }
+  logo.append(el('span', 'side-logo-th', 'หมอดู'), el('small', null, 'MOHDOO · TALE'));
+  logo.addEventListener('click', () => document.querySelector('.tabbar [data-tab-id="home"]')?.click());
+  logo.setAttribute('translate', 'no');
+  bar.appendChild(logo);
   const views = {};
   const mkView = (id) => { const v = el('div', 'side-view'); v.dataset.view = id; views[id] = v; bar.appendChild(v); return v; };
   const home = mkView('home');
@@ -64,10 +74,32 @@
   const $id = (i) => document.getElementById(i);
   const inPanel = (panel, sel) => { const p = $id(panel); return p ? p.querySelector(sel) : null; };
   const ensureTab = (tabId, panelId) => { const p = $id(panelId); if (!p || !p.classList.contains('open')) { const t = $id(tabId); if (t) t.click(); } };
-  const scrollSec = (title) => {
-    const h = [...document.querySelectorAll('#profilePanel .sec-head h3')].find((x) => x.textContent.trim() === title);
-    if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // หน้าบัญชีบนจอกว้าง: กดเมนูซ้ายหัวข้อไหน ฝั่งขวาแสดงเฉพาะหัวข้อนั้น (ยังไม่เลือก = แสดงแค่ส่วนหัวโปรไฟล์และสถิติ)
+  let acSec = null;
+  const acBtns = {};
+  const applySec = () => {
+    const body = document.querySelector('#profilePanel .panel-body');
+    if (!body) return;
+    const wide = window.innerWidth >= 960;
+    const titleOf = (n) => (n.querySelector ? (n.querySelector('.sec-head h3') || {}).textContent : '') || '';
+    const cards = [...body.children].filter((n) => n.matches('.pf-card'));
+    const hit = acSec && cards.some((n) => titleOf(n).trim() === acSec);
+    [...body.children].forEach((n) => {
+      let show = true;
+      if (wide) show = hit ? n.matches('.pf-card') && titleOf(n).trim() === acSec : n.matches('.pf-hero, .pf-stats');
+      n.style.display = show ? '' : 'none';
+    });
+    Object.entries(acBtns).forEach(([k, b]) => b.classList.toggle('active', k === acSec));
   };
+  const scrollSec = (title) => {
+    acSec = title;
+    applySec();
+    const p = $id('profilePanel');
+    if (p) p.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.addEventListener('resize', applySec);
+  const acBody = document.querySelector('#profilePanel .panel-body');
+  if (acBody) new MutationObserver(applySec).observe(acBody, { childList: true });
   const sideBtn = (icon, label, onClick) => {
     const b = el('button', 'side-head');
     b.type = 'button';
@@ -142,14 +174,18 @@
     ['📦', 'ประวัติการซื้อสินค้า', () => scrollSec('ประวัติการซื้อสินค้า')],
     ['📷', 'ข้อมูลสำหรับหมอดูประจำตัว', () => scrollSec('ข้อมูลสำหรับหมอดูประจำตัว')],
     ['⚙️', 'ตั้งค่า', () => { const b = $id('pfGear'); if (b) b.click(); }],
-    ['🚪', 'ออกจากระบบ', () => { const b = $id('pfLogout'); if (b) b.click(); }],
-  ].forEach(([icon, label, run]) => acV.appendChild(sideBtn(icon, label, run)));
+  ].forEach(([icon, label, run]) => { const b = sideBtn(icon, label, run); acBtns[label] = b; acV.appendChild(b); });
+  // ออกจากระบบ: อยู่ล่างสุดของแถบ (ใต้ LINE) เห็นเฉพาะตอนอยู่แท็บบัญชี
+  const logoutBtn = sideBtn('🚪', 'ออกจากระบบ', () => { const b = $id('pfLogout'); if (b) b.click(); });
+  logoutBtn.classList.add('side-logout');
   // สลับชุดเมนูตามแท็บที่กำลังเปิด (ดูจาก aria-current บนเมนูล่าง)
   const showView = () => {
     const cur = tabbar.querySelector('[data-tab-id][aria-current="page"]');
     const id = cur ? cur.dataset.tabId : 'home';
     const key = views[id] ? id : 'home';
     Object.entries(views).forEach(([k, v]) => { v.hidden = k !== key; });
+    logoutBtn.hidden = key !== 'account';
+    if (key !== 'account' && acSec) { acSec = null; applySec(); }
   };
   showView();
   new MutationObserver(showView).observe(tabbar, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
@@ -162,6 +198,7 @@
   lineIco.innerHTML = '<img src="assets/line-logo.png" alt="" width="24" height="24" decoding="async">'; // โลโก้ LINE ทางการ (ไฟล์ที่เจ้าของเว็บให้มา)
   lineLink.append(lineIco, el('span', 'side-label', 'LINE @mohdoo'));
   bar.appendChild(lineLink);
+  bar.appendChild(logoutBtn);
   // ปุ่ม ? (เกี่ยวกับเรา · คำถามที่พบบ่อย) ย้ายมาอยู่ในแถบนี้ด้วยบนจอกว้าง
   const help = document.querySelector('.help-btn');
   if (help) {
