@@ -110,30 +110,38 @@
   const views = {};
   const mkView = (id) => { const v = el('div', 'side-view'); v.dataset.view = id; views[id] = v; scroll.appendChild(v); return v; };
   const home = mkView('home');
-  const heads = [];
+  // ดูดวงตามประเภท / ดูดวงตามประเทศ: แท็บคู่ (กดสลับ) · เนื้อหาของแท็บที่เลือกแสดงด้านล่างทันที ข้างในยังเป็น dropdown ซ้อนชั้นเหมือนเดิม
+  const tabRow = el('div', 'side-tabs');
+  tabRow.setAttribute('role', 'tablist');
+  home.appendChild(tabRow);
+  const panes = [];
+  const pickTab = async (g) => {
+    for (const p of panes) {
+      const on = p.g === g;
+      p.tab.setAttribute('aria-selected', String(on));
+      p.tab.tabIndex = on ? 0 : -1;
+      p.box.hidden = !on;
+    }
+    const p = panes.find((x) => x.g === g);
+    if (!p.box.childElementCount) {
+      try { await loadData(); fill(g, p.box); } catch { p.box.hidden = true; }
+    }
+  };
   GROUPS.forEach((g) => {
-    const wrap = el('div', 'side-group');
-    const head = el('button', 'side-head');
-    head.type = 'button';
-    head.setAttribute('aria-expanded', 'false');
-    const ico = el('span', 'side-ico', g.emoji);
-    head.append(ico, el('span', 'side-label', g.label), el('i', 'side-caret'));
-    const box = el('div', 'side-sub');
+    const tab = el('button', 'side-tabbtn');
+    tab.type = 'button';
+    tab.setAttribute('role', 'tab');
+    tab.append(el('span', 'side-ico', g.emoji), el('span', 'side-label', g.label));
+    const box = el('div', 'side-pane');
     box.id = `sideSub-${g.id}`;
-    box.hidden = true;
-    head.setAttribute('aria-controls', box.id);
-    const setOpen = async (open) => {
-      head.setAttribute('aria-expanded', String(open));
-      box.hidden = !open;
-      if (open && !box.childElementCount) {
-        try { await loadData(); fill(g, box); } catch { box.hidden = true; head.setAttribute('aria-expanded', 'false'); }
-      }
-    };
-    head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
-    heads.push({ head, box });
-    wrap.append(head, box);
-    home.appendChild(wrap);
+    box.setAttribute('role', 'tabpanel');
+    tab.setAttribute('aria-controls', box.id);
+    tab.addEventListener('click', () => pickTab(g));
+    tabRow.appendChild(tab);
+    home.appendChild(box);
+    panes.push({ g, tab, box });
   });
+  pickTab(GROUPS[0]);
 
   // ===== เมนูย่อยของแท็บอื่น (หมอดู · มงคล · บัญชี): กดแล้วแสดงทางซ้ายเหมือนเมนูดูดวง =====
   // ปุ่มในแถบซ้ายสั่งงานผ่านปุ่มเดิมของแผงนั้น จึงใช้ตรรกะเดียวกับมือถือ
@@ -176,6 +184,45 @@
     b.addEventListener('click', onClick);
     return b;
   };
+  const buildItem = (it) => {
+    if (it.info) { // ข้อความอธิบายเฉย ๆ ไม่ใช่ปุ่ม
+      const n = el('div', 'side-info');
+      n.append(el('span', 'side-em', it.icon), el('div', null));
+      n.lastChild.append(el('b', null, it.name), el('span', null, it.text));
+      return n;
+    }
+    const b = el('button', 'side-link');
+    b.type = 'button';
+    const em = el('span', 'side-em', it.avatar ? null : it.icon);
+    if (it.avatar) { em.classList.add('side-avatar'); em.innerHTML = it.avatar; } // รูปโปรไฟล์หมอดู (สร้างจาก seerAvatar ที่ escape แล้ว)
+    b.append(em, el('span', null, it.name));
+    b.addEventListener('click', it.run);
+    if (it.key) acBtns[it.key] = b;
+    return b;
+  };
+  // แท็บคู่ในแถบซ้าย: defs = [{ icon, label, items(), onPick? }] · แท็บที่เลือกแสดงรายการเต็มด้านล่าง
+  const sideTabs = (view, defs) => {
+    const row = el('div', 'side-tabs');
+    row.setAttribute('role', 'tablist');
+    const panes = defs.map((d) => {
+      const tab = el('button', 'side-tabbtn');
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.append(el('span', 'side-ico', d.icon), el('span', 'side-label', d.label));
+      const box = el('div', 'side-pane');
+      box.setAttribute('role', 'tabpanel');
+      return { d, tab, box };
+    });
+    const pick = (p, fire) => {
+      panes.forEach((x) => { const on = x === p; x.tab.setAttribute('aria-selected', String(on)); x.box.hidden = !on; });
+      if (!p.box.childElementCount) p.box.replaceChildren(...p.d.items().map(buildItem));
+      if (fire && p.d.onPick) p.d.onPick();
+    };
+    panes.forEach((p) => { p.tab.addEventListener('click', () => pick(p, true)); row.appendChild(p.tab); });
+    view.appendChild(row);
+    panes.forEach((p) => view.appendChild(p.box));
+    pick(panes[0], false);
+  };
   const sideGroup = (view, id, icon, label, items, openFirst = false) => {
     const wrap = el('div', 'side-group');
     const head = el('button', 'side-head');
@@ -190,22 +237,7 @@
       head.setAttribute('aria-expanded', String(open));
       box.hidden = !open;
       if (open && !box.childElementCount) {
-        box.replaceChildren(...items().map((it) => {
-          if (it.info) { // ข้อความอธิบายเฉย ๆ ไม่ใช่ปุ่ม
-            const n = el('div', 'side-info');
-            n.append(el('span', 'side-em', it.icon), el('div', null));
-            n.lastChild.append(el('b', null, it.name), el('span', null, it.text));
-            return n;
-          }
-          const b = el('button', 'side-link');
-          b.type = 'button';
-          const em = el('span', 'side-em', it.avatar ? null : it.icon);
-          if (it.avatar) { em.classList.add('side-avatar'); em.innerHTML = it.avatar; } // รูปโปรไฟล์หมอดู (สร้างจาก seerAvatar ที่ escape แล้ว)
-          b.append(em, el('span', null, it.name));
-          b.addEventListener('click', it.run);
-          if (it.key) acBtns[it.key] = b;
-          return b;
-        }));
+        box.replaceChildren(...items().map(buildItem));
         applySec();
       }
     };
@@ -217,20 +249,39 @@
   const SIDE_HIDE_SEERS = ['a8717d6e', 'a3189621']; // หมอดูที่ไม่แสดงในรายชื่อแถบซ้าย (Ittiphon, M.Nott159 · ตามที่เจ้าของเว็บสั่ง · ยังอยู่ในหน้าหมอดู)
   // หมอดู: เมนูใหญ่เดียว ย่อยเป็นรายชื่อหมอดูเรียงลงมา (กดชื่อ → เปิดโปรไฟล์หมอดูทางขวา)
   const seersV = mkView('seers');
-  sideGroup(seersV, 'seer-list', '🔮', 'หมอดู', () => (typeof SEERS !== 'undefined' ? SEERS : []).filter((s) => !SIDE_HIDE_SEERS.includes(s.id)).map((s) => ({
+  const seerItems = (only) => (typeof SEERS !== 'undefined' ? SEERS : []).filter((s) => !SIDE_HIDE_SEERS.includes(s.id) && (!only || only(s))).map((s) => ({
     icon: '🔮', name: s.name, avatar: typeof seerAvatar === 'function' ? seerAvatar(s, 'sm') : '', run: () => {
       ensureTab('tabSeers', 'seersPanel');
       setTimeout(() => { if (typeof openSeer === 'function') openSeer(s.id); }, 120);
     },
-  })));
+  }));
+  sideTabs(seersV, [
+    { icon: '📹', label: 'Video Call หมอดู', items: () => {
+      const live = seerItems((s) => s.callCoin);
+      return [{ info: true, icon: '📹', name: 'คุยสดผ่านแอปหมอดู.com', text: 'โทรหรือวิดีโอคอลกับหมอดูแบบเรียลไทม์ ใช้ได้บนแอปเท่านั้น' }, ...(live.length ? live : seerItems())];
+    } },
+    { icon: '💬', label: 'ฝากข้อความหมอดู', items: () => [{ info: true, icon: '💬', name: 'ฝากคำถามไว้ได้เลย', text: 'พิมพ์คำถามแล้วรอหมอดูตอบเป็นข้อความ ไม่ต้องนัดเวลา' }, ...seerItems()] },
+  ]);
   // มงคล
   const mkV = mkView('services');
-  sideGroup(mkV, 'mk', '🪷', 'มงคล', () => [['service', '🪷', 'บริการมงคล'], ['items', '📿', 'วัตถุมงคล']].map(([k, icon, name]) => ({
-    icon, name, run: () => {
-      ensureTab('tabMongkol', 'mongkolPanel');
-      setTimeout(() => { const b = inPanel('mongkolPanel', `[data-mk="${k}"]`); if (b) b.click(); }, 120);
-    },
-  })));
+  // มงคล: แท็บคู่ บริการมงคล / วัตถุมงคล · แต่ละแท็บมีรายการด้านล่าง กดแล้วฝั่งขวาเปลี่ยนตาม
+  const mkGo = (k, sel) => {
+    ensureTab('tabMongkol', 'mongkolPanel');
+    setTimeout(() => {
+      const t = inPanel('mongkolPanel', `[data-mk="${k}"]`); if (t) t.click();
+      if (sel) setTimeout(() => { const b = inPanel('mongkolPanel', sel); if (b) b.click(); }, 80);
+    }, 120);
+  };
+  sideTabs(mkV, [
+    { icon: '🪷', label: 'บริการมงคล', onPick: () => mkGo('service'), items: () => [
+      { info: true, icon: '🪷', name: 'ทีมทำพิธีแทนคุณ', text: 'ทำบุญ ไหว้พระ แก้ดวง แล้วส่งรูปและวิดีโอยืนยัน' },
+      ...(typeof SERVICES !== 'undefined' ? SERVICES : []).filter((s) => s.group === 'merit' && !s.hidden).map((s) => ({ icon: s.icon, name: s.name, run: () => mkGo('service', `[data-merit="${s.id}"]`) })),
+    ] },
+    { icon: '📿', label: 'วัตถุมงคล', onPick: () => mkGo('items'), items: () => [
+      { info: true, icon: '📿', name: 'เครื่องรางและของเสริมดวง', text: 'เลือกสีและแบบตามวันเกิดของคุณ' },
+      ...(typeof SHOP_ITEMS !== 'undefined' ? SHOP_ITEMS : []).filter((p) => !p.hidden).map((p) => ({ icon: p.icon || '📿', name: p.name, run: () => mkGo('items', `[data-shop-open="${p.id}"], [data-shop="${p.id}"]`) })),
+    ] },
+  ]);
   // หมอดูประจำตัว: dropdown เดียวกางไว้ · ข้อความบอกว่าเมนูนี้ทำอะไรได้ (ไม่ใช่ปุ่ม)
   const aiV = mkView('ai');
   sideGroup(aiV, 'ai', '🔮', 'หมอดูประจำตัว', () => [

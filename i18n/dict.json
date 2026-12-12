@@ -15894,5 +15894,41 @@
 "เลือกไพ่ 3 ใบ": [
 "Choose 3 cards",
 "选择3张牌"
+],
+"Video Call หมอดู": [
+"Video Call with Seers",
+"视频通话占卜师"
+],
+"ฝากข้อความหมอดู": [
+"Message a Seer",
+"给占卜师留言"
+],
+"คุยสดผ่านแอปหมอดู.com": [
+"Live chat on the หมอดู.com app",
+"通过 หมอดู.com 应用实时聊天"
+],
+"โทรหรือวิดีโอคอลกับหมอดูแบบเรียลไทม์ ใช้ได้บนแอปเท่านั้น": [
+"Call or video call a seer in real time, app only",
+"与占卜师实时通话或视频通话，仅限应用"
+],
+"ฝากคำถามไว้ได้เลย": [
+"Leave your question",
+"直接留下您的问题"
+],
+"พิมพ์คำถามแล้วรอหมอดูตอบเป็นข้อความ ไม่ต้องนัดเวลา": [
+"Type your question and the seer replies by message, no appointment needed",
+"输入问题，占卜师以文字回复，无需预约"
+],
+"ทำบุญ ไหว้พระ แก้ดวง แล้วส่งรูปและวิดีโอยืนยัน": [
+"Merit-making, prayers and fortune fixes, with photo and video proof",
+"做功德、拜佛、改运，并提供照片和视频确认"
+],
+"เครื่องรางและของเสริมดวง": [
+"Amulets and fortune boosters",
+"护身符与开运物品"
+],
+"เลือกสีและแบบตามวันเกิดของคุณ": [
+"Pick colors and styles by your birth day",
+"按您的生日选择颜色和款式"
 ]
 }
