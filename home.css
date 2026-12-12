@@ -2561,3 +2561,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-pane .side-sub .side-link:hover { transform: none; }
   .side-pane .side-group { display: grid; }
 }
+
+/* คอม: ปุ่มกระดิ่ง/เสียง/ช่วยเหลือ/โหมด/ภาษา ชิดขอบขวาของพื้นที่ใช้งาน */
+@media (min-width: 960px) {
+  body.app-ui .top-actions { right: 16px; }
+}
