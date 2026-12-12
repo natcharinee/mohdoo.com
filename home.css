@@ -2541,3 +2541,23 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-pane { display: grid; gap: 8px; }
   .side-pane[hidden] { display: none; }
 }
+
+@media (min-width: 960px) {
+  .side-head.pinned { cursor: default; }
+  .side-head.pinned .side-caret { display: none; }
+}
+
+/* รายการในแท็บคู่ (ประเภท/ประเทศ/บริการ/หมอดู) เป็นกล่องมีกรอบเหมือนเมนูอื่น */
+@media (min-width: 960px) {
+  .side-pane .side-link, .side-pane .side-sub-head {
+    padding: 12px 14px; border: 1px solid rgba(227, 179, 255, .22); border-radius: 14px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, .22), rgba(40, 20, 92, .42));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 4px 14px rgba(5, 2, 20, .35);
+    transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
+  }
+  .side-pane .side-link:hover, .side-pane .side-sub-head:hover { border-color: rgba(245, 201, 107, .55); background: linear-gradient(135deg, rgba(139, 92, 246, .32), rgba(52, 26, 112, .5)); transform: translateY(-1px); }
+  .side-pane .side-sub-head[aria-expanded="true"] { border-color: rgba(245, 201, 107, .6); background: linear-gradient(135deg, rgba(245, 201, 107, .16), rgba(139, 92, 246, .26)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 16px rgba(245, 201, 107, .16); }
+  .side-pane .side-sub .side-link { padding: 9px 12px; border-radius: 12px; border-color: rgba(227, 179, 255, .16); background: rgba(255, 255, 255, .045); box-shadow: none; }
+  .side-pane .side-sub .side-link:hover { transform: none; }
+  .side-pane .side-group { display: grid; }
+}

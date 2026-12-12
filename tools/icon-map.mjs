@@ -7,7 +7,7 @@ export const ICON_MAP = {
   '💰': 'coins', '🪙': 'coins', '💼': 'briefcase', '📱': 'smartphone', '✋': 'hand', '🤚': 'hand', '🖐': 'hand', '🦶': 'footprints',
   '✍': 'pen-line', '📝': 'notebook-pen', '📜': 'scroll-text', '📷': 'camera', '📸': 'camera', '📅': 'calendar-days', '🗓': 'calendar-days', '🔍': 'search',
   '🌟': 'star', '⭐': 'star', '✨': 'sparkles', '💫': 'sparkles', '🪄': 'wand-sparkles',
-  '🌿': 'leaf', '🍃': 'leaf', '🌾': 'wheat', '🌸': 'flower', '🪷': 'flower-2', '🍀': 'clover', '🎋': 'sprout',
+  '🌿': 'leaf', '🍃': 'leaf', '🌾': 'wheat', '🌸': 'flower', '🪷': 'flower-2', '📹': 'video', '💬': 'message-square-text', '🍀': 'clover', '🎋': 'sprout',
   '👨‍👩‍👧': 'users', '🧑‍🤝‍🧑': 'users', '👥': 'users', '👤': 'user', '👨': 'user', '👩': 'user', '🧒': 'user', '🧍': 'user', '👶': 'baby', '🙂': 'smile', '🙃': 'smile',
   '🚗': 'car', '🚐': 'van', '🪪': 'id-card', '🏷': 'tag', '🧿': 'eye', '👁': 'eye', '👂': 'ear',
   '🔢': 'hash', '🃏': 'spade', '🎴': 'spade', '📿': 'circle-dot-dashed', '🕊': 'bird', '🐉': 'wind', '🐍': 'worm',

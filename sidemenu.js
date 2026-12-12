@@ -223,7 +223,7 @@
     panes.forEach((p) => view.appendChild(p.box));
     pick(panes[0], false);
   };
-  const sideGroup = (view, id, icon, label, items, openFirst = false) => {
+  const sideGroup = (view, id, icon, label, items, openFirst = false, pinned = false) => {
     const wrap = el('div', 'side-group');
     const head = el('button', 'side-head');
     head.type = 'button';
@@ -241,7 +241,8 @@
         applySec();
       }
     };
-    head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
+    head.addEventListener('click', () => { if (!pinned) setOpen(head.getAttribute('aria-expanded') !== 'true'); });
+    if (pinned) { head.classList.add('pinned'); head.setAttribute('aria-disabled', 'true'); }
     if (openFirst && !view.querySelector('.side-group')) setOpen(true);
     wrap.append(head, box);
     view.appendChild(wrap);
@@ -300,7 +301,7 @@
     ['📦', 'ประวัติการซื้อสินค้า', () => scrollSec('ประวัติการซื้อสินค้า')],
     ['👤', 'ข้อมูลสำหรับหมอดูประจำตัว', () => scrollSec('ข้อมูลสำหรับหมอดูประจำตัว')],
     ['⚙️', 'ตั้งค่า', () => { const b = $id('pfGear'); if (b) b.click(); }],
-  ].map(([icon, name, fn]) => ({ icon, name, key: name, run: acGo(fn) })));
+  ].map(([icon, name, fn]) => ({ icon, name, key: name, run: acGo(fn) })), true, true);
   // ออกจากระบบ: อยู่ล่างสุดของแถบ (ใต้ LINE) เห็นเฉพาะตอนอยู่แท็บบัญชี
   const logoutBtn = sideBtn('🚪', 'ออกจากระบบ', () => { const b = $id('pfLogout'); if (b) b.click(); });
   logoutBtn.classList.add('side-logout');
