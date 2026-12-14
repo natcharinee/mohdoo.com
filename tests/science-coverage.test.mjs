@@ -17,6 +17,7 @@ const COVERAGE = [
   { id: 'qimen', module: 'lib/calc/qimen.js', words: ['ผัง'] },
   { id: 'meihua', module: 'lib/calc/meihua.js', words: ['กว้า'] },
   { id: 'fengshui', module: 'lib/calc/xuankong.js', words: ['ดาวเหินประจำบ้าน', 'เลขกั้ว'] },
+  { id: 'vastu', module: 'lib/calc/vastu.js', words: ['8 โซน', 'ต้นแบบ', 'ห้องพระ'] },
   { id: 'seven-nine', module: 'lib/calc/sevennine.js', words: [] },
   { id: 'taksa-mahayuk', module: 'lib/calc/taksayuk.js', words: ['ผังที่ 1'] },
   { id: 'mahabote', module: 'lib/calc/mahabote.js', words: [] },
