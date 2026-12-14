@@ -1469,7 +1469,7 @@ async function viewKB(arg) {
     const val = ($('kbTry')?.value || '').trim();
     if (id === 'palm') { out.textContent = `ตำรายาว ${v.data[0].text.length.toLocaleString('th-TH')} ตัวอักษร · ส่งให้แม่หมอ AI ทุกครั้งที่อ่านลายมือ/ข้อมือ`; return; }
     if (id === 'dreams') { out.textContent = `ตำราทำนายฝัน ${v.data.length} เรื่อง${val ? '' : ' · พิมพ์ความฝันเพื่อดูว่าตรงเรื่องไหน'}`; }
-    if (!val && !['mahabote', 'sevennine', 'taksayuk', 'mansions', 'stars', 'numerologyNumbers', 'numerologyRoles', 'baziGods', 'baziStages', 'baziShensha', 'baziRelations', 'ziweiPalaces', 'ziweiStars', 'ziweiSihua', 'qimenStars', 'qimenDoors', 'meihuaTrigrams', 'meihuaRelations'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
+    if (!val && !['mahabote', 'sevennine', 'taksayuk', 'xkpattern', 'mansions', 'stars', 'numerologyNumbers', 'numerologyRoles', 'baziGods', 'baziStages', 'baziShensha', 'baziRelations', 'ziweiPalaces', 'ziweiStars', 'ziweiSihua', 'qimenStars', 'qimenDoors', 'meihuaTrigrams', 'meihuaRelations'].includes(id)) { out.textContent = 'พิมพ์เพื่อดูผล'; return; }
     const live = Object.fromEntries(ids.map((k) => [k, r.docs[k] ? { data: r.docs[k].data } : undefined]).filter(([, x]) => x));
     calc.setKB({ ...live, [id]: { data: v.data } });
     try {
@@ -1515,6 +1515,9 @@ async function viewKB(arg) {
         const nw = new Date();
         const fl = calc.flyingStarsText(calc.flyingNow(nw.getFullYear(), nw.getMonth() + 1, nw.getDate(), nw.getHours(), nw.getMinutes(), { dayRule: 'nearest' }));
         out.textContent = `${calc.fengshuiText(y, $('kbTrySex').value === 'ชาย', new Date().getFullYear())}\n${fl}\n(ช่องทดลองเปิดดาวเหินรายวันเพื่อดูผลเท่านั้น · ระบบจริงยังไม่คำนวณรายวันจนกว่าซินแสจะเลือกสำนัก)`;
+      } else if (id === 'xkpattern') {
+        const house = calc.houseChart({ degrees: parseFloat($('kbTryDeg').value), buildYear: Number($('kbTryBuilt').value), year: new Date().getFullYear() });
+        out.textContent = house ? calc.xuankongText(house) : 'กรอกองศาหันหน้าบ้าน (0–360) และปีที่สร้างหรือเข้าอยู่ (ค.ศ.) ให้ครบ';
       } else if (id === 'dreams') {
         out.textContent = calc.dreamText(val) || 'ไม่พบคำที่ตรงกับตำรา (ระบบจะตอบแบบทั่วไปหรือให้ AI ตีความเอง)';
       } else if (id === 'pairs') {
@@ -1574,6 +1577,7 @@ const KB_TRY = {
 };
 KB_TRY.values = KB_TRY.planets;
 KB_TRY.stars = KB_TRY.mansions;
+KB_TRY.xkpattern = '<label>องศาด้านหน้าบ้าน (0 = เหนือ นับตามเข็ม)<input id="kbTryDeg" type="number" min="0" max="360" step="0.5" value="180"></label><label>ปีที่สร้างหรือเข้าอยู่ (ค.ศ.)<input id="kbTryBuilt" type="number" value="2010"></label><p class="muted small">ช่องทดลองแสดงผังทั้งบ้านและรูปแบบที่ตรง · ยังไม่คำนวณ 兼向/替卦 และผลรายห้อง</p>';
 KB_TRY.numerologyRoles = KB_TRY.numerologyNumbers;
 KB_TRY.meihuaRelations = KB_TRY.meihuaTrigrams;
 KB_TRY.qimenDoors = KB_TRY.qimenStars;
@@ -1582,6 +1586,7 @@ KB_TRY.ziweiStars = KB_TRY.ziweiPalaces;
 KB_TRY.ziweiSihua = KB_TRY.ziweiPalaces;
 const KB_HELP = {
   taksayuk: 'ความหมาย 8 ตำแหน่งของผังที่ 1 (ปีทักษา) ในทักษามหายุคสายครูโนรี ที่ส่งให้แม่หมอ AI พร้อมผังที่ระบบคำนวณ · ชื่อตำแหน่งล็อกไว้ · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ ควรให้โหรสายทักษาตรวจก่อนติ๊กว่าตรวจแล้ว · ระบบยังไม่คำนวณผังที่ 2–6 ดวงจร ฤกษ์ และไพ่ เพราะเอกสารยังให้กฎไม่ครบ',
+  xkpattern: 'ความหมายรูปแบบผังดาวเหินประจำบ้าน 4 แบบ (旺山旺向 · 上山下水 · 雙星會向 · 雙星會坐) ที่ส่งให้แม่หมอ AI พร้อมผังที่ระบบคำนวณจากทิศหันและปีที่สร้าง · ชื่อรูปแบบและเงื่อนไขล็อกไว้ · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ ควรให้ซินแสตรวจก่อนติ๊กว่าตรวจแล้ว · ระบบยังไม่คำนวณ 兼向/替卦 และผลรายห้อง',
   ziweiPalaces: 'ความหมาย 12 วังของจื่อเวยโต่วซู่ (紫微斗數) ส่งให้แม่หมอ AI พร้อมผังที่ระบบคำนวณ · ชื่อและลำดับวังล็อกไว้ · ผังคำนวณจากปฏิทินจันทรคติจีน · ค่าเริ่มต้นเป็นร่างที่เขียนใหม่ ควรให้โหรจื่อเวยของทีมตรวจก่อนติ๊กว่าตรวจแล้ว',
   ziweiStars: 'ความหมายดาวหลัก 14 ดวง · ตำแหน่งดาวคำนวณอัตโนมัติ แก้ได้เฉพาะชื่อเรียกไทยและความหมาย · ระบบยังไม่คำนวณดาวไฟ/ดาวระฆัง ความสว่างดาว และสี่ฮั่วของปีก้าน 庚 戊 เพราะแต่ละสำนักต่างกัน · ช่องทดลองแสดงรอบดวงรายปี (大限 流年 小限) ของปีนี้ต่อท้ายด้วย',
   ziweiSihua: 'ความหมายสี่ฮั่ว (化祿 化權 化科 化忌) ที่ส่งให้แม่หมอ AI · ตารางว่าก้านปีใดทำให้ดาวใดเป็นสี่ฮั่วล็อกไว้ในระบบ',

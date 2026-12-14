@@ -16058,5 +16058,21 @@
 "ใบรับรองทำบุญ": [
 "Merit certificate",
 "功德证书"
+],
+"ปีที่สร้างหรือเข้าอยู่ (พ.ศ.)": [
+"Year built or moved in (Buddhist Era)",
+"建成或入住年份（佛历）"
+],
+"องศาด้านหน้า (ถ้าวัดด้วยเข็มทิศ)": [
+"Facing bearing in degrees (if measured with a compass)",
+"正面朝向度数（如用罗盘测量）"
+],
+"เช่น 180 · เว้นได้ถ้าไม่ทราบ": [
+"e.g. 180 · leave blank if unknown",
+"例如 180 · 不确定可留空"
+],
+"เช่น 2548 · ใช้คำนวณผังดาวเหินของบ้าน": [
+"e.g. 2548 · used to work out the house flying-star chart",
+"例如 2548 · 用于推算住宅飞星盘"
 ]
 }
