@@ -28,7 +28,7 @@
 | เซียมซี | ✅ | `siamsi.html` `siamsi.js` |
 | ฤกษ์ / ปฏิทิน | 🟡 | `lib/calc/auspicious.js` · **ไม่มี export ปฏิทิน (.ics) / Widget** |
 | ดวงรายวัน + API พาร์ทเนอร์ | ✅ | `daily.html` + `/api/v1/partner/daily` (chonburi108) ใช้งานจริง 1 ธ.ค. |
-| MCP / API เปิดให้ AI ภายนอก | ❌ | ไม่พบ `mcp` / `openapi` ในโค้ด (มีเฉพาะ partner daily แบบคีย์) |
+| MCP / API เปิดให้ AI ภายนอก | ✅ | `POST /api/v1/mcp` (read-only 4 tools · ใช้ `PARTNER_KEYS` · ดู `docs/mcp-api.md`) |
 | Kiosk / Smart TV / จอพับ | ❌/🟡 | ไม่มี Kiosk · มี responsive iPad/คอม (commit ล่าสุด) |
 | หลายภาษา | ✅ | `i18n/en.js`, `i18n/zh.js` + เทสต์ `i18n.test.mjs` |
 | ระบบสมาชิก/แต้ม/Club/คอร์ส | ❌ | ไม่พบ (มีคูปอง `api/_lib/coupon.js` และของขวัญต้อนรับ `welcome-gift.js`) |
