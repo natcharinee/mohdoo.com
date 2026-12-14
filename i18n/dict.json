@@ -16254,5 +16254,33 @@
 "เช่น กมล หรือ ก.ม.": [
 "e.g. Kamol or K.M.",
 "例如 กมล 或 ก.ม."
+],
+"ยูเรเนียน (สำนักฮัมบูร์ก)": [
+"Uranian Astrology (Hamburg School)",
+"天王星派占星（汉堡学派）"
+],
+"โหราศาสตร์สายเยอรมันที่ดูภาพดาวแบบจุดกึ่งกลาง คือดาวดวงที่สามอยู่กึ่งกลางระหว่างดาวสองดวง ระบบคำนวณภาพดาวจากดาวจริงของผังเกิดภายใน orb 1° (ต้นแบบ รอผู้รู้ตรวจ) ยังไม่มีดาวสมมติของสำนัก จานหน้าปัด 90° และสมการดาว": [
+"A German school of astrology that reads midpoint pictures, where a third planet sits halfway between two others. The system computes pictures from the real planets of the birth chart within a 1° orb (prototype, awaiting expert review). It does not yet include the school's hypothetical planets, the 90° dial or planetary equations",
+"德国学派占星，观察中点图形，即第三颗星位于另外两颗星的正中间。系统依出生盘中的真实行星，在 1° 容许度内计算图形（原型，待专家审核）。目前尚未包含该学派的假想行星、90° 盘与行星方程"
+],
+"เวลาเกิด (ไม่รู้เวลาจะไม่ใช้จันทร์)": [
+"Birth time (the Moon is not used if the time is unknown)",
+"出生时间（不知时间则不使用月亮）"
+],
+"ภาพดาวแบบจุดกึ่งกลางของสำนักฮัมบูร์ก ดูแรงที่ดาวสามดวงมาประจบกัน": [
+"Midpoint pictures of the Hamburg School, showing where three planets meet",
+"汉堡学派的中点图形，观察三颗星交会之处"
+],
+"ยูเรเนียน": [
+"Uranian",
+"天王星派"
+],
+"คำนวณภาพดาวแบบจุดกึ่งกลางจากดาวจริงของผังเกิด (ต้นแบบ ยังไม่มีดาวสมมติและจานหน้าปัด 90°)": [
+"Computes midpoint pictures from the real planets of the birth chart (prototype, no hypothetical planets or 90° dial yet)",
+"依出生盘中的真实行星计算中点图形（原型，尚无假想行星与 90° 盘）"
+],
+"ดูแรงที่ดาวสามดวงมาประจบกัน": [
+"See where three planets come together",
+"观察三颗星交会的力量"
 ]
 }
