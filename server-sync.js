@@ -193,6 +193,7 @@ async function srvSyncOrders() {
     }
     h.status = orderStatusText(o);
     h.srv = o.status;
+    h.okind = o.kind; // ประเภทคำสั่งซื้อ (merit = ออกใบรับรองการทำบุญได้)
     if (o.steps) { h.steps = o.steps; h.stepNow = o.step; }
     if (o.answer && o.answered_by !== 'ai') { h.reading = o.answer; h.summary = o.summary || h.summary; }
     if (o.proof.length) h.proof = o.proof;

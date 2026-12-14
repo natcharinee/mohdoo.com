@@ -40,8 +40,8 @@ function vercelRes(res) {
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  const sh = /^\/share\/([A-Za-z0-9_-]+)\/?$/.exec(url.pathname); // เหมือน rewrites ใน vercel.json
-  if (sh) { url.pathname = '/api/v1'; url.searchParams.set('p', `share/${sh[1]}`); }
+  const sh = /^\/(share|cert)\/([A-Za-z0-9_-]+)\/?$/.exec(url.pathname); // เหมือน rewrites ใน vercel.json
+  if (sh) { url.pathname = '/api/v1'; url.searchParams.set('p', `${sh[1]}/${sh[2]}`); }
   const base = Object.keys(API).find((p) => url.pathname === p || url.pathname.startsWith(`${p}/`));
   if (base) {
     try {

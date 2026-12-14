@@ -319,6 +319,19 @@ const CARRIER_LINKS = {
   'Best Express': 'https://www.best-inc.co.th/track',
   'Ninja Van': 'https://www.ninjavan.co/th-th/tracking',
 };
+// ใบรับรองการทำบุญ: ผู้ใช้เลือกว่าจะใส่ชื่อหรือไม่ (เว้นว่าง = ไม่แสดงชื่อ) · ลิงก์เปิดดูได้ทุกคนที่มีลิงก์ ไม่แสดงรูป/วิดีโอหลักฐาน
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-cert]');
+  if (!btn) return;
+  const name = prompt('ชื่อที่ต้องการแสดงในใบรับรอง (เว้นว่างไว้หากไม่ต้องการแสดงชื่อ)\nใบรับรองเปิดดูได้ทุกคนที่มีลิงก์ ไม่แสดงรูปหลักฐาน เบอร์ หรือยอดเงิน และลบได้ในตั้งค่า', '');
+  if (name === null) return;
+  btn.disabled = true;
+  try {
+    const r = await srv(`orders/${encodeURIComponent(btn.dataset.cert)}/certificate`, { method: 'POST', body: { name: name.trim() } });
+    window.open(r.path, '_blank', 'noopener');
+  } catch (err) { toast(err.message || 'ออกใบรับรองไม่สำเร็จ ลองอีกครั้ง'); }
+  btn.disabled = false;
+});
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-copy]');
   if (!b) return;
@@ -368,6 +381,7 @@ function openHistory(id) {
         ${h.proof && h.proof.length ? `<div class="proof-media">${h.proof.map((m) => (/video/.test(m.type || '')
           ? `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`
           : `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="${esc(m.caption || 'รูปยืนยัน')}" loading="lazy"></a>`)).join('')}</div>` : ''}
+        ${window.SERVER && h.okind === 'merit' && h.srv === 'done' && h.proof && h.proof.length ? `<button type="button" class="btn-ghost full" data-cert="${esc(h.no)}">🪪 ใบรับรองการทำบุญ</button>` : ''}
         ${h.photos && h.photos.length ? `<div class="order-photos"><small>รูปที่คุณส่งให้หมอดู · เห็นเฉพาะคุณและทีมงาน</small><div class="proof-media">${h.photos.map((p) => {
           const name = (BODY_SLOTS.find((s) => s.id === p.slot) || { name: 'รูป' }).name;
           const img = `<img src="${esc(p.url)}" alt="${esc(name)}" loading="lazy">`;

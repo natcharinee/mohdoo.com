@@ -371,11 +371,13 @@ async function userData(u) {
   const { rows: notifs } = await store.list('notif', { user_id: u.id, limit: 1000 });
   const app = await store.byKey('seerapp', u.phone);
   const { rows: shares } = await store.list('share', { user_id: u.id, limit: 100 });
+  const { rows: certs } = await store.list('cert', { user_id: u.id, limit: 500 });
   return {
     about: 'ข้อมูลส่วนบุคคลของคุณที่หมอดู.com เก็บไว้ (สำเนาตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล)',
     controller: 'บริษัท ยูนิเวอร์ซ่า จำกัด · LINE @mohdoo',
     exported_at: Date.now(),
     account: { id: u.id, phone: u.phone, name: u.name || '', role: u.role, created_at: u.created_at, last_login_at: u.last_login, ai_until: u.ai_until || 0, blocked: !!u.blocked },
+    merit_certificates: certs.map((c) => ({ id: c.id, order_no: c.order_no, service: c.service, place: c.place, name: c.name, done_at: c.done_at, created_at: c.created_at })),
     shared_slips: shares.map((s) => ({ id: s.id, title: s.title, verse: s.verse, summary: s.summary, created_at: s.created_at })),
     profile: u.profile || null, // ข้อมูลเกิด ประวัติการดูดวง และค่าที่ตั้งไว้
     profile_photos: u.fphoto_consent_at ? { consent_at: u.fphoto_consent_at, photos: Object.entries(u.fphotos || {}).map(([slot, v]) => ({ slot, at: v.at, url: v.url })) } : null, // รูปในแฟ้มดวงที่เก็บบนระบบ (เปิดลิงก์ได้เมื่อเข้าสู่ระบบ)
@@ -420,6 +422,7 @@ async function eraseUser(u) {
   await store.delWhere('notif', { user_id: u.id });
   await store.delWhere('push', { user_id: u.id });
   await store.delWhere('share', { user_id: u.id }); // ลิงก์แชร์ใบผลดวงที่ผู้ใช้สร้าง
+  await store.delWhere('cert', { user_id: u.id }); // ใบรับรองการทำบุญที่ผู้ใช้ออก
   if (u.phone) {
     await store.del('otp', u.phone);
     const app = await store.byKey('seerapp', u.phone);
@@ -1249,6 +1252,56 @@ ${s.verse.length ? `<p class="verse">${s.verse.map(escHtml).join('\n')}</p>` : '
 <a class="cta" href="/?utm_source=share&amp;utm_medium=slip">ลองดูดวงของคุณที่หมอดู.com</a>
 <p style="text-align:center"><small>ใบนี้ถูกแชร์โดยเจ้าของใบ · ไม่แสดงชื่อหรือข้อมูลส่วนตัว</small></p></main></body></html>`;
   return send(res, 200, page, head);
+});
+
+// ---------- ใบรับรองการทำบุญ (ดิจิทัล · ไม่ใช่ NFT) ----------
+// ออกได้เมื่อคำสั่งซื้อบริการมงคลเสร็จสิ้นและทีมแนบหลักฐานแล้ว · เจ้าของกดออกเอง · ผู้ใช้เลือกว่าจะแสดงชื่อหรือไม่ (ค่าเริ่มต้น = ไม่แสดง)
+// หน้าตรวจสอบ /cert/<id> ไม่แสดงรูป/วิดีโอหลักฐาน เบอร์ หรือยอดเงิน · ตรวจสถานะคำสั่งซื้อสดทุกครั้ง (คืนเงิน/ยกเลิก = ใบไม่มีผล)
+const certValid = (o) => !!o && o.kind === 'merit' && o.status === 'done' && !o.refund && (o.proof || []).length > 0;
+on('POST', 'orders/:no/certificate', async (req, res, { no }) => {
+  const { u, o } = await ownOrder(req, no);
+  if (!certValid(o)) fail(400, 'not_eligible');
+  await rateLimit(`cert:${u.id}`, 20, 3600e3);
+  const store = await db();
+  const name = str(bodyOf(req).name, 40);
+  const prev = (await store.list('cert', { user_id: u.id, limit: 500 })).rows.find((c) => c.order_no === o.no);
+  const doc = prev || { id: crypto.randomBytes(9).toString('base64url'), user_id: u.id, order_no: o.no, created_at: Date.now() };
+  Object.assign(doc, { name, service: str(o.title, 80), icon: str(o.icon, 8), place: str(o.place, 160), done_at: o.proof.reduce((m, p) => Math.max(m, p.at || 0), 0) || o.updated_at, proof_count: o.proof.length });
+  await store.put('cert', doc);
+  return { ok: true, id: doc.id, path: `/cert/${doc.id}` };
+});
+on('GET', 'me/certificates', async (req) => {
+  const u = await needUser(req);
+  const { rows } = await (await db()).list('cert', { user_id: u.id, limit: 500 });
+  return { certificates: rows.map((c) => ({ id: c.id, order_no: c.order_no, title: c.service, created_at: c.created_at })) };
+});
+on('DELETE', 'certificate/:id', async (req, res, { id }) => {
+  const u = await needUser(req);
+  const store = await db();
+  const c = await store.get('cert', id);
+  if (!c || c.user_id !== u.id) fail(404, 'not_found');
+  await store.del('cert', id);
+  return { ok: true };
+});
+on('GET', 'cert/:id', async (req, res, { id }) => {
+  const store = await db();
+  const c = /^[A-Za-z0-9_-]{6,40}$/.test(id) ? await store.get('cert', id) : null;
+  const o = c ? await store.get('order', c.order_no) : null;
+  const head = { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' };
+  const shell = (title, body, cache) => `<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>${escHtml(title)} — หมอดู.com</title><meta property="og:site_name" content="หมอดู.com"><meta property="og:title" content="${escHtml(title)} — หมอดู.com"><meta property="og:image" content="${SITE}/assets/og.jpg">
+<style>body{margin:0;background:#120d22;color:#f3ecdc;font-family:Kanit,system-ui,sans-serif;line-height:1.7}main{max-width:520px;margin:0 auto;padding:2rem 1.25rem;text-align:center}
+.cert{background:#1d1535;border:2px solid #e9c46a88;border-radius:18px;padding:1.75rem 1.25rem}h1{font-size:1.35rem;margin:.3rem 0 1rem;color:#e9c46a}small{color:#b9a9d8}.big{font-size:2.4rem}
+dl{margin:1rem 0;text-align:left}dt{color:#b9a9d8;font-size:.8rem;margin-top:.6rem}dd{margin:0;font-size:1.05rem}.ok{display:inline-block;margin-top:.8rem;padding:.3rem .9rem;border-radius:999px;background:#2c4a3a;color:#9fe3b6;font-size:.85rem}
+.cta{display:block;margin-top:1.5rem;padding:.8rem;border-radius:999px;background:#e9c46a;color:#1a1230;text-decoration:none;font-weight:600}</style></head><body><main>${body}</main></body></html>`;
+  if (!c) return send(res, 404, shell('ไม่พบใบรับรอง', '<h1>ไม่พบใบรับรองนี้</h1><p>เจ้าของอาจลบลิงก์แล้ว หรือหมายเลขไม่ถูกต้อง</p><a class="cta" href="/">ไปหน้าหมอดู.com</a>'), { ...head, 'Cache-Control': 'no-store' });
+  if (!certValid(o)) return send(res, 200, shell('ใบรับรองไม่มีผล', `<div class="cert"><div class="big">⚠️</div><h1>ใบรับรองนี้ไม่มีผลแล้ว</h1><p>คำสั่งซื้อที่เกี่ยวข้องถูกยกเลิกหรือคืนเงิน</p><small>เลขที่ ${escHtml(c.id.slice(0, 8).toUpperCase())}</small></div>`), { ...head, 'Cache-Control': 'no-store' });
+  const when = new Date(c.done_at).toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'long', year: 'numeric' });
+  const body = `<div class="cert"><div class="big">${escHtml(c.icon || '🙏')}</div><small>ใบรับรองการทำบุญ · DIGITAL MERIT CERTIFICATE</small><h1>${escHtml(c.service)}</h1>
+<dl>${c.name ? `<dt>ทำบุญในนาม</dt><dd>${escHtml(c.name)}</dd>` : ''}${c.place ? `<dt>สถานที่</dt><dd>${escHtml(c.place)}</dd>` : ''}<dt>วันที่ทำพิธี</dt><dd>${escHtml(when)}</dd><dt>เลขที่ใบรับรอง</dt><dd>${escHtml(c.id.slice(0, 8).toUpperCase())}</dd></dl>
+<span class="ok">✓ ทีมงานหมอดู.com ยืนยันว่าทำพิธีแล้ว · มีหลักฐานรูป/วิดีโอ ${Number(c.proof_count) || 0} รายการ</span>
+<p><small>รูปและวิดีโอหลักฐานเปิดดูได้เฉพาะเจ้าของคำสั่งซื้อ · ตรวจสถานะล่าสุดทุกครั้งที่เปิดหน้านี้</small></p></div><a class="cta" href="/?utm_source=cert&amp;utm_medium=merit">ทำบุญออนไลน์กับหมอดู.com</a>`;
+  return send(res, 200, shell(`ใบรับรอง${c.service}`, body), { ...head, 'Cache-Control': 'no-store' });
 });
 
 // ---------- ใบสมัครหมอดู: หน้าเว็บ seer-apply.html ส่งมา (ไม่ต้องเข้าสู่ระบบ) → ผู้ดูแลตรวจ → อนุมัติ = ลงชื่อหมอดูให้ ----------

@@ -16006,5 +16006,57 @@
 "ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มวันฤกษ์": [
 "Calendar file downloaded — open it to add the auspicious dates",
 "已下载日历文件，打开即可添加吉日"
+],
+"ชื่อที่ต้องการแสดงในใบรับรอง (เว้นว่างไว้หากไม่ต้องการแสดงชื่อ)": [
+"Name to show on the certificate (leave blank to show no name)",
+"要在证书上显示的姓名（留空则不显示姓名）"
+],
+"ใบรับรองเปิดดูได้ทุกคนที่มีลิงก์ ไม่แสดงรูปหลักฐาน เบอร์ หรือยอดเงิน และลบได้ในตั้งค่า": [
+"Anyone with the link can view the certificate. It does not show proof photos, your phone number or amounts, and you can delete it in Settings.",
+"拥有链接的任何人都可查看此证书；不会显示证明照片、电话号码或金额，并可在设置中删除。"
+],
+"🪪 ใบรับรองการทำบุญ": [
+"🪪 Merit certificate",
+"🪪 功德证书"
+],
+"ใบรับรองการทำบุญ": [
+"Merit certificate",
+"功德证书"
+],
+"ลบใบรับรองนี้? คนที่มีลิงก์จะเปิดดูไม่ได้อีก (ออกใหม่ได้จากหน้าคำสั่งซื้อ)": [
+"Delete this certificate? People with the link will no longer be able to open it (you can issue a new one from the order page).",
+"删除此证书？拥有链接的人将无法再打开（可在订单页重新开具）。"
+],
+"ลบใบรับรองแล้ว": [
+"Certificate deleted",
+"证书已删除"
+],
+"ลบใบรับรองไม่สำเร็จ ลองอีกครั้ง": [
+"Could not delete the certificate. Please try again.",
+"删除证书失败，请再试一次。"
+],
+"ออกใบรับรองไม่สำเร็จ ลองอีกครั้ง": [
+"Could not issue the certificate. Please try again.",
+"开具证书失败，请再试一次。"
+],
+"ออกเมื่อ": [
+"Issued",
+"开具于"
+],
+"ใบรับรองทำบุญ:": [
+"Merit certificate:",
+"功德证书："
+],
+"แตะเพื่อลบใบรับรอง": [
+"Tap to delete the certificate",
+"点按删除证书"
+],
+"ใบรับรอง": [
+"Certificate",
+"证书"
+],
+"ใบรับรองทำบุญ": [
+"Merit certificate",
+"功德证书"
 ]
 }
