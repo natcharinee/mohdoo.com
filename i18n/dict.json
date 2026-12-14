@@ -16222,5 +16222,37 @@
 "พิจารณาทิศและการจัดพื้นที่ตามประเพณีจีนและอินเดียตามลำดับ ฝั่งจีนคำนวณเลขกั้ว ดาวเหินประจำปีและเดือน และผังดาวเหินประจำบ้านจากทิศหันหน้ากับปีที่สร้าง ฝั่งอินเดีย (วาสตุ แบบต้นแบบ) จัดทิศเข้า 8 โซนและบอกตำแหน่งห้องพระ ครัว ห้องนอนใหญ่ที่แหล่งส่วนใหญ่แนะนำ": [
 "Considers direction and space arrangement according to Chinese and Indian traditions respectively On the Indian side (Vastu, prototype), directions are sorted into 8 zones and the placement most sources recommend for the prayer room, kitchen and master bedroom is shown.",
 "分别按中国与印度传统考量方位与空间布局印度方面（瓦斯图，原型）将方位归入 8 个区域，并列出多数资料建议的佛堂、厨房与主卧位置。"
+],
+"ดูตัวอักษรที่เซ็นด้วยทักษาวันเกิด ว่ามีอักษรกาลกิณีหรือไม่ ตัวแรกตกตำแหน่งทักษาไหน พร้อมแนะนำอักษรตั้งต้นและสีหมึกที่เข้ากับดวง (ต้นแบบ รอผู้รู้ตรวจ) ยังไม่ดูรูปทรงลายเซ็น เช่น ความเอียง ขีดเส้นใต้ หรือขนาด": [
+"Checks the letters you sign against the Taksa of your birth day: whether they contain a Kalakini letter and which Taksa position the first letter falls on, plus suggested starting letters and ink colours that suit your chart (prototype, awaiting expert review). It does not yet read the shape of the signature, such as slant, underline or size",
+"依出生日的塔萨检视您签名所用的字母：是否含“卡拉吉尼”字母、首字母落在哪个塔萨位置，并建议适合命盘的起始字母与墨水颜色（原型，待专家审核）。目前不解读签名的形状，例如倾斜、下划线或大小"
+],
+"ตัวอักษรที่เซ็น (ภาษาไทย)": [
+"Letters you sign (in Thai)",
+"签名所用的字母（泰文）"
+],
+"ดูตัวอักษรที่เซ็นกับทักษาวันเกิด พร้อมอักษรและสีหมึกที่เข้ากับดวง": [
+"Checks your signed letters against your birth-day Taksa, with letters and ink colours that suit your chart",
+"依出生日塔萨检视签名字母，并建议适合命盘的字母与墨水颜色"
+],
+"ดูตัวอักษรที่คุณเซ็นว่าเข้ากับทักษาวันเกิดไหม มีอักษรกาลกิณีหรือไม่ พร้อมอักษรตั้งต้นและสีหมึกที่เข้ากับดวง (ต้นแบบ ยังไม่ดูรูปทรงลายเซ็น)": [
+"See whether the letters you sign suit your birth-day Taksa and whether they contain a Kalakini letter, with starting letters and ink colours that suit your chart (prototype, signature shape is not read yet)",
+"查看您签名所用的字母是否合出生日的塔萨、是否含“卡拉吉尼”字母，并给出适合命盘的起始字母与墨水颜色（原型，暂不解读签名形状）"
+],
+"ผลวิเคราะห์พร้อมคำแนะนำอักษรและสีหมึก": [
+"Analysis with letter and ink-colour suggestions",
+"含字母与墨水颜色建议的分析结果"
+],
+"1 ลายเซ็น": [
+"1 signature",
+"1 个签名"
+],
+"ตัวอักษรที่เซ็น (ภาษาไทย เช่น ชื่อหรืออักษรย่อ)": [
+"Letters you sign (in Thai, e.g. your name or initials)",
+"签名所用的字母（泰文，如姓名或缩写）"
+],
+"เช่น กมล หรือ ก.ม.": [
+"e.g. Kamol or K.M.",
+"例如 กมล 或 ก.ม."
 ]
 }
