@@ -15930,5 +15930,33 @@
 "เลือกสีและแบบตามวันเกิดของคุณ": [
 "Pick colors and styles by your birth day",
 "按您的生日选择颜色和款式"
+],
+"กำลังสร้างลิงก์…": [
+"Creating link…",
+"正在生成链接…"
+],
+"คัดลอกลิงก์นี้": [
+"Copy this link",
+"复制此链接"
+],
+"คัดลอกลิงก์แล้ว": [
+"Link copied",
+"链接已复制"
+],
+"ลิงก์แชร์": [
+"Share link",
+"分享链接"
+],
+"สร้างลิงก์ไม่สำเร็จ ลองอีกครั้งนะคะ": [
+"Could not create the link. Please try again.",
+"生成链接失败，请再试一次。"
+],
+"เข้าสู่ระบบก่อนจึงสร้างลิงก์แชร์ได้": [
+"Please sign in before creating a share link.",
+"请先登录再生成分享链接。"
+],
+"สร้างลิงก์ที่ใครก็เปิดดูใบผลดวงนี้ได้ (ไม่แสดงชื่อ เบอร์ หรือวันเกิดของคุณ) ลบลิงก์ได้ภายหลัง · ต้องการสร้างหรือไม่?": [
+"Create a link that anyone can open to view this fortune slip? It does not show your name, phone or birth date, and you can delete it later.",
+"生成任何人都能打开查看此运势单的链接？不会显示您的姓名、电话或生日，之后可删除链接。"
 ]
 }

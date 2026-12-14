@@ -10,6 +10,10 @@
       "destination": "/daily.html"
     },
     {
+      "source": "/share/:id",
+      "destination": "/api/v1?p=share/:id"
+    },
+    {
       "source": "/world/:sci",
       "destination": "/world.html"
     },

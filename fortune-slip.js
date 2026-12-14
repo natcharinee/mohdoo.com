@@ -497,6 +497,7 @@ function renderSlip(s) {
       <div class="slip-actions">
         <button class="btn-gold" data-slip-save>💾 บันทึกรูปใบผลดวง</button>
         ${navigator.share ? '<button class="btn-ghost" data-slip-share>แชร์</button>' : ''}
+        <button class="btn-ghost" data-slip-link>🔗 ลิงก์แชร์</button>
       </div>
     </div>`;
 }
@@ -605,7 +606,33 @@ async function shareSlip() {
   } catch (_) { /* ผู้ใช้กดยกเลิก */ }
 }
 
+// สร้างลิงก์สาธารณะ (ผู้ใช้กดเอง): ส่งเฉพาะข้อความในใบ ไม่ส่งชื่อ เบอร์ วันเกิด หรือรูป
+async function shareLink(btn) {
+  if (!currentUser()) { toast('เข้าสู่ระบบก่อนจึงสร้างลิงก์แชร์ได้'); return; }
+  if (!confirm('สร้างลิงก์ที่ใครก็เปิดดูใบผลดวงนี้ได้ (ไม่แสดงชื่อ เบอร์ หรือวันเกิดของคุณ) ลบลิงก์ได้ภายหลัง · ต้องการสร้างหรือไม่?')) return;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'กำลังสร้างลิงก์…';
+  try {
+    const t = slipData.text || {};
+    const r = await fetch('/api/v1/share', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ title: slipData.title, stamp: slipData.stamp || '', verse: t.verse || [], summary: t.overall || slipData.summary || '' }),
+    });
+    const j = await r.json();
+    if (!r.ok || !j.path) throw new Error(j.error || 'fail');
+    const url = location.origin + j.path;
+    if (navigator.share) { try { await navigator.share({ title: 'ใบผลดวง หมอดู.com', url }); } catch (_) { /* ยกเลิก */ } }
+    else if (navigator.clipboard) { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว ✦'); }
+    else prompt('คัดลอกลิงก์นี้', url);
+  } catch (_) { toast('สร้างลิงก์ไม่สำเร็จ ลองอีกครั้งนะคะ'); }
+  btn.disabled = false;
+  btn.textContent = label;
+}
+
 slipEl.addEventListener('click', (e) => {
+  const lk = e.target.closest('[data-slip-link]');
+  if (lk) return shareLink(lk);
   if (e.target === slipEl || e.target.closest('[data-slip-close]')) return closeSlip();
   const sv = e.target.closest('[data-slip-save]');
   if (sv) return saveSlip(sv);
