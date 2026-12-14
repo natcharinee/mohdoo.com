@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { qimen, qimenText, QIMEN_JU, yuanOfDay, earthPlate, zhifuOf, STAR_ZH, DOOR_ZH, QIMEN_DEFAULTS } from '../lib/calc/qimen.js';
 import { STEMS, BRANCHES } from '../lib/calc/chinese.js';
 import { sunReaches } from '../lib/calc/astro.js';
-import { setKB, DEFAULT_KB, validateTable } from '../lib/calc/kb.js';
+import { setKB, DEFAULT_KB, validateTable, kbRows } from '../lib/calc/kb.js';
 import { computeChart, chartText } from '../lib/calc/chart.js';
 
 const s = (ch) => STEMS.indexOf(ch);
@@ -145,4 +145,14 @@ test('computeChart/chartText include the qimen chart of the current moment (Thai
   assert.equal(c.qimen.computed, true);
   assert.equal(c.qimen.hour.text, '戊午');
   assert.match(chartText({ birthdate: '1990-08-15' }, NOW), /ฉีเหมินตุนเจี่ย/);
+});
+
+test('qimenText: ดาวผู้นำ (值符) ใช้ความหมายของดาวตัวเอง ทุกวัง 1–9 (ตารางดาวมี 9 แถวเรียงตามวัง ไม่ต้องเลื่อนแถวเหมือนประตู)', () => {
+  const stars = kbRows('qimenStars');
+  for (let p = 1; p <= 9; p++) {
+    const star = STAR_ZH[p - 1];
+    const fake = { ...qimen(2026, 12, 14, 12, 0), zhifu: { xun: '甲子', yi: '戊', palace: p, star, door: DOOR_ZH[p - 1] } };
+    const line = qimenText(fake).split('\n').find((l) => l.includes('值符'));
+    assert.ok(line.includes(`ดาว${stars[p - 1].th}`), `วัง ${p}: ${star} ต้องใช้ ${stars[p - 1].th}`);
+  }
 });
