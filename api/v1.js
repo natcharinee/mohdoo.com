@@ -1,6 +1,7 @@
 // ===== ระบบหลังบ้าน หมอดู.com · API เดียวรวมทุกเส้นทาง (/api/v1/...) =====
 // vercel.json ส่ง /api/v1/<path> มาที่ไฟล์นี้ (?p=<path>) · เครื่องพัฒนาใช้ dev-server.mjs
 // ทุกอย่างทำงานได้โดยไม่ต้องตั้งค่า (โหมดทดลอง) และเปลี่ยนเป็นของจริงเมื่อใส่ Environment Variables (ดู BACKEND.md)
+import crypto from 'node:crypto';
 import { config } from './_lib/config.js';
 import { db, newId, updateDoc } from './_lib/db.js';
 import { HttpError, fail, send, bodyOf, str, int, ipOf } from './_lib/http.js';
@@ -14,7 +15,7 @@ import { saveFile, readFile, deleteFile, parseDataUrl, PUBLIC_FOLDERS } from './
 import { notify, savePush } from './_lib/notify.js';
 import { kbOverrides, kbDoc, saveKB } from './_lib/kb.js';
 import { KB_TABLES, DEFAULT_KB, PAIR_LEVELS, KB_SCHEMA } from '../lib/calc/kb.js';
-import { partnerOf, partnerDaily, publicDaily, dateParam, langParam, DAILY_LIMIT, secondsToMidnight } from './_lib/partner.js';
+import { SITE, partnerOf, partnerDaily, publicDaily, dateParam, langParam, DAILY_LIMIT, secondsToMidnight } from './_lib/partner.js';
 import { dailyPush, yearInfo, yearCalendar } from '../lib/calc/newyear.js';
 
 export const STATUS = {
@@ -369,11 +370,13 @@ async function userData(u) {
   const { rows: orders } = await store.list('order', { user_id: u.id, limit: 5000 });
   const { rows: notifs } = await store.list('notif', { user_id: u.id, limit: 1000 });
   const app = await store.byKey('seerapp', u.phone);
+  const { rows: shares } = await store.list('share', { user_id: u.id, limit: 100 });
   return {
     about: 'ข้อมูลส่วนบุคคลของคุณที่หมอดู.com เก็บไว้ (สำเนาตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล)',
     controller: 'บริษัท ยูนิเวอร์ซ่า จำกัด · LINE @mohdoo',
     exported_at: Date.now(),
     account: { id: u.id, phone: u.phone, name: u.name || '', role: u.role, created_at: u.created_at, last_login_at: u.last_login, ai_until: u.ai_until || 0, blocked: !!u.blocked },
+    shared_slips: shares.map((s) => ({ id: s.id, title: s.title, verse: s.verse, summary: s.summary, created_at: s.created_at })),
     profile: u.profile || null, // ข้อมูลเกิด ประวัติการดูดวง และค่าที่ตั้งไว้
     profile_photos: u.fphoto_consent_at ? { consent_at: u.fphoto_consent_at, photos: Object.entries(u.fphotos || {}).map(([slot, v]) => ({ slot, at: v.at, url: v.url })) } : null, // รูปในแฟ้มดวงที่เก็บบนระบบ (เปิดลิงก์ได้เมื่อเข้าสู่ระบบ)
     orders: orders.map((o) => {
@@ -416,6 +419,7 @@ async function eraseUser(u) {
   }
   await store.delWhere('notif', { user_id: u.id });
   await store.delWhere('push', { user_id: u.id });
+  await store.delWhere('share', { user_id: u.id }); // ลิงก์แชร์ใบผลดวงที่ผู้ใช้สร้าง
   if (u.phone) {
     await store.del('otp', u.phone);
     const app = await store.byKey('seerapp', u.phone);
@@ -1191,6 +1195,60 @@ on('POST', 'admin/seers', async (req) => {
   const u = await inviteSeer(staff, bodyOf(req));
   await audit(staff, 'seer_invite', { type: 'user', id: u.id, label: userLabel(u) }, { phone: u.phone, seer_id: u.seer_id });
   return { ok: true, registered: !!u.profile };
+});
+
+// ---------- ลิงก์แชร์ใบผลดวง (ผู้ใช้กดสร้างเอง) ----------
+// เปิดดูได้ทุกคนที่มีลิงก์ · เก็บเฉพาะข้อความในใบ (ชื่อใบ กลอน สรุป) ไม่เก็บชื่อ เบอร์ วันเกิด หรือรูป · ลบได้เองและถูกลบเมื่อลบบัญชี
+const SHARE_MAX = 50;
+const shareText = (v, n) => str(v, n).replace(/\s+\n/g, '\n');
+on('POST', 'share', async (req) => {
+  const u = await needUser(req);
+  await rateLimit(`share:${u.id}`, 20, 3600e3);
+  const b = bodyOf(req);
+  const doc = {
+    id: crypto.randomBytes(9).toString('base64url'), user_id: u.id, created_at: Date.now(),
+    title: shareText(b.title, 80), stamp: shareText(b.stamp, 60),
+    verse: (Array.isArray(b.verse) ? b.verse : []).slice(0, 4).map((x) => shareText(x, 120)).filter(Boolean),
+    summary: shareText(b.summary, 400),
+  };
+  if (!doc.title || (!doc.verse.length && !doc.summary)) fail(400, 'empty_share');
+  const store = await db();
+  if ((await store.count('share', { user_id: u.id })) >= SHARE_MAX) fail(400, 'too_many', { max: SHARE_MAX });
+  await store.put('share', doc);
+  return { ok: true, id: doc.id, path: `/share/${doc.id}` };
+});
+on('GET', 'me/shares', async (req) => {
+  const u = await needUser(req);
+  const { rows } = await (await db()).list('share', { user_id: u.id, limit: SHARE_MAX });
+  return { shares: rows.map((s) => ({ id: s.id, title: s.title, created_at: s.created_at })) };
+});
+on('DELETE', 'share/:id', async (req, res, { id }) => {
+  const u = await needUser(req);
+  const store = await db();
+  const s = await store.get('share', id);
+  if (!s || s.user_id !== u.id) fail(404, 'not_found');
+  await store.del('share', id);
+  return { ok: true };
+});
+const escHtml = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+on('GET', 'share/:id', async (req, res, { id }) => {
+  const s = /^[A-Za-z0-9_-]{6,40}$/.test(id) ? await (await db()).get('share', id) : null;
+  const head = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (!s) return send(res, 404, '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>ไม่พบใบผลดวง — หมอดู.com</title><body style="font-family:sans-serif;background:#120d22;color:#eee;text-align:center;padding:4rem 1rem"><h1>ไม่พบใบผลดวงนี้</h1><p>เจ้าของอาจลบลิงก์แล้ว</p><p><a href="/" style="color:#e9c46a">ไปหน้าหมอดู.com</a></p>', { ...head, 'Cache-Control': 'no-store' });
+  const desc = (s.summary || s.verse.join(' ')).slice(0, 150);
+  const page = `<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escHtml(s.title)} — ใบผลดวง หมอดู.com</title><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="${escHtml(desc)}"><meta property="og:type" content="article"><meta property="og:site_name" content="หมอดู.com">
+<meta property="og:title" content="${escHtml(s.title)} — ใบผลดวง หมอดู.com"><meta property="og:description" content="${escHtml(desc)}">
+<meta property="og:image" content="${SITE}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;background:#120d22;color:#f3ecdc;font-family:Kanit,system-ui,sans-serif;line-height:1.7}main{max-width:520px;margin:0 auto;padding:2rem 1.25rem}
+.slip{background:#1d1535;border:1px solid #e9c46a55;border-radius:16px;padding:1.5rem}h1{font-size:1.4rem;margin:.2rem 0 1rem;color:#e9c46a}small{color:#b9a9d8}
+.verse{white-space:pre-line;text-align:center;margin:1rem 0}.cta{display:block;text-align:center;margin-top:1.5rem;padding:.8rem;border-radius:999px;background:#e9c46a;color:#1a1230;text-decoration:none;font-weight:600}</style></head>
+<body><main><div class="slip"><small>ใบผลดวง · ${escHtml(s.stamp || 'FORTUNE RECEIPT')}</small><h1>${escHtml(s.title)}</h1>
+${s.verse.length ? `<p class="verse">${s.verse.map(escHtml).join('\n')}</p>` : ''}${s.summary ? `<p>${escHtml(s.summary)}</p>` : ''}</div>
+<a class="cta" href="/?utm_source=share&amp;utm_medium=slip">ลองดูดวงของคุณที่หมอดู.com</a>
+<p style="text-align:center"><small>ใบนี้ถูกแชร์โดยเจ้าของใบ · ไม่แสดงชื่อหรือข้อมูลส่วนตัว</small></p></main></body></html>`;
+  return send(res, 200, page, head);
 });
 
 // ---------- ใบสมัครหมอดู: หน้าเว็บ seer-apply.html ส่งมา (ไม่ต้องเข้าสู่ระบบ) → ผู้ดูแลตรวจ → อนุมัติ = ลงชื่อหมอดูให้ ----------

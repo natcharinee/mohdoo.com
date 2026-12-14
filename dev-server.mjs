@@ -40,6 +40,8 @@ function vercelRes(res) {
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  const sh = /^\/share\/([A-Za-z0-9_-]+)\/?$/.exec(url.pathname); // เหมือน rewrites ใน vercel.json
+  if (sh) { url.pathname = '/api/v1'; url.searchParams.set('p', `share/${sh[1]}`); }
   const base = Object.keys(API).find((p) => url.pathname === p || url.pathname.startsWith(`${p}/`));
   if (base) {
     try {
@@ -57,6 +59,7 @@ http.createServer(async (req, res) => {
   }
   let p = decodeURIComponent(url.pathname);
   if (/^\/daily(\/[a-z-]+)?\/?$/.test(p)) p = '/daily.html'; // เหมือน rewrites ใน vercel.json
+  if (/^\/world\/[a-z0-9-]+\/?$/.test(p)) p = '/world.html';
   if (p.endsWith('/')) p += 'index.html';
   const file = path.join(ROOT, path.normalize(p));
   // ไม่เปิดไฟล์ระบบ/ข้อมูล (.data, .git, api, node_modules)

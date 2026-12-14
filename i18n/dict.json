@@ -15931,6 +15931,70 @@
 "Pick colors and styles by your birth day",
 "按您的生日选择颜色和款式"
 ],
+"กำลังสร้างลิงก์…": [
+"Creating link…",
+"正在生成链接…"
+],
+"คัดลอกลิงก์นี้": [
+"Copy this link",
+"复制此链接"
+],
+"คัดลอกลิงก์แล้ว": [
+"Link copied",
+"链接已复制"
+],
+"ลิงก์แชร์": [
+"Share link",
+"分享链接"
+],
+"สร้างลิงก์ไม่สำเร็จ ลองอีกครั้งนะคะ": [
+"Could not create the link. Please try again.",
+"生成链接失败，请再试一次。"
+],
+"เข้าสู่ระบบก่อนจึงสร้างลิงก์แชร์ได้": [
+"Please sign in before creating a share link.",
+"请先登录再生成分享链接。"
+],
+"สร้างลิงก์ที่ใครก็เปิดดูใบผลดวงนี้ได้ (ไม่แสดงชื่อ เบอร์ หรือวันเกิดของคุณ) ลบลิงก์ได้ภายหลัง · ต้องการสร้างหรือไม่?": [
+"Create a link that anyone can open to view this fortune slip? It does not show your name, phone or birth date, and you can delete it later.",
+"生成任何人都能打开查看此运势单的链接？不会显示您的姓名、电话或生日，之后可删除链接。"
+],
+"ลิงก์แชร์:": [
+"Share link:",
+"分享链接："
+],
+"สร้างเมื่อ": [
+"Created",
+"创建于"
+],
+"แตะเพื่อลบลิงก์": [
+"Tap to delete the link",
+"点按删除链接"
+],
+"ลบลิงก์แชร์นี้? คนที่มีลิงก์จะเปิดดูไม่ได้อีก": [
+"Delete this share link? People with the link will no longer be able to open it.",
+"删除此分享链接？拥有链接的人将无法再打开。"
+],
+"ลบลิงก์แล้ว": [
+"Link deleted",
+"链接已删除"
+],
+"ลบลิงก์ไม่สำเร็จ ลองอีกครั้ง": [
+"Could not delete the link. Please try again.",
+"删除链接失败，请再试一次。"
+],
+"แม่หมอ AI ตอบไม่ทันหรือขัดข้องชั่วคราว ขอตอบแบบสำเร็จรูปก่อน · ลองถามใหม่อีกครั้งเพื่อคำตอบเต็ม โควตาของคุณไม่ถูกนับ": [
+"The AI seer is slow or temporarily unavailable, so here is a ready-made answer for now. Please ask again for the full answer — this did not use your quota.",
+"AI 命理师暂时响应较慢或出现故障，先为您提供预设回答。请稍后再问以获得完整解答，本次不扣除您的额度。"
+],
+"แม่หมอ AI ตอบไม่ทันในตอนนี้": [
+"The AI seer could not respond in time",
+"AI 命理师暂时无法及时回复"
+],
+"แม่หมอ AI ตอบไม่ทันในตอนนี้ ใบนี้ใช้คำทำนายจากคลังของหมอดู.com ไปก่อน · เปิดใบนี้ใหม่ภายหลังเพื่อให้แม่หมอ AI เขียนให้": [
+"The AI seer could not respond in time, so this slip uses predictions from the หมอดู.com library for now. Reopen it later to have the AI seer write it.",
+"AI 命理师暂时无法及时回复，此运势单先使用 หมอดู.com 的内置签文。稍后重新打开即可由 AI 命理师撰写。"
+],
 "📅 เพิ่มลงปฏิทิน": [
 "📅 Add to calendar",
 "📅 加入日历"

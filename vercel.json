@@ -10,6 +10,14 @@
       "destination": "/daily.html"
     },
     {
+      "source": "/share/:id",
+      "destination": "/api/v1?p=share/:id"
+    },
+    {
+      "source": "/world/:sci",
+      "destination": "/world.html"
+    },
+    {
       "source": "/api/v1/:path*",
       "destination": "/api/v1?p=:path*"
     }
@@ -18,7 +26,10 @@
     "api/v1.js": {
       "includeFiles": "{services-data,categories-data,shop-data,seers-data}.js",
       "maxDuration": 30
-    }
+    },
+    "api/chat.js": { "maxDuration": 60 },
+    "api/slip.js": { "maxDuration": 60 },
+    "api/reading.js": { "maxDuration": 60 }
   },
   "crons": [
     {
