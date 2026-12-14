@@ -76,6 +76,7 @@ Object.assign(FORM_FIELDS, {
     { name: 'science', label: 'ศาสตร์ที่อยากใช้', type: 'select', options: ['ให้หมอดูเลือก', 'โหราศาสตร์ไทย', 'ปาจื้อ', 'ซาจู', 'โหราศาสตร์ตะวันตก'] },
     { name: 'question', label: 'อยากรู้เรื่องไหนเป็นพิเศษ', type: 'textarea' },
   ],
+  'signature': [{ name: 'signature', label: 'ตัวอักษรที่เซ็น (ภาษาไทย เช่น ชื่อหรืออักษรย่อ)', placeholder: 'เช่น กมล หรือ ก.ม.', required: true }],
   'name-check': [{ name: 'current', label: 'ชื่อและนามสกุลปัจจุบัน', prefill: 'fullname', required: true }],
   'phone-compare': [{ name: 'numbers', label: 'เบอร์ที่ต้องการเทียบ (บรรทัดละเบอร์ ไม่เกิน 3)', type: 'textarea', required: true }],
   'plate-compare': [{ name: 'plates', label: 'ทะเบียนที่ต้องการเทียบ (บรรทัดละชุด ไม่เกิน 3)', type: 'textarea', required: true }],
