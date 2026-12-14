@@ -477,7 +477,7 @@ async function aiSlipText(s, h) {
     const r = await aiFetch('/api/slip', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-AI-Code': u.aiCode || '' },
-      body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, topic: slipFocus(h) || '', detail: slipDetail(s, h),
+      body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, topic: slipFocus(h) || '', subject: h.kind === 'ask' && s.sci ? s.sci.name : '', detail: slipDetail(s, h),
         profile: { first: displayName(u), birthdate: u.birthdate, birthtime: u.birthtime, birthplace: u.birthplace, gender: u.gender, lang: window.LANG || 'th' } }),
     }, 55000);
     if (!r.ok) {
@@ -521,7 +521,7 @@ async function openSlip(h) {
   const ai = await aiSlipText(s, h);
   if (token !== slipToken || slipEl.hidden) return;
   if (ai && !(ai.advice || []).length) ai.advice = slipAdvice(s, h); // AI ไม่ได้ให้ทางเสริมดวง → ใช้คลัง
-  if (ai && h.kind === 'ask' && !ai.answer) ai.answer = s.summary; // AI ไม่ได้ตอบคำถามแยก → ใช้คำตอบตามระดับดวง
+  if (ai && h.kind === 'ask' && !ai.answer) ai.answer = (s.sci && s.sci.answer) || s.summary; // AI ไม่ได้ตอบคำถามแยก → ใช้คำตอบตามระดับดวง
   if (ai && h.kind === 'tarot' && h.answer) ai.answer = h.answer.short; // ใบผลดวงไพ่ใช้คำตอบเดียวกับหน้าผลการเปิดไพ่ (ไม่ให้ขัดกัน)
   if (ai) { updateHistory(h.id, { slipAI: ai }); s.text = ai; } else { s.text = localSlipText(s, h); s.aiDown = slipAiDown; }
   renderSlip(s);

@@ -69,6 +69,7 @@ export default async function handler(req, res) {
   const detail = String(body.detail || '').slice(0, 3000);
   if (!detail.trim()) return res.status(400).json({ error: 'bad_request' });
   const p = body.profile || {};
+  const subject = String(body.subject || '').replace(/\s+/g, ' ').slice(0, 60);
   const focus = ['การงาน', 'ความรัก', 'การเงิน', 'สุขภาพ'].includes(body.topic) ? body.topic : '';
   await loadKB(); // ตำราดูดวงล่าสุดที่ทีมแก้ในหลังบ้าน
   const info = [
@@ -76,6 +77,7 @@ export default async function handler(req, res) {
     body.score && `ระดับดวง: ${LEVEL[body.score] || ''} (${Number(body.score)}/5)`,
     body.question && `คำถามของลูกค้า: ${String(body.question).slice(0, 200)}`,
     focus && `ลูกค้าถามเฉพาะเรื่อง${focus}: ใบผลดวงทั้งใบต้องพูดถึงเรื่อง${focus}เท่านั้น ห้ามเขียนเรื่องอื่น · topics ให้เป็น 3 หัวข้อย่อยของเรื่อง${focus} (เช่น ตามตำแหน่งไพ่ หรือมุมต่าง ๆ ของเรื่องนี้) label ขึ้นต้นด้วยเรื่องนั้น · overall คือสรุปเรื่อง${focus} · advice เป็นทางเสริมดวงเรื่อง${focus}`,
+    subject && `สิ่งที่ลูกค้าเลือกดูคือ “${subject}”: ใบผลดวงทั้งใบ (verse · answer · overall · advice · topics) ต้องพูดถึงสิ่งนี้โดยตรง บอกให้ชัดว่าเหมาะกับลูกค้าหรือไม่ เพราะอะไร โดยอ้างข้อมูลจริงในผลการดูดวง (เลข ผลรวม คู่เลข ตัวอักษร ทักษาวันเกิด) · advice ต้องเป็นวิธีเสริมหรือใช้สิ่งนี้ (เช่น วิธีใช้เบอร์ สีเสริมทะเบียน) · topics 4 ข้อให้เป็นมุมต่าง ๆ ของสิ่งนี้ (label ไม่ต้องใช้ การงาน/ความรัก/การเงิน/สุขภาพ) · ห้ามเขียนเรื่องงาน เงิน ความรัก สุขภาพทั่วไปที่ไม่เกี่ยวกับสิ่งนี้`,
     p.first && `ชื่อลูกค้า: ${String(p.first).slice(0, 40)}`,
     p.birthdate && `วันเกิด: ${String(p.birthdate).slice(0, 10)}`,
     chartText(p), // ปีนักษัตร ราศี ทักษา ฯลฯ ที่ระบบคำนวณแล้ว
