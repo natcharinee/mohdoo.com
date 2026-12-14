@@ -46,6 +46,8 @@ function fsFields(extra = [], photoLabel = 'ผังหรือรูปพื
     { name: 'photo', label: photoLabel, type: 'file', slot: 'place', required: true },
     { name: 'photo2', label: 'รูปเพิ่มเติม', type: 'file', slot: 'place2' },
     { name: 'direction', label: 'ด้านหน้าหันไปทิศไหน', type: 'select', options: ['ไม่แน่ใจ (ให้ดูจากรูป)', 'ทิศเหนือ', 'ทิศตะวันออกเฉียงเหนือ', 'ทิศตะวันออก', 'ทิศตะวันออกเฉียงใต้', 'ทิศใต้', 'ทิศตะวันตกเฉียงใต้', 'ทิศตะวันตก', 'ทิศตะวันตกเฉียงเหนือ'] },
+    { name: 'degrees', label: 'องศาด้านหน้า (ถ้าวัดด้วยเข็มทิศ)', placeholder: 'เช่น 180 · เว้นได้ถ้าไม่ทราบ' },
+    { name: 'built', label: 'ปีที่สร้างหรือเข้าอยู่ (พ.ศ.)', placeholder: 'เช่น 2548 · ใช้คำนวณผังดาวเหินของบ้าน' },
     ...extra,
     { name: 'wish', label: 'อยากเสริมเรื่องไหนเป็นพิเศษ', type: 'textarea', placeholder: 'เช่น การเงิน สุขภาพคนในบ้าน ความสัมพันธ์ ยอดขาย' },
   ];
