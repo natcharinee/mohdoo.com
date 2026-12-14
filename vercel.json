@@ -10,6 +10,10 @@
       "destination": "/daily.html"
     },
     {
+      "source": "/world/:sci",
+      "destination": "/world.html"
+    },
+    {
       "source": "/api/v1/:path*",
       "destination": "/api/v1?p=:path*"
     }

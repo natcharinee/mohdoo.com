@@ -9,7 +9,10 @@
   var crawler = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|linespider|embedly|lighthouse|inspectiontool/i.test(navigator.userAgent || '');
   if (!embedded && crawler) { document.documentElement.classList.add('standalone'); return; }
   if (!embedded) {
-    location.replace('index.html?app=' + encodeURIComponent(page + location.search));
+    // ลิงก์สะอาดรายศาสตร์ /world/<id> → เปิดซ้อนเป็น world.html?sci=<id>
+    var sci = (location.pathname.match(/^\/world\/([a-z0-9-]+)\/?$/) || [])[1];
+    var target = sci ? 'world.html?sci=' + sci : page + location.search;
+    location.replace('index.html?app=' + encodeURIComponent(target));
     return;
   }
   document.documentElement.classList.add('embedded');
