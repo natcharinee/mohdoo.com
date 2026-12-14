@@ -38,9 +38,17 @@ const stIcon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ST_ICON[k]}
   if (slot) slot.replaceWith(btn); else profilePanel.querySelector('.panel-bar').appendChild(btn);
 })();
 
+// ลิงก์แชร์ใบผลดวงที่ผู้ใช้สร้างไว้ (แสดงในกลุ่มความเป็นส่วนตัว · แตะเพื่อลบลิงก์)
+let stShares = [];
+async function loadShares() {
+  if (!window.SERVER || !currentUser()) { stShares = []; return; }
+  try { stShares = (await srv('me/shares')).shares || []; } catch (_) { stShares = []; }
+  renderSettings();
+}
 function openSettings() {
   renderSettings();
   openPanel('settingsPanel');
+  loadShares();
 }
 
 const stPushSupported = () => !!(window.SERVER && window.SERVER.push && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
@@ -92,6 +100,7 @@ function renderSettings() {
     stGroup('ความเป็นส่วนตัวและข้อมูล', [
       window.SERVER ? stRow({ icon: 'image', title: 'สำเนารูปในแฟ้มดวงบนระบบ', sub: cloud ? 'เปิดอยู่ · แตะเพื่อยกเลิกและลบสำเนาบนระบบ' : 'ปิดอยู่ · เลือกเปิดได้ที่ส่วนรูปในหน้าโปรไฟล์', tag: cloud ? 'button' : 'div', attrs: cloud ? 'data-st="photo-off"' : '', right: cloud ? '' : '<span class="st-state">ปิดอยู่</span>' }) : '',
       window.SERVER ? stRow({ icon: 'download', title: 'ดาวน์โหลดข้อมูลของฉัน', sub: 'ไฟล์ข้อมูลส่วนตัวทั้งหมดที่เราเก็บไว้', tag: 'a', attrs: 'href="/api/v1/me/export" download data-st="export"' }) : '',
+      ...stShares.map((s) => stRow({ icon: 'trash', title: `ลิงก์แชร์: ${esc(s.title)}`, sub: `สร้างเมื่อ ${new Date(s.created_at).toLocaleDateString('th-TH')} · แตะเพื่อลบลิงก์`, attrs: `data-st="share-del" data-id="${esc(s.id)}"` })),
       stRow({ icon: 'shield', title: 'นโยบายความเป็นส่วนตัว', sub: 'ข้อมูลที่เก็บ วิธีใช้ และสิทธิ์ของคุณ (PDPA)', attrs: 'data-st="doc" data-href="privacy.html" data-title="นโยบายความเป็นส่วนตัว"' }),
     ].filter(Boolean)),
     stGroup('ช่วยเหลือและเอกสาร', [
@@ -136,6 +145,12 @@ settingsBody.addEventListener('click', async (e) => {
       renderSettings();
       return undefined;
     }
+    case 'share-del':
+      if (!confirm('ลบลิงก์แชร์นี้? คนที่มีลิงก์จะเปิดดูไม่ได้อีก')) return undefined;
+      srv(`share/${encodeURIComponent(act.dataset.id)}`, { method: 'DELETE' })
+        .then(() => { toast('ลบลิงก์แล้ว'); return loadShares(); })
+        .catch(() => toast('ลบลิงก์ไม่สำเร็จ ลองอีกครั้ง'));
+      return undefined;
     case 'photo-off':
       if (!confirm('ยกเลิกการเก็บรูปบนระบบ และลบรูปที่เก็บไว้บนระบบทั้งหมด? (รูปในเครื่องนี้ยังอยู่)')) return undefined;
       srvPhotoConsent(false).then(() => { renderSettings(); if ($('profilePanel').classList.contains('open')) renderProfile(); toast('ลบรูปบนระบบแล้ว'); })

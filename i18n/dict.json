@@ -15958,5 +15958,29 @@
 "สร้างลิงก์ที่ใครก็เปิดดูใบผลดวงนี้ได้ (ไม่แสดงชื่อ เบอร์ หรือวันเกิดของคุณ) ลบลิงก์ได้ภายหลัง · ต้องการสร้างหรือไม่?": [
 "Create a link that anyone can open to view this fortune slip? It does not show your name, phone or birth date, and you can delete it later.",
 "生成任何人都能打开查看此运势单的链接？不会显示您的姓名、电话或生日，之后可删除链接。"
+],
+"ลิงก์แชร์:": [
+"Share link:",
+"分享链接："
+],
+"สร้างเมื่อ": [
+"Created",
+"创建于"
+],
+"แตะเพื่อลบลิงก์": [
+"Tap to delete the link",
+"点按删除链接"
+],
+"ลบลิงก์แชร์นี้? คนที่มีลิงก์จะเปิดดูไม่ได้อีก": [
+"Delete this share link? People with the link will no longer be able to open it.",
+"删除此分享链接？拥有链接的人将无法再打开。"
+],
+"ลบลิงก์แล้ว": [
+"Link deleted",
+"链接已删除"
+],
+"ลบลิงก์ไม่สำเร็จ ลองอีกครั้ง": [
+"Could not delete the link. Please try again.",
+"删除链接失败，请再试一次。"
 ]
 }
