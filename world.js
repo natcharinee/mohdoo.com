@@ -40,6 +40,7 @@ function readURL() {
 function go(patch, push = true) {
   Object.assign(state, patch);
   const u = new URL(location);
+  u.pathname = '/world.html'; // ออกจาก /world/<ศาสตร์> เมื่อกดเลือกอย่างอื่นในหน้า
   u.search = '';
   u.searchParams.set('mode', state.mode);
   if (state.f !== 'all') u.searchParams.set('f', state.f);
@@ -303,6 +304,19 @@ function showSciIntro(s0) {
   list.classList.add('fold');
   window.scrollTo({ top: 0 });
 }
+// หัวเรื่อง/คำอธิบาย/canonical เฉพาะศาสตร์ (ใช้กับ /world/<id>)
+function setSciMeta(s) {
+  const title = `${s.th} (${s.intl}) — หมอดู.com`;
+  const desc = String(s.short || s.desc || '').slice(0, 160);
+  const url = `https://www.mohdooo.com/world/${s.id}`;
+  document.title = title;
+  const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+  set('meta[name="description"]', 'content', desc);
+  set('link[rel="canonical"]', 'href', url);
+  set('meta[property="og:title"]', 'content', title);
+  set('meta[property="og:description"]', 'content', desc);
+  set('meta[property="og:url"]', 'content', url);
+}
 // ---------- คลิกทั้งหน้า ----------
 document.addEventListener('click', (e) => {
   const t = e.target;
@@ -347,6 +361,20 @@ readURL();
 render();
 // ลิงก์ตรง เช่น world.html?mode=region&f=china&sci=fengshui&opt=คอนโด หรือ &pkg=fs-condo
 const q0 = new URLSearchParams(location.search);
+// ลิงก์สะอาดรายศาสตร์: /world/bazi (vercel.json rewrite → world.html) · ให้ค้นหา/แชร์ได้ทีละศาสตร์
+const pathSci = (location.pathname.match(/^\/world\/([a-z0-9-]+)\/?$/) || [])[1];
+if (pathSci && !q0.get('sci')) {
+  const s = sciOf(pathSci);
+  if (s) {
+    q0.set('sci', s.id);
+    setSciMeta(s);
+  } else {
+    const m = document.createElement('meta');
+    m.name = 'robots'; m.content = 'noindex';
+    document.head.append(m); // ไม่มีศาสตร์นี้ → ไม่ให้ทำดัชนี
+    history.replaceState(null, '', '/world.html');
+  }
+}
 if (q0.get('sci')) {
   // บนคอม (อยู่ในกรอบขวา) เลือกศาสตร์จากประเทศ: แสดงหน้าแนะนำเหมือนดูดวงตามประเภท · ศาสตร์ที่ยังไม่มีแพ็กเกจเปิดใช้หน้ารายละเอียดเดิม
   const s0 = sciOf(q0.get('sci'));

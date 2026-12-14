@@ -57,6 +57,7 @@ http.createServer(async (req, res) => {
   }
   let p = decodeURIComponent(url.pathname);
   if (/^\/daily(\/[a-z-]+)?\/?$/.test(p)) p = '/daily.html'; // เหมือน rewrites ใน vercel.json
+  if (/^\/world\/[a-z0-9-]+\/?$/.test(p)) p = '/world.html';
   if (p.endsWith('/')) p += 'index.html';
   const file = path.join(ROOT, path.normalize(p));
   // ไม่เปิดไฟล์ระบบ/ข้อมูล (.data, .git, api, node_modules)
