@@ -68,7 +68,8 @@ function slipFromEntry(h) {
   if (h.kind === 'ask') {
     // ถามคำถาม 40 บาท: ระดับดวงจากผลคำนวณ (lib/calc/score.js) ที่บันทึกไว้ตอนถาม → เปิดดูซ้ำได้ผลเดิม
     // ประวัติเก่าที่ยังไม่มีผลคำนวณ: คำนวณจากข้อมูลตอนนี้ · ถ้าไม่มีวันเกิดหรือโหลดชุดคำนวณไม่ได้ ใช้วิธีเดิม
-    const calc = h.calc || (window.MohdooCalc ? window.MohdooCalc.askScore(h, currentUser() || {}) : null);
+    let calc = h.calc || (window.MohdooCalc ? window.MohdooCalc.askScore(h, currentUser() || {}) : null);
+    if (calc && calc.basis === 'หาฤกษ์' && !calc.dates && window.MohdooCalc) calc = window.MohdooCalc.askScore(h, currentUser() || {}) || calc; // ประวัติเก่าที่ยังไม่มีรายการวัน → คำนวณใหม่ด้วยข้อมูลเดิม
     const score = calc ? calc.score : ASK_SCORES[seedOf(`${h.id}|${h.question}`) % ASK_SCORES.length];
     const asked = !!(h.data ? h.data.question : h.question);
     return { ...base, service: asked ? h.title : 'ผลวิเคราะห์ทันที', title: asked ? `ถามเรื่อง${askTopic(h.topic)}` : h.title, topic: h.topic, score, calc, sci: calc && calc.sci ? calc.sci : null, summary: askAnswer(h, score, calc) };
@@ -502,6 +503,7 @@ function renderSlip(s) {
         <button class="btn-gold" data-slip-save>💾 บันทึกรูปใบผลดวง</button>
         ${navigator.share ? '<button class="btn-ghost" data-slip-share>แชร์</button>' : ''}
         <button class="btn-ghost" data-slip-link>🔗 ลิงก์แชร์</button>
+        ${s.calc && s.calc.dates && s.calc.dates.length && window.MohdooCalc && window.MohdooCalc.auspiciousIcs ? '<button class="btn-ghost" data-slip-ics>📅 เพิ่มลงปฏิทิน</button>' : ''}
       </div>
     </div>`;
 }
@@ -610,6 +612,18 @@ async function shareSlip() {
   } catch (_) { /* ผู้ใช้กดยกเลิก */ }
 }
 
+// ส่งวันฤกษ์ลงปฏิทิน (.ics) · สร้างในเครื่อง ไม่ส่งข้อมูลไปไหน
+function saveIcs() {
+  const ics = window.MohdooCalc.auspiciousIcs(slipData.calc);
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `mohdoo-fruek-${slipData.no || 'dates'}.ics` });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มวันฤกษ์ ✦');
+}
+
 // สร้างลิงก์สาธารณะ (ผู้ใช้กดเอง): ส่งเฉพาะข้อความในใบ ไม่ส่งชื่อ เบอร์ วันเกิด หรือรูป
 async function shareLink(btn) {
   if (!currentUser()) { toast('เข้าสู่ระบบก่อนจึงสร้างลิงก์แชร์ได้'); return; }
@@ -637,6 +651,7 @@ async function shareLink(btn) {
 slipEl.addEventListener('click', (e) => {
   const lk = e.target.closest('[data-slip-link]');
   if (lk) return shareLink(lk);
+  if (e.target.closest('[data-slip-ics]')) return saveIcs();
   if (e.target === slipEl || e.target.closest('[data-slip-close]')) return closeSlip();
   const sv = e.target.closest('[data-slip-save]');
   if (sv) return saveSlip(sv);
