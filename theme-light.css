@@ -572,13 +572,13 @@ html[data-theme="light"] .wc-grid.wt-grid .wt-card .wc-sci i { color: rgb(78, 23
 html[data-theme="light"] .wc-grid.wt-grid .wt-card:hover,
 html[data-theme="light"] .wc-grid.wt-grid .wt-card:focus-visible { box-shadow: inset 0 1px 0 rgba(79, 56, 148, 0.099), 0 12px 30px rgba(79, 56, 148, 0.135); }
 html[data-theme="light"].in-side .page-head::before { filter: drop-shadow(0 0 28px rgba(79, 56, 148, 0.203)); }
-html[data-theme="light"].in-side .wl-intro h2 { color: var(--gold-2, rgb(116, 76, 6)); text-shadow: 0 0 18px rgba(79, 56, 148, 0.248); }
-html[data-theme="light"].in-side .wl-intro p { color: var(--muted, rgb(74, 55, 129)); }
+html[data-theme="light"] .wl-intro h2 { color: var(--gold-2, rgb(116, 76, 6)); text-shadow: 0 0 18px rgba(79, 56, 148, 0.248); }
+html[data-theme="light"] .wl-intro p { color: var(--muted, rgb(74, 55, 129)); }
 html[data-theme="light"] .wl-fan img { box-shadow: 0 10px 28px rgba(79, 56, 148, 0.27), 0 0 0 1px rgba(79, 56, 148, 0.203); }
 html[data-theme="light"] .wl-steps li { border: 1px solid rgba(124, 43, 171, 0.22); background-image: linear-gradient(135deg, rgba(88, 46, 184, 0.18), rgba(238, 236, 245, 0.35)); }
 html[data-theme="light"] .wl-steps b { color: var(--gold-2, rgb(116, 76, 6)); }
 html[data-theme="light"] .wl-steps span { color: var(--muted, rgb(74, 55, 129)); }
-html[data-theme="light"].in-side .wl-good b { color: var(--gold-2, rgb(116, 76, 6)); }
+html[data-theme="light"] .wl-good b { color: var(--gold-2, rgb(116, 76, 6)); }
 
 /* ===== tarot.css ===== */
 html[data-theme="light"] .question input { background-color: rgba(250, 249, 252, 0.6); border: 1px solid rgba(170, 113, 14, 0.25); }

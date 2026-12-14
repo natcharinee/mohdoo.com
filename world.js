@@ -144,7 +144,7 @@ function introHTML(sciId, name, isCards, svc, note) {
   const guide = SCIENCE_GUIDE[sciId];
   // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาเป็นพัด · แต่ละชนิดใช้สำรับต่างกันให้เห็นความต่าง (ชั่วคราว: ยืมสำรับทาโรต์ 6 แบบที่มีอยู่ไปก่อน) · ศาสตร์อื่นใช้รูปแม่หมอเดิม
   const deck = FAN_DECK[sciId] || (sciId ? 'amethyst' : 'whiskers');
-  const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['06', '01', '17', '19', '21'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
+  const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['00', '06', '01', '17', '19', '21', '10'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
   const how = isCards
     ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
   const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(svc.name)}">ทำนายดวง</button>`
@@ -186,7 +186,7 @@ function renderTypes() {
   // บนคอม (หน้านี้อยู่ในกรอบขวา): ซ่อนรายการบริการ · ปุ่ม "ทำนายดวง" เข้าขั้นตอนชำระเงินของบริการแรกทันที (เรื่องที่จะถามให้เลือกในขั้นตอนถัดไป)
   // ชั่วคราว: ไพ่ชนิดอื่นที่ยังไม่มีแพ็กเกจของตัวเอง ใช้ชุดเดียวกับไพ่ทาโรต์/ยิปซีไปก่อน (รอกำหนดเมนูของแต่ละไพ่ภายหลัง)
   const svcFirst = pickSvc(sub.pkg.length ? sub.pkg : c.id === 'cards' ? c.subs[0].pkg : (sciOf(sub.sci[0])?.packages || []));
-  if (document.documentElement.classList.contains('in-side')) {
+  {
     list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note));
     list.classList.add('fold');
     list.querySelectorAll('.book-note').forEach((n) => n.remove());
@@ -294,9 +294,19 @@ dlg.addEventListener('close', () => { current = null; });
 $('wdClose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
+// ดูดวงตามประเทศ: เลือกศาสตร์แล้วแสดงหน้าแนะนำเหมือนดูดวงตามประเภท (ทุกขนาดจอ)
+function showSciIntro(s0) {
+  const list = $('worldList');
+  $('worldCountries').innerHTML = `<button class="wc-back" data-back-intro>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
+  list.hidden = false;
+  list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '');
+  list.classList.add('fold');
+  window.scrollTo({ top: 0 });
+}
 // ---------- คลิกทั้งหน้า ----------
 document.addEventListener('click', (e) => {
   const t = e.target;
+  if (t.closest('[data-back-intro]')) { render(); return; }
   const back = t.closest('[data-back]');
   if (back) {
     if (state.sub != null) go({ sub: null }); else go({ f: 'all', sub: null });
@@ -311,7 +321,11 @@ document.addEventListener('click', (e) => {
   const bs = t.closest('[data-back-sci]');
   if (bs) { openDetail(bs.dataset.backSci); return; }
   const sci = t.closest('[data-sci]');
-  if (sci) { openDetail(sci.dataset.sci); return; }
+  if (sci) {
+    const s1 = sciOf(sci.dataset.sci);
+    if (s1 && state.mode === 'region' && !t.closest('dialog')) showSciIntro(s1); else openDetail(sci.dataset.sci);
+    return;
+  }
   const opt = t.closest('[data-opt]');
   if (opt && current) { openDetail(current.id, opt.dataset.opt); return; }
   const pkg = t.closest('[data-pkg]');
@@ -336,12 +350,7 @@ const q0 = new URLSearchParams(location.search);
 if (q0.get('sci')) {
   // บนคอม (อยู่ในกรอบขวา) เลือกศาสตร์จากประเทศ: แสดงหน้าแนะนำเหมือนดูดวงตามประเภท · ศาสตร์ที่ยังไม่มีแพ็กเกจเปิดใช้หน้ารายละเอียดเดิม
   const s0 = sciOf(q0.get('sci'));
-  if (s0 && document.documentElement.classList.contains('in-side') && state.mode === 'region') {
-    const list = $('worldList');
-    $('worldCountries').innerHTML = `<button class="wc-back" data-back>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
-    list.hidden = false;
-    list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '');
-    list.classList.add('fold');
-  } else openDetail(q0.get('sci'), q0.get('opt') || '');
+  if (s0 && state.mode === 'region' && !q0.get('opt')) showSciIntro(s0);
+  else openDetail(q0.get('sci'), q0.get('opt') || '');
 }
 else if (q0.get('pkg')) openPackage(q0.get('pkg'));
