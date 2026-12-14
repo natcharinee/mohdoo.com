@@ -73,7 +73,7 @@ Object.assign(FORM_FIELDS, {
     { name: 'partner', label: 'ชื่อเล่นของอีกฝ่าย', required: true },
     { name: 'partnerBirth', label: 'วันเกิดของอีกฝ่าย (พ.ศ.)', type: 'birthdate', required: true },
     { name: 'partnerTime', label: 'เวลาเกิดของอีกฝ่าย (ถ้าทราบ)', type: 'time' },
-    { name: 'science', label: 'ศาสตร์ที่อยากใช้', type: 'select', options: ['ให้หมอดูเลือก', 'โหราศาสตร์ไทย', 'ปาจื้อ', 'ซาจู', 'โหราศาสตร์ตะวันตก'] },
+    { name: 'science', label: 'ศาสตร์ที่อยากใช้', type: 'select', options: ['ให้หมอดูเลือก', 'โหราศาสตร์ไทย', 'ปาจื้อ', 'ซาจู', 'โหราศาสตร์ตะวันตก', 'ยูเรเนียน'] },
     { name: 'question', label: 'อยากรู้เรื่องไหนเป็นพิเศษ', type: 'textarea' },
   ],
   'signature': [{ name: 'signature', label: 'ตัวอักษรที่เซ็น (ภาษาไทย เช่น ชื่อหรืออักษรย่อ)', placeholder: 'เช่น กมล หรือ ก.ม.', required: true }],
