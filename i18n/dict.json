@@ -16206,5 +16206,21 @@
 "ใช้ข้อมูลเกิดผูกดวงและอ่านตำแหน่งดาว ลัคนา หรือดาวจรตามสำนัก ส่วนทักษามหายุคใช้ภูมิปี เดือน วัน ตามจันทรคติไทยวางตำแหน่งทักษา 8 ตำแหน่ง": [
 "Uses birth data to set a chart and read planet positions, the ascendant or transits according to the school. Taksa Mahayuk uses the bhumi of the year, month and day in the Thai lunar calendar to place the 8 Taksa positions",
 "依出生资料排盘，并按流派读星曜位置、上升点或行运。塔萨摩诃由则以泰国农历的年、月、日“蒲弥”安放 8 个塔萨位置"
+],
+"ศาสตร์การวางผังอาคารแบบอินเดีย ดูทิศ ตำแหน่งห้อง และธาตุทั้งห้า ให้พื้นที่สมดุลและเป็นมงคล ระบบจัดทิศหรือองศาด้านหน้าบ้านเข้า 8 โซน ทิศละ 45° และบอกตำแหน่งห้องที่แหล่งส่วนใหญ่แนะนำสำหรับห้องพระ ครัว และห้องนอนใหญ่ (ต้นแบบ รอผู้รู้ตรวจ) ยังไม่แบ่ง 16 โซน ไม่ดู 32 ทางเข้า และไม่อ่านผังห้องจริง": [
+"A system of building layout from India that looks at direction, room placement and the five elements. The system sorts the facing direction or bearing of the house into 8 zones of 45° and shows where most sources recommend the prayer room, kitchen and master bedroom (prototype, awaiting expert review). It does not yet split into 16 zones, does not read the 32 entrances, and does not read a real room plan",
+"源自印度的建筑布局学，观察方位、房间位置与五大元素。系统将房屋朝向或方位角归入 8 个各 45° 的区域，并列出多数资料建议的佛堂、厨房与主卧位置（原型，待专家审核）。目前尚未细分 16 区，不看 32 入口，也不解读实际房间平面图"
+],
+"ทิศหรือองศาด้านหน้าบ้าน": [
+"Direction or bearing of the front of the house",
+"房屋正面的方位或方位角"
+],
+"ผังพื้นที่ (ถ้ามี)": [
+"Floor plan (if available)",
+"平面图（如有）"
+],
+"พิจารณาทิศและการจัดพื้นที่ตามประเพณีจีนและอินเดียตามลำดับ ฝั่งจีนคำนวณเลขกั้ว ดาวเหินประจำปีและเดือน และผังดาวเหินประจำบ้านจากทิศหันหน้ากับปีที่สร้าง ฝั่งอินเดีย (วาสตุ แบบต้นแบบ) จัดทิศเข้า 8 โซนและบอกตำแหน่งห้องพระ ครัว ห้องนอนใหญ่ที่แหล่งส่วนใหญ่แนะนำ": [
+"Considers direction and space arrangement according to Chinese and Indian traditions respectively On the Indian side (Vastu, prototype), directions are sorted into 8 zones and the placement most sources recommend for the prayer room, kitchen and master bedroom is shown.",
+"分别按中国与印度传统考量方位与空间布局印度方面（瓦斯图，原型）将方位归入 8 个区域，并列出多数资料建议的佛堂、厨房与主卧位置。"
 ]
 }
