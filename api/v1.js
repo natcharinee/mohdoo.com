@@ -15,6 +15,7 @@ import { saveFile, readFile, deleteFile, parseDataUrl, PUBLIC_FOLDERS } from './
 import { notify, savePush } from './_lib/notify.js';
 import { kbOverrides, kbDoc, saveKB } from './_lib/kb.js';
 import { KB_TABLES, DEFAULT_KB, PAIR_LEVELS, KB_SCHEMA } from '../lib/calc/kb.js';
+import { handleRpc, MCP_DAILY_LIMIT } from './_lib/mcp.js';
 import { SITE, partnerOf, partnerDaily, publicDaily, dateParam, langParam, DAILY_LIMIT, secondsToMidnight } from './_lib/partner.js';
 import { dailyPush, yearInfo, yearCalendar } from '../lib/calc/newyear.js';
 
@@ -254,6 +255,22 @@ on('GET', 'partner/daily', async (req, res) => {
   await rateLimit(`partner:${id}`, DAILY_LIMIT(), 864e5);
   sendCached(res, partnerDaily(dateParam(req.query.date), id, langParam(req.query.lang)), 'private');
 });
+
+// MCP (read-only) สำหรับ AI ภายนอก · POST /api/v1/mcp (JSON-RPC 2.0) · Authorization: Bearer <key ใน PARTNER_KEYS> · ดู docs/mcp-api.md
+// โควตานับเฉพาะ tools/call ต่อพาร์ทเนอร์ต่อวัน (MCP_DAILY_LIMIT ค่าเริ่มต้น 500) · initialize/tools/list ไม่นับ
+on('POST', 'mcp', async (req, res) => {
+  await rateLimit(`mcp-ip:${ipOf(req)}`, 300, 3600e3); // กันเดา key
+  const id = partnerOf(req);
+  const body = bodyOf(req);
+  const batch = Array.isArray(body);
+  if (batch && (body.length === 0 || body.length > 10)) return send(res, 400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'batch ต้องมี 1–10 ข้อความ' } });
+  const onCall = () => rateLimit(`mcp:${id}`, MCP_DAILY_LIMIT(), 864e5);
+  const out = [];
+  for (const m of batch ? body : [body]) { const r = await handleRpc(m, id, onCall); if (r) out.push(r); }
+  if (!out.length) { res.statusCode = 202; return res.end(); } // มีแต่ notification
+  return send(res, 200, batch ? out : out[0]);
+});
+on('GET', 'mcp', async () => fail(405, 'method_not_allowed')); // ไม่มี SSE stream ฝั่งเซิร์ฟเวอร์
 
 // ---------- เข้าสู่ระบบ ----------
 on('POST', 'auth/otp', async (req) => {
