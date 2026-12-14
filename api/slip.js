@@ -2,7 +2,7 @@
 // POST /api/slip  { kind, service, title, question, score, detail, profile }
 //   → { verse: [4 วรรค], topics: [{ label, text } × 4], overall }
 // สิทธิ์ใช้: ลูกค้าที่จ่ายแล้ว (ดู _lib/aigate.js) หรือรหัสทดลอง MOHDOO_AI_CODE · ต้องตั้ง ANTHROPIC_API_KEY
-import Anthropic from '@anthropic-ai/sdk';
+import { makeClient, aiFail } from './_lib/aiclient.js';
 import { aiBudgetOk, recordAI } from './_lib/aiusage.js';
 import { aiAllowed } from './_lib/aigate.js';
 import { VOICE } from './_lib/voice.js';
@@ -37,7 +37,7 @@ const REPLY_LANG = {
 };
 const LEVEL = { 5: 'ดวงเด่นมาก', 4: 'ดวงดี', 3: 'ดวงกลาง ๆ', 2: 'ควรระวัง', 1: 'ควรระวัง' };
 
-const client = new Anthropic(); // อ่าน ANTHROPIC_API_KEY จาก environment
+const client = makeClient(50000); // เวลาสูงสุดต่อคำขอ (ms) · ดู _lib/aiclient.js
 
 
 // ดึง JSON ก้อนแรกออกจากคำตอบ (กันกรณีมีข้อความหรือ ``` ห่อ)
@@ -102,10 +102,6 @@ export default async function handler(req, res) {
     if (!slip) return res.status(502).json({ error: 'bad_output' });
     return res.status(200).json(slip);
   } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) return res.status(429).json({ error: 'busy' });
-    if (error instanceof Anthropic.AuthenticationError) return res.status(503).json({ error: 'ai_not_configured' });
-    if (error instanceof Anthropic.BadRequestError) return res.status(400).json({ error: 'bad_request' });
-    if (error instanceof Anthropic.APIError) return res.status(502).json({ error: 'upstream_error' });
-    return res.status(500).json({ error: 'server_error' });
+    return aiFail(res, error);
   }
 }

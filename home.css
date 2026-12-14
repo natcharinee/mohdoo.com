@@ -1578,6 +1578,7 @@ body.app-ui .hello small { display: flex; align-items: center; justify-content: 
 .slip-feed { padding-top: 8px; animation: slipPrint 1.8s cubic-bezier(.25, .8, .3, 1) both; }
 @keyframes slipPrint { from { transform: translateY(-100%); } }
 @media (prefers-reduced-motion: reduce) { .slip-feed { animation: none; } }
+.slip-note { margin: 10px 4px 0; font-size: .78rem; line-height: 1.5; text-align: center; color: var(--gold, #e9c46a); opacity: .9; }
 .slip-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; padding-top: 12px; }
 .slip-actions .btn-gold, .slip-actions .btn-ghost { padding: 13px 10px; }
 

@@ -1,7 +1,7 @@
 // ===== หมอดู AI: Vercel Serverless Function =====
 // POST /api/chat  { messages: [{role, content}], profile: {...} }  →  { reply }
 // ต้องตั้ง ANTHROPIC_API_KEY บน Vercel · ใช้ได้เฉพาะสมาชิกดูดวงรายวันที่ยังไม่หมดอายุ (หรือรหัสทดสอบ MOHDOO_AI_CODE ของทีม) ดู _lib/aigate.js
-import Anthropic from '@anthropic-ai/sdk';
+import { makeClient, aiFail } from './_lib/aiclient.js';
 import { chatAccess, chatCount } from './_lib/aigate.js';
 import { VOICE } from './_lib/voice.js';
 import { chartText } from '../lib/calc/chart.js';
@@ -35,7 +35,7 @@ const SYSTEM_PROMPT = `คุณคือ "หมอดู AI" ของแพ�
 
 ${VOICE}`;
 
-const client = new Anthropic(); // อ่าน ANTHROPIC_API_KEY จาก environment
+const client = makeClient(40000); // เวลาสูงสุดต่อคำขอ (ms) · ดู _lib/aiclient.js
 
 // เทียบรหัสแบบใช้เวลาคงที่ (ไม่ให้เดารหัสจากเวลาตอบกลับ)
 
@@ -125,10 +125,6 @@ export default async function handler(req, res) {
     const quota = access.user ? await chatCount(access.user) : null; // นับเฉพาะคำตอบที่ได้จริง
     return res.status(200).json({ reply, quota });
   } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) return res.status(429).json({ error: 'busy' });
-    if (error instanceof Anthropic.AuthenticationError) return res.status(503).json({ error: 'ai_not_configured' });
-    if (error instanceof Anthropic.BadRequestError) return res.status(400).json({ error: 'bad_request' });
-    if (error instanceof Anthropic.APIError) return res.status(502).json({ error: 'upstream_error' });
-    return res.status(500).json({ error: 'server_error' });
+    return aiFail(res, error);
   }
 }

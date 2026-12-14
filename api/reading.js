@@ -2,7 +2,7 @@
 // POST /api/reading  { kind, topic, images: [{ slot, data: "data:image/jpeg;base64,..." }], profile }
 //   → { reading, summary }   หรือ { unclear: true, reading } ถ้ารูปไม่ชัด/ไม่ใช่ส่วนที่ขอ
 // สิทธิ์ใช้: ลูกค้าที่จ่ายแล้ว (ดู _lib/aigate.js) หรือรหัสทดลอง MOHDOO_AI_CODE · ต้องตั้ง ANTHROPIC_API_KEY
-import Anthropic from '@anthropic-ai/sdk';
+import { makeClient, aiFail } from './_lib/aiclient.js';
 import { aiBudgetOk, recordAI } from './_lib/aiusage.js';
 import { aiAllowed } from './_lib/aigate.js';
 import { VOICE } from './_lib/voice.js';
@@ -51,7 +51,7 @@ const REPLY_LANG = {
   zh: '\n\nตอบเป็นภาษาจีนตัวย่อทั้งหมด และใช้ "简要总结：" แทน "สรุปสั้น:" (请用简体中文回答).',
 };
 
-const client = new Anthropic(); // อ่าน ANTHROPIC_API_KEY จาก environment
+const client = makeClient(50000); // เวลาสูงสุดต่อคำขอ (ms) · ดู _lib/aiclient.js
 
 
 function parseImage(img) {
@@ -122,10 +122,6 @@ export default async function handler(req, res) {
       summary: m ? m[1].trim().slice(0, 200) : text.split('\n').find((l) => l.trim())?.slice(0, 120) || '',
     });
   } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) return res.status(429).json({ error: 'busy' });
-    if (error instanceof Anthropic.AuthenticationError) return res.status(503).json({ error: 'ai_not_configured' });
-    if (error instanceof Anthropic.BadRequestError) return res.status(400).json({ error: 'bad_request' });
-    if (error instanceof Anthropic.APIError) return res.status(502).json({ error: 'upstream_error' });
-    return res.status(500).json({ error: 'server_error' });
+    return aiFail(res, error);
   }
 }

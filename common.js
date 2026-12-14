@@ -97,6 +97,16 @@ addEventListener('pointermove', (e) => {
 addEventListener('click', (e) => burst(e.clientX, e.clientY));
 
 // ---------- Toast ----------
+// เรียก AI พร้อมเวลาจำกัด: เกินเวลา → โยน Error ชื่อ AbortError (ผู้เรียกใช้คำตอบสำรองแล้วบอกผู้ใช้)
+// ms ต้องยาวกว่าเวลาที่เซิร์ฟเวอร์รอ Anthropic (api/_lib/aiclient.js) เล็กน้อย เพื่อให้ได้คำตอบ JSON จากเซิร์ฟเวอร์ก่อน
+async function aiFetch(url, opts, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try { return await fetch(url, { ...opts, signal: ctrl.signal }); } finally { clearTimeout(timer); }
+}
+// ข้อผิดพลาดที่ควรบอกผู้ใช้ว่าใช้คำตอบสำรอง (ไม่ใช่ "ยังไม่ได้ตั้งค่า AI" ซึ่งเป็นโหมดตัวอย่างตามปกติ)
+const aiDown = (status, code) => status >= 500 && code !== 'ai_not_configured';
+
 const toastEl = document.getElementById('toast');
 let toastTimer;
 function toast(msg) {
