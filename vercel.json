@@ -26,7 +26,10 @@
     "api/v1.js": {
       "includeFiles": "{services-data,categories-data,shop-data,seers-data}.js",
       "maxDuration": 30
-    }
+    },
+    "api/chat.js": { "maxDuration": 60 },
+    "api/slip.js": { "maxDuration": 60 },
+    "api/reading.js": { "maxDuration": 60 }
   },
   "crons": [
     {

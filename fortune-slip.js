@@ -468,25 +468,28 @@ function slipDetail(s, h) {
   }
   return `${s.title}\n${s.blocks.map((b) => `${b.tag}: ${b.title} — ${b.text}`).join('\n')}`;
 }
+let slipAiDown = false; // AI ล่ม/ช้าในรอบล่าสุด → ใบใช้คลังกลอนและมีหมายเหตุบอกผู้ใช้
 async function aiSlipText(s, h) {
   const u = currentUser() || {};
+  slipAiDown = false;
   try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 30000);
-    const r = await fetch('/api/slip', {
-      method: 'POST', signal: ctrl.signal,
+    const r = await aiFetch('/api/slip', {
+      method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-AI-Code': u.aiCode || '' },
       body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, topic: slipFocus(h) || '', detail: slipDetail(s, h),
         profile: { first: displayName(u), birthdate: u.birthdate, birthtime: u.birthtime, birthplace: u.birthplace, gender: u.gender, lang: window.LANG || 'th' } }),
-    });
-    clearTimeout(t);
-    if (!r.ok) return null;
+    }, 55000);
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      slipAiDown = aiDown(r.status, d.error);
+      return null;
+    }
     const j = await r.json();
-    if (!Array.isArray(j.verse) || !Array.isArray(j.topics) || !j.topics.length) return null;
+    if (!Array.isArray(j.verse) || !Array.isArray(j.topics) || !j.topics.length) { slipAiDown = true; return null; }
     const focus = slipFocus(h);
     return { verse: j.verse.slice(0, 4).map(String), answer: j.answer ? String(j.answer) : '', advice: Array.isArray(j.advice) ? j.advice.slice(0, 3).map(String) : [], topics: j.topics.slice(0, 4).map((x) => ({ label: String(x.label), text: String(x.text) })), overall: String(j.overall || ''),
       overallTitle: focus ? `สรุปเรื่อง${focus}` : '', ai: true };
-  } catch (_) { return null; } // ไม่มีเซิร์ฟเวอร์ AI / หมดเวลา → ใช้คลังกลอน
+  } catch (_) { slipAiDown = !!window.SERVER; return null; } // เกินเวลา/เครือข่ายล่ม → ใช้คลังกลอนและบอกผู้ใช้ · ไม่มีเซิร์ฟเวอร์ AI (เปิดในเครื่อง) → ใช้คลังกลอนเงียบ ๆ
 }
 
 function renderSlip(s) {
@@ -494,6 +497,7 @@ function renderSlip(s) {
       <button class="slip-x" data-slip-close aria-label="ปิด">✕</button>
       <div class="slip-printer"><span></span></div>
       <div class="slip-scroll"><div class="slip-feed">${slipHTML(s)}</div></div>
+      ${s.aiDown ? '<p class="slip-note" role="status">แม่หมอ AI ตอบไม่ทันในตอนนี้ ใบนี้ใช้คำทำนายจากคลังของหมอดู.com ไปก่อน · เปิดใบนี้ใหม่ภายหลังเพื่อให้แม่หมอ AI เขียนให้</p>' : ''}
       <div class="slip-actions">
         <button class="btn-gold" data-slip-save>💾 บันทึกรูปใบผลดวง</button>
         ${navigator.share ? '<button class="btn-ghost" data-slip-share>แชร์</button>' : ''}
@@ -517,7 +521,7 @@ async function openSlip(h) {
   if (ai && !(ai.advice || []).length) ai.advice = slipAdvice(s, h); // AI ไม่ได้ให้ทางเสริมดวง → ใช้คลัง
   if (ai && h.kind === 'ask' && !ai.answer) ai.answer = s.summary; // AI ไม่ได้ตอบคำถามแยก → ใช้คำตอบตามระดับดวง
   if (ai && h.kind === 'tarot' && h.answer) ai.answer = h.answer.short; // ใบผลดวงไพ่ใช้คำตอบเดียวกับหน้าผลการเปิดไพ่ (ไม่ให้ขัดกัน)
-  if (ai) { updateHistory(h.id, { slipAI: ai }); s.text = ai; } else s.text = localSlipText(s, h);
+  if (ai) { updateHistory(h.id, { slipAI: ai }); s.text = ai; } else { s.text = localSlipText(s, h); s.aiDown = slipAiDown; }
   renderSlip(s);
 }
 function closeSlip() {

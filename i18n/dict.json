@@ -15982,5 +15982,17 @@
 "ลบลิงก์ไม่สำเร็จ ลองอีกครั้ง": [
 "Could not delete the link. Please try again.",
 "删除链接失败，请再试一次。"
+],
+"แม่หมอ AI ตอบไม่ทันหรือขัดข้องชั่วคราว ขอตอบแบบสำเร็จรูปก่อน · ลองถามใหม่อีกครั้งเพื่อคำตอบเต็ม โควตาของคุณไม่ถูกนับ": [
+"The AI seer is slow or temporarily unavailable, so here is a ready-made answer for now. Please ask again for the full answer — this did not use your quota.",
+"AI 命理师暂时响应较慢或出现故障，先为您提供预设回答。请稍后再问以获得完整解答，本次不扣除您的额度。"
+],
+"แม่หมอ AI ตอบไม่ทันในตอนนี้": [
+"The AI seer could not respond in time",
+"AI 命理师暂时无法及时回复"
+],
+"แม่หมอ AI ตอบไม่ทันในตอนนี้ ใบนี้ใช้คำทำนายจากคลังของหมอดู.com ไปก่อน · เปิดใบนี้ใหม่ภายหลังเพื่อให้แม่หมอ AI เขียนให้": [
+"The AI seer could not respond in time, so this slip uses predictions from the หมอดู.com library for now. Reopen it later to have the AI seer write it.",
+"AI 命理师暂时无法及时回复，此运势单先使用 หมอดู.com 的内置签文。稍后重新打开即可由 AI 命理师撰写。"
 ]
 }

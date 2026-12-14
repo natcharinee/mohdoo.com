@@ -327,6 +327,7 @@ html[data-theme="light"] .slip-overlay { background-color: rgba(252, 252, 253, 0
 html[data-theme="light"] .slip-x { background-color: rgba(246, 245, 250, 0.9); border: 1px solid rgba(170, 113, 14, 0.45); }
 html[data-theme="light"] .slip-printer { background-image: linear-gradient(180deg, rgb(234, 231, 241), rgb(244, 242, 248)); border: 1px solid rgba(170, 113, 14, 0.4); box-shadow: 0 6px 18px rgba(48, 32, 96, 0.2); }
 html[data-theme="light"] .slip-printer span { background-color: rgb(252, 252, 253); box-shadow: 0 1px 0 rgba(79, 56, 148, 0.158); }
+html[data-theme="light"] .slip-note { color: var(--gold, rgb(116, 76, 6)); }
 html[data-theme="light"] .slip-overlay { background-color: rgba(253, 253, 254, 0.86); }
 html[data-theme="light"] .note-list li { background-color: rgba(67, 45, 134, 0.025); border: 1px solid rgba(124, 43, 171, 0.14); }
 html[data-theme="light"] .note-list li.new { border-color: rgba(170, 113, 14, 0.55); background-color: rgba(198, 140, 16, 0.068); }

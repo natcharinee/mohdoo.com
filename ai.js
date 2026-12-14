@@ -359,8 +359,9 @@ async function ask(text) {
   const thinking = new Promise((r) => setTimeout(r, Math.min(7000, 4000 + q.length * 40 + Math.random() * 1500)));
 
   let reply;
+  let aiFailed = false; // AI ล่ม/ช้า → ใช้คำตอบตัวอย่างและบอกผู้ใช้ (ไม่หักโควตา เพราะเซิร์ฟเวอร์นับเฉพาะคำตอบที่ได้จริง)
   try {
-    const r = await fetch('/api/chat', {
+    const r = await aiFetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-AI-Code': u.aiCode || '' },
       body: JSON.stringify({
@@ -369,7 +370,7 @@ async function ask(text) {
           gender: u.gender, relation: u.relation, interests: u.interests, today: new Date().toISOString().slice(0, 10),
           file: typeof fortuneFileText === 'function' ? fortuneFileText(u) : '', lang: window.LANG || 'th' },
       }),
-    });
+    }, 45000);
     if (r.ok) { const d = await r.json(); reply = d.reply; showQuota(d.quota); }
     else if (r.status === 429) {
       const d = await r.json().catch(() => ({}));
@@ -382,9 +383,12 @@ async function ask(text) {
       // ไม่มีรหัส / รหัสผิด → ตอบแบบตัวอย่าง และบอกให้กรอกรหัส
       reply = demoReply(q, u, u.aiCode ? 'รหัสทดลองใช้ AI ไม่ถูกต้อง' : 'ยังไม่ได้กรอกรหัสทดลองใช้ AI');
       if (u.aiCode) { const cur = currentUser(); delete cur.aiCode; persistUser(cur); }
+    } else {
+      const d = await r.json().catch(() => ({}));
+      aiFailed = aiDown(r.status, d.error);
     }
-  } catch (_) { /* ไม่มีเซิร์ฟเวอร์ AI (เช่น เปิดในเครื่อง) → ใช้คำตอบตัวอย่าง */ }
-  if (!reply) reply = demoReply(q, u);
+  } catch (_) { aiFailed = !!window.SERVER; /* เกินเวลา/เครือข่ายล่ม · ไม่มีเซิร์ฟเวอร์ AI (เปิดในเครื่อง) → ใช้คำตอบตัวอย่างเงียบ ๆ */ }
+  if (!reply) reply = aiFailed ? demoReply(q, u, 'แม่หมอ AI ตอบไม่ทันหรือขัดข้องชั่วคราว ขอตอบแบบสำเร็จรูปก่อน · ลองถามใหม่อีกครั้งเพื่อคำตอบเต็ม โควตาของคุณไม่ถูกนับ') : demoReply(q, u);
   await thinking;
   clearInterval(stepTimer);
 
