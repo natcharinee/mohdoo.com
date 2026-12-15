@@ -537,7 +537,7 @@ html[data-theme="light"] .panel:not(.frame-panel) .panel-bar .back { background-
 html[data-theme="light"] .panel:not(.frame-panel) .panel-bar .back:hover { border-color: rgba(170, 113, 14, 0.5); }
 }
 @media (min-width: 960px) {
-html[data-theme="light"] .mk-steps ol::before { background-image: linear-gradient(180deg, rgba(198, 137, 16, 0.128), #f5c96b, rgba(198, 137, 16, 0.128)); }
+html[data-theme="light"] body.app-ui .side-foot { border-top: 0; }
 }
 
 /* ===== services.css ===== */
