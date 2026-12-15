@@ -456,5 +456,5 @@ html.in-side .page, html.in-side .tarot { max-width: 468px; }
 html.in-side .page-title { font-size: 3rem; } /* หัวเรื่องขนาดเท่าแอปมือถือ (เดิมโตตามความกว้างจอ) */
 
 /* ในกรอบหน้าบริการบนคอม (embed.js ใส่ in-side เฉพาะจอกว้าง): ใช้ท้องฟ้าของหน้าหลักแทน ไม่วาดซ้ำ */
-html.in-side #stars { display: none; }
+html.in-side #stars, html.in-side .nebula { display: none; }
 html.in-side body { background: none; }
