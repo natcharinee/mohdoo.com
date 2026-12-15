@@ -2630,26 +2630,18 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 #seerPanel .pay-note { order: 3; }
 #seerPanel .app-card { order: 4; }
 
-/* ===== คอมพิวเตอร์: หน้าแผง (โปรไฟล์ รายชื่อ ฯลฯ) ใช้เต็มพื้นที่ ไม่ใช่คอลัมน์แคบแบบมือถือ ===== */
+/* ===== คอมพิวเตอร์: หน้าแผงเรียงลงมาตามปกติคอลัมน์เดียว กว้างพออ่านสบาย ===== */
 @media (min-width: 960px) {
   .panel:not(.frame-panel):not(.ai-panel) { padding: 26px 44px 40px; }
   /* แถบหัว: ไม่มีพื้น/เส้นคั่น ปุ่มกลับอยู่ซ้าย ชื่อหน้าเป็นหัวข้อใหญ่ชิดซ้าย */
-  .panel:not(.frame-panel):not(.ai-panel) .panel-bar { position: static; display: flex; align-items: center; gap: 16px; max-width: 1080px; margin: 0 auto 18px; padding: 0; border: 0; background: none; }
+  .panel:not(.frame-panel):not(.ai-panel) .panel-bar { position: static; display: flex; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto 18px; padding: 0; border: 0; background: none; }
   .panel:not(.frame-panel):not(.ai-panel) .panel-bar > span { display: none; }
   .panel:not(.frame-panel):not(.ai-panel) .panel-bar h2 { text-align: left; font-size: 1.7rem; font-weight: 600; letter-spacing: .01em; }
   .panel:not(.frame-panel):not(.ai-panel) .panel-bar .back { padding: 6px 14px 6px 10px; font-size: .88rem; font-weight: 400; color: var(--muted); background: rgba(20, 10, 50, .4); border: 1px solid rgba(227, 179, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .panel:not(.frame-panel):not(.ai-panel) .panel-bar .back:hover { color: var(--gold-2); border-color: rgba(240, 200, 120, .5); }
-  .panel:not(.frame-panel):not(.ai-panel) .panel-body { max-width: 1080px; margin: 0 auto; }
-
-  /* โปรไฟล์หมอดู: ซ้ายรูป+ปุ่มส่งคำถาม (ติดอยู่กับที่) · ขวาการ์ดรายละเอียด */
-  #seerPanel .panel-body { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 0 28px; align-items: start; }
-  #seerPanel .seer-side { display: block; position: sticky; top: 8px; }
-  #seerPanel .seer-main { display: block; }
-  #seerPanel .seer-hero, #seerPanel .pf-card, #seerPanel #bookSeer, #seerPanel .pay-note, #seerPanel .app-card { order: 0; }
+  .panel:not(.frame-panel):not(.ai-panel) .panel-body { max-width: 760px; margin: 0 auto; }
 
   /* หมอดูแนะนำ 6 ท่านพอดีหนึ่งแถว ไม่ตกบรรทัดที่สอง */
   body.app-ui .seer-feat { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 
-  /* รายชื่อหมอดู: การ์ดสองคอลัมน์ */
-  #seersPanel .seer-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
