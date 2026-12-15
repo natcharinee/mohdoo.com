@@ -2592,4 +2592,11 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   /* แถบเลื่อนอยู่ฝั่งซ้ายสุดของเมนู (direction: rtl ย้ายแถบเลื่อน · ลูกกลับเป็น ltr ให้ข้อความและเมนูเหมือนเดิม) */
   .side-scroll { direction: rtl; margin-left: -10px; padding: 2px 0 6px 14px; }
   .side-scroll > * { direction: ltr; }
+  /* แท็บแบบแฟ้ม: แท็บที่เลือกสีเดียวกับกล่องรายการด้านล่างและต่อเนื่องกัน · แท็บที่ไม่ได้เลือกสีเข้มกว่าและต่ำกว่า */
+  .side-tabs { display: flex; align-items: flex-end; gap: 4px; margin: 8px 0 0; padding: 0; }
+  .side-tabbtn { flex: 1; border-radius: 16px 16px 0 0; padding: 9px 6px 7px; background: rgba(24, 12, 60, .7); box-shadow: none; color: var(--muted); }
+  .side-tabbtn:hover { background: rgba(60, 38, 130, .5); transform: none; }
+  .side-tabbtn[aria-selected="true"] { background: rgba(74, 53, 144, .6); box-shadow: none; padding: 12px 6px 10px; color: var(--gold-2); }
+  .side-pane { background: rgba(74, 53, 144, .6); border-radius: 0 18px 18px 18px; padding: 12px 10px; }
+  .side-view:has(.side-tabbtn:last-child[aria-selected="true"]) .side-pane { border-radius: 18px 0 18px 18px; }
 }

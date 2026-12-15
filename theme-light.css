@@ -514,6 +514,10 @@ html[data-theme="light"] .side-view .side-head.active,
 html[data-theme="light"] .side-pane .side-sub-head[aria-expanded="true"] { border-color: transparent; box-shadow: 0 10px 28px rgba(79, 56, 148, 0.135), 0 0 22px rgba(79, 56, 148, 0.117); }
 html[data-theme="light"] .side-pane .side-sub .side-link { border-color: transparent; background-color: rgba(67, 45, 134, 0.02); box-shadow: none; }
 html[data-theme="light"] .side-sub2 { border-left: 0; }
+html[data-theme="light"] .side-tabbtn { background-color: rgba(244, 243, 248, 0.7); box-shadow: none; }
+html[data-theme="light"] .side-tabbtn:hover { background-color: rgba(230, 227, 239, 0.5); }
+html[data-theme="light"] .side-tabbtn[aria-selected="true"] { background-color: rgba(226, 224, 235, 0.6); box-shadow: none; }
+html[data-theme="light"] .side-pane { background-color: rgba(226, 224, 235, 0.6); }
 }
 
 /* ===== services.css ===== */
