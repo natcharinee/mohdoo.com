@@ -401,3 +401,10 @@ html:has(.wl-intro), html:has(.wl-intro) body { overflow-x: hidden; }
   html.in-side #worldList.fold .wl-intro .wl-fan { --h: min(calc(100vw / 2.25), 30vh, 380px); }
   html.in-side #worldList.fold .wl-cta { padding-bottom: 20px; }
 }
+
+/* หน้าแนะนำศาสตร์: สีทองเฉพาะสิ่งที่กดได้ (ปุ่ม) · หัวข้อ ป้าย และคำอธิบายที่กดไม่ได้ใช้สีตามธีม */
+.wl-intro h2 { color: var(--text, #f1eaff); text-shadow: 0 0 18px rgba(177, 100, 255, .45); }
+.wl-good b { color: var(--muted, #b3a6d9); }
+.wl-good span { color: var(--text, #f1eaff); background: rgba(139, 92, 246, .2); border: 1px solid rgba(227, 179, 255, .22); }
+.wl-good .ic-inline { color: var(--accent, #c9a6ff); }
+.wl-steps b { color: var(--text, #f1eaff); }
