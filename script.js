@@ -759,3 +759,24 @@ const LANG_CODE = { th: 'TH', en: 'EN', zh: '中文' };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
 })();
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b && window.setLang) setLang(b.dataset.lang); });
+
+// ---------- แผงซ้อนกัน: เห็นเฉพาะแผงบนสุด ----------
+// แผงเปิดซ้อนได้หลายชั้น (ปุ่มกลับพาลงชั้นล่าง) พื้นแผงบนคอมโปร่งใส จึงต้องซ่อนชั้นล่างไม่ให้ทะลุขึ้นมาซ้อนกัน
+// (แผงบางตัวถูกสร้างทีหลังด้วยสคริปต์อื่น จึงดักที่ body แล้วกรองเฉพาะ .panel)
+(function markPanelStack() {
+  const update = () => {
+    const panels = [...document.querySelectorAll('.panel')];
+    let top = null;
+    let topZ = -Infinity;
+    panels.forEach((p) => {
+      if (!p.classList.contains('open')) return;
+      const z = parseInt(getComputedStyle(p).zIndex, 10) || 0;
+      if (z >= topZ) { topZ = z; top = p; }
+    });
+    panels.forEach((p) => p.toggleAttribute('data-under', p.classList.contains('open') && p !== top));
+  };
+  new MutationObserver((muts) => {
+    if (muts.some((m) => m.target.classList && m.target.classList.contains('panel'))) update();
+  }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+  update();
+})();

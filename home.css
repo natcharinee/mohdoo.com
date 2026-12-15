@@ -2717,9 +2717,9 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 /* คอม: เมนูซ้ายโปร่งใส แต่ซุ้มโค้งของฉากกว้างไม่ให้ลามเข้ามาหลังเมนู (เดิมเห็นขอบซุ้มตัดสีพื้นเป็นสองโทน) · ฉากกว้างกึ่งกลางอยู่กลางพื้นที่ขวาของเมนู จึงขอบเมนูอยู่ที่ side-w/2 ในฉาก */
 @media (min-width: 960px) {
   body.app-ui .hall-wide {
-    -webkit-mask: linear-gradient(90deg, transparent calc(var(--side-w) / 2 - 10px), #000 calc(var(--side-w) / 2 + 50px)), linear-gradient(180deg, transparent 0, #000 12%, #000 100%);
+    -webkit-mask: linear-gradient(90deg, transparent calc(var(--side-w) / 2 - 10px), #000 calc(var(--side-w) / 2 + 160px)), linear-gradient(180deg, transparent 0, #000 12%, #000 100%);
     -webkit-mask-composite: source-in;
-    mask: linear-gradient(90deg, transparent calc(var(--side-w) / 2 - 10px), #000 calc(var(--side-w) / 2 + 50px)), linear-gradient(180deg, transparent 0, #000 12%, #000 100%);
+    mask: linear-gradient(90deg, transparent calc(var(--side-w) / 2 - 10px), #000 calc(var(--side-w) / 2 + 160px)), linear-gradient(180deg, transparent 0, #000 12%, #000 100%);
     mask-composite: intersect;
   }
 }
@@ -2741,4 +2741,20 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 /* คอม: หน้าเมนูที่ไม่มีกรอบรายการ (หมอดูประจำตัว ฯลฯ) — ตัวเลื่อนตัดแสงเรืองรอบปุ่มเป็นเหลี่ยมที่ขอบบน/ขวา · ขยายพื้นที่ตัวเลื่อนออกไป 14px แล้วดึงเนื้อหากลับด้วย padding */
 @media (min-width: 960px) {
   .side-scroll:not(:has(> .side-view:not([hidden]) > .side-pane)) { margin: -14px -14px -8px -14px; padding: 16px 14px 14px 14px; }
+}
+
+/* คอม: เปิดแผงใด ๆ (หมอดูประจำตัว/บัญชี/ฯลฯ) ให้พื้นโปร่งใสเหมือนหน้าบริการ — ท้องฟ้าดาวผืนเดียวทั้งจอ เมนูซ้ายไม่ดูเป็นกรอบสีต่างจากฝั่งขวา */
+@media (min-width: 960px) {
+  #screen:has(.panel.open) { background: transparent; }
+  .panel.open { background: transparent; }
+}
+
+/* คอม: เมนูซ้ายไม่มีกรอบรายการ — รายการลอยโปร่งใสบนฉากทั้งหมด (เอาพื้นของกรอบออก คงแถบเลื่อนไว้นอกแนวรายการ) */
+@media (min-width: 960px) {
+  .side-view:not([hidden]):has(> .side-pane)::after { background: transparent; }
+}
+
+/* คอม: แผงที่ถูกแผงอื่นเปิดทับอยู่ — ซ่อนไว้ (พื้นแผงโปร่งใส ไม่ซ่อนจะเห็นซ้อนกัน) */
+@media (min-width: 960px) {
+  .panel[data-under] { visibility: hidden; }
 }
