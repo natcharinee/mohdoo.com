@@ -2758,3 +2758,22 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .panel[data-under] { visibility: hidden; }
 }
+
+/* คอม: 2 แท็บบนเมนูซ้าย (ดูดวงตามประเภท/ตามประเทศ) — ปุ่มแก้วโปร่ง: มีขอบ+ไอคอนในวงกลม+ยกตอนชี้ ให้รู้ว่ากดได้ · อันที่เลือกขอบทอง+เรืองแสง+ขีดทองใต้ปุ่ม */
+@media (min-width: 960px) {
+  .side-tabs { align-items: stretch; gap: 10px; margin: 8px 0 12px; }
+  .side-tabbtn, .side-tabbtn[aria-selected="true"] {
+    position: relative; border-radius: 16px; padding: 10px 6px 12px; gap: 6px;
+    border: 1px solid rgba(227, 179, 255, .32); background: rgba(255, 255, 255, .045);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 6px 16px rgba(5, 2, 20, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+    color: var(--muted); cursor: pointer; transition: transform .18s, border-color .18s, background .18s, box-shadow .18s, color .18s;
+  }
+  .side-tabbtn .side-ico { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(227, 179, 255, .28); background: rgba(255, 255, 255, .05); }
+  .side-tabbtn .side-ico svg { width: 20px; height: 20px; }
+  .side-tabbtn:hover { color: var(--text); border-color: rgba(227, 179, 255, .6); background: rgba(227, 179, 255, .12); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(5, 2, 20, .3), inset 0 1px 0 rgba(255, 255, 255, .12); }
+  .side-tabbtn:active { transform: translateY(0) scale(.98); }
+  .side-tabbtn[aria-selected="true"] { color: var(--gold-2); border-color: rgba(245, 201, 107, .7); background: linear-gradient(135deg, rgba(139, 92, 246, .38), rgba(40, 20, 92, .3)); box-shadow: 0 8px 22px rgba(139, 92, 246, .28), 0 0 18px rgba(245, 201, 107, .22), inset 0 1px 0 rgba(255, 255, 255, .14); transform: none; }
+  .side-tabbtn[aria-selected="true"] .side-ico { border-color: rgba(245, 201, 107, .6); background: rgba(245, 201, 107, .12); }
+  .side-tabbtn[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 22px; height: 3px; margin-left: -11px; border-radius: 3px; background: var(--gold-2); box-shadow: 0 0 8px rgba(245, 201, 107, .8); }
+}
