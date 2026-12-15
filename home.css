@@ -2589,4 +2589,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   }
   .side-pane .side-sub .side-link { border-color: transparent; background: rgba(255, 255, 255, .04); box-shadow: none; }
   .side-sub2 { border-left: 0; }
+  /* แถบเลื่อนอยู่ฝั่งซ้ายสุดของเมนู (direction: rtl ย้ายแถบเลื่อน · ลูกกลับเป็น ltr ให้ข้อความและเมนูเหมือนเดิม) */
+  .side-scroll { direction: rtl; margin-left: -10px; padding: 2px 0 6px 14px; }
+  .side-scroll > * { direction: ltr; }
 }
