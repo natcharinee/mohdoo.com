@@ -2567,3 +2567,36 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   body.app-ui .top-actions { right: 16px; }
 }
+
+/* เมนูแถบซ้ายบนคอม: ไม่มีกรอบ กลืนไปกับพื้นหลัง · รายการลอยเป็นแก้วโปร่งแสง (ไม่มีเส้นขอบ มีแสงเรืองนุ่ม ๆ) */
+@media (min-width: 960px) {
+  body.app-ui .side-menu { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-right: 0; }
+  .side-logo { border-bottom: 0; }
+  .side-tabs { background: transparent; border: 0; padding: 0; }
+  .side-tabbtn { border-color: transparent; background: rgba(255, 255, 255, .035); box-shadow: 0 8px 22px rgba(5, 2, 20, .28); }
+  .side-tabbtn:hover { background: rgba(227, 179, 255, .12); transform: translateY(-2px); }
+  .side-tabbtn[aria-selected="true"] { border-color: transparent; box-shadow: 0 10px 26px rgba(139, 92, 246, .32), 0 0 22px rgba(245, 201, 107, .2); }
+  .side-view .side-head, .side-scroll > .side-logout, .side-pane .side-link, .side-pane .side-sub-head {
+    border-color: transparent; background: linear-gradient(135deg, rgba(139, 92, 246, .2), rgba(40, 20, 92, .26));
+    box-shadow: 0 10px 26px rgba(5, 2, 20, .3);
+  }
+  .side-view .side-head:hover, .side-scroll > .side-logout:hover, .side-pane .side-link:hover, .side-pane .side-sub-head:hover {
+    border-color: transparent; background: linear-gradient(135deg, rgba(139, 92, 246, .32), rgba(52, 26, 112, .4)); transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(5, 2, 20, .38), 0 0 18px rgba(139, 92, 246, .22);
+  }
+  .side-view .side-head[aria-expanded="true"], .side-view .side-head.active, .side-pane .side-sub-head[aria-expanded="true"] {
+    border-color: transparent; box-shadow: 0 10px 28px rgba(5, 2, 20, .3), 0 0 22px rgba(245, 201, 107, .26);
+  }
+  .side-pane .side-sub .side-link { border-color: transparent; background: rgba(255, 255, 255, .04); box-shadow: none; }
+  .side-sub2 { border-left: 0; }
+  /* แถบเลื่อนอยู่ฝั่งซ้ายสุดของเมนู (direction: rtl ย้ายแถบเลื่อน · ลูกกลับเป็น ltr ให้ข้อความและเมนูเหมือนเดิม) */
+  .side-scroll { direction: rtl; margin-left: -10px; padding: 2px 0 6px 14px; }
+  .side-scroll > * { direction: ltr; }
+  /* แท็บแบบแฟ้ม: แท็บที่เลือกสีเดียวกับกล่องรายการด้านล่างและต่อเนื่องกัน · แท็บที่ไม่ได้เลือกสีเข้มกว่าและต่ำกว่า */
+  .side-tabs { display: flex; align-items: flex-end; gap: 4px; margin: 8px 0 0; padding: 0; }
+  .side-tabbtn { flex: 1; border-radius: 16px 16px 0 0; padding: 9px 6px 7px; background: rgba(24, 12, 60, .7); box-shadow: none; color: var(--muted); }
+  .side-tabbtn:hover { background: rgba(60, 38, 130, .5); transform: none; }
+  .side-tabbtn[aria-selected="true"] { background: rgba(74, 53, 144, .6); box-shadow: none; padding: 12px 6px 10px; color: var(--gold-2); }
+  .side-pane { background: rgba(74, 53, 144, .6); border-radius: 0 18px 18px 18px; padding: 12px 10px; }
+  .side-view:has(.side-tabbtn:last-child[aria-selected="true"]) .side-pane { border-radius: 18px 0 18px 18px; }
+}
