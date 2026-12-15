@@ -2753,3 +2753,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .side-view:not([hidden]):has(> .side-pane)::after { background: transparent; }
 }
+
+/* คอม: แผงที่ถูกแผงอื่นเปิดทับอยู่ — ซ่อนไว้ (พื้นแผงโปร่งใส ไม่ซ่อนจะเห็นซ้อนกัน) */
+@media (min-width: 960px) {
+  .panel[data-under] { visibility: hidden; }
+}
