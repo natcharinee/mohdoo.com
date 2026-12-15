@@ -410,8 +410,13 @@ html:has(.wl-intro), html:has(.wl-intro) body { overflow-x: hidden; }
 .wl-steps b { color: var(--text, #f1eaff); }
 
 /* หน้าแนะนำศาสตร์ที่ไม่ใช่ไพ่ (บนคอม): จัดหน้าแบบเดียวกับหน้าไพ่ทำนาย · รูปแม่หมอขยายใหญ่เท่าพัดไพ่ (รูปจริงของแต่ละศาสตร์จะใส่ทีหลัง) */
-html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(210px, 35vh, 380px); margin: 0 auto 4px; }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(230px, 44vh, 480px); margin: 0 auto 4px; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { min-height: 0; }
 html.in-side #worldList.fold .wl-intro:not(.has-fan) { flex: 0 0 auto; justify-content: flex-start; gap: clamp(8px, 1.8vh, 18px); padding-top: 0; }
 html.in-side #worldList.fold .wl-intro:not(.has-fan) .wl-good { margin-top: 0; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { padding: 4px 0 12px; margin-top: clamp(8px, 2.4vh, 22px); }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; padding-bottom: 8px; }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) > * { flex: none; }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) > #worldList { flex: 1 1 auto; }
+html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { display: flex; flex-direction: column; }
+html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { margin-top: auto; padding: 12px 0 30px; }
