@@ -520,9 +520,13 @@ html[data-theme="light"] .side-tabbtn[aria-selected="true"] { background-color: 
 html[data-theme="light"] .side-pane { background-color: rgba(226, 224, 235, 0.6); }
 }
 @media (min-width: 960px) {
-html[data-theme="light"] .frame-panel .panel-bar { border: 0; background: none; }
+html[data-theme="light"] body.app-ui .frame-panel .panel-bar { border: 0; background: none; }
 html[data-theme="light"] .frame-panel .panel-bar .back { background-color: rgba(246, 245, 250, 0.4); border-color: rgba(124, 43, 171, 0.16); }
 html[data-theme="light"] .frame-panel .panel-bar .back:hover { background-color: rgba(246, 245, 250, 0.6); border-color: rgba(170, 113, 14, 0.5); }
+}
+@media (min-width: 960px) {
+html[data-theme="light"] .frame-panel,
+html[data-theme="light"] .frame-panel iframe { background: transparent; }
 }
 
 /* ===== services.css ===== */
