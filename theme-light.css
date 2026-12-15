@@ -564,6 +564,8 @@ html[data-theme="light"] .side-sub-head:hover .side-caret::before { filter: drop
 html[data-theme="light"] .side-head[aria-expanded="true"] .side-caret::before,
 html[data-theme="light"] .side-sub-head[aria-expanded="true"] .side-caret::before { filter: drop-shadow(0 0 7px rgba(79, 56, 148, 0.383)); }
 }
+html[data-theme="light"] .seer-smoke svg { filter: drop-shadow(0 0 4px rgba(79, 56, 148, 0.405)); }
+html[data-theme="light"] .seer-smoke path { stroke: rgba(65, 23, 161, 0.95); }
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }
@@ -805,3 +807,7 @@ html[data-theme="light"] .wt-go { color: var(--ac-ink); }
   html[data-theme="light"] .side-head[aria-expanded="true"] .side-caret::before, html[data-theme="light"] .side-sub-head[aria-expanded="true"] .side-caret::before { filter: drop-shadow(0 0 5px rgba(185, 121, 26, .55)); }
   html[data-theme="light"] .side-caret::after { background: #b9791a; filter: drop-shadow(0 0 3px rgba(185, 121, 26, .5)); }
 }
+
+/* ควันเส้นบางข้างลูกแก้ว: พื้นสว่างใช้ม่วงอ่อนแทนขาว */
+html[data-theme="light"] .seer-smoke path { stroke: rgba(150, 110, 230, .75); }
+html[data-theme="light"] .seer-smoke svg { filter: drop-shadow(0 0 3px rgba(150, 110, 230, .5)); }
