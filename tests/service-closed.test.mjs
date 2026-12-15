@@ -8,7 +8,7 @@ const demoRe = new RegExp(/window\.DEMO_OK = \/(.+)\/\.test\(location\.hostname\
 
 test('โหมดทดลองในเบราว์เซอร์ใช้ได้เฉพาะเครื่องพัฒนา', () => {
   for (const h of ['localhost', '127.0.0.1', '[::1]', 'app.localhost', 'mohdoo.test']) assert.ok(demoRe.test(h), h);
-  for (const h of ['www.mohdooo.com', 'mohdooo.com', 'mohdoocom-git-x-natcharinees-projects.vercel.app', 'localhost.evil.com', 'evil-localhost']) assert.ok(!demoRe.test(h), h);
+  for (const h of ['www.mohdoo.com', 'mohdoo.com', 'www.mohdooo.com', 'mohdoocom-git-x-natcharinees-projects.vercel.app', 'localhost.evil.com', 'evil-localhost']) assert.ok(!demoRe.test(h), h);
 });
 
 test('ปิดบริการเมื่อหลังบ้านไม่พร้อมและไม่ใช่เครื่องพัฒนา', () => {

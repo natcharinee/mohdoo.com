@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import { fail } from './http.js';
 import { buildDaily, bkkToday, parseDay, LANGS, COLORS, PURPOSES } from '../../lib/calc/daily.js';
 
-export const SITE = 'https://www.mohdooo.com';
+export const SITE = 'https://www.mohdoo.com';
 export const BRAND = {
   name: 'หมอดู.com',
   logoUrl: `${SITE}/assets/brand/mohdoo-logo.svg`,

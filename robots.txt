@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://www.mohdooo.com/sitemap.xml
+Sitemap: https://www.mohdoo.com/sitemap.xml
