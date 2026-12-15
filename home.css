@@ -2742,3 +2742,9 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .side-scroll:not(:has(> .side-view:not([hidden]) > .side-pane)) { margin: -14px -14px -8px -14px; padding: 16px 14px 14px 14px; }
 }
+
+/* คอม: เปิดแผงใด ๆ (หมอดูประจำตัว/บัญชี/ฯลฯ) ให้พื้นโปร่งใสเหมือนหน้าบริการ — ท้องฟ้าดาวผืนเดียวทั้งจอ เมนูซ้ายไม่ดูเป็นกรอบสีต่างจากฝั่งขวา */
+@media (min-width: 960px) {
+  #screen:has(.panel.open) { background: transparent; }
+  .panel.open { background: transparent; }
+}
