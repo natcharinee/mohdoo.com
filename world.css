@@ -426,3 +426,10 @@ html.embedded:not(.in-side) main.page:has(.wl-intro:not(.has-fan)) .page-head::b
   content: ""; display: block; width: 100%; height: clamp(150px, 27vh, 300px); margin: 0 auto 8px;
   background: url("assets/seer.webp") center / contain no-repeat; filter: drop-shadow(0 0 28px rgba(177, 100, 255, .45));
 }
+
+/* หน้าแนะนำศาสตร์ที่ไม่ใช่ไพ่ (ทุกความกว้างจอ): เว้นระยะระหว่างชื่อ คำอธิบาย ป้ายเด่นเรื่อง และปุ่ม ให้โปร่งอ่านสบาย */
+.wl-intro:not(.has-fan) h2 { margin-bottom: clamp(8px, 1.6vh, 16px); }
+.wl-intro:not(.has-fan) p { line-height: 1.85; }
+.wl-intro:not(.has-fan) p + p { margin-top: clamp(10px, 2vh, 18px); }
+.wl-intro:not(.has-fan) .wl-good { margin-top: clamp(14px, 2.6vh, 26px); }
+html.in-side #worldList.fold .wl-intro:not(.has-fan) { gap: clamp(10px, 2.2vh, 22px); }
