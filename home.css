@@ -2731,3 +2731,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-view:has(> .side-pane)::after { content: ""; grid-row: 2; grid-column: 1; margin-bottom: 4px; border-radius: 18px; background: rgba(74, 53, 144, .6); pointer-events: none; }
   .side-view > .side-pane { grid-row: 2; grid-column: 1; position: relative; z-index: 1; background: transparent; margin: 0 0 4px -14px; padding-left: 16px; }
 }
+
+/* คอม: หน้าเมนูที่ไม่มีกรอบรายการ (หมอดูประจำตัว ฯลฯ) — ตัวเลื่อนตัดแสงเรืองรอบปุ่มเป็นเหลี่ยมที่ขอบบน/ขวา · ขยายพื้นที่ตัวเลื่อนออกไป 14px แล้วดึงเนื้อหากลับด้วย padding */
+@media (min-width: 960px) {
+  .side-scroll:not(:has(> .side-view:not([hidden]) > .side-pane)) { margin: -14px -14px -8px -14px; padding: 16px 14px 14px 14px; }
+}
