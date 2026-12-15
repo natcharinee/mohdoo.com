@@ -458,12 +458,3 @@ html.in-side .page-title { font-size: 3rem; } /* หัวเรื่องข�
 /* ในกรอบหน้าบริการบนคอม (embed.js ใส่ in-side เฉพาะจอกว้าง): ใช้ท้องฟ้าของหน้าหลักแทน ไม่วาดซ้ำ */
 html.in-side #stars, html.in-side .nebula { display: none; }
 html.in-side body { background: none; }
-
-/* ===== เคอร์เซอร์ไม้กายสิทธิ์ (เมาส์/ทัชแพดเท่านั้น) ===== */
-/* ปกติ = ไม้กายสิทธิ์ · ชี้ปุ่ม/ลิงก์ = ไม้กายสิทธิ์เรืองแสง · ช่องพิมพ์ยังเป็นเคอร์เซอร์ตัวอักษร · ปุ่มที่กดไม่ได้เป็นไม้ปกติ */
-@media (hover: hover) and (pointer: fine) {
-  html, body { cursor: url("assets/cursors/wand.svg") 7 7, auto; }
-  :is(a[href], button, summary, label[for], select, [role="button"], [role="tab"], input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"], input[type="range"]):not(:disabled):not([aria-disabled="true"]) { cursor: url("assets/cursors/wand-hover.svg") 7 7, pointer !important; }
-  :is(button, input, select, textarea):disabled, [aria-disabled="true"] { cursor: url("assets/cursors/wand.svg") 7 7, not-allowed !important; }
-  :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="range"], [type="file"], [type="color"]), textarea) { cursor: text !important; }
-}
