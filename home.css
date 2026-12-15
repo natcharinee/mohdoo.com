@@ -2777,28 +2777,35 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @keyframes caretSpark { 0%, 100% { opacity: .35; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
 @media (prefers-reduced-motion: reduce) { .side-caret::after { animation: none !important; } .side-caret::before { transition: none !important; } }
 
-/* ควันลอยช้า ๆ สองฝั่งลูกแก้ว — ก้อนฟุ้งสามก้อนต่อฝั่ง ลอยขึ้น ขยาย จางหาย สลับจังหวะกัน */
-.seer-smoke { position: absolute; z-index: 3; top: 36%; width: 30%; height: 44%; pointer-events: none; }
-.seer-smoke.l { left: 6%; }
-.seer-smoke.r { right: 6%; }
-.seer-smoke i { position: absolute; left: 50%; bottom: 0; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(214, 186, 255, .7) 45%, transparent 76%);
-  filter: blur(4px); opacity: 0; animation: seerSmoke 11s ease-in-out infinite; }
-.seer-smoke i:nth-child(2) { animation-delay: -3.7s; width: 68px; height: 68px; margin-left: -34px; }
-.seer-smoke i:nth-child(3) { animation-delay: -7.3s; width: 100px; height: 100px; margin-left: -50px; }
-.seer-smoke.r i { animation-name: seerSmokeR; animation-delay: -1.8s; }
-.seer-smoke.r i:nth-child(2) { animation-delay: -5.5s; }
-.seer-smoke.r i:nth-child(3) { animation-delay: -9.1s; }
-@keyframes seerSmoke {
-  0%   { opacity: 0;   transform: translate(0, 0) scale(.5); }
-  18%  { opacity: 1; }
-  50%  { opacity: .85; transform: translate(-9px, -52px) scale(1.15); }
-  100% { opacity: 0;   transform: translate(6px, -118px) scale(2); }
+/* ควันเส้นบางลอยม้วนขึ้น สองฝั่งลูกแก้ว — เส้นใยสีขาวอมม่วงค่อย ๆ ไล่ขึ้นตามเส้นโค้ง จางเข้า-จางออก */
+.seer-smoke { position: absolute; z-index: 3; top: 4%; width: 26%; height: 74%; pointer-events: none; }
+.seer-smoke.l { left: 2%; }
+.seer-smoke.r { right: 2%; transform: scaleX(-1); }
+.seer-smoke svg { width: 100%; height: 100%; overflow: visible; filter: blur(.7px) drop-shadow(0 0 5px rgba(190, 165, 255, .8)); }
+.seer-smoke path { fill: none; stroke: rgba(240, 234, 255, .8); stroke-width: 2.8; stroke-linecap: round;
+  stroke-dasharray: 55 145; stroke-dashoffset: 55; opacity: 0; animation: wisp 14s ease-in-out infinite; }
+.seer-smoke path:nth-child(2) { stroke-width: 2; animation-duration: 17s; animation-delay: -3.5s; }
+.seer-smoke path:nth-child(3) { stroke-width: 3.4; animation-duration: 20s; animation-delay: -7s; }
+.seer-smoke path:nth-child(4) { stroke-width: 1.8; animation-duration: 15s; animation-delay: -5s; }
+.seer-smoke.r path { animation-delay: -2s; }
+.seer-smoke.r path:nth-child(2) { animation-delay: -6s; }
+.seer-smoke.r path:nth-child(3) { animation-delay: -10s; }
+.seer-smoke.r path:nth-child(4) { animation-delay: -1s; }
+@keyframes wisp {
+  0%   { stroke-dashoffset: 55;   opacity: 0; }
+  20%  { opacity: .62; }
+  70%  { opacity: .42; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
 }
-@keyframes seerSmokeR {
-  0%   { opacity: 0;   transform: translate(0, 0) scale(.5); }
-  18%  { opacity: 1; }
-  50%  { opacity: .85; transform: translate(9px, -52px) scale(1.15); }
-  100% { opacity: 0;   transform: translate(-6px, -118px) scale(2); }
-}
-@media (prefers-reduced-motion: reduce) { .seer-smoke i { animation: none; opacity: .18; } }
+@media (prefers-reduced-motion: reduce) { .seer-smoke path { animation: none; stroke-dasharray: none; opacity: .22; } }
+
+/* หมอกฟุ้งเหนือโต๊ะ — ก้อนแบนนุ่ม ๆ เลื่อนไปมาช้า ๆ */
+.table-mist { position: absolute; left: 0; right: 0; top: -24%; height: 72%; z-index: 1; pointer-events: none; }
+.table-mist i { position: absolute; top: 18%; width: 52%; height: 62%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 250, 255, 1) 0%, rgba(215, 190, 255, .6) 48%, transparent 74%);
+  filter: blur(12px); animation: tableMist 18s ease-in-out infinite alternate; }
+.table-mist i:nth-child(1) { left: -6%; }
+.table-mist i:nth-child(2) { left: 28%; animation-duration: 23s; animation-delay: -9s; top: 4%; height: 54%; }
+.table-mist i:nth-child(3) { right: -6%; animation-duration: 20s; animation-delay: -5s; }
+@keyframes tableMist { 0% { transform: translateX(-7%) scale(1); opacity: .35; } 50% { opacity: .8; } 100% { transform: translateX(9%) scale(1.12); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .table-mist i { animation: none; opacity: .3; } }
