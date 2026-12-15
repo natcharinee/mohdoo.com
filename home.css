@@ -2632,16 +2632,47 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 
 /* ===== คอมพิวเตอร์: หน้าแผงเรียงลงมาตามปกติคอลัมน์เดียว กว้างพออ่านสบาย ===== */
 @media (min-width: 960px) {
-  .panel:not(.frame-panel):not(.ai-panel) { padding: 26px 44px 40px; }
+  .panel:not(.frame-panel) { --pgut: 44px; padding: 26px var(--pgut) 40px; }
   /* แถบหัว: ไม่มีพื้น/เส้นคั่น ปุ่มกลับอยู่ซ้าย ชื่อหน้าเป็นหัวข้อใหญ่ชิดซ้าย */
-  .panel:not(.frame-panel):not(.ai-panel) .panel-bar { position: static; display: flex; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto 18px; padding: 0; border: 0; background: none; }
-  .panel:not(.frame-panel):not(.ai-panel) .panel-bar > span { display: none; }
-  .panel:not(.frame-panel):not(.ai-panel) .panel-bar h2 { text-align: left; font-size: 1.7rem; font-weight: 600; letter-spacing: .01em; }
-  .panel:not(.frame-panel):not(.ai-panel) .panel-bar .back { padding: 6px 14px 6px 10px; font-size: .88rem; font-weight: 400; color: var(--muted); background: rgba(20, 10, 50, .4); border: 1px solid rgba(227, 179, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .panel:not(.frame-panel):not(.ai-panel) .panel-bar .back:hover { color: var(--gold-2); border-color: rgba(240, 200, 120, .5); }
-  .panel:not(.frame-panel):not(.ai-panel) .panel-body { max-width: 760px; margin: 0 auto; }
+  .panel:not(.frame-panel) .panel-bar { position: static; display: flex; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto 18px; padding: 0; border: 0; background: none; }
+  .panel:not(.frame-panel) .panel-bar > span { display: none; }
+  .panel:not(.frame-panel) .panel-bar h2 { text-align: left; font-size: 1.7rem; font-weight: 600; letter-spacing: .01em; }
+  .panel:not(.frame-panel) .panel-bar .back { padding: 6px 14px 6px 10px; font-size: .88rem; font-weight: 400; color: var(--muted); background: rgba(20, 10, 50, .4); border: 1px solid rgba(227, 179, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .panel:not(.frame-panel) .panel-bar .back:hover { color: var(--gold-2); border-color: rgba(240, 200, 120, .5); }
+  .panel:not(.frame-panel) .panel-body { max-width: 760px; margin: 0 auto; }
 
   /* หมอดูแนะนำ 6 ท่านพอดีหนึ่งแถว ไม่ตกบรรทัดที่สอง */
   body.app-ui .seer-feat { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 
+}
+
+/* ===== คอม: แบ่งสองฝั่งเท่านั้น · ซ้าย = เมนู + ปุ่มควบคุม · ขวา = แสดงผลเรียงลงมา ===== */
+@media (min-width: 960px) {
+  /* ปุ่มควบคุม (แจ้งเตือน เสียง ช่วยเหลือ ธีม ภาษา) ย้ายมาแถวบนสุดของฝั่งซ้าย */
+  body.app-ui .top-actions, body.app-ui:has(#profilePanel.open) .top-actions { left: 14px; right: auto; top: 14px; width: calc(var(--side-w) - 28px); justify-content: space-between; gap: 6px; z-index: 30; }
+  body.app-ui .side-menu { padding-top: 66px; }
+}
+
+/* ฝั่งแสดงผล: ทุกหน้าแผงไล่ข้อมูลเรียงลงมาคอลัมน์เดียว (ตัวบอกขั้นตอน/ช่องวันเกิดที่เป็นตัวควบคุมเดียวคงเดิม) */
+@media (min-width: 960px) {
+  .panel:not(.frame-panel) :is(.pf-grid, .mk-grid, .mk-shop, .pl-grid, .cat-grid, .two, .pp-row) { grid-template-columns: minmax(0, 1fr); }
+  /* หมอดูแนะนำ: เรียงเป็นแถวลงมา (รูปซ้าย ข้อความขวา) แทนตาราง/แถบเลื่อน */
+  body.app-ui .panel .seer-feat { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.app-ui .panel .seer-feat .feat-card { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; text-align: left; width: auto; padding: 12px 16px; }
+  body.app-ui .panel .seer-feat .feat-card .seer-av { grid-row: 1 / span 3; }
+  body.app-ui .panel .seer-feat .feat-card b, body.app-ui .panel .seer-feat .feat-card small { min-height: 0; justify-content: flex-start; margin: 0; display: block; }
+  body.app-ui .panel .seer-feat .feat-card .feat-meta { margin: 0; padding: 0; }
+
+  /* ขั้นตอนทำพิธี: เรียงแนวตั้ง เส้นทองด้านซ้าย (เหมือนแบบมือถือ) */
+  .mk-steps ol { grid-template-columns: 1fr; gap: 14px; }
+  .mk-steps ol::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, rgba(240, 200, 120, .15), var(--gold), rgba(240, 200, 120, .15)); }
+  .mk-steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; text-align: left; align-items: center; }
+  .ms-ico { grid-row: span 2; }
+  .mk-steps em { left: 38px; }
+  .mk-steps b { margin-top: 0; align-self: end; }
+  .mk-steps small { align-self: start; max-width: none; }
+
+  /* หมอดูประจำตัว: แผงเป็น flex แนวตั้ง ให้แถบหัวและเนื้อหากว้างเต็มคอลัมน์ */
+  .ai-panel { display: flex; flex-direction: column; align-items: stretch; }
+  .ai-panel > .panel-bar, .ai-panel > .panel-body { width: 100%; }
 }
