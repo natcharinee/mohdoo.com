@@ -2705,3 +2705,11 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-pane > * { direction: ltr; }
   .side-view:has(.side-tabbtn:last-child[aria-selected="true"]) .side-pane { border-radius: 18px; }
 }
+
+/* เมนูซ้าย: ให้แท็บ + กรอบรายการ ชิดแนวเดียวกับโลโก้และปุ่มเมนูล่าง (ซ้าย=ขวา=14px) · เดิมกรอบเยื้องเข้าจากซ้าย 4px */
+@media (min-width: 960px) {
+  .side-scroll:has(.side-pane) { margin-left: 0; padding-left: 0; }
+}
+@media (min-width: 960px) {
+  .side-pane { padding-left: 2px; padding-right: 14px; }
+}
