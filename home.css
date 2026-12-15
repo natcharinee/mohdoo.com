@@ -2729,5 +2729,11 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-scroll:has(.side-pane) { margin-left: -14px; padding-left: 14px; }
   .side-view:not([hidden]):has(> .side-pane) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 8px; }
   .side-view:has(> .side-pane)::after { content: ""; grid-row: 2; grid-column: 1; margin-bottom: 4px; border-radius: 18px; background: rgba(74, 53, 144, .6); pointer-events: none; }
-  .side-view > .side-pane { grid-row: 2; grid-column: 1; position: relative; z-index: 1; background: transparent; margin: 0 0 4px -14px; padding-left: 16px; }
+  .side-view > .side-pane { grid-row: 2; grid-column: 1; position: relative; z-index: 1; background: transparent; margin: 0 0 4px -12px; padding-left: 16px; }
+}
+
+/* คอม: แถบเลื่อนของกรอบรายการ — ไม่ชิดขอบจอซ้าย: แคบลงเป็น 10px วางห่างขอบจอ 2px (เส้นแถบห่างขอบจอ/กรอบข้างละ ~4px) */
+@media (min-width: 960px) {
+  .side-pane::-webkit-scrollbar { width: 10px; }
+  .side-pane::-webkit-scrollbar-button:vertical:start:decrement, .side-pane::-webkit-scrollbar-button:vertical:end:increment { width: 10px; }
 }
