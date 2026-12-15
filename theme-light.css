@@ -721,3 +721,11 @@ html[data-theme="light"] .disclaimer { opacity: 1; }
 html[data-theme="light"] .wt-card { --ac: #7c5ad0; --ac-ink: #4f2fa8; }
 html[data-theme="light"] .wc-grid.wt-grid .wt-card .wc-flag { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 22%, #fff), color-mix(in srgb, var(--ac) 8%, #fff)); }
 html[data-theme="light"] .wt-go { color: var(--ac-ink); }
+
+/* เมนูแถบซ้าย (โหมดสว่าง): ไม่มีกรอบ กลืนไปกับพื้นหลัง */
+@media (min-width: 960px) {
+html[data-theme="light"] body.app-ui .side-menu { background-color: transparent; border-right: 0; }
+html[data-theme="light"] .side-logo { border-bottom: 0; }
+html[data-theme="light"] .side-tabs { background-color: transparent; border: 0; }
+html[data-theme="light"] .side-pane .side-link, html[data-theme="light"] .side-pane .side-sub-head, html[data-theme="light"] .side-view .side-head { border-color: transparent; box-shadow: 0 8px 22px rgba(79, 56, 148, .14); }
+}
