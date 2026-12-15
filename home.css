@@ -2737,3 +2737,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-pane::-webkit-scrollbar { width: 10px; }
   .side-pane::-webkit-scrollbar-button:vertical:start:decrement, .side-pane::-webkit-scrollbar-button:vertical:end:increment { width: 10px; }
 }
+
+/* คอม: หน้าเมนูที่ไม่มีกรอบรายการ (หมอดูประจำตัว ฯลฯ) — ตัวเลื่อนตัดแสงเรืองรอบปุ่มเป็นเหลี่ยมที่ขอบบน/ขวา · ขยายพื้นที่ตัวเลื่อนออกไป 14px แล้วดึงเนื้อหากลับด้วย padding */
+@media (min-width: 960px) {
+  .side-scroll:not(:has(> .side-view:not([hidden]) > .side-pane)) { margin: -14px -14px -8px -14px; padding: 16px 14px 14px 14px; }
+}
