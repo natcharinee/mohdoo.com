@@ -2714,12 +2714,20 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-pane { padding-left: 2px; padding-right: 14px; }
 }
 
-/* คอม: เมนูซ้ายมีแผ่นพื้นหลังทึบนวลของตัวเอง — เดิมโปร่งใส ทำให้ซุ้มโค้งของฉากหลังทะลุผ่านปุ่ม/กรอบ เห็นสีพื้นเป็นสองโทนตัดกันเป็นแนวตั้ง */
+/* คอม: เมนูซ้ายโปร่งใส แต่ซุ้มโค้งของฉากกว้างไม่ให้ลามเข้ามาหลังเมนู (เดิมเห็นขอบซุ้มตัดสีพื้นเป็นสองโทน) · ฉากกว้างกึ่งกลางอยู่กลางพื้นที่ขวาของเมนู จึงขอบเมนูอยู่ที่ side-w/2 ในฉาก */
 @media (min-width: 960px) {
-  body.app-ui .side-menu {
-    background: linear-gradient(180deg, rgba(24, 12, 58, .9), rgba(14, 7, 38, .94));
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-radius: 0 22px 22px 0;
-    box-shadow: inset -1px 0 0 rgba(227, 179, 255, .14);
+  body.app-ui .hall-wide {
+    -webkit-mask: linear-gradient(90deg, transparent calc(var(--side-w) / 2 - 10px), #000 calc(var(--side-w) / 2 + 50px)), linear-gradient(180deg, transparent 0, #000 12%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent calc(var(--side-w) / 2 - 10px), #000 calc(var(--side-w) / 2 + 50px)), linear-gradient(180deg, transparent 0, #000 12%, #000 100%);
+    mask-composite: intersect;
   }
+}
+
+/* คอม: แถบเลื่อนของกรอบรายการอยู่นอกกรอบ (ช่องว่าง 14px ซ้ายของเมนู) · กรอบวาดด้วย ::after ใต้ตัวเลื่อน ไม่ใช่พื้นของตัวเลื่อนเอง */
+@media (min-width: 960px) {
+  .side-scroll:has(.side-pane) { margin-left: -14px; padding-left: 14px; }
+  .side-view:not([hidden]):has(> .side-pane) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 8px; }
+  .side-view:has(> .side-pane)::after { content: ""; grid-row: 2; grid-column: 1; margin-bottom: 4px; border-radius: 18px; background: rgba(74, 53, 144, .6); pointer-events: none; }
+  .side-view > .side-pane { grid-row: 2; grid-column: 1; position: relative; z-index: 1; background: transparent; margin: 0 0 4px -14px; padding-left: 16px; }
 }
