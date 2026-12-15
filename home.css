@@ -2619,3 +2619,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   #screen:has(.frame-panel.open) { background: transparent; }
 }
+
+/* คอม: ตัดเงาขอบซ้ายของหน้าบริการ (เงานี้ทำให้เห็นเป็นเส้นแบ่งระหว่างเมนูกับเนื้อหา) */
+@media (min-width: 960px) {
+  .frame-panel, #screen:has(.frame-panel.open) .panel { box-shadow: none; }
+}

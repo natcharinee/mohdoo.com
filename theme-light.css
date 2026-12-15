@@ -531,6 +531,10 @@ html[data-theme="light"] .frame-panel iframe { background: transparent; }
 @media (min-width: 960px) {
 html[data-theme="light"] #screen:has(.frame-panel.open) { background: transparent; }
 }
+@media (min-width: 960px) {
+html[data-theme="light"] .frame-panel,
+html[data-theme="light"] #screen:has(.frame-panel.open) .panel { box-shadow: none; }
+}
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }
