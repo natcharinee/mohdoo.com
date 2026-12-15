@@ -104,7 +104,7 @@ function pkgRow(id, optName = '') {
   const p = svcOf(id);
   if (!p) return '';
   const tiers = p.prices.map((t) => `<li><span>${esc(t.label)}</span><b>${t.price == null ? 'ตามใบเสนอราคา' : baht(t.price)}</b></li>`).join('');
-  const title = optName && !p.name.includes(optName) ? `${p.name} · ${optName}` : p.name;
+  const title = bookTitle(p.name, optName);
   return `<div class="w-pkg">
     <div class="w-pkg-head"><span>${p.icon}</span><b>${esc(title)}</b>${p.open ? '' : p.app ? '<em class="badge-s app">📱 บนแอป</em>' : '<em class="badge-s soon">รอเปิดจอง</em>'}</div>
     <p class="w-pkg-get">${esc(p.get)}</p>
@@ -140,7 +140,7 @@ function pickSvc(ids) {
   const l = ids.map(svcOf).filter(Boolean);
   return l.find((p) => p.open) || l.find((p) => p.app) || null;
 }
-function introHTML(sciId, name, isCards, svc, note) {
+function introHTML(sciId, name, isCards, svc, note, bookName = '') {
   const sc = sciOf(sciId);
   const guide = SCIENCE_GUIDE[sciId];
   // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาเป็นพัด · แต่ละชนิดใช้สำรับต่างกันให้เห็นความต่าง (ชั่วคราว: ยืมสำรับทาโรต์ 6 แบบที่มีอยู่ไปก่อน) · ศาสตร์อื่นใช้รูปแม่หมอเดิม
@@ -148,7 +148,7 @@ function introHTML(sciId, name, isCards, svc, note) {
   const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['00', '06', '01', '17', '19', '21', '10'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
   const how = isCards
     ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
-  const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(svc.name)}">ทำนายดวง</button>`
+  const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(bookTitle(svc.name, bookName))}">ทำนายดวง</button>`
     : svc ? '<button class="btn-gold" data-app-only>ทำนายดวงได้บน app</button>'
     : '<button class="btn-gold" data-notify>แจ้งเตือนเมื่อเปิดให้บริการ</button>';
   return `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
@@ -188,7 +188,7 @@ function renderTypes() {
   // ชั่วคราว: ไพ่ชนิดอื่นที่ยังไม่มีแพ็กเกจของตัวเอง ใช้ชุดเดียวกับไพ่ทาโรต์/ยิปซีไปก่อน (รอกำหนดเมนูของแต่ละไพ่ภายหลัง)
   const svcFirst = pickSvc(sub.pkg.length ? sub.pkg : c.id === 'cards' ? c.subs[0].pkg : (sciOf(sub.sci[0])?.packages || []));
   {
-    list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note));
+    list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note, svcFirst && c.subs.filter((x) => x.pkg.includes(svcFirst.id)).length > 1 ? sub.name : ''));
     list.classList.add('fold');
     list.querySelectorAll('.book-note').forEach((n) => n.remove());
   }
@@ -300,7 +300,7 @@ function showSciIntro(s0) {
   const list = $('worldList');
   $('worldCountries').innerHTML = `<button class="wc-back" data-back-intro>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
   list.hidden = false;
-  list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '');
+  list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '', s0.th);
   list.classList.add('fold');
   window.scrollTo({ top: 0 });
 }

@@ -307,3 +307,9 @@ const NAV_CATEGORIES = [
 ];
 // ศาสตร์ → หมวดที่เกี่ยวข้อง (ใช้ในหน้าประเทศ)
 WORLD_SCIENCES.forEach((s) => { s.categoryIds = NAV_CATEGORIES.filter((c) => c.subs.some((x) => x.sci.includes(s.id))).map((c) => c.id); });
+
+// ชื่อรายการสั่งซื้อ = ชื่อบริการ · ชื่อศาสตร์ที่ลูกค้าเลือก (ไม่ซ้ำถ้าชื่อบริการมีชื่อศาสตร์อยู่แล้ว)
+// ใบผลดวงเฉพาะศาสตร์ (lib/calc/sciread.js) ตรวจศาสตร์จากชื่อนี้ ถ้าไม่ติดมาจะได้ใบทั่วไปแทน
+function bookTitle(svcName, sciName) {
+  return sciName && !svcName.includes(sciName) ? `${svcName} · ${sciName}` : svcName;
+}
