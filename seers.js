@@ -159,12 +159,18 @@ function openSeer(id) {
     const names = s.cats.filter((k) => k.startsWith(`${cid}|`)).map((k) => c.types[+k.split('|')[1]].name);
     return `<div class="seer-cat"><small>${c.icon} ${c.name}</small><div>${names.map((n) => `<span class="sci-chip">${n}</span>`).join('')}</div></div>`;
   }).join('');
+  // คอม: .seer-side (รูป+ปุ่มส่งคำถาม) อยู่ซ้าย · .seer-main (การ์ดรายละเอียด) อยู่ขวา · มือถือเรียงต่อกันตามเดิม
   seerPanel.querySelector('.panel-body').innerHTML = `
+    <div class="seer-side">
     <div class="seer-hero">
       ${seerAvatar(s, 'xl')}
       <h3 translate="no">${esc(s.name)}</h3>
       <p>หมอดูบนแพลตฟอร์ม หมอดู.com · ${s.types.length} ศาสตร์</p>
     </div>
+    <button class="btn-gold full" id="bookSeer">ส่งคำถามถึง <span translate="no">${esc(s.name)}</span> ›</button>
+    <p class="pay-note">ชำระเงินด้วย QR แล้วพิมพ์คำถาม หมอดูจะตอบกลับเป็นข้อความภายใน 24 ชั่วโมง</p>
+    </div>
+    <div class="seer-main">
     <div class="pf-card">
       <div class="sec-head"><h3>เด่นเรื่อง</h3></div>
       <div class="pf-interest"><div>${s.strong.map((x) => `<span>${x}</span>`).join('')}</div></div>
@@ -178,9 +184,8 @@ function openSeer(id) {
       <ul class="order-info">${tiers.map((t) => `<li><small>${t.label}</small><b>${t.price.toLocaleString('th-TH')} ฿</b></li>`).join('')}
         <li><small>คุยสด โทร / วิดีโอคอล${s.callCoin ? ` ${s.callMin} นาที` : ''}</small><b>${s.callCoin ? `${s.callCoin.toLocaleString('th-TH')} ฿ · บนแอป` : 'บนแอป'}</b></li></ul>
     </div>
-    <button class="btn-gold full" id="bookSeer">ส่งคำถามถึง <span translate="no">${esc(s.name)}</span> ›</button>
-    <p class="pay-note">ชำระเงินด้วย QR แล้วพิมพ์คำถาม หมอดูจะตอบกลับเป็นข้อความภายใน 24 ชั่วโมง</p>
-    ${appCard(s)}`;
+    ${appCard(s)}
+    </div>`;
   seerPanel.querySelector('[data-app-soon]')?.closest('.app-dls').addEventListener('click', (e) => {
     if (e.target.closest('[data-app-soon]')) toast('ลิงก์ดาวน์โหลดแอปหมอดู.com จะเปิดให้เร็ว ๆ นี้ ✦');
   });

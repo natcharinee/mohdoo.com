@@ -532,8 +532,12 @@ html[data-theme="light"] .frame-panel iframe { background: transparent; }
 html[data-theme="light"] #screen:has(.frame-panel.open) { background: transparent; }
 }
 @media (min-width: 960px) {
-html[data-theme="light"] .frame-panel,
-html[data-theme="light"] #screen:has(.frame-panel.open) .panel { box-shadow: none; }
+html[data-theme="light"] .panel:not(.frame-panel) .panel-bar { border: 0; background: none; }
+html[data-theme="light"] .panel:not(.frame-panel) .panel-bar .back { background-color: rgba(246, 245, 250, 0.4); border: 1px solid rgba(124, 43, 171, 0.16); }
+html[data-theme="light"] .panel:not(.frame-panel) .panel-bar .back:hover { border-color: rgba(170, 113, 14, 0.5); }
+}
+@media (min-width: 960px) {
+html[data-theme="light"] body.app-ui .side-foot { border-top: 0; }
 }
 
 /* ===== services.css ===== */
