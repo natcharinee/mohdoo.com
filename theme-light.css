@@ -42,6 +42,9 @@ html[data-theme="light"] .policy-dialog { border-radius: 0; border: 0; }
 }
 html[data-theme="light"] .flag { box-shadow: 0 0 0 1px rgba(48, 32, 96, 0.08); }
 html[data-theme="light"] .flag-split { box-shadow: 0 0 0 1px rgba(48, 32, 96, 0.08); }
+@media (min-width: 960px) {
+html[data-theme="light"].in-side body { background: none; }
+}
 
 /* ===== home.css ===== */
 html[data-theme="light"] body.home { background-image: radial-gradient(ellipse at 50% 30%, rgb(239, 236, 245) 0%, rgb(249, 249, 252) 70%); }
@@ -527,6 +530,9 @@ html[data-theme="light"] .frame-panel .panel-bar .back:hover { background-color:
 @media (min-width: 960px) {
 html[data-theme="light"] .frame-panel,
 html[data-theme="light"] .frame-panel iframe { background: transparent; }
+}
+@media (min-width: 960px) {
+html[data-theme="light"] #screen:has(.frame-panel.open) { background: transparent; }
 }
 
 /* ===== services.css ===== */

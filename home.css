@@ -2614,3 +2614,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   #screen:has(.frame-panel.open) #app { visibility: hidden; }
   .frame-panel, .frame-panel iframe { background: transparent; }
 }
+
+/* คอม: หน้าบริการใช้ท้องฟ้าดาวตกของหน้าหลักผืนเดียวทั้งจอ (ซ่อนท้องฟ้าซ้ำในกรอบ) */
+@media (min-width: 960px) {
+  #screen:has(.frame-panel.open) { background: transparent; }
+}
