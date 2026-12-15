@@ -2682,3 +2682,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   #seerPanel .app-dls { margin-top: 8px; }
   #seerPanel .pay-note { margin: 4px 0 10px; font-size: .74rem; }
 }
+
+/* คอม: ปุ่มตั้งค่า (ฟันเฟือง) ในหน้าโปรไฟล์ไม่ต้องใช้ เพราะมี "ตั้งค่า" ในเมนูบัญชีฝั่งซ้ายแล้ว */
+@media (min-width: 960px) {
+  .pf-gear { display: none; }
+}
