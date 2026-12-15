@@ -408,3 +408,10 @@ html:has(.wl-intro), html:has(.wl-intro) body { overflow-x: hidden; }
 .wl-good span { color: var(--text, #f1eaff); background: rgba(139, 92, 246, .2); border: 1px solid rgba(227, 179, 255, .22); }
 .wl-good .ic-inline { color: var(--accent, #c9a6ff); }
 .wl-steps b { color: var(--text, #f1eaff); }
+
+/* หน้าแนะนำศาสตร์ที่ไม่ใช่ไพ่ (บนคอม): จัดเรียงชิดกันกลางกรอบ ไม่ถ่างห่างทั้งหน้า · รูปแม่หมอเล็กลงให้พอดีหน้าเดียว */
+html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(120px, 24vh, 240px); margin: 0 auto 6px; }
+html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { min-height: 0; }
+html.in-side #worldList.fold .wl-intro:not(.has-fan) { flex: 0 0 auto; justify-content: flex-start; gap: clamp(8px, 1.6vh, 16px); padding-top: 4px; }
+html.in-side #worldList.fold .wl-intro:not(.has-fan) .wl-good { margin-top: 0; }
+html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { padding: 4px 0 12px; margin-top: clamp(6px, 2vh, 20px); }
