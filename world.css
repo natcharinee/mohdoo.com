@@ -433,3 +433,8 @@ html.embedded:not(.in-side) main.page:has(.wl-intro:not(.has-fan)) .page-head::b
 #worldList .wl-intro:not(.has-fan) .wl-good { margin-top: clamp(20px, 3.6vh, 36px); gap: 10px; }
 html.in-side #worldList.fold .wl-intro:not(.has-fan) { gap: 0; }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(190px, 36vh, 420px); }
+
+/* ปุ่มทำนายดวงไม่ลอยไปติดขอบล่างจนห่างเนื้อหา: ต่อจากเนื้อหาด้วยระยะพอดี ส่วนที่เหลือให้รูปแม่หมอใหญ่ขึ้นแทน (คอม · ศาสตร์ที่ไม่ใช่ไพ่) */
+html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { margin-top: clamp(6px, 1.4vh, 14px); padding: 0 0 24px; }
+html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { justify-content: flex-start; }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(200px, 38vh, 440px); }
