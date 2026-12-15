@@ -413,7 +413,6 @@ html:has(.wl-intro), html:has(.wl-intro) body { overflow-x: hidden; }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(230px, 44vh, 480px); margin: 0 auto 4px; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { min-height: 0; }
 html.in-side #worldList.fold .wl-intro:not(.has-fan) { flex: 0 0 auto; justify-content: flex-start; gap: clamp(8px, 1.8vh, 18px); padding-top: 0; }
-html.in-side #worldList.fold .wl-intro:not(.has-fan) .wl-good { margin-top: 0; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { padding: 4px 0 12px; margin-top: clamp(8px, 2.4vh, 22px); }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; padding-bottom: 8px; }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) > * { flex: none; }
@@ -427,9 +426,10 @@ html.embedded:not(.in-side) main.page:has(.wl-intro:not(.has-fan)) .page-head::b
   background: url("assets/seer.webp") center / contain no-repeat; filter: drop-shadow(0 0 28px rgba(177, 100, 255, .45));
 }
 
-/* หน้าแนะนำศาสตร์ที่ไม่ใช่ไพ่ (ทุกความกว้างจอ): เว้นระยะระหว่างชื่อ คำอธิบาย ป้ายเด่นเรื่อง และปุ่ม ให้โปร่งอ่านสบาย */
-.wl-intro:not(.has-fan) h2 { margin-bottom: clamp(8px, 1.6vh, 16px); }
-.wl-intro:not(.has-fan) p { line-height: 1.85; }
-.wl-intro:not(.has-fan) p + p { margin-top: clamp(10px, 2vh, 18px); }
-.wl-intro:not(.has-fan) .wl-good { margin-top: clamp(14px, 2.6vh, 26px); }
-html.in-side #worldList.fold .wl-intro:not(.has-fan) { gap: clamp(10px, 2.2vh, 22px); }
+/* หน้าแนะนำศาสตร์ที่ไม่ใช่ไพ่ (ทุกความกว้างจอ): เว้นระยะระหว่างชื่อ คำอธิบาย ป้ายเด่นเรื่อง และปุ่ม ให้โปร่งอ่านสบาย (ใช้ #worldList นำหน้าเพื่อชนะกฎชิดเดิมของ fold) */
+#worldList .wl-intro:not(.has-fan) h2 { margin: 0 0 clamp(14px, 2.6vh, 26px); }
+#worldList .wl-intro:not(.has-fan) p { line-height: 1.95; }
+#worldList .wl-intro:not(.has-fan) p + p { margin-top: clamp(16px, 3vh, 30px); }
+#worldList .wl-intro:not(.has-fan) .wl-good { margin-top: clamp(20px, 3.6vh, 36px); gap: 10px; }
+html.in-side #worldList.fold .wl-intro:not(.has-fan) { gap: 0; }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(190px, 36vh, 420px); }
