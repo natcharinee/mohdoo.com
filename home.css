@@ -2742,3 +2742,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .side-scroll:not(:has(> .side-view:not([hidden]) > .side-pane)) { margin: -14px -14px -8px -14px; padding: 16px 14px 14px 14px; }
 }
+
+/* คอม: เมนูซ้ายไม่มีกรอบรายการ — รายการลอยโปร่งใสบนฉากทั้งหมด (เอาพื้นของกรอบออก คงแถบเลื่อนไว้นอกแนวรายการ) */
+@media (min-width: 960px) {
+  .side-view:not([hidden]):has(> .side-pane)::after { background: transparent; }
+}
