@@ -5,7 +5,7 @@
 ## เรียกใช้
 
 ```
-GET https://www.mohdooo.com/api/v1/partner/daily?date=2026-12-01&lang=th
+GET https://www.mohdoo.com/api/v1/partner/daily?date=2026-12-01&lang=th
 Authorization: Bearer <partner key>
 ```
 
@@ -33,7 +33,7 @@ Authorization: Bearer <partner key>
 
 **ค่า `purposes` ทั้งหมด:** `wedding` (แต่งงาน) · `engagement` (หมั้น) · `move_house` (ขึ้นบ้านใหม่ / ย้ายบ้าน) · `open_shop` (เปิดร้าน / เปิดกิจการ) · `buy_car` (ออกรถ / ซื้อรถ) · `ordination` (บวช)
 
-**deepLink** ชี้ไปที่ `https://www.mohdooo.com/daily/<ราศี>` · `/daily/born-<วัน>` · `/daily#d-<วันที่>` และใส่ `utm_source=chonburi108&utm_medium=partner` ให้แล้ว
+**deepLink** ชี้ไปที่ `https://www.mohdoo.com/daily/<ราศี>` · `/daily/born-<วัน>` · `/daily#d-<วันที่>` และใส่ `utm_source=chonburi108&utm_medium=partner` ให้แล้ว
 
 ## ข้อผิดพลาด
 

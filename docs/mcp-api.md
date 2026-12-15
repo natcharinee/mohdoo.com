@@ -16,7 +16,7 @@
 ## เชื่อมต่อ
 
 ```
-POST https://www.mohdooo.com/api/v1/mcp
+POST https://www.mohdoo.com/api/v1/mcp
 Authorization: Bearer <partner key>
 Content-Type: application/json
 ```
@@ -34,7 +34,7 @@ Content-Type: application/json
   "mcpServers": {
     "mohdoo": {
       "type": "http",
-      "url": "https://www.mohdooo.com/api/v1/mcp",
+      "url": "https://www.mohdoo.com/api/v1/mcp",
       "headers": { "Authorization": "Bearer <partner key>" }
     }
   }
@@ -74,4 +74,4 @@ Content-Type: application/json
 1. ออก key แยกต่อพาร์ทเนอร์ (ตั้งใน `PARTNER_KEYS`) · ยังไม่มีพาร์ทเนอร์ MCP รายใหม่ จึงยังไม่ต้องออก key เพิ่ม
 2. ให้ที่ปรึกษากฎหมายตรวจเงื่อนไขการอ้างอิงเครดิต/การนำผลไปเผยแพร่ (ค้างอยู่จาก partner API)
 3. ตรวจว่า `privacy.html` ไม่ต้องแก้ (MCP ไม่เก็บข้อมูลที่ส่งมา และไม่เกี่ยวกับข้อมูลผู้ใช้)
-4. โดเมนในเอกสารเป็น `www.mohdooo.com` ตามที่ใช้อยู่ · ย้ายเป็น `mhodoo.com` แล้วต้องแก้ URL ที่นี่ด้วย (`SITE` ใน `api/_lib/partner.js`)
+4. โดเมนในเอกสารเป็น `www.mohdoo.com` ตามที่ใช้อยู่ · ย้ายเป็น `mhodoo.com` แล้วต้องแก้ URL ที่นี่ด้วย (`SITE` ใน `api/_lib/partner.js`)

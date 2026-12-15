@@ -75,9 +75,9 @@ test('ข้อมูลพาร์ทเนอร์ไม่มีคำท�
   const d = partnerDaily('2026-12-01', 'chonburi108');
   const s = JSON.stringify(d);
   assert.ok(!s.includes('"full"') && !s.includes('"basis"'));
-  assert.equal(d.bySign[0].deepLink, 'https://www.mohdooo.com/daily/aries?utm_source=chonburi108&utm_medium=partner');
-  assert.equal(d.byWeekday[1].deepLink, 'https://www.mohdooo.com/daily/born-mon?utm_source=chonburi108&utm_medium=partner');
-  assert.match(d.auspicious[0].deepLink, /^https:\/\/www\.mohdooo\.com\/daily\?utm_source=chonburi108&utm_medium=partner#d-\d{4}-\d{2}-\d{2}$/);
+  assert.equal(d.bySign[0].deepLink, 'https://www.mohdoo.com/daily/aries?utm_source=chonburi108&utm_medium=partner');
+  assert.equal(d.byWeekday[1].deepLink, 'https://www.mohdoo.com/daily/born-mon?utm_source=chonburi108&utm_medium=partner');
+  assert.match(d.auspicious[0].deepLink, /^https:\/\/www\.mohdoo\.com\/daily\?utm_source=chonburi108&utm_medium=partner#d-\d{4}-\d{2}-\d{2}$/);
   assert.ok(fs.existsSync('assets/brand/mohdoo-logo.svg') && fs.existsSync('assets/brand/mohdoo-logo-dark.svg'));
   assert.ok(d.brand.logoUrl.endsWith('/assets/brand/mohdoo-logo.svg'));
   assert.equal(d.cacheUntil, '2026-12-02T00:00:00+07:00');
