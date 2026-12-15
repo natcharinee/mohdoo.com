@@ -2620,9 +2620,67 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   #screen:has(.frame-panel.open) { background: transparent; }
 }
 
-/* คอม: ตัดเงาขอบซ้ายของหน้าบริการ (เงานี้ทำให้เห็นเป็นเส้นแบ่งระหว่างเมนูกับเนื้อหา) */
+/* ===== หน้าโปรไฟล์หมอดู ===== */
+/* มือถือ: ห่อ .seer-side/.seer-main ไว้เฉย ๆ เรียงลำดับเดิม รูป → การ์ด → ปุ่มส่งคำถาม → หมายเหตุ → แอป */
+#seerPanel .panel-body { display: flex; flex-direction: column; }
+#seerPanel .seer-side, #seerPanel .seer-main { display: contents; }
+#seerPanel .seer-hero { order: 0; }
+#seerPanel .pf-card { order: 1; }
+#seerPanel #bookSeer { order: 2; }
+#seerPanel .pay-note { order: 3; }
+#seerPanel .app-card { order: 4; }
+
+/* ===== คอมพิวเตอร์: หน้าแผงเรียงลงมาตามปกติคอลัมน์เดียว กว้างพออ่านสบาย ===== */
 @media (min-width: 960px) {
-  .frame-panel, #screen:has(.frame-panel.open) .panel { box-shadow: none; }
+  .panel:not(.frame-panel) { --pgut: 44px; padding: 26px var(--pgut) 40px; }
+  /* แถบหัว: ไม่มีพื้น/เส้นคั่น ปุ่มกลับอยู่ซ้าย ชื่อหน้าเป็นหัวข้อใหญ่ชิดซ้าย */
+  .panel:not(.frame-panel) .panel-bar { position: static; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto 14px; padding: 0; border: 0; background: none; }
+  .panel:not(.frame-panel) .panel-bar > :last-child { justify-self: end; }
+  .panel:not(.frame-panel) .panel-bar h2 { text-align: center; font-size: 1.7rem; font-weight: 600; letter-spacing: .01em; }
+  .panel:not(.frame-panel) .panel-bar .back { padding: 6px 14px 6px 10px; font-size: .88rem; font-weight: 400; color: var(--muted); background: rgba(20, 10, 50, .4); border: 1px solid rgba(227, 179, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .panel:not(.frame-panel) .panel-bar .back:hover { color: var(--gold-2); border-color: rgba(240, 200, 120, .5); }
+  .panel:not(.frame-panel) .panel-body { max-width: 760px; margin: 0 auto; }
+
+  /* หมอดูแนะนำ 6 ท่านพอดีหนึ่งแถว ไม่ตกบรรทัดที่สอง */
+  body.app-ui .seer-feat { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+}
+
+/* ฝั่งแสดงผล: ทุกหน้าแผงไล่ข้อมูลเรียงลงมาคอลัมน์เดียว (ตัวบอกขั้นตอน/ช่องวันเกิดที่เป็นตัวควบคุมเดียวคงเดิม) */
+@media (min-width: 960px) {
+  .panel:not(.frame-panel) :is(.pf-grid, .mk-grid, .mk-shop, .pl-grid, .cat-grid, .two, .pp-row) { grid-template-columns: minmax(0, 1fr); }
+  /* หมอดูแนะนำ: เรียงเป็นแถวลงมา (รูปซ้าย ข้อความขวา) แทนตาราง/แถบเลื่อน */
+  body.app-ui .panel .seer-feat { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.app-ui .panel .seer-feat .feat-card { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; text-align: left; width: auto; padding: 12px 16px; }
+  body.app-ui .panel .seer-feat .feat-card .seer-av { grid-row: 1 / span 3; }
+  body.app-ui .panel .seer-feat .feat-card b, body.app-ui .panel .seer-feat .feat-card small { min-height: 0; justify-content: flex-start; margin: 0; display: block; }
+  body.app-ui .panel .seer-feat .feat-card .feat-meta { margin: 0; padding: 0; }
+
+  /* หมอดูประจำตัว: แผงเป็น flex แนวตั้ง ให้แถบหัวและเนื้อหากว้างเต็มคอลัมน์ */
+  .ai-panel { display: flex; flex-direction: column; align-items: stretch; }
+  .ai-panel > .panel-bar, .ai-panel > .panel-body { width: 100%; }
+}
+
+/* ===== คอม: พื้นหลังผืนเดียวไม่มีเส้นคั่น + โปรไฟล์หมอดูอยู่ในหน้าเดียว ===== */
+@media (min-width: 960px) {
+  /* เมนูล่างไม่มีเส้นคั่น */
+  body.app-ui .side-foot { border-top: 0; }
+
+  /* โปรไฟล์หมอดู: ตัดข้อมูลซ้ำ (เด่นเรื่อง = ชื่อหมวดศาสตร์เดียวกัน) และย่อให้พอดีหน้าเดียว */
+  #seerPanel .pf-card:first-of-type { display: none; }
+  #seerPanel .seer-hero { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; text-align: left; padding: 12px 18px; margin-bottom: 10px; }
+  #seerPanel .seer-hero .seer-av { grid-row: 1 / span 2; margin: 0; width: 72px; height: 72px; }
+  #seerPanel .seer-hero h3 { align-self: end; }
+  #seerPanel .seer-hero p { align-self: start; }
+  #seerPanel .pf-card { padding: 10px 16px; margin-bottom: 10px; }
+  #seerPanel .pf-card .sec-head { margin-bottom: 6px; }
+  #seerPanel .pf-card .sec-head h3 { font-size: 1rem; }
+  #seerPanel .pf-interest { margin-top: 4px; }
+  #seerPanel .seer-cat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
+  #seerPanel .order-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+  #seerPanel .app-card { padding: 10px 16px; }
+  #seerPanel .app-card-head p { display: none; }
+  #seerPanel .app-dls { margin-top: 8px; }
+  #seerPanel .pay-note { margin: 4px 0 10px; font-size: .74rem; }
 }
 
 /* คอม: ปุ่มตั้งค่า (ฟันเฟือง) ในหน้าโปรไฟล์ไม่ต้องใช้ เพราะมี "ตั้งค่า" ในเมนูบัญชีฝั่งซ้ายแล้ว */
