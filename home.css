@@ -2697,3 +2697,11 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .panel, .frame-panel { box-shadow: none; }
 }
+
+/* คอม: กรอบรายการในเมนูซ้ายโค้งมนทุกด้าน — ให้กรอบเป็นตัวเลื่อนเอง (ขอบล่างจึงโค้งตามกรอบ ไม่ถูกตัดตรง) */
+@media (min-width: 960px) {
+  .side-view:has(> .side-pane) { flex: 1 1 auto; min-height: 0; }
+  .side-pane { border-radius: 18px; flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; direction: rtl; padding: 12px 10px 12px 14px; margin-bottom: 4px; }
+  .side-pane > * { direction: ltr; }
+  .side-view:has(.side-tabbtn:last-child[aria-selected="true"]) .side-pane { border-radius: 18px; }
+}
