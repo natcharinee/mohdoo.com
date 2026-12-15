@@ -554,6 +554,16 @@ html[data-theme="light"] .panel.open { background: transparent; }
 @media (min-width: 960px) {
 html[data-theme="light"] .side-view:not([hidden]):has(> .side-pane)::after { background: transparent; }
 }
+@media (min-width: 960px) {
+html[data-theme="light"] .side-caret,
+html[data-theme="light"] .side-sub-head .side-caret { border: 0; }
+html[data-theme="light"] .side-caret::before { filter: drop-shadow(0 0 4px rgba(79, 56, 148, 0.248)); }
+html[data-theme="light"] .side-caret::after { filter: drop-shadow(0 0 3px rgba(79, 56, 148, 0.45)); }
+html[data-theme="light"] .side-head:hover .side-caret::before,
+html[data-theme="light"] .side-sub-head:hover .side-caret::before { filter: drop-shadow(0 0 7px rgba(79, 56, 148, 0.405)); }
+html[data-theme="light"] .side-head[aria-expanded="true"] .side-caret::before,
+html[data-theme="light"] .side-sub-head[aria-expanded="true"] .side-caret::before { filter: drop-shadow(0 0 7px rgba(79, 56, 148, 0.383)); }
+}
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }
@@ -787,3 +797,11 @@ html[data-theme="light"] .disclaimer { opacity: 1; }
 html[data-theme="light"] .wt-card { --ac: #7c5ad0; --ac-ink: #4f2fa8; }
 html[data-theme="light"] .wc-grid.wt-grid .wt-card .wc-flag { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 22%, #fff), color-mix(in srgb, var(--ac) 8%, #fff)); }
 html[data-theme="light"] .wt-go { color: var(--ac-ink); }
+
+/* ลูกศรเมนูซ้าย (magic caret): พื้นสว่างต้องใช้ทองเข้ม→ม่วงเข้ม ไม่งั้นจาง */
+@media (min-width: 960px) {
+  html[data-theme="light"] .side-caret::before { background: linear-gradient(135deg, #8a5a06 0%, #b9791a 50%, #6d3fc0 100%); filter: drop-shadow(0 0 3px rgba(185, 121, 26, .35)); }
+  html[data-theme="light"] .side-head:hover .side-caret::before, html[data-theme="light"] .side-sub-head:hover .side-caret::before { filter: drop-shadow(0 0 5px rgba(185, 121, 26, .6)); }
+  html[data-theme="light"] .side-head[aria-expanded="true"] .side-caret::before, html[data-theme="light"] .side-sub-head[aria-expanded="true"] .side-caret::before { filter: drop-shadow(0 0 5px rgba(185, 121, 26, .55)); }
+  html[data-theme="light"] .side-caret::after { background: #b9791a; filter: drop-shadow(0 0 3px rgba(185, 121, 26, .5)); }
+}
