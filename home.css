@@ -2600,3 +2600,22 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .side-pane { background: rgba(74, 53, 144, .6); border-radius: 0 18px 18px 18px; padding: 12px 10px; }
   .side-view:has(.side-tabbtn:last-child[aria-selected="true"]) .side-pane { border-radius: 18px 0 18px 18px; }
 }
+
+/* คอม: ตัดแถบหัวของหน้าย่อย (ชื่อหน้า + เส้นคั่น) ออก เหลือปุ่มกลับลอยมุมซ้ายบนแบบจาง ๆ ให้เนื้อหาเต็มจอ */
+@media (min-width: 960px) {
+  body.app-ui .frame-panel .panel-bar { position: absolute; top: 24px; left: 22px; right: auto; z-index: 5; display: block; width: auto; margin: 0 !important; padding: 0; border: 0; background: none; }
+  .frame-panel .panel-bar h2, .frame-panel .panel-bar > span { display: none; }
+  .frame-panel .panel-bar .back { padding: 6px 14px 6px 10px; font-size: .88rem; font-weight: 400; color: var(--muted); background: rgba(20, 10, 50, .4); border-color: rgba(227, 179, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .frame-panel .panel-bar .back:hover { color: var(--gold-2); background: rgba(20, 10, 50, .6); border-color: rgba(240, 200, 120, .5); }
+}
+
+/* คอม: เข้าหน้าบริการแล้ว พื้นหลังหน้าหลัก (ซุ้มโค้ง) ถูกซ่อน ทั้งหลังเมนูและหน้าบริการใช้พื้นหลังเดียวกัน */
+@media (min-width: 960px) {
+  #screen:has(.frame-panel.open) #app { visibility: hidden; }
+  .frame-panel, .frame-panel iframe { background: transparent; }
+}
+
+/* คอม: หน้าบริการใช้ท้องฟ้าดาวตกของหน้าหลักผืนเดียวทั้งจอ (ซ่อนท้องฟ้าซ้ำในกรอบ) */
+@media (min-width: 960px) {
+  #screen:has(.frame-panel.open) { background: transparent; }
+}
