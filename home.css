@@ -2713,3 +2713,13 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .side-pane { padding-left: 2px; padding-right: 14px; }
 }
+
+/* คอม: เมนูซ้ายมีแผ่นพื้นหลังทึบนวลของตัวเอง — เดิมโปร่งใส ทำให้ซุ้มโค้งของฉากหลังทะลุผ่านปุ่ม/กรอบ เห็นสีพื้นเป็นสองโทนตัดกันเป็นแนวตั้ง */
+@media (min-width: 960px) {
+  body.app-ui .side-menu {
+    background: linear-gradient(180deg, rgba(24, 12, 58, .9), rgba(14, 7, 38, .94));
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 0 22px 22px 0;
+    box-shadow: inset -1px 0 0 rgba(227, 179, 255, .14);
+  }
+}
