@@ -2687,3 +2687,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .pf-gear { display: none; }
 }
+
+/* คอม: เปิดหน้าแผงใด ๆ ก็ซ่อนฉากหน้าหลัก (ซุ้มโค้ง) ที่โผล่หลังเมนูซ้าย · เหลือแต่ปุ่มควบคุมมุมขวาบน */
+@media (min-width: 960px) {
+  #screen:has(.panel.open:not(.frame-panel)) #app > :not(.top-actions) { visibility: hidden; }
+}
