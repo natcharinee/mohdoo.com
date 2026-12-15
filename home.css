@@ -2758,3 +2758,21 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   .panel[data-under] { visibility: hidden; }
 }
+
+/* คอม: ลูกศรเมนูซ้ายแบบ magic — ลูกศรไล่สีทอง→ม่วงเรืองแสง · ชี้แล้วขยับลงเบา ๆ · เปิดแล้วพลิกขึ้นพร้อมประกาย ✦ ระยิบ */
+@media (min-width: 960px) {
+  .side-caret, .side-sub-head .side-caret { position: relative; flex: none; width: 18px; height: 18px; margin-left: auto; border: 0; transform: none; transition: none; }
+  .side-head[aria-expanded="true"] .side-caret, .side-sub-head[aria-expanded="true"] .side-caret { transform: none; }
+  .side-caret::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, #fff6d8 0%, #f5c96b 45%, #c9a0ff 100%);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 0 4px rgba(245, 201, 107, .55));
+    transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), filter .25s; }
+  .side-caret::after { content: ""; position: absolute; top: -6px; right: -7px; width: 10px; height: 10px; background: #fff6d8; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 3px #f5c96b); opacity: 0; transform: scale(.4); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .side-head:hover .side-caret::before, .side-sub-head:hover .side-caret::before { filter: drop-shadow(0 0 7px rgba(245, 201, 107, .9)); transform: translateY(2px); }
+  .side-head[aria-expanded="true"] .side-caret::before, .side-sub-head[aria-expanded="true"] .side-caret::before { transform: rotate(180deg); filter: drop-shadow(0 0 7px rgba(245, 201, 107, .85)); }
+  .side-head[aria-expanded="true"]:hover .side-caret::before, .side-sub-head[aria-expanded="true"]:hover .side-caret::before { transform: rotate(180deg) translateY(2px); }
+  .side-head[aria-expanded="true"] .side-caret::after, .side-sub-head[aria-expanded="true"] .side-caret::after { opacity: 1; transform: scale(1); animation: caretSpark 2.4s ease-in-out infinite; }
+}
+@keyframes caretSpark { 0%, 100% { opacity: .35; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .side-caret::after { animation: none !important; } .side-caret::before { transition: none !important; } }
