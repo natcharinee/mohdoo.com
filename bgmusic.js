@@ -1,8 +1,10 @@
 // ===== เพลงพื้นหลัง (ปุ่มเปิด/ปิดเสียงมุมขวาบน) =====
-// ปิดไว้เป็นค่าเริ่มต้น (เบราว์เซอร์ไม่ให้เล่นเสียงเองก่อนผู้ใช้กด) · จำค่าไว้ในเครื่อง · ค่อยๆ ดังขึ้น/เบาลง
+// ปิดไว้เป็นค่าเริ่มต้น (เบราว์เซอร์ไม่ให้เล่นเสียงเองก่อนผู้ใช้กด) · กดเปิดครั้งเดียว ครั้งต่อไปเล่นทันทีที่เข้าเว็บ
+// (ลองเล่นเองก่อน ถ้าเบราว์เซอร์ไม่ยอมจึงรอการแตะแรก) · เล่นต่อจากตำแหน่งเดิม · จำค่าไว้ในเครื่อง · ค่อยๆ ดังขึ้น/เบาลง
 // ไฟล์เสียง: assets/audio/bg-ambient.m4a (ที่มาและใบอนุญาตอยู่ใน assets/audio/LICENSE.md)
 (() => {
   const KEY = 'mohdooMusic';
+  const POS_KEY = 'mohdooMusicPos';   // ตำแหน่งเพลง (วินาที) เล่นต่อจากเดิมเมื่อเปิดหน้าใหม่
   const SRC = 'assets/audio/bg-ambient.m4a';
   const VOL = 0.25;
   const FADE_MS = 1500;
@@ -10,7 +12,12 @@
     get: () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } },
     set: (on) => { try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* โหมดส่วนตัว: ไม่จำค่า */ } },
   };
+  const pos = {
+    get: () => { try { const v = parseFloat(localStorage.getItem(POS_KEY)); return Number.isFinite(v) && v > 0 ? v : 0; } catch { return 0; } },
+    set: (t) => { try { localStorage.setItem(POS_KEY, String(Math.floor(t))); } catch { /* ไม่จำตำแหน่ง */ } },
+  };
   let audio = null;
+  let posTimer = 0;
   let want = store.get();        // ผู้ใช้ต้องการให้เล่นอยู่
   let fadeTimer = 0;
   let btn = null;
@@ -41,11 +48,18 @@
       audio = new Audio(SRC);
       audio.loop = true;
       audio.preload = 'none';
+      const resumeAt = pos.get();
+      if (resumeAt) audio.addEventListener('loadedmetadata', () => { if (resumeAt < (audio.duration || Infinity) - 1) audio.currentTime = resumeAt; }, { once: true });
     }
     audio.volume = 0;
-    return audio.play().then(() => { fadeTo(VOL); render(true); return true; }).catch(() => { render(false); return false; });
+    return audio.play().then(() => {
+      fadeTo(VOL); render(true);
+      clearInterval(posTimer);
+      posTimer = setInterval(() => { if (audio && !audio.paused) pos.set(audio.currentTime); }, 2000);
+      return true;
+    }).catch(() => { render(false); return false; });
   };
-  const stop = () => { if (audio) fadeTo(0, () => audio.pause()); render(false); };
+  const stop = () => { if (audio) { pos.set(audio.currentTime); fadeTo(0, () => audio.pause()); } clearInterval(posTimer); render(false); };
 
   const toggle = () => {
     want = !(want && audio && !audio.paused);
@@ -53,9 +67,13 @@
     if (want) start(); else stop();
   };
 
-  // เคยเปิดไว้ → เริ่มเล่นหลังผู้ใช้แตะหน้าเว็บครั้งแรก (เบราว์เซอร์ไม่ให้เล่นเอง)
+  // เคยเปิดไว้ → ลองเล่นทันทีที่เข้าเว็บ ถ้าเบราว์เซอร์ไม่ยอม (ยังไม่เคยมีการแตะ) → เล่นหลังแตะหน้าเว็บครั้งแรก
   const resumeOnGesture = () => {
-    const go = () => { removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); if (want && (!audio || audio.paused)) start(); };
+    const go = (e) => {
+      if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return; // แตะที่ปุ่มเพลงเอง ให้ปุ่มจัดการ
+      removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true);
+      if (want && (!audio || audio.paused)) start();
+    };
     addEventListener('pointerdown', go, true);
     addEventListener('keydown', go, true);
   };
@@ -78,7 +96,7 @@
       btn.className = 'theme-btn music-btn';
       btn.addEventListener('click', toggle);
       render(false);
-      if (want) resumeOnGesture();
+      if (want) { resumeOnGesture(); start(); }
     }
     if (btn.nextSibling !== anchor) anchor.before(btn);
     return !!anchor.closest('.top-actions');
