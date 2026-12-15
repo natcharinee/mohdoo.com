@@ -2692,3 +2692,8 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) {
   #screen:has(.panel.open:not(.frame-panel)) #app > :not(.top-actions) { visibility: hidden; }
 }
+
+/* คอม: ไม่มีเงาที่ขอบซ้ายของหน้าบริการ/หน้าแผง (เงานี้ทำให้เห็นเส้นแบ่งจากเมนู) */
+@media (min-width: 960px) {
+  .panel, .frame-panel { box-shadow: none; }
+}
