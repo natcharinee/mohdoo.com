@@ -144,11 +144,14 @@ function pickSvc(ids) {
 const STAGES = { 'thai-astro': 'astro', 'taksa-mahayuk': 'lunar', taksa: 'name', signature: 'sign', 'seven-nine': 'num',
   bazi: 'bazi', ziwei: 'ziwei', iching: 'iching', mianxiang: 'mianxiang', fengshui: 'fengshui', qimen: 'qimen', meihua: 'meihua', omikuji: 'omikuji', saju: 'saju',
   jyotisha: 'jyotisha', prashna: 'prashna', vastu: 'vastu', western: 'western', uranian: 'uranian', 'lao-horo': 'lao', mahabote: 'mahabote', 'khmer-horo': 'khmer',
-  'brahma-cards': 'brahma', coffee: 'coffee', raml: 'raml', 'sho-mo': 'shomo', ifa: 'ifa', sikidy: 'sikidy', siamsi: 'siamsi' };
+  'brahma-cards': 'brahma', coffee: 'coffee', raml: 'raml', 'sho-mo': 'shomo', ifa: 'ifa', sikidy: 'sikidy', siamsi: 'siamsi',
+  palmistry: 'palm', numerology: 'numer', dream: 'dream', intuitive: 'intuit' };
 // สีประจำฉาก (hue) · ไม่ระบุ = ม่วงมาตรฐาน
 const HUE = { bazi: 6, ziwei: 262, iching: 165, mianxiang: 32, fengshui: 140, qimen: 38, meihua: 335, omikuji: 355, saju: 215, jyotisha: 24, prashna: 188, vastu: 120, western: 245, uranian: 195,
-  lao: 28, mahabote: 48, khmer: 335, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 345, siamsi: 2, brahma: 268, lunar: 225, name: 200, sign: 300, num: 320 };
+  lao: 28, mahabote: 48, khmer: 335, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 345, siamsi: 2, brahma: 268, palm: 18, numer: 250, dream: 258, intuit: 290, lunar: 225, name: 200, sign: 300, num: 320 };
 const LOTUS = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="rp" cx="60" cy="70" rx="52" ry="7"/><g class="pt"><path d="M60 68C46 58 44 36 60 14c16 22 14 44 0 54z"/><path d="M58 68C40 66 24 52 22 34c20 2 34 14 36 34z"/><path d="M62 68c2-20 16-32 36-34-2 18-18 32-36 34z"/><path d="M56 69C36 72 14 64 6 50c20-4 40 2 50 19z"/><path d="M64 69c10-17 30-23 50-19-8 14-30 22-50 19z"/></g></svg>';
+const PALM = '<svg viewBox="0 0 80 132" aria-hidden="true"><path class="ol" d="M30 124C16 110 14 92 12 76L8 52c-1-6 6-7 8-1l6 15V22c0-7 9-7 9 0l1 36 2-48c0-7 9-7 9 0l1 46 4-42c0-7 9-7 9 0l-1 44 6-28c1-6 9-5 8 1l-4 40c4 14 4 30-4 42-6 10-18 16-32 12z"/><path class="pl" pathLength="100" d="M26 70C38 60 52 62 66 68"/><path class="pl" pathLength="100" d="M24 84C40 78 54 84 66 92"/><path class="pl" pathLength="100" d="M28 68C26 90 34 108 48 118"/></svg>';
+const CLOUD = '<svg viewBox="0 0 120 60" aria-hidden="true"><path class="cl" d="M26 52C10 52 4 40 12 31c6-7 15-6 19-1 2-14 14-24 28-24 13 0 23 8 26 19 12-3 24 4 24 16 0 8-6 11-14 11z"/></svg>';
 const rng = (n) => Array.from({ length: n }, (_, i) => i);
 
 // ---------- ชิ้นส่วนกลางของฉาก (แต่ละศาสตร์หยิบมาประกอบไม่ซ้ำกัน) ----------
@@ -236,6 +239,14 @@ const DECO = {
   // ไพ่พรหมญาณ: ไพ่เล็กเรียงเป็นซุ้มพลิกหน้าไล่กัน + กรอบสี่ทิศของพระพรหมหมุนช้า
   brahma: () => `<span class="g-cards">${rng(6).map((i) => { const a = Math.PI - (i * Math.PI) / 5; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}"><b></b></i>`; }).join('')}</span>${gOrbit(['❖', '❖', '❖', '❖'], { d: 70, k: 0.82 })}${gStars(10)}`,
   // เซียมซี: โคมแดงแกว่ง + กระบอกเซียมซีเขย่า
+  // ดูลายมือ: ฝ่ามือคู่ซ้าย-ขวา เส้นลายมือค่อยๆ ถูกขีดขึ้นมา + ประกายลอยขึ้น
+  palm: () => `${gPair(PALM, PALM, 'palm')}${gRise(['✦', '✧', '✦', '✧', '✦', '✧'])}${gStars(8)}`,
+  // เลขศาสตร์: ตัวเลข 1–9 เรียงเป็นวงโคจร + ตัวเลขลอยขึ้น
+  numer: () => `${gOrbit(['1', '2', '3', '4', '5', '6', '7', '8', '9'], { d: 110, k: 0.88, st: 1 })}${gRise(['3', '7', '9', '1', '5', '8'])}${gStars(8)}`,
+  // ทำนายฝัน: เมฆคู่ลอยเอื่อย + จันทร์/ดาวลอยขึ้นช้าๆ + คลื่นหมอก
+  dream: () => `${gPair(CLOUD, CLOUD, 'cloud')}${gRise(['☾', '✦', '☾', '✧', '☾', '✦'])}${gRipple()}${gStars(10)}`,
+  // จิตสัมผัส: ออร่าเป็นวงคลื่นแผ่ออก + จุดพลังทั้ง 7 โคจร
+  intuit: () => `${gRipple()}${gOrbit(['◉', '◉', '◉', '◉', '◉', '◉', '◉'], { d: 90, k: 0.86, st: 1 })}${gRise(['✧', '✦', '✧', '✦'])}${gStars(8)}`,
   siamsi: () => `${gPair(LANTERN, LANTERN, 'hang lamp')}<span class="g-tube l">${TUBE}</span><span class="g-tube r">${TUBE}</span>${gStars(8)}`,
   // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
   num: () => `<span class="nu-grid">${['๔', '๙', '๒', '๓', '๕', '๗', '๘', '๑', '๖'].map((n, i) => `<b style="--i:${i}">${n}</b>`).join('')}</span>`,

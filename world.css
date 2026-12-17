@@ -679,3 +679,15 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 @keyframes gWind { 0% { transform: translate(calc(-30px * var(--d, 1)), 0) rotate(0); opacity: 0; } 12% { opacity: .95; } 100% { transform: translate(calc(var(--sh) * .7 * var(--d, 1)), calc(var(--sh) * .8)) rotate(calc(420deg * var(--d, 1))); opacity: 0; } }
 .lu-crescent { box-shadow: 0 0 46px hsl(225 40% 70% / .22), inset 0 0 46px hsl(225 40% 70% / .12); border: 1px solid hsl(225 40% 80% / .28); filter: none; }
 .g-mtn { clip-path: polygon(0 100%, 12% 50%, 22% 64%, 38% 16%, 50% 54%, 62% 16%, 78% 64%, 88% 50%, 100% 100%); }
+
+/* ดูลายมือ · ทำนายฝัน (ฝ่ามือคู่ / เมฆคู่ — เส้นลายมือขีดขึ้นช้าๆ เมฆลอยเอื่อย) */
+.g-pair.palm { bottom: 12%; width: clamp(56px, calc(var(--sh) * .3), 104px); font-size: 1rem; }
+.g-pair.palm svg { width: 100%; height: auto; }
+.g-pair.palm.r svg { transform: scaleX(-1); }
+.g-pair.palm .ol { fill: hsl(var(--h) 30% 34% / .22); stroke: hsl(var(--h) 34% 74% / .7); stroke-width: 2; stroke-linejoin: round; }
+.g-pair.palm .pl { fill: none; stroke: hsl(var(--h) 40% 82%); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: gPalm 7s ease-in-out infinite; }
+.g-pair.palm .pl:nth-of-type(3) { animation-delay: .8s; } .g-pair.palm .pl:nth-of-type(4) { animation-delay: 1.6s; }
+@keyframes gPalm { 0% { stroke-dashoffset: 100; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+.g-pair.cloud { bottom: 40%; width: clamp(80px, calc(var(--sh) * .42), 150px); font-size: 1rem; animation: stBob 7s ease-in-out infinite; }
+.g-pair.cloud svg { width: 100%; height: auto; }
+.g-pair.cloud .cl { fill: hsl(var(--h) 26% 80% / .2); stroke: hsl(var(--h) 34% 82% / .55); stroke-width: 1.6; }
