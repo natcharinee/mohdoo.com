@@ -662,7 +662,11 @@ frame.addEventListener('load', () => {
     onScroll();
   } catch (_) {}
 });
-$('frameBack').addEventListener('click', closeFrame);
+// ‹ กลับ = ถอยหนึ่งชั้นในหน้าที่เปิดอยู่ก่อน (เช่น หน้าศาสตร์ → รายการประเทศ) ไม่ใช่ปิดแผงกลับหน้าหลักทุกครั้ง · อยู่ชั้นบนสุดแล้วจึงปิดแผง
+$('frameBack').addEventListener('click', () => {
+  try { if (frame.contentWindow.mohdooBack?.()) return; } catch (_) {}
+  closeFrame();
+});
 // หน้า “ดูดวงตามประเภท” ขอเปิดหมวดหมู่หมอดู → ซ้อนแผงหมวดหมู่ไว้บนหน้านั้น กดกลับแล้วกลับมาหน้าเดิม
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.type !== 'mohdoo-cat') return;

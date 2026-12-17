@@ -260,12 +260,15 @@ const DECO = {
   // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
   num: () => `<span class="nu-grid">${['๔', '๙', '๒', '๓', '๕', '๗', '๘', '๑', '๖'].map((n, i) => `<b style="--i:${i}">${n}</b>`).join('')}</span>`,
 };
-// ศาสตร์ไทย 7 ศาสตร์ใช้ภาพวาดเฉพาะศาสตร์ (assets/stage/<id>.webp) + ประกายบน canvas แทนฉากรอบแม่หมอ · เอฟเฟกต์อยู่ใน art-stage.js
-const ART_STAGES = ['thai-astro', 'seven-nine', 'signature', 'taksa-mahayuk', 'taksa', 'brahma-cards', 'siamsi'];
+// ศาสตร์ไทย 7 + จีน 8 ศาสตร์ใช้ภาพวาดเฉพาะศาสตร์ (assets/stage/<id>.webp) + ประกายบน canvas แทนฉากรอบแม่หมอ · เอฟเฟกต์อยู่ใน art-stage.js
+const ART_STAGES = ['thai-astro', 'seven-nine', 'signature', 'taksa-mahayuk', 'taksa', 'brahma-cards', 'siamsi', 'bazi', 'ziwei', 'iching', 'mianxiang', 'fengshui', 'qimen', 'meihua'];
 function stageHTML(sciId) {
   const k = STAGES[sciId];
   if (!k) return '';
-  if (ART_STAGES.includes(sciId)) return `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="art-stage" data-art="${sciId}" width="1200" height="800" tabindex="-1"></canvas></div>`;
+  if (ART_STAGES.includes(sciId)) {
+    const art = sciId === 'siamsi' && state.f === 'china' ? 'cn-siamsi' : sciId; // เซียมซีมี id เดียว แต่เปิดจากหมวดจีนใช้ภาพกระบอกไม้เซียมซีแบบจีน
+    return `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="art-stage" data-art="${art}" width="1200" height="800" tabindex="-1"></canvas></div>`;
+  }
   return `<div class="wl-stage st-${k}" style="--h:${HUE[k] ?? 280}" aria-hidden="true"><span class="st-glow"></span>${DECO[k]()}<img class="st-seer" src="assets/seer.webp" alt="" width="840" height="840" decoding="async"></div>`;
 }
 function introHTML(sciId, name, isCards, svc, note, bookName = '') {
@@ -329,21 +332,13 @@ const COUNTRY_ZONES = [
   { name: 'เพื่อนบ้านอาเซียน', icon: '🛕', ids: ['myanmar', 'laos', 'cambodia'] },
   { name: 'ตะวันตก ตะวันออกกลาง และแอฟริกา', icon: '🌐', ids: ['europe', 'turkey', 'arab-persian', 'west-africa', 'madagascar'] },
 ];
-// แนะนำ: ศาสตร์เด่น (ไทย 1 + ที่ฮิต) กดแล้วเปิดหน้าศาสตร์นั้นเลย แก้รายการได้ที่นี่
-const FEATURED_SCIENCES = ['thai-astro', 'bazi', 'saju', 'tarot'];
-function featuredCard(s) {
-  return `<button class="wc-card fs-card" data-sci="${s.id}"><span class="wc-bg" aria-hidden="true">${regionIcon(s)}</span>
-    <span class="wc-left"><span class="wc-flag">${regionIcon(s)}</span><b>${esc(s.th)}</b></span>
-    <span class="wc-tx"><small>${esc(s.short || s.desc)}</small><span class="wc-sci"><i>${esc(regionText(s))}</i></span></span></button>`;
-}
 function renderCountries() {
   const r = regionOf(state.f);
   const top = $('worldCountries');
   const list = $('worldList');
   const count = (id) => WORLD_SCIENCES.filter((s) => s.regions.includes(id)).length;
   if (!r) {
-    const feat = FEATURED_SCIENCES.map((id) => WORLD_SCIENCES.find((x) => x.id === id)).filter(Boolean);
-    top.innerHTML = `<section class="wc-zone feature"><h3 class="wc-zh"><span>✦</span>แนะนำ</h3><div class="wc-grid">${feat.map(featuredCard).join('')}</div></section>` + COUNTRY_ZONES.map((z) => {
+    top.innerHTML = COUNTRY_ZONES.map((z) => {
       const regions = z.ids.map(regionOf).filter((x) => x && count(x.id));
       if (!regions.length) return '';
       return `<section class="wc-zone ${z.feature ? 'feature' : ''} ${regions.length === 4 ? 'quad' : ''}">
@@ -446,6 +441,15 @@ function setSciMeta(s) {
   set('meta[property="og:description"]', 'content', desc);
   set('meta[property="og:url"]', 'content', url);
 }
+// ปุ่ม ‹ กลับ บนแถบของแผงโทรศัพท์ (script.js) เรียกใช้: ถอยทีละชั้นในหน้านี้ก่อน (หน้าต่างรายละเอียด → หน้าแนะนำศาสตร์ → หมวด/ประเทศ → ทั้งหมด)
+// คืน true = ถอยแล้ว · false = อยู่ชั้นบนสุดแล้ว ให้แผงปิดเองกลับหน้าก่อนหน้า
+window.mohdooBack = () => {
+  if (dlg.open) { dlg.close(); return true; }
+  const b = document.querySelector('[data-back-intro]') || document.querySelector('[data-back]');
+  if (!b) return false;
+  b.click();
+  return true;
+};
 // ---------- คลิกทั้งหน้า ----------
 document.addEventListener('click', (e) => {
   const t = e.target;
