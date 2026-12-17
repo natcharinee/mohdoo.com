@@ -526,6 +526,7 @@ window.mohdooOpen = (search) => {
     render();
     applyDeepLink(q);
     window.scrollTo({ top: 0 });
+    window.ArtStage?.fit?.(); // ย่อฉากให้พอดีจอทันที ก่อนเฟดเข้า (เดิมวัดทีหลัง ฉากเลยหดกระโดดกลางเฟด)
   };
   const main = document.querySelector('main.page');
   if (!main || !main.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return true; }

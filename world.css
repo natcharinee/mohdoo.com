@@ -723,6 +723,9 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
    กว้างได้เกินคอลัมน์ข้อความ (ล้นสองข้างเท่ากัน) · ID ใน selector เพื่อชนะกฎ #worldList.fold ที่จำกัด max-width 640px */
 #worldList .wl-intro > .wl-stage.st-art { --sw: min(94vw, 1000px); --sh: min(clamp(280px, 62vh, 760px), calc(var(--sw) * .667)); width: var(--sw); max-width: none; left: 0; translate: none; align-self: center; margin: 0 0 clamp(12px, 2.5vh, 28px); }
 .wl-intro:has(.st-art) .wl-steps { display: none; }
+.wl-stage.st-art > canvas.art-stage { opacity: 0; transition: opacity .4s ease; }
+.wl-stage.st-art > canvas.art-stage.ready { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wl-stage.st-art > canvas.art-stage { transition: none; } }
 /* จอเตี้ย/กลาง: ให้ภาพเด่นที่สุด — ตัดย่อหน้าที่สองกับแถว "เด่นเรื่อง" ออก (ย่อหน้าแรกพอสื่อความหมาย) แล้วเอาที่แนวตั้งไปให้ฉาก */
 @media (max-height: 960px) {
   .wl-intro:has(.st-art) p + p, .wl-intro:has(.st-art) .wl-good { display: none; }
