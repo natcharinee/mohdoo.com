@@ -723,5 +723,10 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
    กว้างได้เกินคอลัมน์ข้อความ (ล้นสองข้างเท่ากัน) · ID ใน selector เพื่อชนะกฎ #worldList.fold ที่จำกัด max-width 640px */
 #worldList .wl-intro > .wl-stage.st-art { --sw: min(94vw, 1000px); --sh: min(clamp(280px, 62vh, 760px), calc(var(--sw) * .667)); width: var(--sw); max-width: none; left: 0; translate: none; align-self: center; margin: 0 0 clamp(12px, 2.5vh, 28px); }
 .wl-intro:has(.st-art) .wl-steps { display: none; }
+/* จอเตี้ย/กลาง: ให้ภาพเด่นที่สุด — ตัดย่อหน้าที่สองกับแถว "เด่นเรื่อง" ออก (ย่อหน้าแรกพอสื่อความหมาย) แล้วเอาที่แนวตั้งไปให้ฉาก */
+@media (max-height: 960px) {
+  .wl-intro:has(.st-art) p + p, .wl-intro:has(.st-art) .wl-good { display: none; }
+  .wl-intro:has(.st-art) p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
 .wl-stage.st-art .st-glow { background: radial-gradient(closest-side, rgba(150, 100, 230, .3), rgba(120, 80, 210, .1) 55%, transparent); }
 .wl-stage.st-art > canvas.art-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
