@@ -154,7 +154,7 @@ const DECO = {
   lunar: () => `<span class="lu-crescent"></span><span class="lu-arch">${['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'].map((m, i) => { const a = Math.PI - (i * Math.PI) / 7; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}">${m}</i>`; }).join('')}</span>
     <span class="lu-stars">${rng(16).map((i) => `<s style="--i:${i};--x:${(i * 37) % 97 + 1}%;--y:${(i * 53) % 71 + 4}%"></s>`).join('')}</span>`,
   // ทักษาตั้งชื่อ: พยัญชนะไทยลอยขึ้นเหมือนหิ่งห้อย + ตัวหนังสือ 8 ทักษาเรียงเป็นแผ่นป้ายเล็ก
-  name: () => `<span class="nm-letters">${'กขคงจชดตนบปมยรลวสหอ'.split('').map((c, i) => `<s style="--i:${i};--x:${i % 2 ? 66 + ((i * 7) % 28) : 4 + ((i * 11) % 28)}%">${c}</s>`).join('')}</span>
+  name: () => `<span class="nm-letters">${[0x01, 0x02, 0x04, 0x07, 0x08, 0x0a, 0x14, 0x15, 0x19, 0x1a, 0x1b, 0x21, 0x22, 0x23, 0x25, 0x27, 0x2a, 0x2b, 0x2d].map((n) => String.fromCharCode(0x0e00 + n)).map((c, i) => `<s style="--i:${i};--x:${i % 2 ? 66 + ((i * 7) % 28) : 4 + ((i * 11) % 28)}%">${c}</s>`).join('')}</span>
     <span class="nm-tags">${['บริวาร', 'อายุ', 'เดช', 'ศรี', 'มูละ', 'อุตสาหะ', 'มนตรี', 'กาลกิณี'].map((t, i) => `<em style="--i:${i}">${t}</em>`).join('')}</span>`,
   // ลายเซ็นมงคล: เส้นลายเซ็นวาดวนเองแล้วจางหาย · ปากกา · ประกายดาว
   sign: () => `<svg class="sg-line" viewBox="0 0 420 150" preserveAspectRatio="none"><path pathLength="100" d="M8 112C40 28 78 28 70 84s40 46 78 -2 34 -62 64 -22-28 62 10 52 52-70 86-34 36 40 76-10c12-14 24-26 34-30"/><path pathLength="100" class="u" d="M30 132C120 118 250 138 396 120"/></svg>
