@@ -691,3 +691,14 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 .g-pair.cloud { bottom: 40%; width: clamp(80px, calc(var(--sh) * .42), 150px); font-size: 1rem; animation: stBob 7s ease-in-out infinite; }
 .g-pair.cloud svg { width: 100%; height: auto; }
 .g-pair.cloud .cl { fill: hsl(var(--h) 26% 80% / .2); stroke: hsl(var(--h) 34% 82% / .55); stroke-width: 1.6; }
+
+/* ฮวงจุ้ย: หล่อเผ่าเส้นบางสามวงหมุนสวนทางกัน */
+.g-lp { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(var(--sh) * 1.08); height: calc(var(--sh) * 1.08); z-index: 0; overflow: visible; color: hsl(var(--h) 40% 88%);
+  -webkit-mask: radial-gradient(closest-side, #000 86%, transparent 100%); mask: radial-gradient(closest-side, #000 86%, transparent 100%); }
+.g-lp g { transform-origin: 100px 100px; }
+.g-lp .a { animation: gSpin 150s linear infinite; } .g-lp .b { animation: gSpin 110s linear infinite reverse; } .g-lp .c { animation: gSpin 80s linear infinite; }
+.g-lp circle { fill: none; stroke: currentColor; stroke-width: 1; opacity: .6; }
+.g-lp line { stroke: currentColor; stroke-width: 1; opacity: .7; }
+.g-lp text { fill: currentColor; text-anchor: middle; dominant-baseline: middle; font: 500 11px "Noto Sans Symbols", "Noto Sans SC", "PingFang SC", system-ui, sans-serif; font-variant-emoji: text; opacity: 1; paint-order: stroke; }
+.g-lp .c text { font-size: 12px; }
+.g-lp .b text { font-size: 17px; }

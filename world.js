@@ -153,6 +153,13 @@ const LOTUS = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="rp" 
 const PALM = '<svg viewBox="0 0 80 132" aria-hidden="true"><path class="ol" d="M30 124C16 110 14 92 12 76L8 52c-1-6 6-7 8-1l6 15V22c0-7 9-7 9 0l1 36 2-48c0-7 9-7 9 0l1 46 4-42c0-7 9-7 9 0l-1 44 6-28c1-6 9-5 8 1l-4 40c4 14 4 30-4 42-6 10-18 16-32 12z"/><path class="pl" pathLength="100" d="M26 70C38 60 52 62 66 68"/><path class="pl" pathLength="100" d="M24 84C40 78 54 84 66 92"/><path class="pl" pathLength="100" d="M28 68C26 90 34 108 48 118"/></svg>';
 const CLOUD = '<svg viewBox="0 0 120 60" aria-hidden="true"><path class="cl" d="M26 52C10 52 4 40 12 31c6-7 15-6 19-1 2-14 14-24 28-24 13 0 23 8 26 19 12-3 24 4 24 16 0 8-6 11-14 11z"/></svg>';
 const rng = (n) => Array.from({ length: n }, (_, i) => i);
+// หล่อเผ่า (เข็มทิศฮวงจุ้ย): วงนอกขีดองศา · วงกลางโป๊ยข่วย 8 ทิศ · วงในเบญจธาตุ แต่ละวงหมุนสวนทางกันช้าๆ (เส้นบางสีเดียวทั้งภาพ)
+const LUOPAN = (() => {
+  const ticks = rng(72).map((i) => `<line x1="100" y1="${i % 6 ? 4.5 : 2}" x2="100" y2="${i % 6 ? 8 : 12}" transform="rotate(${i * 5} 100 100)"/>`).join('');
+  const tri = ['☰', '☱', '☲', '☳', '☴', '☵', '☶', '☷'].map((t, i) => `<text x="100" y="27" transform="rotate(${i * 45} 100 100)">${t}</text>`).join('');
+  const el = ['木', '火', '土', '金', '水'].map((t, i) => `<text x="100" y="64" transform="rotate(${i * 72} 100 100)">${t}</text>`).join('');
+  return `<svg class="g-lp" viewBox="0 0 200 200" aria-hidden="true"><g class="a"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="90"/>${ticks}</g><g class="b"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="62"/>${tri}</g><g class="c"><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="40"/>${el}</g></svg>`;
+})();
 
 // ---------- ชิ้นส่วนกลางของฉาก (แต่ละศาสตร์หยิบมาประกอบไม่ซ้ำกัน) ----------
 const ZOD = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
@@ -201,7 +208,7 @@ const DECO = {
   // โหงวเฮ้ง: ดวงตาคู่กะพริบ + เส้นสแกนใบหน้า + จุดตำแหน่งบนวงหน้า
   mianxiang: () => `${gPair('👁', '👁', 'eye')}<span class="g-scan"></span><span class="g-oval">${rng(10).map((i) => { const a = (i * Math.PI * 2) / 10; return `<s style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}"></s>`; }).join('')}</span>`,
   // ฮวงจุ้ย: หล่อผานหมุน + เข็มแกว่ง + ใบไม้ปลิวตามลม
-  fengshui: () => `<span class="g-luopan"></span><span class="g-needle"></span>${gRise(['🍃', '🍃', '🍃', '🍂', '🍃', '🍃', '🍃', '🍂'], { dn: 1, wind: 1 })}`,
+  fengshui: () => `${LUOPAN}${gRipple()}${gStars(10)}`,
   // ฉีเหมินตุนเจี่ย: สี่เหลี่ยมซ้อนหมุนสวนกัน + ประตู 8 บานสว่างไล่ทีละบาน
   qimen: () => `<span class="g-sq a"></span><span class="g-sq b"></span>${gOrbit(['休', '生', '傷', '杜', '景', '死', '驚', '開'], { k: 0.84, st: 1 })}`,
   // เหมยฮวา: กิ่งดอกบ๊วยสองมุม + กลีบดอกไม้ร่วงวน
