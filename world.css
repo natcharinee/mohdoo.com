@@ -10,9 +10,6 @@
 
 .w-card .svc-top h3 { margin-bottom: 0; }
 .w-intl { font-size: .74rem; color: var(--lilac, #e3b3ff); line-height: 1.4; }
-.w-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.w-tags.center { justify-content: center; margin: -4px 0 6px; }
-.w-tags span { padding: 2px 10px; border-radius: 999px; font-size: .72rem; color: var(--gold-2); background: rgba(245, 201, 107, .08); border: 1px solid rgba(245, 201, 107, .25); }
 .w-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .info-only { font-size: .78rem; color: var(--muted); }
 
@@ -84,9 +81,9 @@
 .wc-card b { font-size: 1.02rem; font-weight: 500; color: var(--gold-2); }
 .wc-card small { font-size: .74rem; line-height: 1.5; color: var(--muted); font-weight: 300; min-height: 3em; }
 .wc-card em { font-style: normal; font-size: .74rem; color: var(--lilac); margin-top: 2px; }
-.wc-back { display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 999px; font-size: .86rem; color: var(--lilac); border: 1px solid var(--line); background: rgba(0, 0, 0, .25); }
+.wc-back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 0 10px; padding: 6px 14px; border-radius: 999px; font-size: .86rem; color: var(--lilac); border: 1px solid var(--line); background: rgba(0, 0, 0, .25); }
 .wc-hero { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; margin-bottom: 14px; border-radius: 18px;
-  background: linear-gradient(120deg, rgba(245, 201, 107, .14), rgba(177, 76, 255, .18)); border: 1px solid var(--line); }
+  background: linear-gradient(120deg, rgba(139, 92, 246, .16), rgba(177, 76, 255, .18)); border: 1px solid var(--line); }
 .wc-hero .wc-flag { font-size: 2.6rem; }
 .wc-hero h2 { font-size: 1.3rem; font-weight: 500; color: var(--gold-2); line-height: 1.4; }
 .wc-hero p { font-size: .8rem; color: var(--muted); }
@@ -94,8 +91,7 @@
 .w-short { font-size: .88rem; line-height: 1.6; color: var(--text); }
 .w-good { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .w-good small { font-size: .72rem; color: var(--muted); margin-right: 2px; }
-.w-good span { padding: 3px 10px; border-radius: 999px; font-size: .76rem; color: #2a1503; font-weight: 500; background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
-.w-card .w-tags span { font-size: .68rem; opacity: .85; }
+.w-good span { padding: 3px 10px; border-radius: 999px; font-size: .76rem; color: var(--text); font-weight: 500; background: rgba(139, 92, 246, .2); border: 1px solid rgba(227, 179, 255, .22); } /* ป้าย ไม่ใช่ปุ่ม → ไม่ใช้สีทอง */
 @media (min-width: 700px) { .wc-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
 /* การ์ดประเทศ: ธงและตัวอักษรใหญ่ขึ้น */
 .wc-card { position: relative; overflow: hidden; align-items: center; text-align: center; gap: 8px; padding: 18px 12px 16px; }
@@ -184,7 +180,7 @@
 .w-cat b { font-size: 1.15rem; font-weight: 600; margin-top: 0; text-shadow: 0 0 10px rgba(245, 201, 107, .3); }
 .w-cat small { font-size: .82rem; color: #d9c4ff; -webkit-line-clamp: 2; }
 .w-cat-types { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.w-cat-types i { font-style: normal; padding: 2px 9px; border-radius: 999px; font-size: .72rem; color: #eadcff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(227, 179, 255, .25); }
+.w-cat-types i { font-style: normal; padding: 2px 9px; border-radius: 999px; font-size: .75rem; color: #eadcff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(227, 179, 255, .25); }
 .w-cat-types i.more { color: var(--gold-2); border-color: rgba(245, 201, 107, .45); }
 @media (min-width: 700px) {
   .w-cat-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -222,9 +218,6 @@
 .ws-foot strong { color: var(--gold); }
 .ws-foot em { margin-left: auto; font-style: normal; font-size: 1.3rem; color: var(--gold); }
 .wc-crumb { font-size: .76rem !important; color: var(--lilac) !important; }
-.wc-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 14px; text-align: left; }
-.wc-cats small { width: 100%; font-size: .78rem; color: var(--muted); }
-.wc-cats button { padding: 6px 12px; border-radius: 999px; font-size: .82rem; color: var(--gold-2); border: 1px solid rgba(245, 201, 107, .45); background: rgba(245, 201, 107, .08); }
 .wc-note { margin: 4px 0 18px; font-size: .76rem; color: var(--muted); text-align: center; }
 .w-pkg-get { font-size: .8rem; color: var(--muted); line-height: 1.5; margin: -2px 0 6px; }
 .w-tiers b.tbd { color: #ffcf8a; font-weight: 500; }
@@ -327,7 +320,7 @@ main.page:has(.wl-intro) .page-head { margin-bottom: 0; }
 .wl-intro p + p { margin-top: 6px; }
 .wl-good { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
 .wl-good b { font-weight: 500; color: var(--gold-2, #ffe7a8); font-size: .9rem; margin-right: 2px; }
-.wl-good span { padding: 4px 12px; border-radius: 999px; font-size: .84rem; color: #2a1503; background: linear-gradient(135deg, #ffe7a8, #f5c96b); }
+.wl-good span { padding: 4px 12px; border-radius: 999px; font-size: .84rem; color: var(--text); background: rgba(139, 92, 246, .2); border: 1px solid rgba(227, 179, 255, .22); }
 
 /* คอลัมน์แคบ (ขนาดแอปมือถือ): พัดไพ่เล็กลงให้พอดีกว้าง ไม่ล้นจอ */
 .wl-fan { --h: min(230px, 31vw); height: var(--h); margin-bottom: 30px; }
@@ -728,4 +721,4 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 /* ===== ฉากภาพวาดของศาสตร์ไทย 7 ศาสตร์ (art-stage.js): ภาพโปร่งใสอัตราส่วน 3:2 + ประกายบน canvas · ไม่มีรูปแม่หมอ ===== */
 .wl-stage.st-art { --sh: min(clamp(260px, 52vh, 580px), calc(min(94vw, 900px) * .667)); width: min(94vw, 900px); left: 50%; translate: -50% 0; margin-bottom: clamp(16px, 3vh, 32px); }
 .wl-stage.st-art .st-glow { background: radial-gradient(closest-side, rgba(150, 100, 230, .3), rgba(120, 80, 210, .1) 55%, transparent); }
-.wl-stage.st-art > canvas.art-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: none; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wl-stage.st-art > canvas.art-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }

@@ -92,7 +92,6 @@ function scienceCard(s, i) {
       <div><h3>${esc(s.th)}</h3><p class="w-intl">${esc(s.intl)}</p></div></div>
     <p class="w-short">${esc(s.short || s.desc)}</p>
     ${s.good ? `<div class="w-good"><small>เหมาะกับ</small>${s.good.map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}
-    <div class="w-tags"><span>📍 ${esc(regionText(s))}</span>${s.methods.map((m) => `<span>${WORLD_METHODS.find((x) => x.id === m).icon} ${methodName(m)}</span>`).join('')}</div>
     <div class="svc-foot">
       <span class="price">${hasPkg ? (price != null ? `เริ่มต้น<strong>${baht(price)}</strong>` : 'แพ็กเกจ<strong>รอเปิดจอง</strong>') : '<span class="info-only">มีเฉพาะข้อมูล</span>'}</span>
       ${hasPkg ? `<button class="btn-gold" data-sci="${s.id}">ดูแพ็กเกจ</button>` : `<button class="btn-ghost" data-sci="${s.id}">รู้จักศาสตร์นี้</button>`}
@@ -145,7 +144,7 @@ const STAGES = { 'thai-astro': 'astro', 'taksa-mahayuk': 'lunar', taksa: 'name',
   bazi: 'bazi', ziwei: 'ziwei', iching: 'iching', mianxiang: 'mianxiang', fengshui: 'fengshui', qimen: 'qimen', meihua: 'meihua', omikuji: 'omikuji', saju: 'saju',
   jyotisha: 'jyotisha', prashna: 'prashna', vastu: 'vastu', western: 'western', uranian: 'uranian', 'lao-horo': 'lao', mahabote: 'mahabote', 'khmer-horo': 'khmer',
   'brahma-cards': 'brahma', coffee: 'coffee', raml: 'raml', 'sho-mo': 'shomo', ifa: 'ifa', sikidy: 'sikidy', siamsi: 'siamsi',
-  palmistry: 'palm', numerology: 'numer', dream: 'dream', intuitive: 'intuit' };
+  tarot: 'tarot', lenormand: 'lenormand', palmistry: 'palm', numerology: 'numer', dream: 'dream', intuitive: 'intuit' };
 // สีประจำฉาก (hue) · ไม่ระบุ = ม่วงมาตรฐาน
 const HUE = { bazi: 6, ziwei: 262, iching: 165, mianxiang: 32, fengshui: 140, qimen: 38, meihua: 335, omikuji: 355, saju: 215, jyotisha: 24, prashna: 188, vastu: 120, western: 245, uranian: 195,
   lao: 28, mahabote: 48, khmer: 335, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 345, siamsi: 2, brahma: 268, palm: 18, numer: 250, dream: 258, intuit: 290, lunar: 225, name: 200, sign: 300, num: 320 };
@@ -260,8 +259,9 @@ const DECO = {
   // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
   num: () => `<span class="nu-grid">${['๔', '๙', '๒', '๓', '๕', '๗', '๘', '๑', '๖'].map((n, i) => `<b style="--i:${i}">${n}</b>`).join('')}</span>`,
 };
-// ศาสตร์ไทย 7 + จีน 8 ศาสตร์ใช้ภาพวาดเฉพาะศาสตร์ (assets/stage/<id>.webp) + ประกายบน canvas แทนฉากรอบแม่หมอ · เอฟเฟกต์อยู่ใน art-stage.js
-const ART_STAGES = ['thai-astro', 'seven-nine', 'signature', 'taksa-mahayuk', 'taksa', 'brahma-cards', 'siamsi', 'bazi', 'ziwei', 'iching', 'mianxiang', 'fengshui', 'qimen', 'meihua'];
+// ศาสตร์ไทย 7 + จีน 8 + ญี่ปุ่นถึงมาดากัสการ์ 17 ศาสตร์ใช้ภาพวาดเฉพาะศาสตร์ (assets/stage/<id>.webp) + ประกายบน canvas แทนฉากรอบแม่หมอ · เอฟเฟกต์อยู่ใน art-stage.js
+const ART_STAGES = ['thai-astro', 'seven-nine', 'signature', 'taksa-mahayuk', 'taksa', 'brahma-cards', 'siamsi', 'bazi', 'ziwei', 'iching', 'mianxiang', 'fengshui', 'qimen', 'meihua',
+  'omikuji', 'saju', 'jyotisha', 'prashna', 'vastu', 'mahabote', 'lao-horo', 'khmer-horo', 'sho-mo', 'tarot', 'lenormand', 'uranian', 'western', 'coffee', 'raml', 'ifa', 'sikidy'];
 function stageHTML(sciId) {
   const k = STAGES[sciId];
   if (!k) return '';
@@ -280,7 +280,7 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '') {
   const fan = fanOn ? `<div class="wl-fan" aria-hidden="true">${['00', '06', '01', '17', '19', '21', '10'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
   const how = isCards
     ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
-  const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(bookTitle(svc.name, bookName))}">ทำนายดวง</button>`
+  const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(bookTitle(svc.name, bookName))}">เริ่มทำนายดวง</button>`
     : svc ? '<button class="btn-gold" data-app-only>ทำนายดวงได้บน app</button>'
     : '<button class="btn-gold" data-notify>แจ้งเตือนเมื่อเปิดให้บริการ</button>';
   return `<div class="wl-intro wl-full${fanOn ? ' has-fan' : ''}">${fan}${fanOn ? '' : stageHTML(sciId)}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
@@ -348,10 +348,8 @@ function renderCountries() {
     return;
   }
   const sci = WORLD_SCIENCES.filter((s) => s.regions.includes(r.id));
-  const cats = [...new Set(sci.flatMap((s) => s.categoryIds))].map(catOf).filter(Boolean);
   top.innerHTML = `<button class="wc-back" data-back>‹ ทุกประเทศ</button>
-    <div class="wc-hero"><span class="wc-flag">${r.icon}</span><div><h2>${esc(r.name)}</h2><p>${sci.map((s) => esc(s.th)).join(' · ')}</p></div></div>
-    ${cats.length ? `<div class="wc-cats"><small>หมวดที่เกี่ยวข้อง</small>${cats.map((c) => `<button data-go-cat="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}</div>` : ''}`;
+    <div class="wc-hero"><span class="wc-flag">${r.icon}</span><div><h2>${esc(r.name)}</h2><p>${sci.map((s) => esc(s.th)).join(' · ')}</p></div></div>`;
   const shown = sci;
   list.hidden = false;
   list.innerHTML = shown.length ? shown.map(scienceCard).join('') : '<p class="empty wl-full">ไม่มีศาสตร์สำหรับเรื่องนี้ในประเทศนี้ ลองเลือก “ทั้งหมด”</p>';
@@ -369,7 +367,6 @@ function openDetail(id, opt = '') {
   const cats = s.categoryIds.map(catOf).filter(Boolean);
   $('wdBody').innerHTML = `
     <div class="book-head"><div class="book-icon">${regionIcon(s)}</div><h2 id="wdTitle">${esc(s.th)}</h2><p class="w-intl">${esc(s.intl)}</p></div>
-    <div class="w-tags center"><span>📍 ${esc(regionText(s))}</span>${s.methods.map((m) => `<span>${WORLD_METHODS.find((x) => x.id === m).icon} ${methodName(m)}</span>`).join('')}</div>
     <dl class="book-detail">
       <dt>ศาสตร์นี้คืออะไร</dt><dd>${esc(s.desc)}</dd>
       <dt>วิธีดู</dt><dd>${s.methods.map(methodName).join(' · ')}${s.forms ? ` — ${esc(s.forms)}` : ''}</dd>
@@ -508,10 +505,35 @@ if (pathSci && !q0.get('sci')) {
     history.replaceState(null, '', '/world.html');
   }
 }
-if (q0.get('sci')) {
-  // บนคอม (อยู่ในกรอบขวา) เลือกศาสตร์จากประเทศ: แสดงหน้าแนะนำเหมือนดูดวงตามประเภท · ศาสตร์ที่ยังไม่มีแพ็กเกจเปิดใช้หน้ารายละเอียดเดิม
-  const s0 = sciOf(q0.get('sci'));
-  if (s0 && state.mode === 'region' && !q0.get('opt')) showSciIntro(s0);
-  else openDetail(q0.get('sci'), q0.get('opt') || '');
+// เปิดศาสตร์/แพ็กเกจตามพารามิเตอร์ใน URL (ใช้ตอนโหลดหน้า และตอนเมนูซ้ายสั่งเปลี่ยนศาสตร์โดยไม่โหลดหน้าใหม่)
+function applyDeepLink(q) {
+  if (q.get('sci')) {
+    // บนคอม (อยู่ในกรอบขวา) เลือกศาสตร์จากประเทศ: แสดงหน้าแนะนำเหมือนดูดวงตามประเภท · ศาสตร์ที่ยังไม่มีแพ็กเกจเปิดใช้หน้ารายละเอียดเดิม
+    const s0 = sciOf(q.get('sci'));
+    if (s0 && state.mode === 'region' && !q.get('opt')) showSciIntro(s0);
+    else openDetail(q.get('sci'), q.get('opt') || '');
+  } else if (q.get('pkg')) openPackage(q.get('pkg'));
 }
-else if (q0.get('pkg')) openPackage(q0.get('pkg'));
+applyDeepLink(q0);
+
+// เมนูซ้าย (script.js) สั่งเปลี่ยนศาสตร์ในกรอบนี้: ไม่โหลดหน้าใหม่ (ไม่กะพริบ) · เนื้อหาเดิมจางออก → เปลี่ยน → เลื่อนขึ้นมาใหม่
+window.mohdooOpen = (search) => {
+  const q = new URLSearchParams(search);
+  const swap = () => {
+    if (dlg.open) dlg.close();
+    history.replaceState(null, '', '/world.html' + search);
+    readURL();
+    render();
+    applyDeepLink(q);
+    window.scrollTo({ top: 0 });
+  };
+  const main = document.querySelector('main.page');
+  if (!main || !main.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return true; }
+  main.getAnimations().forEach((a) => a.cancel());
+  main.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+    swap();
+    main.getAnimations().forEach((a) => a.cancel());
+    main.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  });
+  return true;
+};

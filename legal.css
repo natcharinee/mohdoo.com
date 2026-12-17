@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; }
 .legal-nav { gap: 4px; padding: 4px; border-radius: 999px; background: rgba(30, 16, 70, .6); border: 1px solid rgba(245, 201, 107, .16); }
 .legal-nav .nav-link {
   color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap;
-  padding: 6px 14px; border-radius: 999px; transition: color .2s, background .2s;
+  padding: 6px 14px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; transition: color .2s, background .2s;
 }
 .legal-nav .nav-link:hover { color: var(--gold-2); }
 .legal-nav .nav-link[aria-current="page"] {
@@ -111,6 +111,7 @@ html { scroll-behavior: smooth; }
   .legal-page .logo { font-size: 1.45rem; justify-content: center; }
   .legal-nav { justify-content: space-between; }
   .legal-nav .nav-link { flex: 1 1 auto; text-align: center; padding: 6px 4px; font-size: 12.5px; white-space: nowrap; }
+  .legal-nav { flex-wrap: wrap; border-radius: 22px; }
   .legal { padding: 18px 16px 64px; }
   .legal h2 { font-size: 18px; margin-top: 36px; scroll-margin-top: 120px; }
   .legal .toc { grid-template-columns: 1fr; }
@@ -178,3 +179,7 @@ html { scroll-behavior: smooth; }
 .legal .faq summary::after { content: '+'; color: var(--gold); transition: transform .2s; }
 .legal .faq details[open] summary::after { transform: rotate(45deg); }
 .legal .faq details p { padding-bottom: 14px; }
+
+/* พื้นที่แตะของสารบัญ/โลโก้ในหน้ากฎหมาย อย่างน้อย 40px */
+.toc a { display: block; padding-block: 8px; }
+.legal-page .logo { min-height: 40px; }
