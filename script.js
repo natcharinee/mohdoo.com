@@ -635,6 +635,15 @@ function openFrame(href) {
   if (!isAppPage(href)) return;
   $('frameTitle').textContent = APP_PAGES[pageOf(href)];
   $('framePanel').dataset.page = pageOf(href);
+  // เปลี่ยนศาสตร์จากเมนูซ้ายขณะหน้า world เปิดอยู่แล้ว → สลับเนื้อหาในกรอบเดิมแบบค่อยๆ เฟด แทนการโหลดหน้าใหม่ (ไม่กะพริบ)
+  try {
+    const w = frame.contentWindow;
+    if (pageOf(href) === 'world.html' && pageOf(frame.src) === 'world.html' && w.document.readyState === 'complete' && w.mohdooOpen) {
+      w.mohdooOpen(new URL(href, location.href).search);
+      openPanel('framePanel');
+      return;
+    }
+  } catch (_) {}
   frame.src = href;
   openPanel('framePanel');
 }

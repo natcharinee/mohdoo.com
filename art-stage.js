@@ -3,9 +3,11 @@
 // ใช้งาน: world.js ใส่ <canvas> ให้ แล้วไฟล์นี้ดูแลเอง (ดู DOM ด้วย MutationObserver · วนเฉพาะตอนมี canvas บนหน้า)
 // แตะ/กดที่ภาพ = เล่นเอฟเฟกต์ใหม่ · prefers-reduced-motion = แสดงภาพนิ่ง (แตะแล้วเล่นครั้งเดียว) · พักการวาดเมื่อแท็บถูกซ่อนหรือภาพไม่อยู่บนจอ
 (() => {
-  // 0–6 = ศาสตร์ไทย · 7–14 = ศาสตร์จีน (cn-siamsi = เซียมซีเมื่อเปิดจากหมวดจีน)
+  // 0–6 = ศาสตร์ไทย · 7–14 = ศาสตร์จีน (cn-siamsi = เซียมซีเมื่อเปิดจากหมวดจีน) · 15–31 = ศาสตร์ประเทศอื่น
   const IDS = ['thai-astro', 'seven-nine', 'signature', 'taksa-mahayuk', 'taksa', 'brahma-cards', 'siamsi',
-    'bazi', 'ziwei', 'iching', 'mianxiang', 'fengshui', 'qimen', 'meihua', 'cn-siamsi'];
+    'bazi', 'ziwei', 'iching', 'mianxiang', 'fengshui', 'qimen', 'meihua', 'cn-siamsi',
+    // 15–31 = ศาสตร์ญี่ปุ่นถึงมาดากัสการ์ (ลำดับตามไฟล์ภาพ 01–17)
+    'omikuji', 'saju', 'jyotisha', 'prashna', 'vastu', 'mahabote', 'lao-horo', 'khmer-horo', 'sho-mo', 'tarot', 'lenormand', 'uranian', 'western', 'coffee', 'raml', 'ifa', 'sikidy'];
   const W = 1200, H = 800;
   const { sin, cos, PI } = Math, tau = PI * 2;
   const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,7 +71,8 @@
       const f = (t * 0.45 + u + j * 0.028) % 1;
       spark(c, 762 + f * 205 + sin(9 * f) * 20, 242 - f * 280, (18 - j) * sin(PI * f));
     }
-    if (idx >= 7) drawChina(c, im, idx - 7, t, u, a, w);
+    if (idx >= 7 && idx < 15) drawChina(c, im, idx - 7, t, u, a, w);
+    else if (idx >= 15) drawGlobal(c, im, idx - 15, t, u, a, w);
     c.restore();
   }
 
@@ -130,6 +133,107 @@
       trace([[423, 65], [504, 34], [567, 36], [635, 21], [731, 57]]);
       for (let j = 0; j < 12; j++) { const p = (t * 0.45 + j * 0.083 + u) % 1; sp(565 + 140 * sin(j * 41) * (1 + p), 163 - 245 * p, 13 * sin(p * PI) * (1 + a)); }
     }
+  }
+
+  // เอฟเฟกต์ศาสตร์ญี่ปุ่น–มาดากัสการ์ (k = ลำดับไฟล์ภาพ 0–16) · 0–4 = ญี่ปุ่น เกาหลี อินเดีย ×3 · 5–16 = เมียนมาถึงมาดากัสการ์ · พิกัดอยู่ในพื้นที่ภาพ 1200×800
+  function drawGlobal(c, im, k, t, u, a, w) {
+    const sp = (x, y, r) => spark(c, x, y, r);
+    if (k < 5) {
+      const phase = t * 0.12 + u;
+      const glow = (x, y, r, v) => {
+        if (v <= 0) return;
+        const g = c.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, 'rgba(255,246,186,' + Math.min(0.94, v) + ')'); g.addColorStop(1, 'rgba(255,185,63,0)');
+        c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); sp(x, y, 25 * v);
+      };
+      const along = (pts, f) => { const n = pts.length, q = (f % 1) * n, i = Math.floor(q), p = pts[i], r = pts[(i + 1) % n]; return p.map((x, j) => x + (r[j] - x) * (q - i)); };
+      if (k === 0) { // โอมิคุจิ: ประกายที่ศาลเจ้า + กลีบซากุระร่วง
+        glow(520, 363, 60, 0.45 + 0.4 * cos(t * 3) + a * 0.4);
+        const y = 280 + 300 * ((phase * 2) % 1);
+        glow(622, y, 72, 0.52 * sin((y - 280) / 300 * PI));
+        for (let i = 0; i < 21; i++) {
+          const f = (phase + i * 0.237) % 1;
+          c.save(); c.translate(600 + (i % 2 ? 1 : -1) * (250 + 175 * sin(i * 37) ** 2) + 58 * sin(i + f * 6), 770 * f); c.rotate(i + f * 8);
+          c.globalAlpha = sin(PI * f) * (0.56 + 0.44 * a); c.fillStyle = i % 3 ? '#ffc1cc' : '#ead8ff';
+          c.beginPath(); c.moveTo(0, 13); c.bezierCurveTo(-17, 0, -7, -18, 0, -10); c.bezierCurveTo(7, -18, 17, 0, 0, 13); c.fill(); c.restore();
+        }
+      }
+      if (k === 1) { // ซาจู: แสงไล่ทีละเสา
+        for (let i = 0; i < 4; i++) {
+          const x = [225, 468, 704, 948][i], v = Math.max(0, cos(tau * (phase - i / 4))) ** 4;
+          c.save(); c.globalAlpha = v * 0.35;
+          const g = c.createLinearGradient(x - 105, 0, x + 105, 0);
+          g.addColorStop(0, '#ffc67900'); g.addColorStop(0.5, '#fffbbb'); g.addColorStop(1, '#ffc67900');
+          c.fillStyle = g; c.fillRect(x - 105, 113, 210, 470); c.restore();
+          glow(x, 396 + 40 * cos(w + i), 96, v);
+        }
+        sp(1090, 330, 9 + 10 * a + 7 * sin(w * 3));
+      }
+      if (k === 2) { // โชติษะ/กุณฑลี: แสงวิ่งตามสี่มุมผัง
+        const pts = [[600, 104], [867, 400], [600, 686], [333, 400]];
+        for (let i = 0; i < 4; i++) {
+          const p = along(pts, phase + i / 4);
+          c.beginPath(); c.moveTo(600, 397); c.lineTo(p[0], p[1]); c.strokeStyle = 'rgba(255,202,94,' + (0.18 + a * 0.45) + ')'; c.lineWidth = 3; c.stroke();
+          glow(p[0], p[1], 45, 0.87);
+        }
+        glow(600, 397, 105, 0.43 + 0.22 * sin(w * 3) + a * 0.4);
+      }
+      if (k === 3) { // ปรัศนะ: ประกายวนรอบสองดวง
+        for (let i = 0; i < 2; i++) {
+          c.save(); c.translate(602, 320); c.rotate(i ? 0.68 : -0.68);
+          for (let j = 0; j < 20; j++) { const q = tau * phase * (i ? -1 : 1) - j * 0.021; sp(202 * cos(q), 82 * sin(q), 18 * (1 - j / 20) ** 2); }
+          c.restore();
+        }
+        glow(603, 318, 77, 0.55 + 0.32 * cos(w * 2) + 0.25 * a);
+      }
+      if (k === 4) { // วาสตุ: อักษร N E S W กับแสงพุ่งเข้าศูนย์กลาง
+        const dir = [[600, 34], [1120, 420], [600, 749], [80, 420]];
+        for (let i = 0; i < 4; i++) {
+          const [x, y] = dir[i], f = (phase + 0.25 * i) % 1;
+          c.save(); c.globalAlpha = 0.52 + 0.4 * sin(tau * f); c.fillStyle = '#ffdfa0'; c.textAlign = 'center'; c.font = 'bold 36px Georgia'; c.fillText('NESW'[i], x, y + 10); c.restore();
+          const v = Math.min(1, f * 4);
+          if (v < 1) { const X = x + (600 - x) * v, Y = y + (367 - y) * v; c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.strokeStyle = '#fff2b584'; c.lineWidth = 3; c.stroke(); glow(X, Y, 57, 1); }
+        }
+        glow(600, 367, 100, 0.38 + 0.4 * a);
+      }
+      return;
+    }
+    const j0 = k - 5, p = t * 0.13 + u;
+    const shine = (x, y, r, v) => {
+      if (v <= 0) return;
+      const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,248,183,' + Math.min(1, v) + ')'); g.addColorStop(1, '#ffb34400');
+      c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); sp(x, y, 30 * v);
+    };
+    const trail = (pts, rad = 70) => pts.forEach(([x, y], i) => shine(x, y, rad, Math.max(0, cos(tau * (p - i / pts.length))) ** pts.length));
+    if (j0 === 0) trail([[601, 395], [420, 520], [600, 520], [780, 520], [780, 635], [600, 635], [420, 635]], 100); // มหาโบเตะ: แสงไล่ตามช่องแถวสัตว์
+    if (j0 === 1) { const q = tau * p; shine(731 + 72 * cos(q), 442 + 72 * sin(q), 44, 1); shine(731, 442, 65, 0.45 + 0.4 * cos(q)); sp(237, 205, 14 + 10 * sin(w * 2)); } // โหราศาสตร์ลาว: แสงวนรอบดวงกลาง
+    if (j0 === 2) { // โหราศาสตร์เขมร: ดวงกลางเรือง + ประกายลอยขึ้น
+      shine(600, 330, 124, 0.5 + 0.45 * cos(w * 2));
+      for (let j = 0; j < 16; j++) { const f = (p + 0.132 * j) % 1; sp(600 + sin(4 * j) * (405 - 345 * f), 682 - 622 * f, 18 * sin(PI * f)); }
+    }
+    if (j0 === 3) for (let j = 0; j < 2; j++) { // ทิเบต (โม): แสงที่ลูกเต๋าสองลูก
+      const q = w * 3 + j * PI; shine(405 + 330 * j, 369 + 92 * j, 138, 0.48 + 0.47 * cos(q));
+      for (let i = 0; i < 5; i++) sp(405 + j * 330 + 125 * cos(q + i * 1.257), 369 + 92 * j + 61 * sin(q + i * 1.257), 8 + a * 12);
+    }
+    if (j0 === 4) { // ทาโรต์: แสงไล่สามใบ + ประกายแผ่ออกจากกลาง
+      trail([[202, 340], [600, 330], [957, 351]], 155);
+      for (let j = 0; j < 8; j++) { const q = j * PI / 4, f = p * 2 % 1; sp(600 + 160 * f * cos(q), 332 + 160 * f * sin(q), 21 * sin(PI * f)); }
+    }
+    if (j0 === 5) { const f = p * 2 % 1; shine(290 + 519 * f, 552 + 143 * f, 66, sin(PI * f)); shine(622, 557 - f * 388, 52, sin(f * PI)); sp(622, 90, 15 + 10 * cos(w * 3)); } // เลอนอร์ม็อง
+    if (j0 === 6) { c.save(); c.translate(600, 400); c.rotate(tau * p); c.strokeStyle = '#ffdc8f'; c.lineWidth = 3; c.beginPath(); c.moveTo(-325, 0); c.lineTo(325, 0); c.stroke(); sp(320, 0, 24); sp(-320, 0, 24); c.restore(); } // ยูเรเนียน: เข็มกวาด
+    if (j0 === 7) { for (let j = 0; j < 12; j++) { const q = tau * j / 12; shine(595 + 177 * cos(q), 386 + 177 * sin(q), 58, Math.max(0, cos(q - tau * p)) ** 10); } shine(595, 383, 92, 0.55 + 0.4 * cos(w * 2)); } // โหราศาสตร์ตะวันตก: แสงวิ่งรอบ 12 ราศี
+    if (j0 === 8) { // กากกาแฟ: ไอระลอกบางๆ
+      for (let j = 0; j < 4; j++) {
+        c.beginPath(); for (let m = 0; m <= 65; m++) { const f = m / 65; c.lineTo(446 + j * 96 + sin(f * 7 - w * 2 + j) * 36 * f, 390 - 435 * f); }
+        c.strokeStyle = 'rgba(255,239,234,' + (0.2 + 0.15 * sin(w * 2 + j) + 0.18 * a) + ')'; c.lineWidth = 7; c.shadowBlur = 13; c.shadowColor = '#fff'; c.stroke();
+      }
+    }
+    if (j0 === 9) { // อิลม์ อัลรอมล์: แสงไล่ตามเส้นทราย + ประกายไหลข้าม
+      trail([[300, 352], [456, 321], [456, 374], [620, 352], [776, 321], [776, 374]], 47);
+      for (let j = 0; j < 35; j++) { const f = (p + j * 0.081) % 1; sp(922 - f * 640, 434 + sin(j * 4) * 16, 6 * sin(f * PI)); }
+    }
+    if (j0 === 10) trail([[400, 334], [415, 420], [453, 512], [536, 572], [657, 572], [730, 512], [768, 420], [786, 334]]); // อีฟา: แสงไล่ตามโค้งเปลือกเมล็ด
+    if (j0 === 11) for (let j = 0; j < 4; j++) { const v = Math.max(0, cos(tau * (p - j / 4))) ** 5; for (const x of j % 2 ? [552, 639] : [591]) shine(x, 230 + j * 106, 45, v); } // ซิกิดี: แสงไล่ทีละแถว
   }
 
   const states = new WeakMap();
