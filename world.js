@@ -144,10 +144,10 @@ function pickSvc(ids) {
 const STAGES = { 'thai-astro': 'astro', 'taksa-mahayuk': 'lunar', taksa: 'name', signature: 'sign', 'seven-nine': 'num',
   bazi: 'bazi', ziwei: 'ziwei', iching: 'iching', mianxiang: 'mianxiang', fengshui: 'fengshui', qimen: 'qimen', meihua: 'meihua', omikuji: 'omikuji', saju: 'saju',
   jyotisha: 'jyotisha', prashna: 'prashna', vastu: 'vastu', western: 'western', uranian: 'uranian', 'lao-horo': 'lao', mahabote: 'mahabote', 'khmer-horo': 'khmer',
-  coffee: 'coffee', raml: 'raml', 'sho-mo': 'shomo', ifa: 'ifa', sikidy: 'sikidy', siamsi: 'siamsi' };
+  'brahma-cards': 'brahma', coffee: 'coffee', raml: 'raml', 'sho-mo': 'shomo', ifa: 'ifa', sikidy: 'sikidy', siamsi: 'siamsi' };
 // สีประจำฉาก (hue) · ไม่ระบุ = ม่วงมาตรฐาน
 const HUE = { bazi: 6, ziwei: 262, iching: 165, mianxiang: 32, fengshui: 140, qimen: 38, meihua: 335, omikuji: 355, saju: 215, jyotisha: 24, prashna: 188, vastu: 120, western: 245, uranian: 195,
-  lao: 28, mahabote: 48, khmer: 18, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 12, siamsi: 2, lunar: 225, name: 200, sign: 300, num: 320 };
+  lao: 28, mahabote: 48, khmer: 335, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 345, siamsi: 2, brahma: 268, lunar: 225, name: 200, sign: 300, num: 320 };
 const LOTUS = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="rp" cx="60" cy="70" rx="52" ry="7"/><g class="pt"><path d="M60 68C46 58 44 36 60 14c16 22 14 44 0 54z"/><path d="M58 68C40 66 24 52 22 34c20 2 34 14 36 34z"/><path d="M62 68c2-20 16-32 36-34-2 18-18 32-36 34z"/><path d="M56 69C36 72 14 64 6 50c20-4 40 2 50 19z"/><path d="M64 69c10-17 30-23 50-19-8 14-30 22-50 19z"/></g></svg>';
 const rng = (n) => Array.from({ length: n }, (_, i) => i);
 
@@ -231,6 +231,8 @@ const DECO = {
   ifa: () => `<span class="g-tray">${rng(16).map((i) => { const a = (i * Math.PI * 2) / 16; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}">${odu([i % 2, (i >> 1) % 2, (i >> 2) % 2])}</i>`; }).join('')}</span>${gRise(['✦', '✦', '✦', '✦', '✦', '✦'])}`,
   // ซิกิดี: ต้นเบาบับสองข้าง + เมล็ดแดงลอยประกาย
   sikidy: () => `<span class="g-sun"></span><span class="g-corner baobab l">${BAOBAB}</span><span class="g-corner baobab r">${BAOBAB}</span>${gRise(['●', '●', '●', '●', '●', '●', '●', '●'])}`,
+  // ไพ่พรหมญาณ: ไพ่เล็กเรียงเป็นซุ้มพลิกหน้าไล่กัน + กรอบสี่ทิศของพระพรหมหมุนช้า
+  brahma: () => `<span class="g-cards">${rng(6).map((i) => { const a = Math.PI - (i * Math.PI) / 5; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}"><b></b></i>`; }).join('')}</span>${gOrbit(['❖', '❖', '❖', '❖'], { d: 70, k: 0.82 })}${gStars(10)}`,
   // เซียมซี: โคมแดงแกว่ง + กระบอกเซียมซีเขย่า
   siamsi: () => `${gPair(LANTERN, LANTERN, 'hang lamp')}<span class="g-tube">${TUBE}</span>${gStars(8)}`,
   // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
@@ -246,13 +248,14 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '') {
   const guide = SCIENCE_GUIDE[sciId];
   // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาเป็นพัด · แต่ละชนิดใช้สำรับต่างกันให้เห็นความต่าง (ชั่วคราว: ยืมสำรับทาโรต์ 6 แบบที่มีอยู่ไปก่อน) · ศาสตร์อื่นใช้รูปแม่หมอเดิม
   const deck = FAN_DECK[sciId] || (sciId ? 'amethyst' : 'whiskers');
-  const fan = isCards ? `<div class="wl-fan" aria-hidden="true">${['00', '06', '01', '17', '19', '21', '10'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
+  const fanOn = isCards && !STAGES[sciId]; // ไพ่ที่มีฉากเฉพาะ (เช่น ไพ่พรหมญาณ) ใช้ฉากแทนพัดไพ่
+  const fan = fanOn ? `<div class="wl-fan" aria-hidden="true">${['00', '06', '01', '17', '19', '21', '10'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
   const how = isCards
     ? '<ol class="wl-steps"><li><b>ตั้งใจถาม</b><span>คิดคำถามในใจ 1 เรื่อง</span></li><li><b>เลือกไพ่ 3 ใบ</b><span>ตอนนี้ · กำลังจะเกิด · ผลลัพธ์</span></li><li><b>รับคำทำนาย</b><span>อ่านสรุปภาพรวมได้ทันที</span></li></ol>' : '';
   const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(bookTitle(svc.name, bookName))}">ทำนายดวง</button>`
     : svc ? '<button class="btn-gold" data-app-only>ทำนายดวงได้บน app</button>'
     : '<button class="btn-gold" data-notify>แจ้งเตือนเมื่อเปิดให้บริการ</button>';
-  return `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}${isCards ? '' : stageHTML(sciId)}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
+  return `<div class="wl-intro wl-full${fanOn ? ' has-fan' : ''}">${fan}${fanOn ? '' : stageHTML(sciId)}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
       <div class="wl-cta wl-full">${cta}</div>`;
 }
 
