@@ -260,9 +260,12 @@ const DECO = {
   // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
   num: () => `<span class="nu-grid">${['๔', '๙', '๒', '๓', '๕', '๗', '๘', '๑', '๖'].map((n, i) => `<b style="--i:${i}">${n}</b>`).join('')}</span>`,
 };
+// ศาสตร์ไทย 7 ศาสตร์ใช้ภาพวาดเฉพาะศาสตร์ (assets/stage/<id>.webp) + ประกายบน canvas แทนฉากรอบแม่หมอ · เอฟเฟกต์อยู่ใน art-stage.js
+const ART_STAGES = ['thai-astro', 'seven-nine', 'signature', 'taksa-mahayuk', 'taksa', 'brahma-cards', 'siamsi'];
 function stageHTML(sciId) {
   const k = STAGES[sciId];
   if (!k) return '';
+  if (ART_STAGES.includes(sciId)) return `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="art-stage" data-art="${sciId}" width="1200" height="800" tabindex="-1"></canvas></div>`;
   return `<div class="wl-stage st-${k}" style="--h:${HUE[k] ?? 280}" aria-hidden="true"><span class="st-glow"></span>${DECO[k]()}<img class="st-seer" src="assets/seer.webp" alt="" width="840" height="840" decoding="async"></div>`;
 }
 function introHTML(sciId, name, isCards, svc, note, bookName = '') {

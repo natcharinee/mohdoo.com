@@ -730,3 +730,8 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
   74%, 100% { transform: translateY(0) rotate(14deg); }
 }
 @media (prefers-reduced-motion: reduce) { .g-throw i { animation: none; } }
+
+/* ===== ฉากภาพวาดของศาสตร์ไทย 7 ศาสตร์ (art-stage.js): ภาพโปร่งใสอัตราส่วน 3:2 + ประกายบน canvas · ไม่มีรูปแม่หมอ ===== */
+.wl-stage.st-art { --sh: min(clamp(260px, 52vh, 580px), calc(min(94vw, 900px) * .667)); width: min(94vw, 900px); left: 50%; translate: -50% 0; margin-bottom: clamp(16px, 3vh, 32px); }
+.wl-stage.st-art .st-glow { background: radial-gradient(closest-side, rgba(150, 100, 230, .3), rgba(120, 80, 210, .1) 55%, transparent); }
+.wl-stage.st-art > canvas.art-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: none; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
