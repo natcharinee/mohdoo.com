@@ -417,8 +417,15 @@ $('wdClose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
 // ดูดวงตามประเทศ: เลือกศาสตร์แล้วแสดงหน้าแนะนำเหมือนดูดวงตามประเภท (ทุกขนาดจอ)
+// ศาสตร์ที่เปิดดูในกรอบนี้ตามลำดับ (ล่าสุดอยู่ท้าย) · ปุ่ม ‹ กลับ ย้อนไปศาสตร์ก่อนหน้าตามลำดับนี้ ไม่เด้งไปหน้ารายการประเทศ
+const trail = [];
+let noTrack = false;
 function showSciIntro(s0) {
   const list = $('worldList');
+  if (!noTrack) {
+    const key = `?mode=${state.mode}${state.f !== 'all' ? `&f=${state.f}` : ''}&sci=${s0.id}`;
+    if (trail[trail.length - 1] !== key) { trail.push(key); if (trail.length > 30) trail.shift(); }
+  }
   $('worldCountries').innerHTML = `<button class="wc-back" data-back-intro>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
   list.hidden = false;
   list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '', s0.th);
@@ -442,6 +449,12 @@ function setSciMeta(s) {
 // คืน true = ถอยแล้ว · false = อยู่ชั้นบนสุดแล้ว ให้แผงปิดเองกลับหน้าก่อนหน้า
 window.mohdooBack = () => {
   if (dlg.open) { dlg.close(); return true; }
+  // อยู่หน้าแนะนำศาสตร์ และเคยเปิดศาสตร์อื่นมาก่อน → กลับไปศาสตร์นั้น
+  if (trail.length > 1 && document.querySelector('[data-back-intro]')) {
+    trail.pop();
+    window.mohdooOpen(trail[trail.length - 1], true);
+    return true;
+  }
   const b = document.querySelector('[data-back-intro]') || document.querySelector('[data-back]');
   if (!b) return false;
   b.click();
@@ -517,14 +530,16 @@ function applyDeepLink(q) {
 applyDeepLink(q0);
 
 // เมนูซ้าย (script.js) สั่งเปลี่ยนศาสตร์ในกรอบนี้: ไม่โหลดหน้าใหม่ (ไม่กะพริบ) · เนื้อหาเดิมจางออก → เปลี่ยน → เลื่อนขึ้นมาใหม่
-window.mohdooOpen = (search) => {
+window.mohdooOpen = (search, back = false) => {
   const q = new URLSearchParams(search);
   const swap = () => {
     if (dlg.open) dlg.close();
     history.replaceState(null, '', '/world.html' + search);
     readURL();
     render();
+    noTrack = back; // ย้อนกลับ: ไม่บันทึกซ้ำลงลำดับ
     applyDeepLink(q);
+    noTrack = false;
     window.scrollTo({ top: 0 });
     window.ArtStage?.fit?.(); // ย่อฉากให้พอดีจอทันที ก่อนเฟดเข้า (เดิมวัดทีหลัง ฉากเลยหดกระโดดกลางเฟด)
   };
