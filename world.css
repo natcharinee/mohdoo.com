@@ -712,3 +712,21 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 .g-orbit.mala { border-color: transparent; }
 .g-orbit.mala b { width: 5px; height: 5px; font-size: 0; border-radius: 50%; border: 0; background: hsl(var(--h) 36% 86% / .75); box-shadow: 0 0 6px var(--gl); }
 .g-orbit.mala i:nth-child(9n+1) b { width: 9px; height: 9px; background: hsl(var(--h) 40% 92%); box-shadow: 0 0 10px var(--c1); }
+
+/* โชโม: ลูกเต๋าคู่ถูกโยนลงตรงกลาง (ไม่มีธง) */
+.g-throw { position: absolute; left: 50%; bottom: 2%; translate: -50% 0; z-index: 4; display: flex; gap: clamp(10px, calc(var(--sh) * .07), 26px); }
+.g-throw i { display: block; width: clamp(40px, calc(var(--sh) * .2), 76px); animation: gToss 5.2s cubic-bezier(.3, .6, .4, 1) infinite; filter: drop-shadow(0 0 9px var(--gl)); }
+.g-throw i:last-child { animation-delay: .22s; }
+.g-throw svg { display: block; width: 100%; height: auto; overflow: visible; }
+.g-throw polygon { fill: hsl(var(--h) 30% 30% / .35); stroke: hsl(var(--h) 36% 86% / .9); stroke-width: 1.4; stroke-linejoin: round; }
+.g-throw .pp circle { fill: hsl(var(--h) 40% 92%); }
+@keyframes gToss {
+  0% { transform: translateY(calc(var(--sh) * -.62)) rotate(-200deg) scale(.8); opacity: 0; }
+  14% { opacity: 1; }
+  36% { transform: translateY(0) rotate(0) scale(1); }
+  46% { transform: translateY(calc(var(--sh) * -.14)) rotate(32deg); }
+  58% { transform: translateY(0) rotate(14deg); }
+  66% { transform: translateY(calc(var(--sh) * -.04)) rotate(14deg); }
+  74%, 100% { transform: translateY(0) rotate(14deg); }
+}
+@media (prefers-reduced-motion: reduce) { .g-throw i { animation: none; } }

@@ -240,7 +240,7 @@ const DECO = {
   // อิลม์ อัลรอมล์: เม็ดทรายร่วง + ลายจุด 4 แถวของเส้นทำนายเรืองไล่ทีละชุด
   raml: () => `<span class="g-fig l">${[[1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 0, 0], [0, 0, 1, 0]].map((b, i) => `<i style="--i:${i}">${odu(b)}</i>`).join('')}</span><span class="g-fig r">${[[1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 0, 0], [0, 0, 1, 0]].map((b, i) => `<i style="--i:${i + 4}">${odu(b)}</i>`).join('')}</span>${gRise(['●', '●', '●', '●', '●', '●', '●', '●', '●', '●'], { dn: 1 })}`,
   // โชโม: ธงมนตราห้าสีโบก + เทือกเขาหิมะ + ลูกเต๋ากลิ้ง + หิมะตก
-  shomo: () => `<span class="g-mtn"></span>${FLAGS}${gOrbit(rng(27).map(() => '•'), { d: 160, k: 0.9, dash: 0 }).replace('class="g-orbit', 'class="g-orbit mala')}${gPair(DICE, DICE, 'dice')}${gStars(12)}`,
+  shomo: () => `<span class="g-mtn"></span>${gOrbit(rng(27).map(() => '•'), { d: 160, k: 0.9, dash: 0 }).replace('class="g-orbit', 'class="g-orbit mala')}<span class="g-throw"><i>${DICE}</i><i>${DICE}</i></span>${gStars(12)}`,
   // อีฟา: ถาดโอปอนอีฟา 16 เครื่องหมายเรืองวนรอบ
   ifa: () => `<span class="g-tray">${rng(16).map((i) => { const a = (i * Math.PI * 2) / 16; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}">${odu([i % 2, (i >> 1) % 2, (i >> 2) % 2])}</i>`; }).join('')}</span>${gRise(['✦', '✦', '✦', '✦', '✦', '✦'])}`,
   // ซิกิดี: ต้นเบาบับสองข้าง + เมล็ดแดงลอยประกาย
