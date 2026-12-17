@@ -679,6 +679,13 @@ html[data-theme="light"] .sg-line path.u { stroke: rgba(110, 23, 161, 0.9); }
 html[data-theme="light"] .sg-sparks s { filter: drop-shadow(0 0 6px rgba(79, 56, 148, 0.405)); }
 html[data-theme="light"] .st-num .st-glow { background-image: radial-gradient(closest-side, rgba(184, 46, 128, 0.3), rgba(88, 46, 184, 0.12) 55%, transparent); }
 html[data-theme="light"] .nu-grid b { color: var(--text, rgb(69, 23, 161)); border: 1px solid rgba(124, 43, 171, 0.3); background-color: rgba(230, 225, 239, 0.22); }
+html[data-theme="light"] .g-orbit b { color: var(--text, rgb(69, 23, 161)); background-color: rgba(238, 236, 245, 0.55); }
+html[data-theme="light"] .g-rise s { color: var(--text, rgb(69, 23, 161)); }
+html[data-theme="light"] .g-pair.om { color: var(--text, rgb(69, 23, 161)); }
+html[data-theme="light"] .g-pair em { box-shadow: 0 6px 14px rgba(48, 32, 96, 0.16); }
+html[data-theme="light"] .g-line .nd circle { fill: rgb(28, 20, 52); }
+html[data-theme="light"] .g-pillars b { color: var(--text, rgb(69, 23, 161)); background-color: rgba(238, 236, 245, 0.55); }
+html[data-theme="light"] .g-tube .sk rect { fill: rgb(116, 76, 6); }
 
 /* ===== tarot.css ===== */
 html[data-theme="light"] .question input { background-color: rgba(250, 249, 252, 0.6); border: 1px solid rgba(170, 113, 14, 0.25); }
@@ -847,3 +854,10 @@ html[data-theme="light"] .nm-letters s { color: #3b2a6e; text-shadow: 0 0 10px r
 html[data-theme="light"] .nm-tags em { background: rgba(255, 255, 255, .8); color: #3b2a6e; }
 html[data-theme="light"] .sg-line { stroke: rgba(190, 70, 180, .9); filter: drop-shadow(0 0 5px rgba(220, 120, 220, .6)); }
 html[data-theme="light"] .nu-grid b { color: #3b2a6e; background: rgba(255, 255, 255, .55); }
+html[data-theme="light"] .g-orbit b, html[data-theme="light"] .g-pillars b { background: rgba(255, 255, 255, .78); color: #3b2a6e; box-shadow: 0 0 10px rgba(150, 110, 230, .3); }
+html[data-theme="light"] .g-orbit.nd b { background: none; }
+html[data-theme="light"] .g-rise s, html[data-theme="light"] .g-pair.om { color: #3b2a6e; text-shadow: 0 0 10px rgba(255, 255, 255, .9); }
+html[data-theme="light"] .g-back { color: rgba(110, 80, 200, .3); }
+html[data-theme="light"] .g-back.angkor svg, html[data-theme="light"] .g-corner.baobab svg { fill: rgba(70, 50, 130, .55); }
+html[data-theme="light"] .g-stars s, html[data-theme="light"] .g-oval s, html[data-theme="light"] .g-blips s { background: #7a68e0; box-shadow: 0 0 8px 2px rgba(130, 110, 230, .55); }
+html[data-theme="light"] .g-line { stroke: rgba(120, 80, 210, .85); }
