@@ -85,3 +85,7 @@ html[data-theme="light"] .g-pair.cloud .cl { fill: hsl(var(--h) 26% 70% / .28); 
 
 html[data-theme="light"] .g-lp { color: hsl(var(--h) 34% 36%); }
 html[data-theme="light"] .g-lp circle { opacity: .5; }
+
+html[data-theme="light"] .g-pair.dice polygon { fill: hsl(var(--h) 30% 80% / .5); stroke: hsl(var(--h) 34% 38% / .85); }
+html[data-theme="light"] .g-pair.dice .pp circle { fill: hsl(var(--h) 40% 30%); }
+html[data-theme="light"] .g-orbit.mala b { color: hsl(var(--h) 34% 40%); }
