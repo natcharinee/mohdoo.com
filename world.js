@@ -223,7 +223,7 @@ const DECO = {
   // โหราศาสตร์ลาว: นาคเลื้อยเป็นสาย + โคมลอยขึ้น
   lao: () => `${gLine('<path class="naga" d="M6 120C40 80 70 150 110 112S170 76 200 118 262 130 294 90"/><path class="naga b" d="M6 134C44 100 76 160 116 128S176 96 206 136 266 146 294 110"/>', 'wide low')}${gRise([LANTERN, LANTERN, LANTERN, LANTERN, LANTERN, LANTERN])}${gStars(8)}`,
   // มหาโบตะ: เจดีย์สองข้าง + สัตว์ประจำวัน 8 ตัวกระโดดไล่กัน
-  mahabote: () => `<span class="g-corner stupa l">${STUPA}</span><span class="g-corner stupa r">${STUPA}</span><span class="g-row">${['🦅', '🐅', '🦁', '🐘', '🐘', '🐀', '🐹', '🐉'].map((a, i) => `<i style="--i:${i}">${a}</i>`).join('')}</span>${gStars(10)}`,
+  mahabote: () => `<span class="g-corner stupa l">${STUPA}</span><span class="g-corner stupa r">${STUPA}</span><span class="g-row">${['🦜', '🐯', '🦁', '🐘', '🐘', '🐭', '🐹', '🐲'].map((a, i) => `<i style="--i:${i}">${a}\uFE0F</i>`).join('')}</span>${gStars(10)}`,
   // โหราศาสตร์เขมร: ปราสาทนครวัดกับพระอาทิตย์ลอยขึ้นหลังยอด
   khmer: () => `<span class="g-sun"></span><span class="g-back angkor">${ANGKOR}</span><span class="g-wave"></span>${gStars(10)}`,
   // อ่านกากกาแฟ: ถ้วยกาแฟสองใบมีไอ + เมล็ดกาแฟโคจร

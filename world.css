@@ -691,3 +691,5 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 .g-pair.cloud { bottom: 40%; width: clamp(80px, calc(var(--sh) * .42), 150px); font-size: 1rem; animation: stBob 7s ease-in-out infinite; }
 .g-pair.cloud svg { width: 100%; height: auto; }
 .g-pair.cloud .cl { fill: hsl(var(--h) 26% 80% / .2); stroke: hsl(var(--h) 34% 82% / .55); stroke-width: 1.6; }
+
+.g-row i { font-variant-emoji: emoji; } /* สัตว์ทุกตัวเป็นอีโมจิสีชุดเดียวกัน ไม่ปนกับสัญลักษณ์ตัวอักษร */
