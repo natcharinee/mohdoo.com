@@ -861,3 +861,8 @@ html[data-theme="light"] .g-back { color: rgba(110, 80, 200, .3); }
 html[data-theme="light"] .g-back.angkor svg, html[data-theme="light"] .g-corner.baobab svg { fill: rgba(70, 50, 130, .55); }
 html[data-theme="light"] .g-stars s, html[data-theme="light"] .g-oval s, html[data-theme="light"] .g-blips s { background: #7a68e0; box-shadow: 0 0 8px 2px rgba(130, 110, 230, .55); }
 html[data-theme="light"] .g-line { stroke: rgba(120, 80, 210, .85); }
+
+/* ฉากรอบแม่หมอ: ฝ่ามือ/เมฆ ให้เห็นชัดบนพื้นขาว */
+html[data-theme="light"] .g-pair.palm .ol { fill: hsl(var(--h) 30% 70% / .35); stroke: hsl(var(--h) 34% 42% / .75); }
+html[data-theme="light"] .g-pair.palm .pl { stroke: hsl(var(--h) 45% 34%); }
+html[data-theme="light"] .g-pair.cloud .cl { fill: hsl(var(--h) 26% 70% / .28); stroke: hsl(var(--h) 34% 46% / .6); }
