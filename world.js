@@ -441,6 +441,15 @@ function setSciMeta(s) {
   set('meta[property="og:description"]', 'content', desc);
   set('meta[property="og:url"]', 'content', url);
 }
+// ปุ่ม ‹ กลับ บนแถบของแผงโทรศัพท์ (script.js) เรียกใช้: ถอยทีละชั้นในหน้านี้ก่อน (หน้าต่างรายละเอียด → หน้าแนะนำศาสตร์ → หมวด/ประเทศ → ทั้งหมด)
+// คืน true = ถอยแล้ว · false = อยู่ชั้นบนสุดแล้ว ให้แผงปิดเองกลับหน้าก่อนหน้า
+window.mohdooBack = () => {
+  if (dlg.open) { dlg.close(); return true; }
+  const b = document.querySelector('[data-back-intro]') || document.querySelector('[data-back]');
+  if (!b) return false;
+  b.click();
+  return true;
+};
 // ---------- คลิกทั้งหน้า ----------
 document.addEventListener('click', (e) => {
   const t = e.target;
