@@ -57,3 +57,28 @@ html[data-theme="light"] .seer-smoke path { stroke: rgba(150, 110, 230, .75); }
 html[data-theme="light"] .seer-smoke svg { filter: drop-shadow(0 0 3px rgba(150, 110, 230, .5)); }
 
 html[data-theme="light"] .table-mist i { background: radial-gradient(ellipse at center, rgba(255, 255, 255, .7) 0%, rgba(210, 190, 250, .3) 50%, transparent 72%); }
+
+/* ฉากรอบแม่หมอ (หน้าแนะนำศาสตร์): ธีมสว่าง */
+html[data-theme="light"] .st-ring b { background: rgba(255, 255, 255, .75); border-color: rgba(120, 80, 200, .4); box-shadow: 0 0 12px rgba(150, 110, 230, .35); color: #3b2a6e; }
+html[data-theme="light"] .st-ring { border-color: rgba(120, 80, 200, .3); }
+html[data-theme="light"] .st-chedi { fill: rgba(150, 110, 230, .2); }
+html[data-theme="light"] .st-glow { background: radial-gradient(closest-side, rgba(177, 100, 255, .22), transparent); }
+html[data-theme="light"] .lu-arch i { filter: drop-shadow(0 0 8px rgba(110, 90, 220, .55)); }
+html[data-theme="light"] .lu-stars s { background: #8a78e8; box-shadow: 0 0 8px 2px rgba(130, 110, 230, .6); }
+html[data-theme="light"] .lu-crescent { box-shadow: calc(var(--sh) * -.17) calc(var(--sh) * -.03) 0 0 rgba(130, 110, 230, .22); }
+html[data-theme="light"] .nm-letters s { color: #3b2a6e; text-shadow: 0 0 10px rgba(255, 255, 255, .9); }
+html[data-theme="light"] .nm-tags em { background: rgba(255, 255, 255, .8); color: #3b2a6e; }
+html[data-theme="light"] .sg-line { stroke: rgba(190, 70, 180, .9); filter: drop-shadow(0 0 5px rgba(220, 120, 220, .6)); }
+html[data-theme="light"] .nu-grid b { color: #3b2a6e; background: rgba(255, 255, 255, .55); }
+html[data-theme="light"] .g-orbit b, html[data-theme="light"] .g-pillars b { background: rgba(255, 255, 255, .78); color: #3b2a6e; box-shadow: 0 0 10px rgba(150, 110, 230, .3); }
+html[data-theme="light"] .g-orbit.nd b { background: none; }
+html[data-theme="light"] .g-rise s, html[data-theme="light"] .g-pair.om { color: #3b2a6e; text-shadow: 0 0 10px rgba(255, 255, 255, .9); }
+html[data-theme="light"] .g-back { color: rgba(110, 80, 200, .3); }
+html[data-theme="light"] .g-back.angkor svg, html[data-theme="light"] .g-corner.baobab svg { fill: rgba(70, 50, 130, .55); }
+html[data-theme="light"] .g-stars s, html[data-theme="light"] .g-oval s, html[data-theme="light"] .g-blips s { background: #7a68e0; box-shadow: 0 0 8px 2px rgba(130, 110, 230, .55); }
+html[data-theme="light"] .g-line { stroke: rgba(120, 80, 210, .85); }
+
+/* ฉากรอบแม่หมอ: ฝ่ามือ/เมฆ ให้เห็นชัดบนพื้นขาว */
+html[data-theme="light"] .g-pair.palm .ol { fill: hsl(var(--h) 30% 70% / .35); stroke: hsl(var(--h) 34% 42% / .75); }
+html[data-theme="light"] .g-pair.palm .pl { stroke: hsl(var(--h) 45% 34%); }
+html[data-theme="light"] .g-pair.cloud .cl { fill: hsl(var(--h) 26% 70% / .28); stroke: hsl(var(--h) 34% 46% / .6); }
