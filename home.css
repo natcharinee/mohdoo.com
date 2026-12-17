@@ -2376,6 +2376,7 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   body.app-ui .panel, body.app-ui .frame-panel { left: var(--side-w); }
   body.app-ui .pick-grid { display: none; }
   body.app-ui .help-btn { display: none; }
+  body.app-ui #frameBack { display: none; } /* คอม: ไม่ต้องมีปุ่มกลับบนกรอบขวา (เมนูซ้ายเปลี่ยนศาสตร์ได้ตลอด) */
   /* ปุ่ม "เกี่ยวกับเรา" เป็นปุ่มวงกลม อยู่แถวเดียวกับปุ่มโหมด/ภาษา (ซ้ายสุดของแถว) */
   .side-about { position: relative; flex: none; display: none; width: 36px; height: 36px; margin: 0; padding: 0; justify-content: center; text-decoration: none; border-radius: 50%;
     background: rgba(13, 7, 36, .55); border: 1px solid rgba(227, 179, 255, .28); color: var(--gold-2); }
