@@ -8,6 +8,7 @@
   const IDS = ["mahabote", "lao-horo", "khmer-horo", "sho-mo", "tarot", "lenormand", "uranian", "western", "coffee", "raml", "ifa", "sikidy", "thai-astro", "seven-nine", "signature", "taksa-mahayuk", "taksa", "brahma-cards", "siamsi", "bazi", "ziwei", "iching", "mianxiang", "fengshui", "qimen", "meihua", "cn-siamsi", "omikuji", "saju", "jyotisha", "prashna", "vastu"];
   const SHEET = new Set(['taksa-mahayuk', 'brahma-cards', 'prashna', 'khmer-horo']); // ใช้ภาพรวม sheet.webp
   const W = 1200, H = 800;
+  const ART = 0.98; // สัดส่วนภาพต่อ canvas (ต้นแบบใช้ .78–.82 · ขยายให้ฉากใหญ่เต็มพื้นที่ ประกายวงนอกยังอยู่รอบภาพ)
   const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imgs = {};
   const imgOf = (id) => {
@@ -21,13 +22,13 @@
     const { sin, cos, PI } = Math, tau = 2 * PI;
     let t = 0, start = -10, idx = 0, turn = 0;
     const imgs = [];
-    function spark(x,y,r){if(r<=0)return;c.save();c.translate(x,y);c.shadowBlur=13;c.shadowColor='#ffb956';c.fillStyle='#fff7ca';c.beginPath();for(let j=0;j<4;j++){c.moveTo(0,-r);c.quadraticCurveTo(0,0,r*.74,0);c.lineTo(0,1);c.fill();c.rotate(PI/2)}c.restore()}
+    function spark(x,y,r){if(r<=0)return;c.save();c.translate(x,y);const lt=document.documentElement.dataset.theme==='light';c.shadowBlur=13;c.shadowColor=lt?'#c98a1e':'#ffb956';c.fillStyle=lt?'#d9962b':'#fff7ca';c.beginPath();for(let j=0;j<4;j++){c.moveTo(0,-r);c.quadraticCurveTo(0,0,r*.74,0);c.lineTo(0,1);c.fill();c.rotate(PI/2)}c.restore()}
     function world(idx){
     let im=imgs[idx];if(!im.naturalWidth)return
     let u=Math.min(1,(t-start)/2.6),a=sin(PI*u)**2,w=t*.8+u*tau
     c.clearRect(0,0,1200,800);c.save();c.translate(600,400)
     for(let j=0;j<22;j++){let q=j*2.4+t*.035,d=1+.08*sin(j*19);spark(490*d*cos(q),330*d*sin(q),(4+4*sin(j*32+t*1.8))*(1+a))}
-    c.scale(.78,.78)
+    c.scale(ART,ART)
     c.translate(-600,-400);c.drawImage(im,0,0,1200,800)
     let p=t*.13+u
     function shine(x,y,r,k){
@@ -53,7 +54,7 @@
     let u=Math.min(1,(t-start)/2.6),a=sin(PI*u)**2,w=t*.8+u*tau
     c.clearRect(0,0,1200,800);c.save();c.translate(600,400)
     for(let j=0;j<22;j++){let q=j*2.4+t*.035,d=1+.08*sin(j*19);spark(490*d*cos(q),330*d*sin(q),(4+4*sin(j*32+t*1.8))*(1+a))}
-    c.scale(.78,.78)
+    c.scale(ART,ART)
     if(idx===6)c.rotate(.018*sin(t*2)+.135*a*sin(u*32))
     if(idx===3)c.rotate(tau*(u-sin(tau*u)/tau))
     c.translate(-600,-400);c.drawImage(im,0,0,1200,800)
@@ -70,7 +71,7 @@
     let u=Math.min(1,(t-start)/2.6),a=sin(PI*u)**2,w=t*.8+u*tau
     c.clearRect(0,0,1200,800);c.save();c.translate(600,400)
     for(let j=0;j<22;j++){let q=j*2.4+t*.035,d=1+.08*sin(j*19);spark(490*d*cos(q),330*d*sin(q),(4+4*sin(j*32+t*1.8))*(1+a))}
-    c.scale(.82,.82)
+    c.scale(ART,ART)
     function light(x,y,r,v){
      if(v<=0)return
      const g=c.createRadialGradient(x,y,0,x,y,r)
@@ -139,7 +140,7 @@
     let u=Math.min(1,(t-start)/2.6),a=sin(PI*u)**2,w=t*.8+u*tau
     c.clearRect(0,0,1200,800);c.save();c.translate(600,400)
     for(let j=0;j<22;j++){let q=j*2.4+t*.035,d=1+.08*sin(j*19);spark(490*d*cos(q),330*d*sin(q),(4+4*sin(j*32+t*1.8))*(1+a))}
-    c.scale(.82,.82)
+    c.scale(ART,ART)
     c.translate(-600,-400);c.drawImage(im,0,0,1200,800)
     function glow(x,y,r,k){
      if(k<=0)return
@@ -223,7 +224,7 @@
     }
     function extra(i){
      let v=t-start,u=clamp(v/4),a=sin(PI*u)**2,p=ease(u),f=(v+14)%7/7,q=t*.56+p*tau
-     c.save();c.translate(600,400);let sc=i>=19?.82:.78;c.scale(sc,sc);c.translate(-600,-400)
+     c.save();c.translate(600,400);c.scale(ART,ART);c.translate(-600,-400)
      if(i===12||i===7)group(600,i===12?390:398,0,()=>{
      let r=i===12?292:340;dot(0,0,r+5,rim);dot(0,0,r,vio);dot(0,0,r-12,'#ebc9bc');dot(0,0,r-17,ink)
      ring(120,r-21,(x,y,j,h)=>line(x,y,x-(j%10?6:16)*cos(h),y-(j%10?6:16)*sin(h),rim,1.5))
