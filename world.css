@@ -438,3 +438,42 @@ html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height:
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { margin-top: clamp(6px, 1.4vh, 14px); padding: 0 0 24px; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { justify-content: flex-start; }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height: clamp(200px, 38vh, 440px); }
+
+/* ===== ฉากรอบแม่หมอ (หน้าแนะนำศาสตร์ที่ไม่ใช่ไพ่): แม่หมอเป็นศูนย์กลาง แต่ละประเทศเพิ่มของที่เกี่ยวข้อง · ชุดไทย: วงดาวนพเคราะห์หมุน · เจดีย์ · ดอกบัวลอย · กลีบดอกไม้ร่วง ===== */
+/* มีฉากแล้วไม่ต้องใช้รูปแม่หมอนิ่งๆ ที่หัวหน้า */
+main.page:has(.wl-stage) .page-head::before { display: none !important; }
+.wl-stage { --sh: clamp(190px, 36vh, 420px); position: relative; width: 100%; height: var(--sh); margin: 0 auto clamp(6px, 1.4vh, 14px); overflow: hidden; isolation: isolate;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); }
+.wl-stage > * { position: absolute; pointer-events: none; }
+.st-glow { left: 50%; top: 52%; width: calc(var(--sh) * 1.1); height: calc(var(--sh) * .9); translate: -50% -50%; border-radius: 50%; z-index: 0;
+  background: radial-gradient(closest-side, rgba(177, 100, 255, .38), rgba(177, 100, 255, .12) 55%, transparent); animation: stGlow 6s ease-in-out infinite; }
+.st-seer { left: 50%; top: 50%; height: 88%; width: auto; aspect-ratio: 1; translate: -50% -50%; z-index: 3; filter: drop-shadow(0 0 26px rgba(177, 100, 255, .5)); animation: stFloat 7s ease-in-out infinite; }
+/* วงดาว: ตัวอักษรเรียงเป็นวงใหญ่หมุนช้า ตัวอักษรหมุนสวนกลับให้ตั้งตรงเสมอ */
+.st-ring { left: 50%; top: 50%; width: calc(var(--sh) * 1.22); height: calc(var(--sh) * 1.22); translate: -50% -50%; z-index: 1; border-radius: 50%;
+  border: 1px dashed rgba(227, 179, 255, .38); box-shadow: inset 0 0 0 calc(var(--sh) * .16) rgba(139, 92, 246, .035); animation: stSpin 90s linear infinite; }
+.st-ring i { position: absolute; inset: 0; rotate: calc(var(--i) * 40deg); }
+.st-ring b { position: absolute; left: 50%; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  font: 400 1.3rem/1 "Prompt", "Noto Sans Symbols", system-ui, sans-serif; font-variant-emoji: text; color: var(--text, #f1eaff);
+  background: rgba(40, 20, 92, .55); border: 1px solid rgba(227, 179, 255, .4); box-shadow: 0 0 14px rgba(177, 100, 255, .45);
+  rotate: calc(var(--i) * -40deg); animation: stSpinBack 90s linear infinite; }
+/* เจดีย์ด้านหลัง */
+.st-chedi { left: 50%; bottom: 0; width: min(96%, calc(var(--sh) * 2.4)); translate: -50% 0; z-index: 1; fill: rgba(186, 150, 255, .24); }
+/* ดอกบัวลอยสองข้างแม่หมอ */
+.st-lotus { bottom: 6%; width: clamp(64px, calc(var(--sh) * .36), 130px); z-index: 4; animation: stBob 5.5s ease-in-out infinite; }
+.st-lotus.l { left: max(4%, calc(50% - var(--sh) * .95)); }
+.st-lotus.r { right: max(4%, calc(50% - var(--sh) * .95)); animation-delay: -2.6s; }
+.st-lotus svg { width: 100%; height: auto; overflow: visible; }
+.st-lotus .pt path { fill: #ffd9ec; stroke: rgba(255, 150, 205, .75); stroke-width: 1.4; filter: drop-shadow(0 0 7px rgba(255, 140, 210, .6)); }
+.st-lotus .rp { fill: none; stroke: rgba(180, 220, 255, .45); stroke-width: 1.2; }
+/* กลีบดอกไม้ร่วง */
+.st-petals { inset: 0; z-index: 5; overflow: hidden; }
+.st-petals s { position: absolute; top: -8%; left: calc(8% + var(--i) * 12%); width: 9px; height: 13px; border-radius: 80% 0 80% 0; background: linear-gradient(135deg, #ffe3f1, #ff9fcf);
+  opacity: 0; animation: stPetal calc(9s + var(--i) * 1.3s) linear infinite; animation-delay: calc(var(--i) * -2.3s); }
+@keyframes stSpin { to { rotate: 360deg; } }
+@keyframes stSpinBack { to { rotate: calc(var(--i) * -40deg - 360deg); } }
+@keyframes stFloat { 50% { translate: -50% calc(-50% - 7px); } }
+@keyframes stGlow { 50% { opacity: .6; scale: 1.08; } }
+@keyframes stBob { 50% { translate: 0 -7px; rotate: 2deg; } }
+@keyframes stPetal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: .9; } 50% { transform: translate(26px, 170px) rotate(160deg); } 90% { opacity: .8; } 100% { transform: translate(-14px, 360px) rotate(320deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wl-stage *, .wl-stage { animation: none !important; } .st-petals { display: none; } }
+@media (max-width: 520px) { .st-ring b { width: 1.7rem; height: 1.7rem; font-size: .95rem; } }

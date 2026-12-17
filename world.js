@@ -140,6 +140,24 @@ function pickSvc(ids) {
   const l = ids.map(svcOf).filter(Boolean);
   return l.find((p) => p.open) || l.find((p) => p.app) || null;
 }
+// ฉากรอบแม่หมอ (แต่ละประเทศ/ศาสตร์ออกแบบต่างกัน · แม่หมอเป็นศูนย์กลางเสมอ) · ตอนนี้มีชุดไทยก่อน
+const PLANETS = ['☉', '☽', '♂', '☿', '♃', '♀', '♄', '☊', '☋'];
+const THAI_NUM = ['๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+const STAGES = {
+  'thai-astro': { k: 'thai', ring: PLANETS }, 'taksa-mahayuk': { k: 'thai', ring: PLANETS },
+  taksa: { k: 'thai', ring: PLANETS }, signature: { k: 'thai', ring: PLANETS }, 'seven-nine': { k: 'thai', ring: THAI_NUM },
+};
+const LOTUS = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="rp" cx="60" cy="70" rx="52" ry="7"/><g class="pt"><path d="M60 68C46 58 44 36 60 14c16 22 14 44 0 54z"/><path d="M58 68C40 66 24 52 22 34c20 2 34 14 36 34z"/><path d="M62 68c2-20 16-32 36-34-2 18-18 32-36 34z"/><path d="M56 69C36 72 14 64 6 50c20-4 40 2 50 19z"/><path d="M64 69c10-17 30-23 50-19-8 14-30 22-50 19z"/></g></svg>';
+function stageHTML(sciId) {
+  const st = STAGES[sciId];
+  if (!st) return '';
+  const ring = st.ring.map((g, i) => `<i style="--i:${i}"><b>${g}</b></i>`).join('');
+  const petals = Array.from({ length: 8 }, (_, i) => `<s style="--i:${i}"></s>`).join('');
+  return `<div class="wl-stage st-${st.k}" aria-hidden="true"><span class="st-glow"></span><span class="st-ring">${ring}</span>
+    <svg class="st-chedi" viewBox="0 0 300 120"><path d="M0 120V104h40l8-26 6-26 6 26 8 26h34V88l6-30 6-40 3-10 3 10 6 40 6 30v16h34l8-26 6-26 6 26 8 26h40v16z"/><path d="M130 120V70l20-60 20 60v50z"/></svg>
+    <span class="st-lotus l">${LOTUS}</span><span class="st-lotus r">${LOTUS}</span>
+    <img class="st-seer" src="assets/seer.webp" alt="" width="840" height="840" decoding="async"><span class="st-petals">${petals}</span></div>`;
+}
 function introHTML(sciId, name, isCards, svc, note, bookName = '') {
   const sc = sciOf(sciId);
   const guide = SCIENCE_GUIDE[sciId];
@@ -151,7 +169,7 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '') {
   const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(bookTitle(svc.name, bookName))}">ทำนายดวง</button>`
     : svc ? '<button class="btn-gold" data-app-only>ทำนายดวงได้บน app</button>'
     : '<button class="btn-gold" data-notify>แจ้งเตือนเมื่อเปิดให้บริการ</button>';
-  return `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
+  return `<div class="wl-intro wl-full${isCards ? ' has-fan' : ''}">${fan}${isCards ? '' : stageHTML(sciId)}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
       <div class="wl-cta wl-full">${cta}</div>`;
 }
 

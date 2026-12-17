@@ -658,6 +658,13 @@ html[data-theme="light"] .wl-good span { color: var(--text, rgb(69, 23, 161)); b
 html[data-theme="light"] .wl-good .ic-inline { color: var(--accent, rgb(77, 23, 161)); }
 html[data-theme="light"] .wl-steps b { color: var(--text, rgb(69, 23, 161)); }
 html[data-theme="light"].embedded:not(.in-side) main.page:has(.wl-intro:not(.has-fan)) .page-head::before { filter: drop-shadow(0 0 28px rgba(79, 56, 148, 0.203)); }
+html[data-theme="light"] .st-glow { background-image: radial-gradient(closest-side, rgba(114, 46, 184, 0.38), rgba(114, 46, 184, 0.12) 55%, transparent); }
+html[data-theme="light"] .st-seer { filter: drop-shadow(0 0 26px rgba(79, 56, 148, 0.225)); }
+html[data-theme="light"] .st-ring { border: 1px dashed rgba(124, 43, 171, 0.38); box-shadow: inset 0 0 0 calc(var(--sh) * .16) rgba(79, 56, 148, 0.016); }
+html[data-theme="light"] .st-ring b { color: var(--text, rgb(69, 23, 161)); background-color: rgba(238, 236, 245, 0.55); border: 1px solid rgba(124, 43, 171, 0.4); box-shadow: 0 0 14px rgba(79, 56, 148, 0.203); }
+html[data-theme="light"] .st-chedi { fill: rgba(70, 23, 161, 0.88); }
+html[data-theme="light"] .st-lotus .pt path { fill: rgb(161, 23, 92); stroke: rgba(161, 23, 95, 0.88); filter: drop-shadow(0 0 7px rgba(79, 56, 148, 0.27)); }
+html[data-theme="light"] .st-lotus .rp { stroke: rgba(23, 96, 161, 0.88); }
 
 /* ===== tarot.css ===== */
 html[data-theme="light"] .question input { background-color: rgba(250, 249, 252, 0.6); border: 1px solid rgba(170, 113, 14, 0.25); }
@@ -813,3 +820,9 @@ html[data-theme="light"] .seer-smoke path { stroke: rgba(150, 110, 230, .75); }
 html[data-theme="light"] .seer-smoke svg { filter: drop-shadow(0 0 3px rgba(150, 110, 230, .5)); }
 
 html[data-theme="light"] .table-mist i { background: radial-gradient(ellipse at center, rgba(255, 255, 255, .7) 0%, rgba(210, 190, 250, .3) 50%, transparent 72%); }
+
+/* ฉากรอบแม่หมอ (หน้าแนะนำศาสตร์): ธีมสว่าง */
+html[data-theme="light"] .st-ring b { background: rgba(255, 255, 255, .75); border-color: rgba(120, 80, 200, .4); box-shadow: 0 0 12px rgba(150, 110, 230, .35); color: #3b2a6e; }
+html[data-theme="light"] .st-ring { border-color: rgba(120, 80, 200, .3); }
+html[data-theme="light"] .st-chedi { fill: rgba(150, 110, 230, .2); }
+html[data-theme="light"] .st-glow { background: radial-gradient(closest-side, rgba(177, 100, 255, .22), transparent); }
