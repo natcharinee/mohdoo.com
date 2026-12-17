@@ -735,7 +735,9 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 .wl-stage.st-art > canvas.art-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* เดสก์ท็อป: กรอบขวากว้างแค่ ~468px แต่ iframe กว้าง >700 จึงใช้การ์ดแนวนอนแบบหลายคอลัมน์ → การ์ดแคบ ศาสตร์ถูกบีบเป็นแท่งสูง · ใช้ 1 คอลัมน์เต็มกรอบแทน */
-html.in-side .wc-zone .wc-grid,
-html.in-side .wc-zone.quad .wc-grid,
-html.in-side .wc-zone.feature .wc-grid { grid-template-columns: 1fr; gap: 12px; }
-html.in-side .wc-zone .wc-card { height: auto; }
+@media (max-width: 759px) {
+  html.in-side .wc-zone .wc-grid,
+  html.in-side .wc-zone.quad .wc-grid,
+  html.in-side .wc-zone.feature .wc-grid { grid-template-columns: 1fr; gap: 12px; }
+  html.in-side .wc-zone .wc-card { height: auto; }
+}
