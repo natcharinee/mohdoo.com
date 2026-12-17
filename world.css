@@ -691,3 +691,11 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 .g-pair.cloud { bottom: 40%; width: clamp(80px, calc(var(--sh) * .42), 150px); font-size: 1rem; animation: stBob 7s ease-in-out infinite; }
 .g-pair.cloud svg { width: 100%; height: auto; }
 .g-pair.cloud .cl { fill: hsl(var(--h) 26% 80% / .2); stroke: hsl(var(--h) 34% 82% / .55); stroke-width: 1.6; }
+
+
+.g-row i svg { display: block; width: clamp(2rem, calc(var(--sh) * .17), 3.1rem); height: auto; color: hsl(var(--h) 40% 84%); overflow: visible; }
+.g-row .cl polyline { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; opacity: .55; }
+.g-row .cs circle { fill: currentColor; animation: gTwk 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * .27s); }
+.g-row .cf { fill: none; stroke: currentColor; stroke-width: 1; opacity: .4; }
+@keyframes gTwk { 0%, 100% { opacity: .95; } 50% { opacity: .35; } }
+.g-row i svg { filter: drop-shadow(0 0 4px var(--gl)); }

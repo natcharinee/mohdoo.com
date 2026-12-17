@@ -82,3 +82,4 @@ html[data-theme="light"] .g-line { stroke: rgba(120, 80, 210, .85); }
 html[data-theme="light"] .g-pair.palm .ol { fill: hsl(var(--h) 30% 70% / .35); stroke: hsl(var(--h) 34% 42% / .75); }
 html[data-theme="light"] .g-pair.palm .pl { stroke: hsl(var(--h) 45% 34%); }
 html[data-theme="light"] .g-pair.cloud .cl { fill: hsl(var(--h) 26% 70% / .28); stroke: hsl(var(--h) 34% 46% / .6); }
+html[data-theme="light"] .g-row i svg { color: hsl(var(--h) 34% 38%); }
