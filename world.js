@@ -140,23 +140,32 @@ function pickSvc(ids) {
   const l = ids.map(svcOf).filter(Boolean);
   return l.find((p) => p.open) || l.find((p) => p.app) || null;
 }
-// ฉากรอบแม่หมอ (แต่ละประเทศ/ศาสตร์ออกแบบต่างกัน · แม่หมอเป็นศูนย์กลางเสมอ) · ตอนนี้มีชุดไทยก่อน
-const PLANETS = ['☉', '☽', '♂', '☿', '♃', '♀', '♄', '☊', '☋'];
-const THAI_NUM = ['๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
-const STAGES = {
-  'thai-astro': { k: 'thai', ring: PLANETS }, 'taksa-mahayuk': { k: 'thai', ring: PLANETS },
-  taksa: { k: 'thai', ring: PLANETS }, signature: { k: 'thai', ring: PLANETS }, 'seven-nine': { k: 'thai', ring: THAI_NUM },
-};
+// ฉากรอบแม่หมอ (แม่หมอเป็นศูนย์กลางเสมอ · 1 ศาสตร์ 1 แบบ: ของประจำตัวและการเคลื่อนไหวไม่ซ้ำกัน) · ตอนนี้มีชุดไทยก่อน
+const STAGES = { 'thai-astro': 'astro', 'taksa-mahayuk': 'lunar', taksa: 'name', signature: 'sign', 'seven-nine': 'num' };
 const LOTUS = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="rp" cx="60" cy="70" rx="52" ry="7"/><g class="pt"><path d="M60 68C46 58 44 36 60 14c16 22 14 44 0 54z"/><path d="M58 68C40 66 24 52 22 34c20 2 34 14 36 34z"/><path d="M62 68c2-20 16-32 36-34-2 18-18 32-36 34z"/><path d="M56 69C36 72 14 64 6 50c20-4 40 2 50 19z"/><path d="M64 69c10-17 30-23 50-19-8 14-30 22-50 19z"/></g></svg>';
-function stageHTML(sciId) {
-  const st = STAGES[sciId];
-  if (!st) return '';
-  const ring = st.ring.map((g, i) => `<i style="--i:${i}"><b>${g}</b></i>`).join('');
-  const petals = Array.from({ length: 8 }, (_, i) => `<s style="--i:${i}"></s>`).join('');
-  return `<div class="wl-stage st-${st.k}" aria-hidden="true"><span class="st-glow"></span><span class="st-ring">${ring}</span>
+const rng = (n) => Array.from({ length: n }, (_, i) => i);
+const DECO = {
+  // โหราศาสตร์ไทย: วงนพเคราะห์หมุน · เจดีย์ · บัวลอย · กลีบดอกไม้ร่วง
+  astro: () => `<span class="st-ring">${['☉', '☽', '♂', '☿', '♃', '♀', '♄', '☊', '☋'].map((g, i) => `<i style="--i:${i}"><b>${g}</b></i>`).join('')}</span>
     <svg class="st-chedi" viewBox="0 0 300 120"><path d="M0 120V104h40l8-26 6-26 6 26 8 26h34V88l6-30 6-40 3-10 3 10 6 40 6 30v16h34l8-26 6-26 6 26 8 26h40v16z"/><path d="M130 120V70l20-60 20 60v50z"/></svg>
     <span class="st-lotus l">${LOTUS}</span><span class="st-lotus r">${LOTUS}</span>
-    <img class="st-seer" src="assets/seer.webp" alt="" width="840" height="840" decoding="async"><span class="st-petals">${petals}</span></div>`;
+    <span class="st-petals">${rng(8).map((i) => `<s style="--i:${i}"></s>`).join('')}</span>`,
+  // ทักษามหายุค (ดวงจันทร์): ซุ้มข้างขึ้น-ข้างแรม 8 ระยะ · จันทร์เสี้ยวใหญ่ · ดาวระยิบ
+  lunar: () => `<span class="lu-crescent"></span><span class="lu-arch">${['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'].map((m, i) => { const a = Math.PI - (i * Math.PI) / 7; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}">${m}</i>`; }).join('')}</span>
+    <span class="lu-stars">${rng(16).map((i) => `<s style="--i:${i};--x:${(i * 37) % 97 + 1}%;--y:${(i * 53) % 71 + 4}%"></s>`).join('')}</span>`,
+  // ทักษาตั้งชื่อ: พยัญชนะไทยลอยขึ้นเหมือนหิ่งห้อย + ตัวหนังสือ 8 ทักษาเรียงเป็นแผ่นป้ายเล็ก
+  name: () => `<span class="nm-letters">${'กขคงจชดตนบปมยรลวสหอ'.split('').map((c, i) => `<s style="--i:${i};--x:${i % 2 ? 66 + ((i * 7) % 28) : 4 + ((i * 11) % 28)}%">${c}</s>`).join('')}</span>
+    <span class="nm-tags">${['บริวาร', 'อายุ', 'เดช', 'ศรี', 'มูละ', 'อุตสาหะ', 'มนตรี', 'กาลกิณี'].map((t, i) => `<em style="--i:${i}">${t}</em>`).join('')}</span>`,
+  // ลายเซ็นมงคล: เส้นลายเซ็นวาดวนเองแล้วจางหาย · ปากกา · ประกายดาว
+  sign: () => `<svg class="sg-line" viewBox="0 0 420 150" preserveAspectRatio="none"><path pathLength="100" d="M8 112C40 28 78 28 70 84s40 46 78 -2 34 -62 64 -22-28 62 10 52 52-70 86-34 36 40 76-10c12-14 24-26 34-30"/><path pathLength="100" class="u" d="M30 132C120 118 250 138 396 120"/></svg>
+    <span class="sg-sparks">${rng(7).map((i) => `<s style="--i:${i};--r:${i % 3}"></s>`).join('')}</span>`,
+  // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
+  num: () => `<span class="nu-grid">${['๔', '๙', '๒', '๓', '๕', '๗', '๘', '๑', '๖'].map((n, i) => `<b style="--i:${i}">${n}</b>`).join('')}</span>`,
+};
+function stageHTML(sciId) {
+  const k = STAGES[sciId];
+  if (!k) return '';
+  return `<div class="wl-stage st-${k}" aria-hidden="true"><span class="st-glow"></span>${DECO[k]()}<img class="st-seer" src="assets/seer.webp" alt="" width="840" height="840" decoding="async"></div>`;
 }
 function introHTML(sciId, name, isCards, svc, note, bookName = '') {
   const sc = sciOf(sciId);

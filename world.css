@@ -477,3 +477,46 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 @keyframes stPetal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: .9; } 50% { transform: translate(26px, 170px) rotate(160deg); } 90% { opacity: .8; } 100% { transform: translate(-14px, 360px) rotate(320deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wl-stage *, .wl-stage { animation: none !important; } .st-petals { display: none; } }
 @media (max-width: 520px) { .st-ring b { width: 1.7rem; height: 1.7rem; font-size: .95rem; } }
+
+/* ---- ทักษามหายุค (จันทร์): ซุ้มข้างขึ้น-ข้างแรม จันทร์เสี้ยวใหญ่ ดาวระยิบ ---- */
+.st-lunar .st-glow { background: radial-gradient(closest-side, rgba(150, 170, 255, .34), rgba(120, 100, 255, .1) 55%, transparent); }
+.lu-crescent { left: 50%; top: 50%; width: calc(var(--sh) * .95); height: calc(var(--sh) * .95); translate: -50% -50%; z-index: 0; border-radius: 50%;
+  box-shadow: calc(var(--sh) * -.17) calc(var(--sh) * -.03) 0 0 rgba(214, 224, 255, .2); filter: blur(1px); animation: stGlow 8s ease-in-out infinite; }
+.lu-arch { inset: 0; z-index: 2; }
+.lu-arch i { position: absolute; left: calc(50% + var(--x) * var(--sh) * .98); top: calc(64% - var(--y) * var(--sh) * .66); translate: -50% -50%; font-style: normal;
+  font-size: clamp(1.3rem, calc(var(--sh) * .1), 2.2rem); filter: drop-shadow(0 0 10px rgba(190, 200, 255, .7)); animation: luPhase 6.4s ease-in-out infinite; animation-delay: calc(var(--i) * .8s); }
+.lu-stars { inset: 0; z-index: 1; }
+.lu-stars s { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #e9eeff; box-shadow: 0 0 8px 2px rgba(190, 205, 255, .8); animation: luTwinkle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -.45s); }
+@keyframes luPhase { 0%, 100% { scale: .85; opacity: .55; } 12% { scale: 1.3; opacity: 1; } 30% { scale: 1; opacity: .8; } }
+@keyframes luTwinkle { 0%, 100% { opacity: .15; scale: .6; } 50% { opacity: 1; scale: 1.5; } }
+
+/* ---- ทักษาตั้งชื่อ: พยัญชนะลอยขึ้นเหมือนหิ่งห้อย + ป้ายทักษา 8 ตำแหน่ง ---- */
+.st-name .st-glow { background: radial-gradient(closest-side, rgba(120, 200, 255, .3), rgba(139, 92, 246, .1) 55%, transparent); }
+.nm-letters { inset: 0; z-index: 1; }
+.nm-letters s { position: absolute; left: var(--x); bottom: -12%; text-decoration: none; font: 500 clamp(1.2rem, calc(var(--sh) * .11), 2rem)/1 "Charm", "Prompt", serif; color: var(--text, #f1eaff);
+  text-shadow: 0 0 12px rgba(150, 210, 255, .9), 0 0 24px rgba(177, 100, 255, .6); opacity: 0; animation: nmRise calc(7s + var(--i) * .35s) ease-in infinite; animation-delay: calc(var(--i) * -1.15s); }
+.nm-tags { left: 0; right: 0; bottom: 3%; display: flex; justify-content: center; gap: clamp(3px, 1vw, 8px); z-index: 4; flex-wrap: nowrap; }
+.nm-tags em { font-style: normal; font-size: clamp(.58rem, 1.15vw, .72rem); padding: 3px 9px; border-radius: 999px; white-space: nowrap; color: var(--text, #f1eaff);
+  background: rgba(40, 20, 92, .6); border: 1px solid rgba(150, 210, 255, .35); animation: nmTag 8s ease-in-out infinite; animation-delay: calc(var(--i) * .9s); }
+.nm-tags em:last-child { border-color: rgba(255, 140, 170, .5); }
+@keyframes nmRise { 0% { transform: translateY(0) rotate(-8deg); opacity: 0; } 15% { opacity: .95; } 80% { opacity: .7; } 100% { transform: translateY(calc(var(--sh) * -1.05)) rotate(10deg); opacity: 0; } }
+@keyframes nmTag { 0%, 100% { box-shadow: none; } 8%, 14% { box-shadow: 0 0 14px rgba(150, 210, 255, .85); border-color: rgba(190, 230, 255, .9); } }
+
+/* ---- ลายเซ็นมงคล: เส้นลายเซ็นวาดเองแล้วจางหาย + ประกายดาว ---- */
+.st-sign .st-glow { background: radial-gradient(closest-side, rgba(200, 120, 255, .36), rgba(139, 92, 246, .1) 55%, transparent); }
+.sg-line { left: 4%; right: 4%; top: 22%; width: 92%; height: 70%; z-index: 4; overflow: visible; fill: none; stroke: rgba(255, 190, 235, .95); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px rgba(255, 130, 220, .85)); }
+.sg-line path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: sgDraw 7s ease-in-out infinite; }
+.sg-line path.u { stroke-width: 2.2; stroke: rgba(227, 179, 255, .9); animation-delay: .6s; }
+.sg-sparks { inset: 0; z-index: 5; }
+.sg-sparks s { position: absolute; left: calc(10% + var(--i) * 12.5%); top: calc(24% + var(--r) * 24%); width: 14px; height: 14px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 6px rgba(255, 160, 230, .9)); opacity: 0; animation: sgSpark 3.5s ease-in-out infinite; animation-delay: calc(var(--i) * .55s); }
+@keyframes sgDraw { 0% { stroke-dashoffset: 100; opacity: 1; } 45%, 75% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sgSpark { 0%, 100% { opacity: 0; scale: .3; rotate: 0deg; } 50% { opacity: 1; scale: 1; rotate: 90deg; } }
+
+/* ---- 7 ตัว 9 ฐาน: ยันต์ 9 ช่องเลขไทยเรืองไล่เป็นระลอก + กรอบเพชรหมุน ---- */
+.st-num .st-glow { background: radial-gradient(closest-side, rgba(255, 120, 200, .3), rgba(139, 92, 246, .12) 55%, transparent); }
+.nu-grid { left: 50%; top: 50%; width: min(96%, calc(var(--sh) * 1.9)); height: calc(var(--sh) * .8); translate: -50% -50%; z-index: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 5px; padding: 4px; }
+.nu-grid b { display: grid; place-items: center; border-radius: 12px; font: 500 clamp(1.1rem, calc(var(--sh) * .1), 2rem)/1 "Charm", "Prompt", serif; color: var(--text, #f1eaff);
+  border: 1px solid rgba(227, 179, 255, .3); background: rgba(70, 36, 140, .22); animation: nuWave 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * .5s); }
+@keyframes nuWave { 0%, 100% { background: rgba(70, 36, 140, .2); box-shadow: none; color: var(--text, #f1eaff); } 12%, 22% { background: rgba(255, 130, 210, .4); box-shadow: 0 0 20px rgba(255, 130, 210, .75); color: #fff; } }
