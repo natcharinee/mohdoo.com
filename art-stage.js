@@ -300,7 +300,9 @@
     const c = cv.getContext('2d');
     const im = imgOf(IDS[idx]);
     s = { idx, im, r: makeRenderer(c), t: 0, start: reduce() ? -10 : 0, still: reduce() };
-    im.addEventListener('load', () => { s.dirty = true; kick(); });
+    // ภาพอยู่ในแคชแล้ว = วาดทันทีตอนใส่ canvas (ไม่เว้นช่องว่างรอเฟรมถัดไป) · ภาพยังไม่มา = โผล่แบบเฟดเมื่อโหลดเสร็จ
+    if (im.complete && im.naturalWidth) { s.r.draw(s.idx, im, s.t, s.start); cv.classList.add('ready'); }
+    else im.addEventListener('load', () => { s.dirty = true; cv.classList.add('ready'); kick(); });
     const play = () => { s.start = s.t; s.still = false; s.once = reduce(); s.r.replay(); kick(); };
     cv.addEventListener('click', play);
     cv.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
@@ -354,8 +356,8 @@
   document.fonts?.ready.then(fitSoon);
 
   document.addEventListener('visibilitychange', kick);
-  new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.('canvas.art-stage') || n.querySelector?.('canvas.art-stage'))))) { kick(); fitSoon(); } })
+  new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.('canvas.art-stage') || n.querySelector?.('canvas.art-stage'))))) { live().forEach(stateOf); kick(); fitSoon(); } })
     .observe(document.documentElement, { childList: true, subtree: true });
   kick(); fitSoon();
-  window.ArtStage = { IDS };
+  window.ArtStage = { IDS, fit };
 })();
