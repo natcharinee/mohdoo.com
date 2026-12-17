@@ -148,10 +148,31 @@ const STAGES = { 'thai-astro': 'astro', 'taksa-mahayuk': 'lunar', taksa: 'name',
   palmistry: 'palm', numerology: 'numer', dream: 'dream', intuitive: 'intuit' };
 // สีประจำฉาก (hue) · ไม่ระบุ = ม่วงมาตรฐาน
 const HUE = { bazi: 6, ziwei: 262, iching: 165, mianxiang: 32, fengshui: 140, qimen: 38, meihua: 335, omikuji: 355, saju: 215, jyotisha: 24, prashna: 188, vastu: 120, western: 245, uranian: 195,
-  lao: 28, mahabote: 48, khmer: 335, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 345, siamsi: 2, brahma: 268, palm: 18, numer: 250, dream: 258, intuit: 290, lunar: 225, name: 200, sign: 300, num: 320 };
+  lao: 28, mahabote: 270, khmer: 335, coffee: 22, raml: 42, shomo: 200, ifa: 100, sikidy: 345, siamsi: 2, brahma: 268, palm: 18, numer: 250, dream: 258, intuit: 290, lunar: 225, name: 200, sign: 300, num: 320 };
 const LOTUS = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="rp" cx="60" cy="70" rx="52" ry="7"/><g class="pt"><path d="M60 68C46 58 44 36 60 14c16 22 14 44 0 54z"/><path d="M58 68C40 66 24 52 22 34c20 2 34 14 36 34z"/><path d="M62 68c2-20 16-32 36-34-2 18-18 32-36 34z"/><path d="M56 69C36 72 14 64 6 50c20-4 40 2 50 19z"/><path d="M64 69c10-17 30-23 50-19-8 14-30 22-50 19z"/></g></svg>';
 const PALM = '<svg viewBox="0 0 80 132" aria-hidden="true"><path class="ol" d="M30 124C16 110 14 92 12 76L8 52c-1-6 6-7 8-1l6 15V22c0-7 9-7 9 0l1 36 2-48c0-7 9-7 9 0l1 46 4-42c0-7 9-7 9 0l-1 44 6-28c1-6 9-5 8 1l-4 40c4 14 4 30-4 42-6 10-18 16-32 12z"/><path class="pl" pathLength="100" d="M26 70C38 60 52 62 66 68"/><path class="pl" pathLength="100" d="M24 84C40 78 54 84 66 92"/><path class="pl" pathLength="100" d="M28 68C26 90 34 108 48 118"/></svg>';
 const CLOUD = '<svg viewBox="0 0 120 60" aria-hidden="true"><path class="cl" d="M26 52C10 52 4 40 12 31c6-7 15-6 19-1 2-14 14-24 28-24 13 0 23 8 26 19 12-3 24 4 24 16 0 8-6 11-14 11z"/></svg>';
+// ไอคอนสัตว์ประจำวันของมหาโบเตะ (วาดเองชุดเดียวกัน: เส้นมน หน้าตรง · ใช้สีตัวอักษรของฉาก)
+const AN = (b) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const DOT = (x, y, r = 1.7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+const ANIMALS = [
+  // ครุฑ (อาทิตย์)
+  AN('<path d="M18 12c1-5 6-8 12-8-2 3-3 5-3 8"/><circle cx="22" cy="19" r="9"/><path d="M30 17l12 5-11 6z" fill="currentColor" fill-opacity=".35"/>' + DOT(24, 17) + '<path d="M13 27c-6 4-8 9-8 16h26c0-6-2-10-6-14M12 34l6 4M12 40l7 0"/>'),
+  // เสือ (จันทร์)
+  AN('<circle cx="11" cy="13" r="4.5"/><circle cx="37" cy="13" r="4.5"/><circle cx="24" cy="26" r="14.5"/><path d="M24 12v6M18 13.5l2 5M30 13.5l-2 5M10 25l5 1.5M10 31l5-1.5M38 25l-5 1.5M38 31l-5-1.5"/>' + DOT(18, 25) + DOT(30, 25) + '<path d="M21 31h6l-3 3.5z" fill="currentColor"/><path d="M24 34.5v2.5M20 38c2.5 1.5 5.5 1.5 8 0"/>'),
+  // สิงห์ (อังคาร)
+  AN('<circle cx="24" cy="25" r="20" stroke-dasharray="6 3.2"/><circle cx="24" cy="26" r="12.5"/><circle cx="10" cy="11" r="3.2"/><circle cx="38" cy="11" r="3.2"/>' + DOT(19, 24) + DOT(29, 24) + '<path d="M21 29.5h6l-3 3.5z" fill="currentColor"/><path d="M24 33v2.5M20 37c2.5 1.5 5.5 1.5 8 0"/>'),
+  // ช้างมีงา (พุธกลางวัน)
+  AN('<circle cx="9" cy="21" r="7.5"/><circle cx="39" cy="21" r="7.5"/><ellipse cx="24" cy="21" rx="10.5" ry="11.5"/>' + DOT(19.5, 19) + DOT(28.5, 19) + '<path d="M24 27v11c0 3.5-4.5 3.5-4.5 0" stroke-width="3.4"/><path d="M16 31c-3 3-4 7-3 11M32 31c3 3 4 7 3 11" stroke-width="2.8"/>'),
+  // ช้างไม่มีงา (พุธกลางคืน)
+  AN('<circle cx="9" cy="21" r="7.5"/><circle cx="39" cy="21" r="7.5"/><ellipse cx="24" cy="21" rx="10.5" ry="11.5"/>' + DOT(19.5, 19) + DOT(28.5, 19) + '<path d="M24 27v10c0 5 5 5 6.5 2" stroke-width="3.4"/>'),
+  // หนู (พฤหัสบดี)
+  AN('<circle cx="12" cy="15" r="6.5"/><circle cx="36" cy="15" r="6.5"/><ellipse cx="24" cy="28" rx="11.5" ry="10.5"/>' + DOT(19, 26) + DOT(29, 26) + '<circle cx="24" cy="35.5" r="2.4" fill="currentColor"/><path d="M5 31l9 1.5M5 37l9-3M43 31l-9 1.5M43 37l-9-3"/>'),
+  // หนูตะเภา (ศุกร์)
+  AN('<ellipse cx="11.5" cy="17" rx="3.4" ry="4.6" transform="rotate(-25 11.5 17)"/><ellipse cx="36.5" cy="17" rx="3.4" ry="4.6" transform="rotate(25 36.5 17)"/><ellipse cx="24" cy="28" rx="15" ry="11.5"/><path d="M24 17c-5 0-8 4-7 8 4-1 10-1 14 0 1-4-2-8-7-8z" fill="currentColor" fill-opacity=".3"/>' + DOT(18, 28) + DOT(30, 28) + '<path d="M22 33.5h4l-2 2.4z" fill="currentColor"/><path d="M8 33l7 1M40 33l-7 1"/>'),
+  // นาค/มังกร (เสาร์)
+  AN('<path d="M9 27c0-9 6-15 15-15s15 6 15 15c0 8-6 12-15 12S9 35 9 27z"/><path d="M14 16L8 6M34 16l6-10"/><path d="M15.5 24l5 2.5M32.5 24l-5 2.5"/>' + DOT(20, 29, 1.3) + DOT(28, 29, 1.3) + '<path d="M13 33c-5 0-8 4-10 9M35 33c5 0 8 4 10 9"/><path d="M20 35l1.5 3 1.5-3M25 35l1.5 3 1.5-3"/>'),
+];
 const rng = (n) => Array.from({ length: n }, (_, i) => i);
 
 // ---------- ชิ้นส่วนกลางของฉาก (แต่ละศาสตร์หยิบมาประกอบไม่ซ้ำกัน) ----------
@@ -223,7 +244,7 @@ const DECO = {
   // โหราศาสตร์ลาว: นาคเลื้อยเป็นสาย + โคมลอยขึ้น
   lao: () => `${gLine('<path class="naga" d="M6 120C40 80 70 150 110 112S170 76 200 118 262 130 294 90"/><path class="naga b" d="M6 134C44 100 76 160 116 128S176 96 206 136 266 146 294 110"/>', 'wide low')}${gRise([LANTERN, LANTERN, LANTERN, LANTERN, LANTERN, LANTERN])}${gStars(8)}`,
   // มหาโบตะ: เจดีย์สองข้าง + สัตว์ประจำวัน 8 ตัวกระโดดไล่กัน
-  mahabote: () => `<span class="g-corner stupa l">${STUPA}</span><span class="g-corner stupa r">${STUPA}</span><span class="g-row">${['🦜', '🐯', '🦁', '🐘', '🐘', '🐭', '🐹', '🐲'].map((a, i) => `<i style="--i:${i}">${a}\uFE0F</i>`).join('')}</span>${gStars(10)}`,
+  mahabote: () => `<span class="g-corner stupa l">${STUPA}</span><span class="g-corner stupa r">${STUPA}</span><span class="g-row">${ANIMALS.map((a, i) => `<i style="--i:${i}">${a}</i>`).join('')}</span>${gStars(10)}`,
   // โหราศาสตร์เขมร: ปราสาทนครวัดกับพระอาทิตย์ลอยขึ้นหลังยอด
   khmer: () => `<span class="g-sun"></span><span class="g-back angkor">${ANGKOR}</span><span class="g-wave"></span>${gStars(10)}`,
   // อ่านกากกาแฟ: ถ้วยกาแฟสองใบมีไอ + เมล็ดกาแฟโคจร
