@@ -153,17 +153,19 @@ const rng = (n) => Array.from({ length: n }, (_, i) => i);
 
 // ---------- ชิ้นส่วนกลางของฉาก (แต่ละศาสตร์หยิบมาประกอบไม่ซ้ำกัน) ----------
 const ZOD = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
-const gx = (i) => (i % 2 ? 66 + ((i * 7) % 28) : 4 + ((i * 11) % 28));
+// ตำแหน่งแนวนอนจับคู่ซ้าย-ขวาให้สมมาตร (ตัวคู่อยู่ซ้าย ตัวถัดไปสะท้อนฝั่งขวา)
+const gx = (i) => { const l = 4 + (((i >> 1) * 11) % 28); return i % 2 ? 100 - l : l; };
 const gOrbit = (glyphs, { d = 100, k = 0.82, rev = 0, st = 0, dash = 1 } = {}) => `<span class="g-orbit${rev ? ' rev' : ''}${st ? ' st' : ''}${dash ? '' : ' nd'}" style="--n:${glyphs.length};--d:${d}s;--k:${k}">${glyphs.map((g, i) => `<i style="--i:${i}"><b>${g}</b></i>`).join('')}</span>`;
-const gRise = (chars, { dn = 0, wind = 0 } = {}) => `<span class="g-rise${dn ? ' dn' : ''}${wind ? ' wind' : ''}">${chars.map((c, i) => `<s style="--i:${i};--x:${gx(i)}%">${c}</s>`).join('')}</span>`;
-const gStars = (n) => `<span class="g-stars">${rng(n).map((i) => `<s style="--i:${i};--x:${((i * 37) % 97) + 1}%;--y:${((i * 53) % 71) + 4}%"></s>`).join('')}</span>`;
+const gRise = (chars, { dn = 0, wind = 0 } = {}) => `<span class="g-rise${dn ? ' dn' : ''}${wind ? ' wind' : ''}">${chars.map((c, i) => `<s style="--i:${i};--x:${gx(i)}%;--d:${i % 2 ? -1 : 1}">${c}</s>`).join('')}</span>`;
+// ดาวกระจายแบบสะท้อนซ้าย-ขวาเป็นคู่ ให้น้ำหนักภาพเท่ากัน
+const gStars = (n) => `<span class="g-stars">${rng(n).map((i) => { const x = ((((i >> 1) * 37) % 46) + 2); return `<s style="--i:${i};--x:${i % 2 ? 100 - x : x}%;--y:${(((i >> 1) * 53) % 71) + 4}%"></s>`; }).join('')}</span>`;
 const gPair = (l, r, cls = '') => `<span class="g-pair l ${cls}">${l}</span><span class="g-pair r ${cls}">${r}</span>`;
 const gRipple = () => `<span class="g-ripple">${rng(3).map((i) => `<s style="--i:${i}"></s>`).join('')}</span>`;
 const gLine = (svg, cls = '') => `<svg class="g-line ${cls}" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${svg}</svg>`;
 const BAOBAB = '<svg viewBox="0 0 100 140"><path d="M34 140C40 112 30 92 36 66h28c6 26-4 46 2 74z"/><path d="M40 70C30 56 18 52 8 38M60 70c10-14 22-18 32-32M50 66V40" stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="36" r="10"/><circle cx="92" cy="36" r="10"/><circle cx="50" cy="34" r="14"/><circle cx="26" cy="46" r="9"/><circle cx="74" cy="46" r="9"/></svg>';
 const STUPA = '<svg viewBox="0 0 60 120"><path d="M30 2l2 14h-4zM27 16h6l2 10H25zM20 26h20l4 14H16zM12 40h36l4 20c0 14-8 26-22 26S8 74 8 60zM6 86h48v8H6zM2 94h56v10H2z"/></svg>';
 const TORII = '<svg viewBox="0 0 160 110"><path d="M6 22q74 12 148 0v10Q80 24 6 32z"/><rect x="18" y="38" width="124" height="7"/><rect x="30" y="30" width="9" height="80"/><rect x="121" y="30" width="9" height="80"/></svg>';
-const ANGKOR = '<svg viewBox="0 0 300 100"><path d="M0 100V84h30V70h8V56l5-14 5 14v14h8v14h20V70h10V50l6-20 6 20v20h10V84h6V40l9-34 9 34v44h6V70h10V50l6-20 6 20v20h10V84h20V70h8V56l5-14 5 14v14h8v14h30v16z"/></svg>';
+const ANGKOR = '<svg viewBox="0 0 300 100"><defs><path id="agk" d="M0 100V84h30V70h8V56l5-14 5 14v14h8v14h20V70h10V50l6-20 6 20v20h10V84h14V34l6-30V100z"/></defs><use href="#agk"/><use href="#agk" transform="translate(300 0) scale(-1 1)"/></svg>';
 const BRANCH = '<svg viewBox="0 0 120 120"><path class="br" d="M0 20C30 30 40 60 70 70S100 90 120 110"/><path class="br" d="M40 52C50 30 70 22 90 24"/><path class="br" d="M70 70c10 14 14 26 12 42"/><g class="fl"><circle cx="40" cy="52" r="6"/><circle cx="90" cy="24" r="6"/><circle cx="82" cy="112" r="5"/><circle cx="18" cy="26" r="5"/><circle cx="62" cy="64" r="5"/></g></svg>';
 const CUP = '<svg viewBox="0 0 90 90"><path class="st" d="M30 34c-8-10 8-14 0-24M46 34c-8-10 8-14 0-24M62 34c-8-10 8-14 0-24"/><path class="cp" d="M14 44h56v12c0 16-10 26-28 26S14 72 14 56zM70 48h6c8 0 8 14 0 14h-8"/></svg>';
 const TUBE = '<svg viewBox="0 0 70 110"><g class="sk"><rect x="18" y="4" width="5" height="52"/><rect x="29" y="0" width="5" height="56"/><rect x="40" y="8" width="5" height="48"/><rect x="51" y="2" width="5" height="54"/></g><path class="tb" d="M10 52h50l-4 54H14z"/></svg>';
@@ -185,12 +187,12 @@ const DECO = {
   name: () => `<span class="nm-letters">${[0x01, 0x02, 0x04, 0x07, 0x08, 0x0a, 0x14, 0x15, 0x19, 0x1a, 0x1b, 0x21, 0x22, 0x23, 0x25, 0x27, 0x2a, 0x2b, 0x2d].map((n) => String.fromCharCode(0x0e00 + n)).map((c, i) => `<s style="--i:${i};--x:${i % 2 ? 66 + ((i * 7) % 28) : 4 + ((i * 11) % 28)}%">${c}</s>`).join('')}</span>
     <span class="nm-tags">${['บริวาร', 'อายุ', 'เดช', 'ศรี', 'มูละ', 'อุตสาหะ', 'มนตรี', 'กาลกิณี'].map((t, i) => `<em style="--i:${i}">${t}</em>`).join('')}</span>`,
   // ลายเซ็นมงคล: เส้นลายเซ็นวาดวนเองแล้วจางหาย · ปากกา · ประกายดาว
-  sign: () => `<svg class="sg-line" viewBox="0 0 420 150" preserveAspectRatio="none"><path pathLength="100" d="M8 112C40 28 78 28 70 84s40 46 78 -2 34 -62 64 -22-28 62 10 52 52-70 86-34 36 40 76-10c12-14 24-26 34-30"/><path pathLength="100" class="u" d="M30 132C120 118 250 138 396 120"/></svg>
-    <span class="sg-sparks">${rng(7).map((i) => `<s style="--i:${i};--r:${i % 3}"></s>`).join('')}</span>`,
+  sign: () => `<svg class="sg-line" viewBox="0 0 420 150" preserveAspectRatio="none"><g class="h"><path pathLength="100" d="M210 92C198 30 150 16 124 52s-30 70-62 52S22 64 8 104"/></g><g class="h m"><path pathLength="100" d="M210 92C198 30 150 16 124 52s-30 70-62 52S22 64 8 104"/></g><path pathLength="100" class="u" d="M30 132C120 118 300 118 390 132"/></svg>
+    <span class="sg-sparks">${rng(8).map((i) => `<s style="--i:${i};--r:${[0, 1, 2, 2, 1, 0, 1, 2][i]}"></s>`).join('')}</span>`,
   // ปาจื้อ: 12 นักษัตรหมุนเป็นวง + ตัวอักษรมงคลร่วง
   bazi: () => `${gOrbit(['🐀', '🐂', '🐅', '🐇', '🐉', '🐍', '🐎', '🐐', '🐒', '🐓', '🐕', '🐖'], { d: 140, k: 0.84 })}${gRise(['福', '財', '祿', '壽', '喜', '運'], { dn: 1 })}`,
   // จื่อเวย: กลุ่มดาวขั้วฟ้าวาดเส้นเชื่อมแล้วดาวระยิบ
-  ziwei: () => `${gLine('<g class="ln"><polyline pathLength="100" points="14,128 58,100 104,106 146,72 196,60 238,34 284,52"/><polyline pathLength="100" points="146,72 156,120 112,136 104,106"/></g><g class="nd">' + [[14, 128], [58, 100], [104, 106], [146, 72], [196, 60], [238, 34], [284, 52], [156, 120], [112, 136]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4" style="--i:${i}"/>`).join('') + '</g>', 'wide')}${gStars(18)}`,
+  ziwei: () => `${gLine('<g class="ln"><polyline pathLength="100" points="40,118 74,84 112,62 150,26 188,62 226,84 260,118"/><polyline pathLength="100" points="112,62 150,104 188,62"/><polyline pathLength="100" points="74,84 100,132 150,104 200,132 226,84"/></g><g class="nd">' + [[40, 118], [74, 84], [112, 62], [150, 26], [188, 62], [226, 84], [260, 118], [150, 104], [100, 132], [200, 132]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4" style="--i:${i}"/>`).join('') + '</g>', 'wide')}${gStars(18)}`,
   // อี้จิง: ยินหยางหมุนอยู่หลัง + ปากั้ว 8 ทิศ
   iching: () => `<span class="g-back spin" style="--w:.82">☯</span>${gOrbit(['☰', '☱', '☲', '☳', '☴', '☵', '☶', '☷'], { d: 80, k: 0.86, rev: 1 })}`,
   // โหงวเฮ้ง: ดวงตาคู่กะพริบ + เส้นสแกนใบหน้า + จุดตำแหน่งบนวงหน้า
@@ -214,7 +216,7 @@ const DECO = {
   // โหราศาสตร์ตะวันตก: วงจักรราศี 12 + ดาวหกแฉกสองดวงหมุนสวนกัน
   western: () => `<svg class="g-star6" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 94,78 6,78"/><polygon points="50,98 6,22 94,22"/></svg>${gOrbit(ZOD, { d: 110, k: 0.84 })}${gStars(12)}`,
   // ยูเรเนียน: จานเรดาร์ 90° กวาดหาจุดดาว
-  uranian: () => `<span class="g-dial"></span><span class="g-sweep"></span><span class="g-blips">${[[0.92, 20], [0.8, 75], [0.95, 140], [0.85, 200], [0.9, 255], [0.78, 320]].map(([r, a], i) => `<s style="--i:${i};--r:${r};--a:${a}deg"></s>`).join('')}</span>`,
+  uranian: () => `<span class="g-dial"></span><span class="g-sweep"></span><span class="g-blips">${[[0.9, 30], [0.9, 90], [0.9, 150], [0.9, 210], [0.9, 270], [0.9, 330]].map(([r, a], i) => `<s style="--i:${i};--r:${r};--a:${a}deg"></s>`).join('')}</span>`,
   // โหราศาสตร์ลาว: นาคเลื้อยเป็นสาย + โคมลอยขึ้น
   lao: () => `${gLine('<path class="naga" d="M6 120C40 80 70 150 110 112S170 76 200 118 262 130 294 90"/><path class="naga b" d="M6 134C44 100 76 160 116 128S176 96 206 136 266 146 294 110"/>', 'wide low')}${gRise([LANTERN, LANTERN, LANTERN, LANTERN, LANTERN, LANTERN])}${gStars(8)}`,
   // มหาโบตะ: เจดีย์สองข้าง + สัตว์ประจำวัน 8 ตัวกระโดดไล่กัน
@@ -224,7 +226,7 @@ const DECO = {
   // อ่านกากกาแฟ: ถ้วยกาแฟสองใบมีไอ + เมล็ดกาแฟโคจร
   coffee: () => `${gOrbit(['🫘', '🫘', '🫘', '🫘', '🫘', '🫘', '🫘', '🫘'], { d: 70, k: 0.84, dash: 0 })}${gPair(CUP, CUP, 'cup')}`,
   // อิลม์ อัลรอมล์: เม็ดทรายร่วง + ลายจุด 4 แถวของเส้นทำนายเรืองไล่ทีละชุด
-  raml: () => `<span class="g-fig l">${[[1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 0, 0], [0, 0, 1, 0]].map((b, i) => `<i style="--i:${i}">${odu(b)}</i>`).join('')}</span><span class="g-fig r">${[[0, 1, 1, 0], [1, 0, 0, 1], [1, 0, 1, 0], [0, 1, 0, 0]].map((b, i) => `<i style="--i:${i + 4}">${odu(b)}</i>`).join('')}</span>${gRise(['●', '●', '●', '●', '●', '●', '●', '●', '●', '●'], { dn: 1 })}`,
+  raml: () => `<span class="g-fig l">${[[1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 0, 0], [0, 0, 1, 0]].map((b, i) => `<i style="--i:${i}">${odu(b)}</i>`).join('')}</span><span class="g-fig r">${[[1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 0, 0], [0, 0, 1, 0]].map((b, i) => `<i style="--i:${i + 4}">${odu(b)}</i>`).join('')}</span>${gRise(['●', '●', '●', '●', '●', '●', '●', '●', '●', '●'], { dn: 1 })}`,
   // โชโม: ธงมนตราห้าสีโบก + เทือกเขาหิมะ + ลูกเต๋ากลิ้ง + หิมะตก
   shomo: () => `<span class="g-mtn"></span>${FLAGS}${gPair('🎲', '🎲', 'dice')}${gRise(['❄', '❄', '❄', '❅', '❄', '❅'], { dn: 1 })}`,
   // อีฟา: ถาดโอปอนอีฟา 16 เครื่องหมายเรืองวนรอบ
@@ -234,7 +236,7 @@ const DECO = {
   // ไพ่พรหมญาณ: ไพ่เล็กเรียงเป็นซุ้มพลิกหน้าไล่กัน + กรอบสี่ทิศของพระพรหมหมุนช้า
   brahma: () => `<span class="g-cards">${rng(6).map((i) => { const a = Math.PI - (i * Math.PI) / 5; return `<i style="--i:${i};--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)}"><b></b></i>`; }).join('')}</span>${gOrbit(['❖', '❖', '❖', '❖'], { d: 70, k: 0.82 })}${gStars(10)}`,
   // เซียมซี: โคมแดงแกว่ง + กระบอกเซียมซีเขย่า
-  siamsi: () => `${gPair(LANTERN, LANTERN, 'hang lamp')}<span class="g-tube">${TUBE}</span>${gStars(8)}`,
+  siamsi: () => `${gPair(LANTERN, LANTERN, 'hang lamp')}<span class="g-tube l">${TUBE}</span><span class="g-tube r">${TUBE}</span>${gStars(8)}`,
   // 7 ตัว 9 ฐาน: ยันต์สี่เหลี่ยม 9 ช่องเลขไทยเรืองไล่เป็นระลอก · กรอบเพชรหมุนช้า
   num: () => `<span class="nu-grid">${['๔', '๙', '๒', '๓', '๕', '๗', '๘', '๑', '๖'].map((n, i) => `<b style="--i:${i}">${n}</b>`).join('')}</span>`,
 };
