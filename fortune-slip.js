@@ -379,6 +379,8 @@ function localAdvice(s, h) {
   const g = SLIP_ADVICE.ภาพรวม[lv];
   return [t[seed % t.length], t[(seed + 1) % t.length], g[(seed >>> 3) % g.length]];
 }
+// ศาสตร์ที่ไม่ใช้กลอนไทย (ไพ่ ดวงจีน ตะวันตก อินเดีย เลขศาสตร์ ลายมือ โหงวเฮ้ง) · เซียมซีและดวงประจำวันใช้กลอนไทยเสมอ
+const slipVerseStyle = (h) => (window.MohdooCalc && h.kind !== 'siamsi' && h.kind !== 'daily' ? window.MohdooCalc.verseStyleOf(h) : null);
 function localSlipText(s, h) {
   // ใบผลดวงเฉพาะศาสตร์ (ปาจื้อ · จื่อเวย · อี้จิง · มหาโบตะ): ข้อความมาจากผลคำนวณของศาสตร์นั้น (ภาษาไทยเท่านั้น ภาษาอื่นใช้แบบกลาง)
   if (h.kind === 'ask' && s.sci && !isOther()) return { verse: s.sci.verse, answer: s.sci.answer, topics: [], overall: s.sci.overall, overallTitle: `สรุป${s.sci.name}`, advice: s.sci.advice };
@@ -386,6 +388,10 @@ function localSlipText(s, h) {
   const seed = seedOf(h.id);
   const pick = (arr, salt) => arr[(seed >>> salt) % arr.length];
   let verse = pick(SLIP_BANK.verse[lv], 1);
+  // กลอนสัมผัสใช้เฉพาะโหราศาสตร์ไทย/เซียมซี · ศาสตร์อื่นใช้สำนวนและคำเด็ดของศาสตร์นั้น (lib/calc/verses.js)
+  const vStyle = slipVerseStyle(h);
+  const sv = vStyle && window.MohdooCalc ? window.MohdooCalc.styleVerse(vStyle, lv, { cards: h.cards }) : null;
+  if (sv) verse = sv;
   // คำทำนายรายเรื่อง: 2 ประโยคต่างกันจากระดับดวงเดียวกัน → อ่านเป็นคำบรรยายเต็มย่อหน้า
   const bankTopic = (label, level, salt, two = true) => {
     const list = SLIP_BANK.topics[label][Math.max(2, Math.min(5, level))];
@@ -477,7 +483,7 @@ async function aiSlipText(s, h) {
     const r = await aiFetch('/api/slip', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-AI-Code': u.aiCode || '' },
-      body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, topic: slipFocus(h) || '', detail: slipDetail(s, h),
+      body: JSON.stringify({ order_no: h.no || '', kind: h.kind, service: s.service, title: s.title, question: s.question, score: s.score, topic: slipFocus(h) || '', subject: h.kind === 'ask' && s.sci ? s.sci.name : '', verseStyle: slipVerseStyle(h) || '', detail: slipDetail(s, h),
         profile: { first: displayName(u), birthdate: u.birthdate, birthtime: u.birthtime, birthplace: u.birthplace, gender: u.gender, lang: window.LANG || 'th' } }),
     }, 55000);
     if (!r.ok) {
@@ -521,7 +527,7 @@ async function openSlip(h) {
   const ai = await aiSlipText(s, h);
   if (token !== slipToken || slipEl.hidden) return;
   if (ai && !(ai.advice || []).length) ai.advice = slipAdvice(s, h); // AI ไม่ได้ให้ทางเสริมดวง → ใช้คลัง
-  if (ai && h.kind === 'ask' && !ai.answer) ai.answer = s.summary; // AI ไม่ได้ตอบคำถามแยก → ใช้คำตอบตามระดับดวง
+  if (ai && h.kind === 'ask' && !ai.answer) ai.answer = (s.sci && s.sci.answer) || s.summary; // AI ไม่ได้ตอบคำถามแยก → ใช้คำตอบตามระดับดวง
   if (ai && h.kind === 'tarot' && h.answer) ai.answer = h.answer.short; // ใบผลดวงไพ่ใช้คำตอบเดียวกับหน้าผลการเปิดไพ่ (ไม่ให้ขัดกัน)
   if (ai) { updateHistory(h.id, { slipAI: ai }); s.text = ai; } else { s.text = localSlipText(s, h); s.aiDown = slipAiDown; }
   renderSlip(s);
