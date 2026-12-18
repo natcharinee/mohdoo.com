@@ -746,7 +746,7 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage, .wl-stage.st-art > canvas.au-stage, .wl-stage.st-art > canvas.dream-stage { aspect-ratio: 1200 / 760; }
 
 /* ฉากจิตสัมผัส (intuition-stage.js): ภาพวาดจัตุรัสกลางกรอบ + ประกายด้วย CSS · สลับ 3 แบบด้วยการเฟด */
-.wl-stage.st-art > .in-stage { position: absolute; left: 50%; top: 47%; height: 116%; aspect-ratio: 1; translate: -50% -50%; z-index: 3; cursor: pointer; opacity: 0; transition: opacity .4s ease; -webkit-tap-highlight-color: transparent; }
+.wl-stage.st-art > .in-stage { position: absolute; left: 50%; top: 47%; height: min(116%, 100vw); aspect-ratio: 1; translate: -50% -50%; z-index: 3; cursor: pointer; opacity: 0; transition: opacity .4s ease; -webkit-tap-highlight-color: transparent; }
 .wl-stage.st-art > .in-stage.ready { opacity: 1; }
 .in-fig { position: absolute; inset: 0; isolation: isolate; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
 .in-fig.on { opacity: 1; }
@@ -775,3 +775,53 @@ html[data-theme="light"] .in-fig i { background: radial-gradient(#c58a1c, #d7a0e
 html[data-theme="light"] .in-fig i::after { background: #b9801a; }
 html[data-theme="light"] .in-gem b { border-color: #8a5fc8; box-shadow: 0 0 8px #b68ae0, inset 0 0 8px #a273d6; }
 @media (prefers-reduced-motion: reduce) { .in-fig *, .in-fig *::before, .in-fig *::after { animation-play-state: paused !important; } .wl-stage.st-art > .in-stage, .in-fig { transition: none; } }
+
+/* ===== จอแคบ (มือถือ/แท็บเล็ต): แถบบางด้านบน (แฮมเบอร์เกอร์ + ชื่อที่เลือก) เปิดลิ้นชักเมนูหมวด → เมนูย่อย เหมือนแถบซ้ายบนคอม ===== */
+.mt-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; margin: 0 -8px 2px; padding: 6px 12px; background: linear-gradient(rgba(16, 10, 36, .92) 70%, rgba(16, 10, 36, 0)); }
+.mt-burger { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(227, 179, 255, .3); border-radius: 14px; background: rgba(139, 92, 246, .22); color: var(--text, #f1eaff); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mt-burger .ic, .mt-x { width: 22px; height: 22px; }
+.mt-burger .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mt-now { text-align: left; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.mt-now small { color: var(--muted, #b3a6d9); font-size: .78rem; }
+.mt-now b { color: var(--text, #f1eaff); font-size: 1.02rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-drawer { position: fixed; inset: 0; z-index: 100; }
+.mt-drawer[hidden] { display: none; }
+.mt-scrim { position: absolute; inset: 0; background: rgba(8, 4, 20, .62); animation: mtFade .2s ease; }
+.mt-panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(88vw, 360px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 96px; background: linear-gradient(180deg, #1d1140, #120a2b); border-right: 1px solid rgba(227, 179, 255, .22); box-shadow: 8px 0 40px rgba(0, 0, 0, .5); animation: mtSlide .24s ease; }
+@keyframes mtSlide { from { transform: translateX(-100%); } }
+@keyframes mtFade { from { opacity: 0; } }
+.mt-ph { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 12px; color: var(--text, #f1eaff); }
+.mt-ph b { font-size: 1.05rem; font-weight: 600; }
+.mt-x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--muted, #b3a6d9); font-size: 1.1rem; cursor: pointer; }
+.mt-group { margin-bottom: 6px; }
+.mt-cat { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, .04); color: var(--text, #f1eaff); font: inherit; font-size: .98rem; text-align: left; cursor: pointer; }
+.mt-cat.on { background: rgba(139, 92, 246, .3); border-color: rgba(227, 179, 255, .3); }
+.mt-ic { display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.mt-ic .ic { width: 20px; height: 20px; }
+.mt-caret { margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .7; transition: transform .2s; }
+.mt-cat[aria-expanded="true"] .mt-caret { transform: rotate(-135deg) translateY(-2px); }
+.mt-group:has(.mt-cat:only-child) .mt-caret { transform: rotate(-45deg); }
+.mt-subs { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 8px 20px; }
+.mt-subs[hidden] { display: none; }
+.mt-sub { min-height: 44px; padding: 9px 14px; border: 1px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, .04); color: var(--muted, #b3a6d9); font: inherit; font-size: .93rem; text-align: left; cursor: pointer; }
+.mt-sub.on { background: rgba(139, 92, 246, .38); border-color: rgba(227, 179, 255, .45); color: var(--text, #f1eaff); }
+.mt-burger:focus-visible, .mt-cat:focus-visible, .mt-sub:focus-visible, .mt-x:focus-visible { outline: 2px solid var(--accent, #c9a6ff); outline-offset: 2px; }
+html[data-theme="light"] .mt-bar { background: linear-gradient(rgba(247, 243, 252, .96) 70%, rgba(247, 243, 252, 0)); }
+html[data-theme="light"] .mt-burger { background: rgba(124, 77, 255, .12); border-color: rgba(100, 60, 180, .3); }
+html[data-theme="light"] .mt-panel { background: linear-gradient(180deg, #faf7ff, #efe8fb); border-right-color: rgba(100, 60, 180, .2); box-shadow: 8px 0 40px rgba(60, 30, 120, .25); }
+html[data-theme="light"] .mt-cat, html[data-theme="light"] .mt-sub { background: rgba(124, 77, 255, .07); }
+html[data-theme="light"] .mt-cat.on, html[data-theme="light"] .mt-sub.on { background: rgba(124, 77, 255, .22); border-color: rgba(100, 60, 180, .4); }
+@media (prefers-reduced-motion: reduce) { .mt-panel, .mt-scrim { animation: none; } .mt-caret { transition: none; } }
+
+/* จอแคบ (มือถือ/แท็บเล็ต): ฉากอนิเมชันต้องเด่นที่สุด ใหญ่กว่าข้อความ
+   ความสูงฉากไม่ผูกกับความกว้างจอแล้ว (เดิม ≤ กว้าง×.667 ทำให้เล็กจิ๋ว) · ผืนภาพกว้างไม่เกินจอ (ไม่ตัดฉากที่กางกว้าง เช่น ป้ายทะเบียนคู่) */
+@media (max-width: 959px) {
+  html:not(.in-side), html:not(.in-side) body { overflow-x: clip; }
+  html:not(.in-side) #worldList .wl-intro > .wl-stage.st-art { --sh: min(clamp(320px, 64vh, 720px), 67vw); margin-bottom: clamp(6px, 1.4vh, 14px); }
+  html:not(.in-side) .wl-stage.st-art > canvas { max-width: 100vw; }
+  html:not(.in-side) .wl-intro:has(.st-art) p { -webkit-line-clamp: 2; }
+  html:not(.in-side) .wl-intro:has(.st-art) h2 { margin-bottom: clamp(4px, .8vh, 8px); font-size: 1.4rem; line-height: 1.35; }
+  html:not(.in-side) .wl-intro:has(.st-art) p { font-size: .9rem; line-height: 1.6; }
+  html:not(.in-side) #worldList.fold .wl-intro { padding-top: 14px; }
+  html:not(.in-side) #worldList.fold .wl-cta { margin: 8px 0 0; padding: 4px 0 6px; }
+}
