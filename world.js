@@ -436,7 +436,7 @@ function showSciIntro(s0) {
 function setSciMeta(s) {
   const title = `${s.th} (${s.intl}) — หมอดู.com`;
   const desc = String(s.short || s.desc || '').slice(0, 160);
-  const url = `https://www.mohdoo.com/world/${s.id}`;
+  const url = `https://www.mhodoo.com/world/${s.id}`;
   document.title = title;
   const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
   set('meta[name="description"]', 'content', desc);
