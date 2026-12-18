@@ -723,16 +723,16 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
    กว้างได้เกินคอลัมน์ข้อความ (ล้นสองข้างเท่ากัน) · ID ใน selector เพื่อชนะกฎ #worldList.fold ที่จำกัด max-width 640px */
 #worldList .wl-intro > .wl-stage.st-art { --sw: min(94vw, 1000px); --sh: min(clamp(280px, 62vh, 760px), calc(var(--sw) * .667)); width: var(--sw); max-width: none; left: 0; translate: none; align-self: center; margin: 0 0 clamp(12px, 2.5vh, 28px); }
 .wl-intro:has(.st-art) .wl-steps { display: none; }
-.wl-stage.st-art > canvas.art-stage, .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage { opacity: 0; transition: opacity .4s ease; }
-.wl-stage.st-art > canvas.art-stage.ready, .wl-stage.st-art > canvas.cards-stage.ready, .wl-stage.st-art > canvas.palm-stage.ready, .wl-stage.st-art > canvas.names-stage.ready, .wl-stage.st-art > canvas.nh-stage.ready { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .wl-stage.st-art > canvas.art-stage, .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage { transition: none; } }
+.wl-stage.st-art > canvas.art-stage, .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage, .wl-stage.st-art > canvas.au-stage, .wl-stage.st-art > canvas.dream-stage { opacity: 0; transition: opacity .4s ease; }
+.wl-stage.st-art > canvas.art-stage.ready, .wl-stage.st-art > canvas.cards-stage.ready, .wl-stage.st-art > canvas.palm-stage.ready, .wl-stage.st-art > canvas.names-stage.ready, .wl-stage.st-art > canvas.nh-stage.ready, .wl-stage.st-art > canvas.au-stage.ready, .wl-stage.st-art > canvas.dream-stage.ready { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wl-stage.st-art > canvas.art-stage, .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage, .wl-stage.st-art > canvas.au-stage, .wl-stage.st-art > canvas.dream-stage { transition: none; } }
 /* จอเตี้ย/กลาง: ให้ภาพเด่นที่สุด — ตัดย่อหน้าที่สองกับแถว "เด่นเรื่อง" ออก (ย่อหน้าแรกพอสื่อความหมาย) แล้วเอาที่แนวตั้งไปให้ฉาก */
 @media (max-height: 960px) {
   .wl-intro:has(.st-art) p + p, .wl-intro:has(.st-art) .wl-good { display: none; }
   .wl-intro:has(.st-art) p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 .wl-stage.st-art .st-glow { background: radial-gradient(closest-side, rgba(150, 100, 230, .3), rgba(120, 80, 210, .1) 55%, transparent); }
-.wl-stage.st-art > canvas.art-stage, .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wl-stage.st-art > canvas.art-stage, .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage, .wl-stage.st-art > canvas.au-stage, .wl-stage.st-art > canvas.dream-stage { left: 50%; top: 50%; height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; translate: -50% -50%; z-index: 3; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* เดสก์ท็อป: กรอบขวากว้างแค่ ~468px แต่ iframe กว้าง >700 จึงใช้การ์ดแนวนอนแบบหลายคอลัมน์ → การ์ดแคบ ศาสตร์ถูกบีบเป็นแท่งสูง · ใช้ 1 คอลัมน์เต็มกรอบแทน */
 @media (max-width: 759px) {
@@ -743,4 +743,4 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 }
 
 /* ฉากไพ่ทำนาย (cards-stage.js): canvas 1200×760 */
-.wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage { aspect-ratio: 1200 / 760; }
+.wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage, .wl-stage.st-art > canvas.au-stage, .wl-stage.st-art > canvas.dream-stage { aspect-ratio: 1200 / 760; }
