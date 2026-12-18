@@ -271,12 +271,13 @@ function stageHTML(sciId) {
   }
   return `<div class="wl-stage st-${k}" style="--h:${HUE[k] ?? 280}" aria-hidden="true"><span class="st-glow"></span>${DECO[k]()}<img class="st-seer" src="assets/seer.webp" alt="" width="840" height="840" decoding="async"></div>`;
 }
-function introHTML(sciId, name, isCards, svc, note, bookName = '', deckIdx = -1, palmIdx = -1) {
+function introHTML(sciId, name, isCards, svc, note, bookName = '', deckIdx = -1, palmIdx = -1, namesIdx = -1) {
   const sc = sciOf(sciId);
   const guide = SCIENCE_GUIDE[sciId];
   // ไพ่: โชว์ไพ่เมเจอร์อาร์คานาเป็นพัด · แต่ละชนิดใช้สำรับต่างกันให้เห็นความต่าง (ชั่วคราว: ยืมสำรับทาโรต์ 6 แบบที่มีอยู่ไปก่อน) · ศาสตร์อื่นใช้รูปแม่หมอเดิม
   const deck = FAN_DECK[sciId] || (sciId ? 'amethyst' : 'whiskers');
   const cardsArt = deckIdx >= 0 && deckIdx <= 4; // ดูดวงตามประเภท > ไพ่ทำนาย: ฉากสำรับละ 3 แบบ สลับวน (cards-stage.js)
+  const namesArt = namesIdx >= 0 && namesIdx <= 4; // ชื่อมงคล 5 เมนู: ฉาก 3 แบบสลับวน (names-stage.js)
   const palmArt = palmIdx === 0 || palmIdx === 1; // ดูลายมือ / การอ่านตัวเลข: ฉาก 3 แบบสลับวน (palm-stage.js)
   const fanOn = isCards && !STAGES[sciId] && !cardsArt; // ไพ่ที่มีฉากเฉพาะ (เช่น ไพ่พรหมญาณ) ใช้ฉากแทนพัดไพ่
   const fan = fanOn ? `<div class="wl-fan" aria-hidden="true">${['00', '06', '01', '17', '19', '21', '10'].map((n, i) => `<img src="assets/decks/${deck}/major-${n}.jpg" alt="" loading="lazy" decoding="async" style="--i:${i}">`).join('')}</div>` : '';
@@ -285,7 +286,7 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '', deckIdx = -1,
   const cta = svc && svc.open ? `<button class="btn-gold" data-book="${esc(svc.id)}" data-title="${esc(bookTitle(svc.name, bookName))}">เริ่มทำนายดวง</button>`
     : svc ? '<button class="btn-gold" data-app-only>ทำนายดวงได้บน app</button>'
     : '<button class="btn-gold" data-notify>แจ้งเตือนเมื่อเปิดให้บริการ</button>';
-  return `<div class="wl-intro wl-full${fanOn ? ' has-fan' : ''}">${fan}${fanOn ? '' : palmArt ? `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="palm-stage" data-deck="${palmIdx}" width="1200" height="760" tabindex="-1"></canvas></div>` : cardsArt ? `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="cards-stage" data-deck="${deckIdx}" width="1200" height="760" tabindex="-1"></canvas></div>` : stageHTML(sciId)}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
+  return `<div class="wl-intro wl-full${fanOn ? ' has-fan' : ''}">${fan}${fanOn ? '' : namesArt ? `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="names-stage" data-deck="${namesIdx}" width="1200" height="760" tabindex="-1"></canvas></div>` : palmArt ? `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="palm-stage" data-deck="${palmIdx}" width="1200" height="760" tabindex="-1"></canvas></div>` : cardsArt ? `<div class="wl-stage st-art" aria-hidden="true"><span class="st-glow"></span><canvas class="cards-stage" data-deck="${deckIdx}" width="1200" height="760" tabindex="-1"></canvas></div>` : stageHTML(sciId)}<h2>${esc(name)}</h2>${sc ? `<p>${esc(sc.desc)}</p>` : note ? `<p>${esc(note)}</p>` : ''}${guide ? `<p>${esc(guide[0])}</p><div class="wl-good"><b>เด่นเรื่อง</b>${guide[1].map((g) => `<span>${GOOD_ICON[g] || '✦'} ${esc(g)}</span>`).join('')}</div>` : ''}${how}</div>
       <div class="wl-cta wl-full">${cta}</div>`;
 }
 
@@ -322,7 +323,7 @@ function renderTypes() {
   // ชั่วคราว: ไพ่ชนิดอื่นที่ยังไม่มีแพ็กเกจของตัวเอง ใช้ชุดเดียวกับไพ่ทาโรต์/ยิปซีไปก่อน (รอกำหนดเมนูของแต่ละไพ่ภายหลัง)
   const svcFirst = pickSvc(sub.pkg.length ? sub.pkg : c.id === 'cards' ? c.subs[0].pkg : (sciOf(sub.sci[0])?.packages || []));
   {
-    list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note, svcFirst && c.subs.filter((x) => x.pkg.includes(svcFirst.id)).length > 1 ? sub.name : '', c.id === 'cards' ? +state.sub : -1, c.id === 'body-reading' && +state.sub === 0 ? 0 : c.id === 'numerology' && +state.sub === 1 ? 1 : -1));
+    list.insertAdjacentHTML('afterbegin', introHTML(sub.sci[0], sub.name, c.id === 'cards', svcFirst, sub.note, svcFirst && c.subs.filter((x) => x.pkg.includes(svcFirst.id)).length > 1 ? sub.name : '', c.id === 'cards' ? +state.sub : -1, c.id === 'body-reading' && +state.sub === 0 ? 0 : c.id === 'numerology' && +state.sub === 1 ? 1 : -1, c.id === 'names' ? +state.sub : -1));
     list.classList.add('fold');
     list.querySelectorAll('.book-note').forEach((n) => n.remove());
   }
