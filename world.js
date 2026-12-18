@@ -294,8 +294,35 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '', deckIdx = -1,
       <div class="wl-cta wl-full">${cta}</div>`;
 }
 
+// จอแคบ (มือถือ/แท็บเล็ต ไม่มีแถบเมนูซ้าย): หน้า "ดูดวงตามประเภท" ใช้แถบหมวดด้านบน + ฉากเต็มจอเหมือนบนคอม (ไม่ต้องไล่การ์ดยาวทีละชั้น)
+const narrowQ = matchMedia('(max-width: 959px)');
+const typeTabs = () => narrowQ.matches && !document.documentElement.classList.contains('in-side');
+narrowQ.addEventListener('change', () => { if (state.mode === 'method') render(); });
+const ICON_MENU = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>';
+function typeTabsHTML(c) {
+  const sub = c.subs[+state.sub];
+  const groups = NAV_CATEGORIES.map((x) => {
+    const here = x.id === c.id;
+    const head = `<button type="button" class="mt-cat${here ? ' on' : ''}" aria-expanded="${here}" data-mt-acc="${x.id}"><span class="mt-ic">${x.icon}</span><span>${esc(x.name)}</span><i class="mt-caret" aria-hidden="true"></i></button>`;
+    const items = x.subs.length > 1 ? `<div class="mt-subs" ${here ? '' : 'hidden'}>${x.subs.map((y, i) => `<button type="button" class="mt-sub${here && i === +state.sub ? ' on' : ''}" data-mt-cat="${x.id}" data-mt-sub="${i}">${esc(y.name)}</button>`).join('')}</div>` : '';
+    return `<div class="mt-group">${head}${items}</div>`;
+  }).join('');
+  return `<div class="mt-bar"><button type="button" class="mt-burger" data-mt-menu aria-label="เปิดเมนูประเภทการดูดวง" aria-haspopup="dialog">${ICON_MENU}</button>
+    <div class="mt-now">${c.subs.length > 1 ? `<small>${esc(c.name)}</small>` : ''}<b>${esc(c.subs.length > 1 ? sub.name : c.name)}</b></div></div>
+    <div class="mt-drawer" hidden><div class="mt-scrim" data-mt-close></div>
+      <nav class="mt-panel" role="dialog" aria-modal="true" aria-label="เลือกประเภทการดูดวง"><div class="mt-ph"><b>เลือกประเภทการดูดวง</b><button type="button" class="mt-x" data-mt-close aria-label="ปิดเมนู">✕</button></div>${groups}</nav></div>`;
+}
+function closeTypeMenu(focus = true) {
+  const dr = document.querySelector('.mt-drawer');
+  if (!dr || dr.hidden) return;
+  dr.hidden = true;
+  if (focus) document.querySelector('[data-mt-menu]')?.focus();
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTypeMenu(); });
+
 // ดูดวงตามประเภท: หมวด → หมวดย่อย → แพ็กเกจ
 function renderTypes() {
+  if (typeTabs() && (!catOf(state.f) || state.sub == null)) { go({ f: catOf(state.f) ? state.f : NAV_CATEGORIES[0].id, sub: 0 }, false); return; }
   const c = catOf(state.f);
   const sub = c && state.sub != null ? c.subs[+state.sub] : null;
   const top = $('worldCountries');
@@ -314,7 +341,7 @@ function renderTypes() {
     list.innerHTML = `<div class="ws-grid wl-full">${subs.length ? subs.map(([x, i]) => subCard(c, x, i)).join('') : '<p class="empty">ยังไม่มีรายการสำหรับเรื่องนี้</p>'}</div>`;
     return;
   }
-  top.innerHTML = `<button class="wc-back" data-back>‹ ${esc(c.name)}</button>
+  top.innerHTML = typeTabs() ? typeTabsHTML(c) : `<button class="wc-back" data-back>‹ ${esc(c.name)}</button>
     <div class="wc-hero"><span class="wc-flag">${c.icon}</span><div><p class="wc-crumb">${esc(c.name)}</p><h2>${esc(sub.name)}</h2>${sub.note ? `<p>${esc(sub.note)}</p>` : ''}</div></div>`;
   // หน้ารายการย่อยไม่มีตัวกรองเรื่องที่ถาม: แสดงทุกเมนูของรายการนี้ ไม่ว่าเคยเลือกเรื่องค้างไว้จากหน้าก่อน
   const pk = sub.pkg;
@@ -476,6 +503,26 @@ document.addEventListener('click', (e) => {
     if (state.sub != null) go({ sub: null }); else go({ f: 'all', sub: null });
     return;
   }
+  if (t.closest('[data-mt-menu]')) {
+    const dr = document.querySelector('.mt-drawer');
+    dr.hidden = false;
+    (dr.querySelector('.mt-sub.on') || dr.querySelector('.mt-cat.on'))?.focus();
+    return;
+  }
+  if (t.closest('[data-mt-close]')) { closeTypeMenu(); return; }
+  const acc = t.closest('[data-mt-acc]');
+  if (acc) {
+    const cid = acc.dataset.mtAcc;
+    if (catOf(cid).subs.length < 2) { go({ f: cid, sub: 0 }, false); return; }
+    const sec = acc.nextElementSibling;
+    const open = sec.hidden;
+    document.querySelectorAll('.mt-subs').forEach((x) => { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', 'false'); });
+    sec.hidden = !open;
+    acc.setAttribute('aria-expanded', String(open));
+    return;
+  }
+  const ms = t.closest('[data-mt-sub]');
+  if (ms) { go({ f: ms.dataset.mtCat, sub: ms.dataset.mtSub }, false); return; }
   const gc = t.closest('[data-go-cat]');
   if (gc) { go({ mode: 'method', f: gc.dataset.goCat, sub: null }); return; }
   const gs = t.closest('[data-go-sub]');
