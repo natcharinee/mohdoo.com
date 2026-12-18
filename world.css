@@ -401,7 +401,7 @@ html.in-side main.page:has(.wl-intro:not(.has-fan)) .page-head::before { height:
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { min-height: 0; }
 html.in-side #worldList.fold .wl-intro:not(.has-fan) { flex: 0 0 auto; justify-content: flex-start; gap: clamp(8px, 1.8vh, 18px); padding-top: 0; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) .wl-cta { padding: 4px 0 12px; margin-top: clamp(8px, 2.4vh, 22px); }
-html.in-side main.page:has(.wl-intro:not(.has-fan)) { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; padding-bottom: 8px; }
+html.in-side main.page:has(.wl-intro:not(.has-fan)) { display: flex; flex-direction: column; min-height: calc(100vh - 62px); /* หัก padding บน 14 + ล่าง 48 ของ body ไม่ให้เกินจอจนต้องเลื่อน */ box-sizing: border-box; padding-bottom: 8px; }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) > * { flex: none; }
 html.in-side main.page:has(.wl-intro:not(.has-fan)) > #worldList { flex: 1 1 auto; }
 html.in-side #worldList.fold:has(.wl-intro:not(.has-fan)) { display: flex; flex-direction: column; }
