@@ -744,3 +744,34 @@ main.page:has(.wl-stage) .page-head::before { display: none !important; }
 
 /* ฉากไพ่ทำนาย (cards-stage.js): canvas 1200×760 */
 .wl-stage.st-art > canvas.cards-stage, .wl-stage.st-art > canvas.palm-stage, .wl-stage.st-art > canvas.names-stage, .wl-stage.st-art > canvas.nh-stage, .wl-stage.st-art > canvas.au-stage, .wl-stage.st-art > canvas.dream-stage { aspect-ratio: 1200 / 760; }
+
+/* ฉากจิตสัมผัส (intuition-stage.js): ภาพวาดจัตุรัสกลางกรอบ + ประกายด้วย CSS · สลับ 3 แบบด้วยการเฟด */
+.wl-stage.st-art > .in-stage { position: absolute; left: 50%; top: 47%; height: 116%; aspect-ratio: 1; translate: -50% -50%; z-index: 3; cursor: pointer; opacity: 0; transition: opacity .4s ease; -webkit-tap-highlight-color: transparent; }
+.wl-stage.st-art > .in-stage.ready { opacity: 1; }
+.in-fig { position: absolute; inset: 0; isolation: isolate; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.in-fig.on { opacity: 1; }
+.in-fig img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(1.09); }
+.in-fig i, .in-fig b, .in-fig em { position: absolute; pointer-events: none; }
+.in-fig i { left: 51%; top: 44%; width: 14%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(white, #f8dcff 7%, #d797ff88 22%, transparent 70%); animation: in-focus 4s ease-in-out infinite; }
+.in-fig i::after { content: ""; position: absolute; inset: 0; background: #fff6db; clip-path: polygon(50% 0, 55% 44%, 100% 50%, 55% 55%, 50% 100%, 45% 55%, 0 50%, 45% 44%); }
+@keyframes in-focus { 0%, 100% { transform: scale(.2) rotate(-45deg); opacity: .4; } 45% { transform: scale(1.28) rotate(45deg); } 75% { transform: scale(.45) rotate(90deg); } }
+.in-eye i.a { top: 26%; animation-delay: -3s; }
+.in-eye i.c { top: 88%; animation-delay: -1.9s; }
+.in-gem b { top: 26%; left: 50%; translate: -50% -50%; width: 18%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #f8d6ff; box-shadow: 0 0 10px #e6c3ff, inset 0 0 9px #ce9aff; animation: in-wave 3s infinite ease-out; }
+.in-gem b:nth-of-type(1) { animation-delay: -1s; }
+.in-gem b:nth-of-type(2) { animation-delay: -2s; }
+@keyframes in-wave { from { transform: scale(.25); opacity: 0; } 20% { opacity: 1; } to { transform: scale(3.8); opacity: 0; } }
+.in-gem i { left: 50%; top: 26%; animation: in-shine 1.5s alternate infinite; }
+@keyframes in-shine { from { opacity: .3; scale: .6; } to { scale: 1.6; } }
+.in-mind em { top: 23%; left: 77%; width: 11%; aspect-ratio: 1; opacity: 0; animation: in-flight 7s infinite; }
+.in-mind em::before, .in-mind em::after { content: ""; position: absolute; width: 49%; height: 80%; background: radial-gradient(at bottom right, #9152b7, #ffcdef 66%, #8154ac); border-radius: 90% 10% 70% 25%; left: 0; transform-origin: right; animation: in-wing .32s alternate infinite; }
+.in-mind em::after { left: 50%; scale: -1 1; transform-origin: center; }
+@keyframes in-wing { to { transform: scaleX(.22); } }
+@keyframes in-flight { 10%, 75% { opacity: 1; } 40% { transform: translate(190%, -165%) rotate(27deg); } 65% { transform: translate(234%, 32%) rotate(125deg); } 100% { transform: translate(310%, -210%) rotate(15deg); opacity: 0; } }
+.in-mind em + em { animation-delay: -3.3s; width: 7%; }
+.in-mind i { left: 53%; top: 34%; width: 8%; }
+/* โหมดสว่าง: ประกายเข้มขึ้นให้เห็นบนพื้นอ่อน */
+html[data-theme="light"] .in-fig i { background: radial-gradient(#c58a1c, #d7a0e6aa 12%, #a96fe055 30%, transparent 70%); }
+html[data-theme="light"] .in-fig i::after { background: #b9801a; }
+html[data-theme="light"] .in-gem b { border-color: #8a5fc8; box-shadow: 0 0 8px #b68ae0, inset 0 0 8px #a273d6; }
+@media (prefers-reduced-motion: reduce) { .in-fig *, .in-fig *::before, .in-fig *::after { animation-play-state: paused !important; } .wl-stage.st-art > .in-stage, .in-fig { transition: none; } }
