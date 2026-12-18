@@ -793,6 +793,8 @@ html[data-theme="light"] .in-gem b { border-color: #8a5fc8; box-shadow: 0 0 8px 
 .mt-ph { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 12px; color: var(--text, #f1eaff); }
 .mt-ph b { font-size: 1.05rem; font-weight: 600; }
 .mt-x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--muted, #b3a6d9); font-size: 1.1rem; cursor: pointer; }
+.mt-zone { margin: 14px 4px 6px; color: var(--muted, #b3a6d9); font-size: .8rem; }
+.mt-zone:first-of-type { margin-top: 4px; }
 .mt-group { margin-bottom: 6px; }
 .mt-cat { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, .04); color: var(--text, #f1eaff); font: inherit; font-size: .98rem; text-align: left; cursor: pointer; }
 .mt-cat.on { background: rgba(139, 92, 246, .3); border-color: rgba(227, 179, 255, .3); }

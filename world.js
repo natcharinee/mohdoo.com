@@ -297,20 +297,40 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '', deckIdx = -1,
 // จอแคบ (มือถือ/แท็บเล็ต ไม่มีแถบเมนูซ้าย): หน้า "ดูดวงตามประเภท" ใช้แถบหมวดด้านบน + ฉากเต็มจอเหมือนบนคอม (ไม่ต้องไล่การ์ดยาวทีละชั้น)
 const narrowQ = matchMedia('(max-width: 959px)');
 const typeTabs = () => narrowQ.matches && !document.documentElement.classList.contains('in-side');
-narrowQ.addEventListener('change', () => { if (state.mode === 'method') render(); });
+narrowQ.addEventListener('change', () => render());
 const ICON_MENU = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>';
-function typeTabsHTML(c) {
-  const sub = c.subs[+state.sub];
-  const groups = NAV_CATEGORIES.map((x) => {
-    const here = x.id === c.id;
-    const head = `<button type="button" class="mt-cat${here ? ' on' : ''}" aria-expanded="${here}" data-mt-acc="${x.id}"><span class="mt-ic">${x.icon}</span><span>${esc(x.name)}</span><i class="mt-caret" aria-hidden="true"></i></button>`;
-    const items = x.subs.length > 1 ? `<div class="mt-subs" ${here ? '' : 'hidden'}>${x.subs.map((y, i) => `<button type="button" class="mt-sub${here && i === +state.sub ? ' on' : ''}" data-mt-cat="${x.id}" data-mt-sub="${i}">${esc(y.name)}</button>`).join('')}</div>` : '';
-    return `<div class="mt-group">${head}${items}</div>`;
+// cfg = { small, big, groups: [{ f, icon, name, zone?, subs: [{ i, label, on }], here }] } · ใช้ทั้งโหมดประเภท (หมวด → เมนูย่อย) และโหมดประเทศ (ประเทศ → ศาสตร์)
+function tabsMarkup(cfg) {
+  let lastZone = '';
+  const groups = cfg.groups.map((g) => {
+    const zone = g.zone && g.zone !== lastZone ? `<p class="mt-zone">${esc(g.zone)}</p>` : '';
+    if (g.zone) lastZone = g.zone;
+    const single = g.subs.length < 2;
+    const head = `<button type="button" class="mt-cat${g.here ? ' on' : ''}" aria-expanded="${g.here && !single}" data-mt-acc="${g.f}"${single ? ` data-mt-f="${g.f}" data-mt-i="${g.subs[0]?.i ?? 0}"` : ''}><span class="mt-ic">${g.icon}</span><span>${esc(g.name)}</span><i class="mt-caret" aria-hidden="true"></i></button>`;
+    const items = single ? '' : `<div class="mt-subs" ${g.here ? '' : 'hidden'}>${g.subs.map((y) => `<button type="button" class="mt-sub${g.here && y.on ? ' on' : ''}" data-mt-f="${g.f}" data-mt-i="${y.i}">${esc(y.label)}</button>`).join('')}</div>`;
+    return `${zone}<div class="mt-group">${head}${items}</div>`;
   }).join('');
   return `<div class="mt-bar"><button type="button" class="mt-burger" data-mt-menu aria-label="เปิดเมนูประเภทการดูดวง" aria-haspopup="dialog">${ICON_MENU}</button>
-    <div class="mt-now">${c.subs.length > 1 ? `<small>${esc(c.name)}</small>` : ''}<b>${esc(c.subs.length > 1 ? sub.name : c.name)}</b></div></div>
+    <div class="mt-now">${cfg.small ? `<small>${esc(cfg.small)}</small>` : ''}<b>${esc(cfg.big)}</b></div></div>
     <div class="mt-drawer" hidden><div class="mt-scrim" data-mt-close></div>
       <nav class="mt-panel" role="dialog" aria-modal="true" aria-label="เลือกประเภทการดูดวง"><div class="mt-ph"><b>เลือกประเภทการดูดวง</b><button type="button" class="mt-x" data-mt-close aria-label="ปิดเมนู">✕</button></div>${groups}</nav></div>`;
+}
+function typeTabsHTML(c) {
+  const sub = c.subs[+state.sub];
+  return tabsMarkup({
+    small: c.subs.length > 1 ? c.name : '',
+    big: c.subs.length > 1 ? sub.name : c.name,
+    groups: NAV_CATEGORIES.map((x) => ({ f: x.id, icon: x.icon, name: x.name, here: x.id === c.id, subs: x.subs.map((y, i) => ({ i, label: y.name, on: i === +state.sub })) })),
+  });
+}
+// โหมดประเทศ: ประเทศ (จัดกลุ่มตามโซน) → ศาสตร์ของประเทศนั้น
+function regionTabsHTML(r, s0) {
+  const groups = [];
+  COUNTRY_ZONES.forEach((z) => z.ids.map(regionOf).filter(Boolean).forEach((x) => {
+    const list = WORLD_SCIENCES.filter((s) => s.regions.includes(x.id));
+    if (list.length) groups.push({ f: x.id, icon: x.icon, name: x.name, zone: z.name, here: x.id === r.id, subs: list.map((s) => ({ i: s.id, label: s.th, on: s.id === s0.id })) });
+  }));
+  return tabsMarkup({ small: r.name, big: s0.th, groups });
 }
 function closeTypeMenu(focus = true) {
   const dr = document.querySelector('.mt-drawer');
@@ -370,6 +390,18 @@ function renderCountries() {
   const r = regionOf(state.f);
   const top = $('worldCountries');
   const list = $('worldList');
+  if (typeTabs()) {
+    // จอแคบ: เปิดมาเห็นฉากของศาสตร์แรกของประเทศ (หรือศาสตร์ที่ระบุใน URL) · เลือกประเทศ/ศาสตร์ในลิ้นชักเมนู
+    const rr = r || regionOf('thailand');
+    const sl = WORLD_SCIENCES.filter((s) => s.regions.includes(rr.id));
+    const want = sl.find((s) => s.id === new URLSearchParams(location.search).get('sci')) || sl[0];
+    if (want) {
+      state.f = rr.id;
+      history.replaceState(null, '', `/world.html?mode=region&f=${rr.id}&sci=${want.id}`);
+      showSciIntro(want);
+      return;
+    }
+  }
   const count = (id) => WORLD_SCIENCES.filter((s) => s.regions.includes(id)).length;
   if (!r) {
     top.innerHTML = COUNTRY_ZONES.map((z) => {
@@ -460,7 +492,8 @@ function showSciIntro(s0) {
     const key = `?mode=${state.mode}${state.f !== 'all' ? `&f=${state.f}` : ''}&sci=${s0.id}`;
     if (trail[trail.length - 1] !== key) { trail.push(key); if (trail.length > 30) trail.shift(); }
   }
-  $('worldCountries').innerHTML = `<button class="wc-back" data-back-intro>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
+  const rTab = typeTabs() && state.mode === 'region' ? regionOf(state.f) || regionOf(s0.regions[0]) : null;
+  $('worldCountries').innerHTML = rTab ? regionTabsHTML(rTab, s0) : `<button class="wc-back" data-back-intro>‹ ${esc(regionOf(state.f)?.name || 'ทุกประเทศ')}</button>`;
   list.hidden = false;
   list.innerHTML = introHTML(s0.id, s0.th, s0.methods.includes('cards'), pickSvc(s0.methods.includes('cards') && !(s0.packages || []).length ? sciOf('tarot').packages : (s0.packages || [])), '', s0.th);
   list.classList.add('fold');
@@ -510,10 +543,14 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (t.closest('[data-mt-close]')) { closeTypeMenu(); return; }
+  const pickTab = (el) => {
+    const f = el.dataset.mtF, i = el.dataset.mtI;
+    if (state.mode === 'method') go({ f, sub: i }, false);
+    else { history.replaceState(null, '', `/world.html?mode=region&f=${f}&sci=${i}`); readURL(); render(); }
+  };
   const acc = t.closest('[data-mt-acc]');
   if (acc) {
-    const cid = acc.dataset.mtAcc;
-    if (catOf(cid).subs.length < 2) { go({ f: cid, sub: 0 }, false); return; }
+    if (acc.dataset.mtF) { pickTab(acc); return; }
     const sec = acc.nextElementSibling;
     const open = sec.hidden;
     document.querySelectorAll('.mt-subs').forEach((x) => { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', 'false'); });
@@ -521,8 +558,8 @@ document.addEventListener('click', (e) => {
     acc.setAttribute('aria-expanded', String(open));
     return;
   }
-  const ms = t.closest('[data-mt-sub]');
-  if (ms) { go({ f: ms.dataset.mtCat, sub: ms.dataset.mtSub }, false); return; }
+  const ms = t.closest('.mt-sub[data-mt-f]');
+  if (ms) { pickTab(ms); return; }
   const gc = t.closest('[data-go-cat]');
   if (gc) { go({ mode: 'method', f: gc.dataset.goCat, sub: null }); return; }
   const gs = t.closest('[data-go-sub]');
