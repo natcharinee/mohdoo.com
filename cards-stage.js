@@ -7,7 +7,9 @@
   const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sheet = new Image();
   sheet.decoding = 'async';
-  sheet.src = 'assets/stage/cards.webp';
+  // โหลดภาพเมื่อมี canvas ตัวแรกเท่านั้น (ไม่ดึงภาพทุกครั้งที่เปิดหน้า world)
+  let loading = false;
+  const load = () => { if (!loading) { loading = true; sheet.src = 'assets/stage/cards.webp'; } };
 
   function make(c) {
     const boxes = BOXES, pi = Math.PI, T = 2 * pi, { sin, cos } = Math;
@@ -100,6 +102,7 @@
   function stateOf(cv) {
     let s = states.get(cv);
     if (s) return s;
+    load();
     const k = Math.max(0, Math.min(4, +cv.dataset.deck || 0));
     // เปิดสำรับเดิมซ้ำ = เริ่มที่แบบถัดไป (ไม่เจอแบบแรกทุกครั้ง)
     s = { k, v: nextStart[k]++ % 3, t: reduce() ? 3.1 : 0, draw: make(cv.getContext('2d')), dirty: true };
@@ -133,7 +136,7 @@
   }
   function kick() { if (!raf && !document.hidden) { last = performance.now() - 31; raf = requestAnimationFrame(frame); } }
 
-  if (!sheet.complete) sheet.addEventListener('load', () => { live().forEach((cv) => { const s = stateOf(cv); s.dirty = true; }); kick(); });
+  sheet.addEventListener('load', () => { live().forEach((cv) => { const s = stateOf(cv); s.dirty = true; }); kick(); });
   document.addEventListener('visibilitychange', kick);
   new MutationObserver((ms) => {
     if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.('canvas.cards-stage') || n.querySelector?.('canvas.cards-stage'))))) {
