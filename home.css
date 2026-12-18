@@ -1352,7 +1352,7 @@ body.app-ui .hello small { display: flex; align-items: center; justify-content: 
   .sheet { max-height: calc(100% - env(safe-area-inset-top) - 16px); overscroll-behavior: contain; }
   .sheet .two { gap: 10px; }
 }
-/* ภาพแม่หมอไม่ทับ “MOHDOO · TALE” */
+/* ภาพแม่หมอไม่ทับ “MHODOO · TALE” */
 .app-title { margin-bottom: 14px; }
 .seer-img { top: -26px; }
 @media (max-width: 520px) { .hello small .fl { display: none; } body.app-ui .hello small { font-size: .82rem; } }

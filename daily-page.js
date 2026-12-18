@@ -37,7 +37,7 @@
       </div>
       <p class="dl-cta"><a class="btn-gold" href="/">ดูดวงเฉพาะคุณจากวันเวลาเกิด</a><a class="btn-ghost" href="/daily#${kind === 'sign' ? 'signs' : 'born'}">ดูดวงอื่นวันนี้</a></p>`;
     document.title = `${$('focus').querySelector('h2').textContent} · ดวงวันนี้ — หมอดู.com`;
-    $('canonical').href = `https://www.mohdoo.com/daily/${slug}`;
+    $('canonical').href = `https://www.mhodoo.com/daily/${slug}`;
   }
 
   function render(d) {

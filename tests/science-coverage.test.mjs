@@ -38,7 +38,7 @@ for (const c of COVERAGE) {
     assert.ok(s.categoryIds.length >= 1, 'ไม่อยู่ในหมวดใดของเมนูดูดวงตามประเภท (NAV_CATEGORIES)');
     assert.ok((s.packages || []).length >= 1, 'ยังไม่ผูกแพ็กเกจที่เปิดให้ดูได้');
     for (const m of s.methods) assert.ok(world.WORLD_METHODS.some((x) => x.id === m), `ไม่มีวิธีดู ${m}`);
-    assert.ok(sitemap.includes(`<loc>https://www.mohdoo.com/world/${c.id}</loc>`), 'ไม่อยู่ใน sitemap.xml');
+    assert.ok(sitemap.includes(`<loc>https://www.mhodoo.com/world/${c.id}</loc>`), 'ไม่อยู่ใน sitemap.xml');
     const text = `${s.desc} ${s.forms || ''} ${s.needs.join(' ')}`;
     for (const w of c.words) assert.ok(text.includes(w), `คำอธิบายควรพูดถึง "${w}" ให้ตรงกับที่ระบบคำนวณ`);
   });
