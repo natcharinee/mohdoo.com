@@ -64,10 +64,10 @@
   // โลโก้บนสุดของแถบซ้าย (ดึงจากโลโก้หน้าแรก) · กดแล้วกลับแท็บดูดวง
   const logo = el('button', 'side-logo');
   logo.type = 'button';
-  logo.setAttribute('aria-label', 'หมอดู MOHDOO · TALE');
+  logo.setAttribute('aria-label', 'หมอดู MHODOO · TALE');
   const crown = document.querySelector('.app-title .logo-crown');
   if (crown) { const c = crown.cloneNode(true); c.querySelector('defs')?.remove(); c.classList.add('side-crown'); logo.appendChild(c); }
-  logo.append(el('span', 'side-logo-th', 'หมอดู'), el('small', null, 'MOHDOO · TALE'));
+  logo.append(el('span', 'side-logo-th', 'หมอดู'), el('small', null, 'MHODOO · TALE'));
   logo.addEventListener('click', () => { sideTab = null; document.querySelector('.tabbar [data-tab-id="home"]')?.click(); showView(); });
   logo.setAttribute('translate', 'no');
   bar.insertBefore(logo, scroll); // โลโก้อยู่นอกส่วนเลื่อน ตรึงไว้บนสุด

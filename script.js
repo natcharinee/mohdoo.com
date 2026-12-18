@@ -210,7 +210,7 @@ function applyUser() {
     $('hello').innerHTML = `<span class="hello-line"><span class="hello-hi">สวัสดี</span> <b class="hello-name" translate="no">${(window.LANG || 'th') === 'th' ? 'คุณ' : ''}${escapeHTML(displayName(u))}</b><i class="hello-spark">✦</i></span><small><i class="fl"></i>วันนี้อยากรู้เรื่องอะไร เลือกบริการหรือศาสตร์ด้านล่างได้เลย<i class="fl r"></i></small>`;
   } else {
     $('avatarBtn').textContent = '👤';
-    $('hello').innerHTML = `<span class="hello-line"><span class="hello-hi">ยินดีต้อนรับสู่</span> <b class="hello-name">หมอดู.com</b><i class="hello-spark">✦</i></span><small><i class="fl"></i>เลือกดูดวงที่สนใจได้เลย สมัครด้วยเบอร์โทรตอนเริ่มดูดวง<i class="fl r"></i></small>`;
+    $('hello').innerHTML = `<span class="hello-line"><span class="hello-hi">ยินดีต้อนรับสู่</span> <b class="hello-name">www.<span>หมอดู.com</span></b><i class="hello-spark">✦</i></span><small><i class="fl"></i>เลือกดูดวงที่สนใจได้เลย สมัครด้วยเบอร์โทรตอนเริ่มดูดวง<i class="fl r"></i></small>`;
   }
   $('app').scrollTop = 0;
 }
