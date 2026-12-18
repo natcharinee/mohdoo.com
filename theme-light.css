@@ -697,7 +697,6 @@ html[data-theme="light"] .mt-scrim { background-color: rgba(251, 251, 253, 0.62)
 html[data-theme="light"] .mt-panel { background-image: linear-gradient(180deg, rgb(243, 241, 248), rgb(247, 246, 250)); border-right: 1px solid rgba(124, 43, 171, 0.22); box-shadow: 8px 0 40px rgba(48, 32, 96, 0.2); }
 html[data-theme="light"] .mt-ph { color: var(--text, rgb(69, 23, 161)); }
 html[data-theme="light"] .mt-x { color: var(--muted, rgb(74, 55, 129)); }
-html[data-theme="light"] .mt-zone { color: var(--muted, rgb(74, 55, 129)); }
 html[data-theme="light"] .mt-cat { background-color: rgba(67, 45, 134, 0.02); color: var(--text, rgb(69, 23, 161)); }
 html[data-theme="light"] .mt-cat.on { background-color: rgba(88, 46, 184, 0.3); border-color: rgba(124, 43, 171, 0.3); }
 html[data-theme="light"] .mt-sub { background-color: rgba(67, 45, 134, 0.02); color: var(--muted, rgb(74, 55, 129)); }

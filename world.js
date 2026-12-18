@@ -301,14 +301,11 @@ narrowQ.addEventListener('change', () => render());
 const ICON_MENU = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>';
 // cfg = { small, big, groups: [{ f, icon, name, zone?, subs: [{ i, label, on }], here }] } · ใช้ทั้งโหมดประเภท (หมวด → เมนูย่อย) และโหมดประเทศ (ประเทศ → ศาสตร์)
 function tabsMarkup(cfg) {
-  let lastZone = '';
   const groups = cfg.groups.map((g) => {
-    const zone = g.zone && g.zone !== lastZone ? `<p class="mt-zone">${esc(g.zone)}</p>` : '';
-    if (g.zone) lastZone = g.zone;
     const single = g.subs.length < 2;
     const head = `<button type="button" class="mt-cat${g.here ? ' on' : ''}" aria-expanded="${g.here && !single}" data-mt-acc="${g.f}"${single ? ` data-mt-f="${g.f}" data-mt-i="${g.subs[0]?.i ?? 0}"` : ''}><span class="mt-ic">${g.icon}</span><span>${esc(g.name)}</span><i class="mt-caret" aria-hidden="true"></i></button>`;
     const items = single ? '' : `<div class="mt-subs" ${g.here ? '' : 'hidden'}>${g.subs.map((y) => `<button type="button" class="mt-sub${g.here && y.on ? ' on' : ''}" data-mt-f="${g.f}" data-mt-i="${y.i}">${esc(y.label)}</button>`).join('')}</div>`;
-    return `${zone}<div class="mt-group">${head}${items}</div>`;
+    return `<div class="mt-group">${head}${items}</div>`;
   }).join('');
   return `<div class="mt-bar"><button type="button" class="mt-burger" data-mt-menu aria-label="เปิดเมนูประเภทการดูดวง" aria-haspopup="dialog">${ICON_MENU}</button>
     <div class="mt-now">${cfg.small ? `<small>${esc(cfg.small)}</small>` : ''}<b>${esc(cfg.big)}</b></div></div>
@@ -328,7 +325,7 @@ function regionTabsHTML(r, s0) {
   const groups = [];
   COUNTRY_ZONES.forEach((z) => z.ids.map(regionOf).filter(Boolean).forEach((x) => {
     const list = WORLD_SCIENCES.filter((s) => s.regions.includes(x.id));
-    if (list.length) groups.push({ f: x.id, icon: x.icon, name: x.name, zone: z.name, here: x.id === r.id, subs: list.map((s) => ({ i: s.id, label: s.th, on: s.id === s0.id })) });
+    if (list.length) groups.push({ f: x.id, icon: x.icon, name: x.name, here: x.id === r.id, subs: list.map((s) => ({ i: s.id, label: s.th, on: s.id === s0.id })) });
   }));
   return tabsMarkup({ small: r.name, big: s0.th, groups });
 }
