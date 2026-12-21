@@ -70,7 +70,7 @@ const seerInitial = (s) => esc([...String(s.name || '?')][0]);
 // รูปโหลดไม่ได้ → แทนด้วยอักษรแรกของชื่อ (ฟังที่ document แทน onerror ในหน้า เพื่อให้ CSP ห้ามสคริปต์ในหน้าได้)
 document.addEventListener('error', (e) => {
   const img = e.target;
-  if (img && img.tagName === 'IMG' && img.dataset.initial !== undefined && img.closest('.seer-av')) img.replaceWith(Object.assign(document.createElement('i'), { textContent: img.dataset.initial }));
+  if (img && img.tagName === 'IMG' && img.dataset.initial !== undefined && img.closest('.seer-av, .fig-art')) img.replaceWith(Object.assign(document.createElement('i'), { textContent: img.dataset.initial }));
 }, true);
 const seerAvatar = (s, cls = '') => s.img
   ? `<span class="seer-av photo ${cls}"><img src="${esc(s.img)}" alt="" loading="lazy" data-initial="${seerInitial(s)}"></span>`
@@ -83,6 +83,16 @@ const seerCard = (s, q = '') => `<button class="seer-row" data-seer="${s.id}">
       <small>เด่นเรื่อง ${s.strong.join(', ')}</small>
       <span class="seer-sci">${[...s.types].sort((a, b) => qHit(b, q) - qHit(a, q)).map((t) => `<i class="${qHit(t, q) ? 'hit' : ''}">${esc(qHit(t, q) ? skillLabel(t) : t)}</i>`).join('')}</span></span>
     <span class="seer-price"><small>ถาม 1 เรื่อง</small>${seerPrice(s).toLocaleString('th-TH')} ฿</span>
+  </button>`;
+
+// หมอดู “ยืนเรียงกัน”: โค้งซุ้มภาพ + แท่นยืนเรืองแสง + ป้ายชื่อ (ใช้ทั้งแถวแนะนำและตารางทั้งหมด)
+const seerHue = (s) => 250 + ([...String(s.id)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 9) * 9; // โทนม่วง–ชมพู ต่างกันเล็กน้อยต่อคน
+const seerFig = (s) => `<button class="fig" data-seer="${s.id}" style="--h:${seerHue(s)}">
+    <span class="fig-art">${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy" data-initial="${seerInitial(s)}">` : `<i>${seerInitial(s)}</i>`}</span>
+    <span class="fig-base" aria-hidden="true"></span>
+    <b translate="no">${esc(s.name)}</b>
+    <small>เด่นเรื่อง${esc(s.strong[0] || '')}</small>
+    <em>${seerPrice(s).toLocaleString('th-TH')} ฿</em>
   </button>`;
 
 // ---------- หน้าแท็บหมอดู ----------
@@ -99,7 +109,7 @@ function renderSeers() {
   if (seerQuery) {
     body.innerHTML = `${search}
       <div class="sec-head"><h3>ผลการค้นหา “${esc(seerQuery)}”</h3><span class="sec-note">${list.length} ท่าน</span></div>
-      <div class="seer-list">${list.length ? list.map((s) => seerCard(s, seerQuery)).join('')
+      <div class="fig-ranks">${list.length ? list.map(seerFig).join('')
         : `<div class="seer-noresult"><p>ไม่พบหมอดูที่ตรงกับ “${esc(seerQuery)}”</p><small>ลองค้นด้วยคำอื่น เช่น ความรัก ไพ่ทาโรต์ เบอร์มือถือ ชื่อ ฮวงจุ้ย</small>
           <button class="btn-ghost" data-clear-q>ดูหมอดูทั้งหมด</button></div>`}</div>`;
     bindSearch(body);
@@ -109,11 +119,7 @@ function renderSeers() {
     ${search}
 
     <div class="sec-head"><h3>หมอดูแนะนำ ✦</h3><span class="sec-note">คัดมาให้คุณ</span></div>
-    <div class="hscroll seer-feat">${featured.map((s) => `<button class="feat-card" data-seer="${s.id}">
-        ${seerAvatar(s, 'big')}
-        <b translate="no">${esc(s.name)}</b><small>เด่นเรื่อง${s.strong[0]}</small>
-        <span class="feat-meta">${s.types.length} ศาสตร์</span>
-      </button>`).join('')}</div>
+    <div class="fig-stage">${featured.map(seerFig).join('')}</div>
 
     <div class="sec-head"><h3>เลือกตามศาสตร์</h3></div>
     <div class="cat-grid">${CATEGORIES.map((c) =>
@@ -123,7 +129,7 @@ function renderSeers() {
     <div class="strong-chips">${SEER_TOPICS.map(([f, icon]) => `<button class="chip-s ${f === seerFilter ? 'on' : ''}" data-strong="${f}"><span>${icon}</span>${f}</button>`).join('')}</div>
 
     <div class="sec-head"><h3>${seerFilter === 'ทั้งหมด' ? 'หมอดูทั้งหมด' : `หมอดูเรื่อง${skillLabel(seerFilter)}`}</h3><span class="sec-note">${list.length} ท่าน</span></div>
-    <div class="seer-list">${list.length ? list.map((x) => seerCard(x)).join('') : '<p class="pf-empty">ไม่พบหมอดูที่ตรงกับการค้นหา</p>'}</div>
+    <div class="fig-ranks">${list.length ? list.map(seerFig).join('') : '<p class="pf-empty">ไม่พบหมอดูที่ตรงกับการค้นหา</p>'}</div>
 `;
   bindSearch(body);
 }
