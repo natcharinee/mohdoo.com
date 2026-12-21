@@ -40,7 +40,7 @@ function renderAIPitch(u) {
   const expired = u && u.aiUntil && u.aiUntil <= Date.now();
   aiBody.innerHTML = `
     <div class="ai-hero">
-      <div class="ai-crystal" data-orb-label="แตะลูกแก้วเพื่อเปลี่ยนภาพ" data-pull-label="เลื่อนม่านทั้งสองข้าง"></div>
+      <div class="ai-crystal" data-orb-label="แตะลูกแก้วเพื่อเปลี่ยนภาพ"></div>
       <h3>ดูดวงประจำวัน รายเดือน</h3>
       <p>รายงานดวงของคุณทุกวัน ดึงจากทุกศาสตร์ด้วยข้อมูลเกิดของคุณ พร้อมถามแม่หมอได้ตลอด 24 ชั่วโมง</p>
     </div>

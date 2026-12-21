@@ -29,14 +29,7 @@
     const cv = mk(['canvas'], { className: 'ac-cv', width: 1567, height: 627 });
     cv.setAttribute('aria-hidden', 'true');
     const stage = mk(['div'], { className: 'ac-stage' });
-    const pull = (end) => { const b = mk(['button'], { className: 'ac-pull' + (end ? ' end' : ''), type: 'button' }); b.setAttribute('aria-label', root.dataset.pullLabel || ''); b.setAttribute('aria-pressed', 'false'); return b; };
-    const pulls = [pull(false), pull(true)];
-    stage.append(img('wing.webp', 'ac-wing'), img('wing.webp', 'ac-wing right'), img('lamp.webp', 'ac-lamp'), img('lamp.webp', 'ac-lamp far'),
-      img('books.webp', 'ac-props books'), img('sphere.webp', 'ac-props sphere'), base, orb, cv, ...pulls);
-    // ม่านเลื่อนเข้าเองตอนเปิด · กดขอบซ้าย/ขวาเพื่อเลื่อนออก/เข้า
-    const curtains = (on) => { stage.classList.toggle('in', on); pulls.forEach((b) => b.setAttribute('aria-pressed', String(on))); };
-    const intro = setTimeout(() => curtains(true), 240);
-    pulls.forEach((b) => b.addEventListener('click', () => { clearTimeout(intro); curtains(!stage.classList.contains('in')); }));
+    stage.append(img('lamp.webp', 'ac-lamp'), img('lamp.webp', 'ac-lamp far'), img('books.webp', 'ac-props books'), img('sphere.webp', 'ac-props sphere'), base, orb, cv);
     root.append(stage);
     const deck = new Image();
     deck.decoding = 'async';

@@ -2816,16 +2816,10 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 .ai-crystal .ac-stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100%, calc(var(--h) * 2.4992)); aspect-ratio: 3134 / 1254; isolation: isolate; }
 .ai-crystal img, .ai-crystal canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .ai-crystal .ac-base { left: 29.994%; width: 40.012%; }
-.ai-crystal .ac-wing { width: 47%; left: 0; z-index: -1; transform: translateX(-20%); transition: transform 1.65s cubic-bezier(.25, .7, .22, 1); }
-.ai-crystal .ac-wing.right { left: auto; right: 0; transform: translateX(20%) scaleX(-1); }
-.ai-crystal .in .ac-wing { transform: none; } .ai-crystal .in .ac-wing.right { transform: scaleX(-1); }
 .ai-crystal .ac-lamp { width: 8%; height: auto; top: auto; bottom: -.5%; left: 12.5%; }
 .ai-crystal .ac-lamp.far { left: auto; right: 12.5%; }
 .ai-crystal .ac-props { width: 14.68%; height: auto; top: auto; bottom: 1.25%; filter: drop-shadow(0 5px 6px #10052199); }
 .ai-crystal .ac-props.books { left: 20.9%; } .ai-crystal .ac-props.sphere { left: auto; right: 21.65%; }
-.ai-crystal .ac-pull { position: absolute; top: 0; left: 0; height: 100%; width: 46%; z-index: 4; background: none; border: 0; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 12%, 51% 24%, 28% 54%, 38% 100%, 0 100%); }
-.ai-crystal .ac-pull.end { left: auto; right: 0; transform: scaleX(-1); }
-.ai-crystal .ac-pull:focus-visible { outline: 2px solid #e4c683; outline-offset: -3px; }
 .ai-crystal .ac-orb { position: absolute; left: 43.858%; top: 46.85%; width: 12.344%; height: 30.85%; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; z-index: 2;
   -webkit-mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); }
 .ai-crystal .ac-orb img { inset: 0; filter: saturate(.92); opacity: 0; transition: opacity 1.15s; }
@@ -2834,4 +2828,4 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   background: radial-gradient(ellipse at 35% 16%, #fff7, transparent 12%), radial-gradient(circle, #b086ff16 40%, #9c64ed99 73%); }
 .ai-crystal .ac-orb:focus-visible { outline: 0; } .ai-crystal .ac-orb:focus-visible::after { box-shadow: inset 0 0 60px #fff; }
 .ai-crystal .ac-cv { z-index: 3; }
-@media (prefers-reduced-motion: reduce) { .ai-crystal .ac-orb img, .ai-crystal .ac-wing { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ai-crystal .ac-orb img { transition: none; } }
