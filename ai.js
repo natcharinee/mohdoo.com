@@ -40,7 +40,7 @@ function renderAIPitch(u) {
   const expired = u && u.aiUntil && u.aiUntil <= Date.now();
   aiBody.innerHTML = `
     <div class="ai-hero">
-      <span class="ai-orb" aria-hidden="true"><i></i><b></b></span>
+      <div class="ai-crystal" data-orb-label="แตะลูกแก้วเพื่อเปลี่ยนภาพ"></div>
       <h3>ดูดวงประจำวัน รายเดือน</h3>
       <p>รายงานดวงของคุณทุกวัน ดึงจากทุกศาสตร์ด้วยข้อมูลเกิดของคุณ พร้อมถามแม่หมอได้ตลอด 24 ชั่วโมง</p>
     </div>
@@ -55,6 +55,7 @@ function renderAIPitch(u) {
       <button class="btn-gold" id="aiSubscribe">${expired ? 'ต่ออายุ ›' : 'สมัครเลย ›'}</button></div>
     <p class="test-mode">🧪 โหมดทดลอง · ไม่มีการเก็บเงินจริง สมัครแล้วลองคุยได้เลย</p>
     <p class="pay-note">ชำระด้วย QR แล้วเริ่มคุยได้ทันที · คำทำนายเพื่อความบันเทิงและเป็นแนวทางชีวิต</p>`;
+  if (window.mountCrystal) window.mountCrystal(aiBody.querySelector('.ai-crystal'));
   $('aiSubscribe').addEventListener('click', () => startCheckout({
     key: 'ai-month', icon: '🔮', title: 'ดูดวงประจำวัน รายเดือน', sub: 'รายงานดวงทุกวันจากทุกศาสตร์ + ถามแม่หมอ AI',
     tiers: [{ label: '1 เดือน · ดวงทุกเช้า + ถาม AI ไม่จำกัด', price: AI_PRICE }], aiPlan: true,

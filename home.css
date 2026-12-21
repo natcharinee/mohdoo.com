@@ -2811,6 +2811,25 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @keyframes tableMist { 0% { transform: translateX(-7%) scale(1); opacity: .35; } 50% { opacity: .8; } 100% { transform: translateX(9%) scale(1.12); opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .table-mist i { animation: none; opacity: .3; } }
 
+/* หมอดูประจำตัว: แบนเนอร์แม่หมอ + ปีกซ้ายขวา พื้นโปร่งใสกลืนกับหน้า (ai-crystal.js วาดมือ/ไพ่/ประกายบน canvas) */
+.ai-crystal { --h: 340px; position: relative; overflow: hidden; width: 100%; height: var(--h); margin: 0 0 8px; }
+.ai-crystal .ac-stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100%, calc(var(--h) * 2.4992)); aspect-ratio: 3134 / 1254; isolation: isolate; }
+.ai-crystal img, .ai-crystal canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.ai-crystal .ac-base { left: 29.994%; width: 40.012%; }
+.ai-crystal .ac-lamp { width: 8%; height: auto; top: auto; bottom: -.5%; left: 12.5%; }
+.ai-crystal .ac-lamp.far { left: auto; right: 12.5%; }
+.ai-crystal .ac-props { width: 14.68%; height: auto; top: auto; bottom: 1.25%; filter: drop-shadow(0 5px 6px #10052199); }
+.ai-crystal .ac-props.books { left: 20.9%; } .ai-crystal .ac-props.sphere { left: auto; right: 21.65%; }
+.ai-crystal .ac-orb { position: absolute; left: 43.858%; top: 46.85%; width: 12.344%; height: 30.85%; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; z-index: 2;
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); }
+.ai-crystal .ac-orb img { inset: 0; filter: saturate(.92); opacity: 0; transition: opacity 1.15s; }
+.ai-crystal .ac-orb img.on { opacity: .95; }
+.ai-crystal .ac-orb::after { content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 35% 16%, #fff7, transparent 12%), radial-gradient(circle, #b086ff16 40%, #9c64ed99 73%); }
+.ai-crystal .ac-orb:focus-visible { outline: 0; } .ai-crystal .ac-orb:focus-visible::after { box-shadow: inset 0 0 60px #fff; }
+.ai-crystal .ac-cv { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .ai-crystal .ac-orb img { transition: none; } }
+
 /* ปุ่มกลาง "หมอดูประจำตัว": ลูกแก้วมีชีวิต · แสงหายใจ · ประกายโคจรรอบ · แสงสะท้อนรูดผ่าน · ดาวกะพริบ */
 .tab-center span { position: relative; isolation: isolate; animation: tcBreath 3.6s ease-in-out infinite; }
 .tab-center span::before { /* แสงสะท้อนรูดผ่านลูกแก้ว */
