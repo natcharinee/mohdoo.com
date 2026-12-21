@@ -2811,41 +2811,19 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @keyframes tableMist { 0% { transform: translateX(-7%) scale(1); opacity: .35; } 50% { opacity: .8; } 100% { transform: translateX(9%) scale(1.12); opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .table-mist i { animation: none; opacity: .3; } }
 
-/* หมอดูประจำตัว: ฉากแม่หมอ + ลูกแก้วเปลี่ยนภาพตามวัน (ai-crystal.js วาดมือ/ไพ่/ประกายบน canvas) */
-.ai-crystal { position: relative; isolation: isolate; overflow: hidden; width: 100%; margin: 0 0 14px; border-radius: 22px; background: #1a0c33; display: grid; place-items: center; }
-.ai-crystal { --side: calc((100% - 420px) / 2 + 36px); background: #12072b; }
-/* ฉากหลัง: ท้องฟ้าราตรี + ดาว + หมอกม่วง */
-.ai-crystal::before { content: ""; position: absolute; inset: 0; z-index: -2;
-  background:
-    radial-gradient(circle at 12% 30%, #fff 0 1px, transparent 1.6px) 0 0 / 130px 110px,
-    radial-gradient(circle at 70% 60%, rgba(255, 240, 210, .9) 0 1.2px, transparent 1.8px) 40px 20px / 170px 140px,
-    radial-gradient(circle at 40% 85%, rgba(226, 200, 255, .8) 0 .9px, transparent 1.5px) 10px 60px / 90px 120px,
-    radial-gradient(ellipse 60% 50% at 50% 28%, rgba(139, 92, 246, .38), transparent 70%),
-    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(255, 140, 60, .16), transparent 70%),
-    linear-gradient(180deg, #1a0a3d, #0d0521);
-  animation: acStars 5s ease-in-out infinite alternate; }
-/* ม่านกำมะหยี่สองข้าง: จีบผ้า + ขอบทอง + พู่ */
-.ai-crystal::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(180deg, #e3b86a 0 2px, rgba(227, 184, 106, .0) 2px) left top / var(--side) 100% no-repeat,
-    linear-gradient(180deg, #e3b86a 0 2px, rgba(227, 184, 106, .0) 2px) right top / var(--side) 100% no-repeat,
-    linear-gradient(180deg, rgba(8, 2, 24, .55), transparent 18%, transparent 70%, rgba(8, 2, 24, .6)) 0 0 / 100% 100%,
-    repeating-linear-gradient(90deg, #2b0f55 0, #5b25a8 11px, #3a1672 20px, #200a42 30px, #3a1672 38px) left top / var(--side) 100% no-repeat,
-    repeating-linear-gradient(90deg, #2b0f55 0, #5b25a8 11px, #3a1672 20px, #200a42 30px, #3a1672 38px) right top / var(--side) 100% no-repeat;
-  filter: brightness(.78) saturate(.9);
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--side) - 30px), transparent var(--side), transparent calc(100% - var(--side)), #000 calc(100% - var(--side) + 30px), #000 100%);
-  mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--side) - 30px), transparent var(--side), transparent calc(100% - var(--side)), #000 calc(100% - var(--side) + 30px), #000 100%); }
-@keyframes acStars { from { opacity: .82; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .ai-crystal::before { animation: none; } }
-.ai-crystal .ac-stage { position: relative; width: min(100%, 420px); aspect-ratio: 1;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+/* หมอดูประจำตัว: แบนเนอร์แม่หมอ + ปีกซ้ายขวา พื้นโปร่งใสกลืนกับหน้า (ai-crystal.js วาดมือ/ไพ่/ประกายบน canvas) */
+.ai-crystal { --h: 340px; position: relative; overflow: hidden; width: 100%; height: var(--h); margin: 0 0 8px; }
+.ai-crystal .ac-stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100%, calc(var(--h) * 2.4992)); aspect-ratio: 3134 / 1254; isolation: isolate; }
 .ai-crystal img, .ai-crystal canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-.ai-crystal .ac-orb { position: absolute; left: 34.65%; top: 46.85%; width: 30.85%; height: 30.85%; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; z-index: 2;
+.ai-crystal .ac-base { left: 29.994%; width: 40.012%; }
+.ai-crystal .ac-wing { width: 50%; z-index: -1; }
+.ai-crystal .ac-wing.right { left: 50%; transform: scaleX(-1); }
+.ai-crystal .ac-orb { position: absolute; left: 43.858%; top: 46.85%; width: 12.344%; height: 30.85%; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; z-index: 2;
   -webkit-mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); }
 .ai-crystal .ac-orb img { inset: 0; filter: saturate(.92); opacity: 0; transition: opacity 1.15s; }
 .ai-crystal .ac-orb img.on { opacity: .95; }
 .ai-crystal .ac-orb::after { content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
   background: radial-gradient(ellipse at 35% 16%, #fff7, transparent 12%), radial-gradient(circle, #b086ff16 40%, #9c64ed99 73%); }
 .ai-crystal .ac-orb:focus-visible { outline: 0; } .ai-crystal .ac-orb:focus-visible::after { box-shadow: inset 0 0 60px #fff; }
-.ai-crystal .ac-cv { inset: 0; z-index: 3; }
+.ai-crystal .ac-cv { z-index: 3; }
 @media (prefers-reduced-motion: reduce) { .ai-crystal .ac-orb img { transition: none; } }

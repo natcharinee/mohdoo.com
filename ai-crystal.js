@@ -21,15 +21,15 @@
     root.dataset.mounted = '1';
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mk = (cls, attrs) => Object.assign(document.createElement(cls[0]), attrs);
-    const base = mk(['img'], { className: 'ac-base', src: DIR + 'witch.webp', alt: '', decoding: 'async' });
-    base.setAttribute('aria-hidden', 'true');
+    const img = (src, cls) => { const i = mk(['img'], { src: DIR + src, alt: '', decoding: 'async' }); if (cls) i.className = cls; i.setAttribute('aria-hidden', 'true'); return i; };
+    const base = img('center.webp', 'ac-base');
     const orb = mk(['button'], { className: 'ac-orb', type: 'button' });
     orb.setAttribute('aria-label', root.dataset.orbLabel || '');
     for (let i = 0; i < 7; i++) orb.appendChild(mk(['img'], { src: DIR + i + '.webp', alt: '', decoding: 'async' }));
-    const cv = mk(['canvas'], { className: 'ac-cv', width: 1254, height: 1254 });
+    const cv = mk(['canvas'], { className: 'ac-cv', width: 1567, height: 627 });
     cv.setAttribute('aria-hidden', 'true');
     const stage = mk(['div'], { className: 'ac-stage' });
-    stage.append(base, orb, cv);
+    stage.append(img('wing.webp', 'ac-wing'), img('wing.webp', 'ac-wing right'), base, orb, cv);
     root.append(stage);
     const deck = new Image();
     deck.decoding = 'async';
@@ -92,23 +92,30 @@
       c.restore();
     };
     const CARD_FACE = [0, 2, 1, 3, 4, 0, 1, 2, 3, 4, 1];
+    const TORCH = [[217, 603], [252, 563], [290, 529], [323, 651], [357, 589], [375, 767], [410, 724], [445, 673], [503, 715], [532, 774], [219, 897], [314, 1001], [341, 953], [376, 978], [532, 921], [569, 900], [601, 842], [653, 904]];
+    const WSTAR = [[642, 84], [484, 158], [335, 200], [818, 205], [910, 152], [137, 543]];
     function draw(t, age) {
-      c.clearRect(0, 0, 1254, 1254); c.globalAlpha = 1; rub(t); c.globalCompositeOperation = 'lighter';
-      for (const [x, y] of [[90, 477], [135, 546], [38, 583], [1163, 477], [1119, 546], [1215, 582]]) light(x, y, 84 + 8 * sin(7 * t + x), '#ff8935', .22 + .09 * sin(5 * t + y) + .05 * cos(12 * t + x));
+      c.setTransform(.5, 0, 0, .5, 470, 0); // พิกัดเดิม 3134×1254 · วาดครึ่งความละเอียดเพื่อประหยัดเครื่อง
+      c.clearRect(-940, 0, 3134, 1254); c.globalAlpha = 1; rub(t); c.globalCompositeOperation = 'lighter';
+      for (const side of [1, -1]) for (const [u, y] of TORCH) {
+        const x = 627 + side * (u * 1.25 - 1567), f = sin(7 * t + x) + .6 * cos(12 * t + y);
+        light(x, y, 65 + 9 * f, '#ff9648', .26 + .1 * f); light(x + f, y - 3, 16, '#ffe9a4', .44 + .13 * f);
+      }
+      for (const side of [-1, 1]) for (const [x, y] of WSTAR) star(627 + side * (x * 1.25 - 1567), y, 17, (.5 + .5 * sin(1.9 * t + side * x)) ** 6);
       for (const [x, y] of [[628, 103], [633, 505], [631, 1011], [845, 66], [414, 66], [538, 641], [164, 189], [1076, 162]]) star(x, y, 16, (.5 + .5 * sin(2 * t + x)) ** 5);
       light(628, 783, 248, '#c48cff', .11 + .05 * cos(2 * t) + .6 * Math.exp(-((age - .53) ** 2) / .12));
       for (let j = 0; j < 64; j++) { const a = j * 2.4 + t * (.22 + j % 3 * .12), r = 119 + j % 14 * 5; star(628 + r * cos(a), 781 + r * sin(a), 2 + j % 5, .46 + .45 * cos(t * 3 + j)); }
       c.globalCompositeOperation = 'source-over';
       if (!deck.naturalWidth) return;
-      const cards = Array.from({ length: 11 }, (_, j) => { const a = t * T / 23 + j * T / 11; return { a, j, z: sin(a) }; }).sort((p, q) => p.z - q.z);
+      const cards = Array.from({ length: 15 }, (_, j) => { const a = t * T / 23 + j * T / 15; return { a, j, z: sin(a) }; }).sort((p, q) => p.z - q.z);
       for (const { a, j, z } of cards) {
-        const x = 628 + 509 * cos(a), y = 606 + 335 * z + 51 * cos(a) + 19 * sin(3 * a + j);
+        const x = 628 + 882 * cos(a), y = 606 + 335 * z + 51 * cos(a) + 19 * sin(3 * a + j);
         const k = z < 0 ? Math.min(1, Math.max(0, (Math.abs(x - 628) - 163) / 114)) : 1;
         if (!k) continue;
-        const flip = cos(2 * a + j * 3.87 + .36 * sin(t + j)), id = flip < 0 ? 5 : CARD_FACE[j], w = 79 + 22 * z, h = w * 1.49;
+        const flip = cos(2 * a + j * 3.87 + .36 * sin(t + j)), id = flip < 0 ? 5 : CARD_FACE[j % 11], w = 91 + 24 * z, h = w * 1.49;
         c.save(); c.globalAlpha = k * (.91 + .09 * z); c.translate(x, y); c.rotate(.42 * sin(2 * a + j) + .23 * cos(a));
         c.transform(Math.max(.042, Math.abs(flip)), .22 * cos(a), .13 * sin(a), .89 - .12 * cos(2 * a), 0, 0);
-        c.shadowColor = '#0d001abb'; c.shadowBlur = 15; c.shadowOffsetY = 9;
+        c.shadowColor = '#0d001abb'; c.shadowBlur = 7; c.shadowOffsetY = 4;
         c.drawImage(deck, 97.5 + 280 * (id % 3), 5 + 320 * Math.floor(id / 3), 205, 306, -w / 2, -h / 2, w, h); c.restore();
       }
     }
