@@ -2853,3 +2853,11 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @keyframes tcFloat { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-1.5px); } }
 @keyframes tcTwinkle { 0%, 100% { opacity: .55; transform: scale(.75) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
 @media (prefers-reduced-motion: reduce) { .tab-center span, .tab-center span::before, .tab-center span::after, .tab-center .ai-ico, .tab-center .ai-ico path:last-child { animation: none; } }
+
+/* ฉากเคลื่อนไหวแท็บมงคล (mongkol-motion.js) · พื้นโปร่งใส กลืนกับหน้า */
+.mk-scene { width: 100%; max-width: 560px; aspect-ratio: 14 / 9; margin: -6px auto 4px; }
+.mk-scene .mm-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+.mk-scene .mm-btn:focus-visible { outline: 1px solid #e1bd89; outline-offset: -3px; }
+.mk-scene img, .mk-scene canvas { position: absolute; pointer-events: none; }
+.mk-scene img { width: 50.685714%; left: 24.642857%; top: 15.666667%; filter: drop-shadow(0 10px 12px #09012255); }
+.mk-scene canvas { left: 0; top: 0; width: 100%; height: 100%; }
