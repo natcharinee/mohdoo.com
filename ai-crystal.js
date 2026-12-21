@@ -29,7 +29,14 @@
     const cv = mk(['canvas'], { className: 'ac-cv', width: 1567, height: 627 });
     cv.setAttribute('aria-hidden', 'true');
     const stage = mk(['div'], { className: 'ac-stage' });
-    stage.append(img('wing.webp', 'ac-wing'), img('wing.webp', 'ac-wing right'), base, orb, cv);
+    const pull = (end) => { const b = mk(['button'], { className: 'ac-pull' + (end ? ' end' : ''), type: 'button' }); b.setAttribute('aria-label', root.dataset.pullLabel || ''); b.setAttribute('aria-pressed', 'false'); return b; };
+    const pulls = [pull(false), pull(true)];
+    stage.append(img('wing.webp', 'ac-wing'), img('wing.webp', 'ac-wing right'), img('lamp.webp', 'ac-lamp'), img('lamp.webp', 'ac-lamp far'),
+      img('books.webp', 'ac-props books'), img('sphere.webp', 'ac-props sphere'), base, orb, cv, ...pulls);
+    // ม่านเลื่อนเข้าเองตอนเปิด · กดขอบซ้าย/ขวาเพื่อเลื่อนออก/เข้า
+    const curtains = (on) => { stage.classList.toggle('in', on); pulls.forEach((b) => b.setAttribute('aria-pressed', String(on))); };
+    const intro = setTimeout(() => curtains(true), 240);
+    pulls.forEach((b) => b.addEventListener('click', () => { clearTimeout(intro); curtains(!stage.classList.contains('in')); }));
     root.append(stage);
     const deck = new Image();
     deck.decoding = 'async';
@@ -92,17 +99,21 @@
       c.restore();
     };
     const CARD_FACE = [0, 2, 1, 3, 4, 0, 1, 2, 3, 4, 1];
-    const TORCH = [[217, 603], [252, 563], [290, 529], [323, 651], [357, 589], [375, 767], [410, 724], [445, 673], [503, 715], [532, 774], [219, 897], [314, 1001], [341, 953], [376, 978], [532, 921], [569, 900], [601, 842], [653, 904]];
-    const WSTAR = [[642, 84], [484, 158], [335, 200], [818, 205], [910, 152], [137, 543]];
+    const TORCH = [[449, 583], [518, 505], [589, 583]];
+    const CONST = [[[-195, 451], [-126, 362], [-32, 385], [41, 309], [81, 343]], [[1150, 347], [1207, 411], [1300, 385], [1362, 462], [1415, 403]]];
     function draw(t, age) {
       c.setTransform(.5, 0, 0, .5, 470, 0); // พิกัดเดิม 3134×1254 · วาดครึ่งความละเอียดเพื่อประหยัดเครื่อง
       c.clearRect(-940, 0, 3134, 1254); c.globalAlpha = 1; rub(t); c.globalCompositeOperation = 'lighter';
       for (const side of [1, -1]) for (const [u, y] of TORCH) {
-        const x = 627 + side * (u * 1.25 - 1567), f = sin(7 * t + x) + .6 * cos(12 * t + y);
+        const x = 627 + side * (u - 1567), f = sin(7 * t + x) + .6 * cos(12 * t + y);
         light(x, y, 65 + 9 * f, '#ff9648', .26 + .1 * f); light(x + f, y - 3, 16, '#ffe9a4', .44 + .13 * f);
       }
-      for (const side of [-1, 1]) for (const [x, y] of WSTAR) star(627 + side * (x * 1.25 - 1567), y, 17, (.5 + .5 * sin(1.9 * t + side * x)) ** 6);
       for (const [x, y] of [[628, 103], [633, 505], [631, 1011], [845, 66], [414, 66], [538, 641], [164, 189], [1076, 162]]) star(x, y, 16, (.5 + .5 * sin(2 * t + x)) ** 5);
+      for (const [x, y] of [[-84, 987], [-110, 1045], [1428, 888], [1382, 954]]) star(x, y, 15, (.5 + .5 * sin(t * 1.75 + x)) ** 5);
+      for (const g of CONST) {
+        c.beginPath(); for (const [x, y] of g) c.lineTo(x, y); c.strokeStyle = '#dbc3ff'; c.lineWidth = 1.6; c.globalAlpha = .22; c.stroke();
+        for (const [x, y] of g) { light(x, y, 14, '#b892ff', .45); star(x, y, 6 + 3 * sin(t + x), .72); }
+      }
       light(628, 783, 248, '#c48cff', .11 + .05 * cos(2 * t) + .6 * Math.exp(-((age - .53) ** 2) / .12));
       for (let j = 0; j < 64; j++) { const a = j * 2.4 + t * (.22 + j % 3 * .12), r = 119 + j % 14 * 5; star(628 + r * cos(a), 781 + r * sin(a), 2 + j % 5, .46 + .45 * cos(t * 3 + j)); }
       c.globalCompositeOperation = 'source-over';
