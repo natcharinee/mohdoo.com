@@ -572,6 +572,10 @@ html[data-theme="light"] .ai-crystal .ac-orb:focus-visible::after { box-shadow: 
 html[data-theme="light"] .tab-center span::after { filter: drop-shadow(0 0 4px rgba(79, 56, 148, 0.405)); }
 html[data-theme="light"] .mk-scene .mm-btn:focus-visible { outline: 1px solid rgb(170, 113, 14); }
 html[data-theme="light"] .mk-scene img { filter: drop-shadow(0 10px 12px rgba(79, 56, 148, 0.15)); }
+html[data-theme="light"] .fig-art { box-shadow: 0 0 0 1.5px hsl(var(--h) 45% 60% / .55), 0 0 0 4px rgba(79, 56, 148, 0.248), 0 10px 26px hsl(var(--h) 80% 55% / .3); }
+html[data-theme="light"] .fig-base { filter: drop-shadow(0 6px 8px rgba(79, 56, 148, 0.248)); }
+html[data-theme="light"] .fig:hover .fig-art,
+html[data-theme="light"] .fig:focus-visible .fig-art { box-shadow: 0 0 0 1.5px rgba(138, 90, 6, .35), 0 0 0 4px rgba(79, 56, 148, 0.248), 0 14px 32px hsl(var(--h) 85% 60% / .5); }
 
 /* ===== services.css ===== */
 html[data-theme="light"] .chip { background-color: rgba(246, 245, 250, 0.5); }
