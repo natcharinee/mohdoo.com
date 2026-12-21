@@ -28,7 +28,9 @@
     for (let i = 0; i < 7; i++) orb.appendChild(mk(['img'], { src: DIR + i + '.webp', alt: '', decoding: 'async' }));
     const cv = mk(['canvas'], { className: 'ac-cv', width: 1254, height: 1254 });
     cv.setAttribute('aria-hidden', 'true');
-    root.append(base, orb, cv);
+    const stage = mk(['div'], { className: 'ac-stage' });
+    stage.append(base, orb, cv);
+    root.append(stage);
     const deck = new Image();
     deck.decoding = 'async';
     deck.src = DIR + 'deck.webp';

@@ -2812,8 +2812,10 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (prefers-reduced-motion: reduce) { .table-mist i { animation: none; opacity: .3; } }
 
 /* หมอดูประจำตัว: ฉากแม่หมอ + ลูกแก้วเปลี่ยนภาพตามวัน (ai-crystal.js วาดมือ/ไพ่/ประกายบน canvas) */
-.ai-crystal { position: relative; isolation: isolate; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto 6px; background: none; border: 0;
-  -webkit-mask-image: radial-gradient(closest-side, #000 58%, rgba(0, 0, 0, .75) 74%, rgba(0, 0, 0, .3) 88%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, rgba(0, 0, 0, .75) 74%, rgba(0, 0, 0, .3) 88%, transparent 100%); }
+.ai-crystal { position: relative; isolation: isolate; overflow: hidden; width: 100%; margin: 0 0 14px; border-radius: 22px; background: #1a0c33; display: grid; place-items: center; }
+.ai-crystal::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: url("assets/crystal/witch.webp") center / cover no-repeat; filter: blur(44px) saturate(1.05) brightness(.5); }
+.ai-crystal .ac-stage { position: relative; width: min(100%, 420px); aspect-ratio: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .ai-crystal img, .ai-crystal canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .ai-crystal .ac-orb { position: absolute; left: 34.65%; top: 46.85%; width: 30.85%; height: 30.85%; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; z-index: 2;
   -webkit-mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); mask-image: radial-gradient(closest-side, #000 50%, #000c 74%, transparent 98%); }
