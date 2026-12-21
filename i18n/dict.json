@@ -16299,7 +16299,20 @@
 "Different",
 "不同"
 ],
-  "เลือกประเภทการดูดวง": ["Choose a reading type", "选择占卜类型"],
-  "เปิดเมนูประเภทการดูดวง": ["Open reading types menu", "打开占卜类型菜单"],
-  "ปิดเมนู": ["Close menu", "关闭菜单"]
+"เลือกประเภทการดูดวง": [
+"Choose a reading type",
+"选择占卜类型"
+],
+"เปิดเมนูประเภทการดูดวง": [
+"Open reading types menu",
+"打开占卜类型菜单"
+],
+"ปิดเมนู": [
+"Close menu",
+"关闭菜单"
+],
+"แตะลูกแก้วเพื่อเปลี่ยนภาพ": [
+"Tap the crystal ball to change the image",
+"点按水晶球切换图像"
+]
 }
