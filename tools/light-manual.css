@@ -92,3 +92,12 @@ html[data-theme="light"] .g-orbit.mala b { color: hsl(var(--h) 34% 40%); }
 
 html[data-theme="light"] .g-throw polygon { fill: hsl(var(--h) 30% 80% / .55); stroke: hsl(var(--h) 34% 38% / .9); }
 html[data-theme="light"] .g-throw .pp circle { fill: hsl(var(--h) 40% 30%); }
+
+/* ปุ่มกลางหมอดูประจำตัว: ประกายโคจรเป็นสีทองเข้มบนพื้นขาว */
+html[data-theme="light"] .tab-center span::after {
+  background:
+    radial-gradient(circle at 50% 4px, #c98a1c 0 2.2px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 4px) 50%, rgba(201, 138, 28, .85) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 16% 84%, rgba(201, 138, 28, .8) 0 1.8px, transparent 2.8px);
+  filter: drop-shadow(0 0 3px rgba(245, 201, 107, .9));
+}
