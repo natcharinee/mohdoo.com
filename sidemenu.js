@@ -93,11 +93,31 @@
     b.addEventListener('click', () => {
       sideTab = t.dataset.tabId;
       showView();
-      if (sideTab === 'ai') t.click(); // หมอดูประจำตัวไม่มีรายการให้เลือก (มีแต่ข้อความอธิบาย) → เปิดหน้านั้นทางขวาทันที
+      landFirst(sideTab, t); // กดเมนูหลักแล้วฝั่งขวาแสดงบริการอันแรกของเมนูนั้นทันที
     });
     nav.appendChild(b);
     return { b, t };
   });
+  // บริการอันแรกของแต่ละเมนู (ฝั่งขวา): ดูดวง → บริการแรกของหมวดแรก · หมอดู → หน้ารายชื่อหมอดู · หมอดูประจำตัว → หน้าแนะนำ
+  // มงคล → บริการมงคลอันแรก (ทีมทำพิธีแทนคุณ) · บัญชี → หน้าหลักบัญชี
+  const openHref = (href) => { // เปิดลิงก์ผ่านตัวจัดการลิงก์เดิมของหน้า (เหมือนกดรายการในแถบซ้าย)
+    const a = document.createElement('a');
+    a.href = href; a.dataset.tabId = 'home'; a.hidden = true; // ตัวจัดการลิงก์ตั้งแท็บ “ดูดวง” ให้เอง เหมือนลิงก์ในแถบซ้าย
+    bar.appendChild(a); a.click(); a.remove();
+  };
+  const landFirst = (id, tabEl) => {
+    if (id === 'ai') { tabEl.click(); return; }
+    if (id === 'seers') { ensureTab('tabSeers', 'seersPanel'); return; }
+    if (id === 'services') { mkGo('service'); return; }
+    if (id === 'account') { ensureTab('tabAccount', 'profilePanel'); return; }
+    if (id === 'home') {
+      loadData().then(() => {
+        const first = GROUPS[0].items()[0];
+        const kid = first && first.kids && first.kids[0];
+        openHref((kid || first || { href: GROUPS[0].all }).href);
+      }).catch(() => {});
+    }
+  };
   const syncNav = () => {
     const id = sideTab || curTab();
     navBtns.forEach(({ b }) => {
