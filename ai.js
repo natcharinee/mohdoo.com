@@ -22,7 +22,7 @@ const aiBody = aiPanel.querySelector('.panel-body');
 const aiActive = (u) => u && u.aiUntil && u.aiUntil > Date.now();
 
 function openAI() {
-  if (!currentUser()) { requireLogin(openAI, 'สมัครหรือเข้าสู่ระบบด้วยเบอร์โทร เพื่อดูดวงประจำวัน'); return; }
+  // เปิดดูหน้าแนะนำได้โดยไม่ต้องล็อกอิน · จะขอสมัคร/เข้าสู่ระบบตอนกดสมัครรายเดือน (startCheckout)
   closeAllPanels();
   setActiveTab('ai');
   renderAI();
