@@ -6,6 +6,7 @@ import { config } from './_lib/config.js';
 import { db, newId, updateDoc } from './_lib/db.js';
 import { HttpError, fail, send, bodyOf, str, int, ipOf } from './_lib/http.js';
 import { rateLimit, cleanRate } from './_lib/ratelimit.js';
+import { recordView, recordError, trafficSummary, cleanStats } from './_lib/stats.js';
 import { MIN_PAY, COUPON_SCOPES, COUPON_MAX, normCode, getCoupon, evalCoupon, applyDiscount, checkCouponLimits, reserveCoupon, releaseCoupon, couponUsed } from './_lib/coupon.js';
 import { aiDay, bkkDay, ALERT_USD, CAP_USD } from './_lib/aiusage.js';
 import { startSession, endSession, sessionUser, needUser, needRole, normPhone, sendOtp, checkOtp, userForPhone, ROLES, STAFF, BACKOFFICE } from './_lib/auth.js';
@@ -227,6 +228,28 @@ on('GET', 'health', async () => {
     push: config.vapid ? config.vapid.pub : null, ai: config.ai,
     human_open: [...(await humanOpen())], // ศาสตร์ที่ตอนนี้มีหมอดูจริงรับงาน (หน้าเว็บใช้เปิดประเภทที่ซ่อนไว้)
   };
+});
+
+// ---------- สถิติการเปิดหน้าและข้อผิดพลาดจากหน้าเว็บ (monitor.js) ----------
+const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|linespider|embedly|lighthouse|inspectiontool/i;
+// แจ้งผู้ดูแลเมื่อพบข้อผิดพลาดชนิดใหม่ของวัน ไม่เกินวันละ 3 ครั้ง · ไม่ใส่ข้อความจากเบราว์เซอร์ในการแจ้งเตือน (ใครก็ส่งมาได้)
+async function reportError(error) {
+  if (!(await recordError(error))) return;
+  try { await rateLimit('err-alert', 3, 864e5); } catch (_) { return; }
+  const { rows } = await (await db()).list('user', { status: 'admin', limit: 20 });
+  await Promise.all(rows.map((u) => notify(u.id, { title: 'พบข้อผิดพลาดบนเว็บ', body: 'มีข้อผิดพลาดชนิดใหม่วันนี้ ดูรายละเอียดที่หลังบ้าน > ภาพรวม', link: 'admin.html' })));
+}
+on('POST', 'track', async (req) => {
+  await rateLimit(`track-ip:${ipOf(req)}`, 300, 600e3); // มือถือไทยใช้ IP ร่วมกัน
+  const b = bodyOf(req);
+  if (b.type !== 'view' && b.type !== 'error') fail(400, 'bad_type');
+  if (BOT_UA.test(req.headers['user-agent'] || '')) return { ok: true };
+  if (b.type === 'view') await recordView(str(b.path, 300));
+  else {
+    await rateLimit('track-errors', 1000, 864e5); // กันยิงข้อความมั่วจนฐานข้อมูลบวม
+    await reportError({ path: str(b.path, 300), message: str(b.message, 300), source: str(b.source, 200), line: int(b.line) });
+  }
+  return { ok: true };
 });
 
 // ---------- ดวงรายวันสาธารณะ (หน้า /daily) และ API พาร์ทเนอร์ ----------
@@ -710,6 +733,7 @@ async function runDaily() {
   const { rows: bcs } = await store.list('broadcast', { status: 'running', limit: 20 });
   for (const j of bcs) await runBroadcast(j.id).catch((e) => console.error('[broadcast resume]', e));
   await cleanRate().catch((e) => console.error('[cleanRate]', e));
+  await cleanStats().catch((e) => console.error('[cleanStats]', e));
   await store.delWhere('audit', { before: now - AUDIT_DAYS * 864e5 }).catch((e) => console.error('[audit clean]', e));
   return { ok: true, expired, daily, reminded };
 }
@@ -881,7 +905,7 @@ on('GET', 'admin/stats', async (req) => {
   // ค่าใช้จ่าย AI (ประมาณการ) วันนี้และ 7 วัน
   const aiDays = await Promise.all([...Array(7)].map((_, k) => aiDay(bkkDay(now - k * 864e5))));
   const aiCost = { today: aiDays[0], d7: { usd: Math.round(aiDays.reduce((a, d) => a + d.usd, 0) * 100) / 100, calls: aiDays.reduce((a, d) => a + d.calls, 0) }, alert: ALERT_USD, cap: CAP_USD };
-  return { lowStock, aiCost,
+  return { lowStock, aiCost, traffic: await trafficSummary(now),
     today: { orders: paid.filter((o) => o.paid_at >= day0).length, revenue: sum(paid.filter((o) => o.paid_at >= day0)) },
     d7: { orders: paid.filter((o) => o.paid_at >= now - 7 * 864e5).length, revenue: sum(paid.filter((o) => o.paid_at >= now - 7 * 864e5)) },
     d30: { orders: paid.filter((o) => o.paid_at >= now - 30 * 864e5).length, revenue: sum(paid.filter((o) => o.paid_at >= now - 30 * 864e5)),
@@ -2083,6 +2107,8 @@ export default async function handler(req, res) {
   } catch (e) {
     if (e instanceof HttpError) return send(res, e.status, { error: e.code, ...(e.extra || {}) });
     console.error('[api]', e);
+    // เก็บลงหลังบ้านด้วย (ถ้าฐานข้อมูลล่มจะเก็บไม่ได้ เหลือใน log ของ Vercel)
+    await reportError({ path: '/api', message: `${req.method} ${e.message}`, source: 'server' }).catch(() => {});
     return send(res, 500, { error: 'server_error' });
   }
 }
