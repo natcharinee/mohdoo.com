@@ -298,6 +298,9 @@ function introHTML(sciId, name, isCards, svc, note, bookName = '', deckIdx = -1,
 const narrowQ = matchMedia('(max-width: 959px)');
 const typeTabs = () => narrowQ.matches && !document.documentElement.classList.contains('in-side');
 narrowQ.addEventListener('change', () => render());
+// แท็บเล็ต (เช่น iPad แนวตั้ง): เมนูแสดงค้างเป็นคอลัมน์ซ้ายแบบบนคอม ไม่ต้องกดเปิด (CSS ใน world.css)
+const dockQ = matchMedia('(min-width: 700px) and (max-width: 959px) and (min-height: 600px)');
+dockQ.addEventListener('change', () => render());
 const ICON_MENU = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>';
 // cfg = { small, big, groups: [{ f, icon, name, zone?, subs: [{ i, label, on }], here }] } · ใช้ทั้งโหมดประเภท (หมวด → เมนูย่อย) และโหมดประเทศ (ประเทศ → ศาสตร์)
 function tabsMarkup(cfg) {
@@ -310,7 +313,7 @@ function tabsMarkup(cfg) {
   return `<div class="mt-bar"><button type="button" class="mt-burger" data-mt-menu aria-label="เปิดเมนูประเภทการดูดวง" aria-haspopup="dialog">${ICON_MENU}</button>
     <div class="mt-now">${cfg.small ? `<small>${esc(cfg.small)}</small>` : ''}<b>${esc(cfg.big)}</b></div></div>
     <div class="mt-drawer" hidden><div class="mt-scrim" data-mt-close></div>
-      <nav class="mt-panel" role="dialog" aria-modal="true" aria-label="เลือกประเภทการดูดวง"><div class="mt-ph"><b>เลือกประเภทการดูดวง</b><button type="button" class="mt-x" data-mt-close aria-label="ปิดเมนู">✕</button></div>${groups}</nav></div>`;
+      <nav class="mt-panel"${dockQ.matches ? '' : ' role="dialog" aria-modal="true"'} aria-label="เลือกประเภทการดูดวง"><div class="mt-ph"><b>เลือกประเภทการดูดวง</b><button type="button" class="mt-x" data-mt-close aria-label="ปิดเมนู">✕</button></div>${groups}</nav></div>`;
 }
 function typeTabsHTML(c) {
   const sub = c.subs[+state.sub];
@@ -542,8 +545,12 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-mt-close]')) { closeTypeMenu(); return; }
   const pickTab = (el) => {
     const f = el.dataset.mtF, i = el.dataset.mtI;
+    const y = document.querySelector('.mt-panel')?.scrollTop || 0;
     if (state.mode === 'method') go({ f, sub: i }, false);
     else { history.replaceState(null, '', `/world.html?mode=region&f=${f}&sci=${i}`); readURL(); render(); }
+    // เมนูที่แสดงค้างถูกวาดใหม่: คงตำแหน่งเลื่อนและโฟกัสไว้ที่เดิม
+    const panel = dockQ.matches && document.querySelector('.mt-panel');
+    if (panel) { panel.scrollTop = y; panel.querySelector('.mt-sub.on, .mt-cat.on')?.focus({ preventScroll: true }); }
   };
   const acc = t.closest('[data-mt-acc]');
   if (acc) {

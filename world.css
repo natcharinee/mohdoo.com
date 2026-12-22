@@ -825,3 +825,15 @@ html[data-theme="light"] .mt-cat.on, html[data-theme="light"] .mt-sub.on { backg
   html:not(.in-side) #worldList.fold .wl-intro { padding-top: 14px; }
   html:not(.in-side) #worldList.fold .wl-cta { margin: 8px 0 0; padding: 4px 0 6px; }
 }
+
+/* แท็บเล็ต (เช่น iPad แนวตั้ง): เมนูประเภท/ประเทศแสดงค้างเป็นคอลัมน์ซ้ายแบบบนคอม · ช่วงจอตรงกับ dockQ ใน world.js */
+@media (min-width: 700px) and (max-width: 959px) and (min-height: 600px) {
+  html:not(.in-side) { --mt-dock: 264px; }
+  html:not(.in-side) body:has(#worldCountries:not([hidden]) .mt-drawer) { padding-left: var(--mt-dock); }
+  html:not(.in-side) .mt-drawer, html:not(.in-side) .mt-drawer[hidden] { display: block; right: auto; width: var(--mt-dock); z-index: 25; }
+  html:not(.in-side) .mt-scrim, html:not(.in-side) .mt-burger, html:not(.in-side) .mt-x { display: none; }
+  html:not(.in-side) .mt-panel { width: 100%; padding-inline: 10px; animation: none; box-shadow: none; }
+  html:not(.in-side) #worldList .wl-intro > .wl-stage.st-art { --sh: min(clamp(320px, 64vh, 720px), calc((100vw - var(--mt-dock)) * .67)); }
+  html:not(.in-side) .wl-stage.st-art > canvas { max-width: calc(100vw - var(--mt-dock)); }
+  html:not(.in-side) #worldList.fold .wl-intro .wl-fan { --h: min(calc((100vw - var(--mt-dock)) / 2.25), 36vh, 380px); width: calc(100vw - var(--mt-dock)); max-width: 100%; }
+}
