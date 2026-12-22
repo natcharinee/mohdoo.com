@@ -3,7 +3,7 @@
 // ลดการเคลื่อนไหว: แสดงภาพนิ่งและสลับเมื่อแตะ · หยุดวาดเมื่อ canvas ออกจากจอ/แท็บถูกซ่อน
 (() => {
   const BOXES = [[156,8,329,491],[604,8,328,491],[1052,9,329,490],[156,521,329,490],[604,521,328,490],[1052,521,330,490]];
-  const LEN = 7;
+  const LEN = 7, FADE = 0.6; // FADE = ช่วงซ้อนสลับระหว่างแบบเก่ากับแบบใหม่ (วินาที)
   const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sheet = new Image();
   sheet.decoding = 'async';
@@ -30,9 +30,9 @@
     function card(k,x=0,y=0,a=0,h=490,s=1){let [X,Y,W,H]=boxes[k];at(x,y,a,()=>{c.shadowColor='#0b021899';c.shadowBlur=24;c.shadowOffsetY=12;c.drawImage(sheet,X,Y,W,H,-h*W/H/2,-h/2,h*W/H,h)},s,1)}
     function petals(x,y,r,b,j){at(x,y,j,()=>path('M0 0 Q-40 -45 0 -100 Q40 -45 0 0',b,ivory,1.3),r/100,r/100)}
     function moth(x,y,r,t){at(x,y,.22*sin(t),()=>{for(let s of [-1,1])at(0,0,0,()=>{path('M0 0 Q25 -46 77 -48 Q73 -4 38 2 Q65 38 20 57 Q26 36 0 6',mint,ivory);path('M0 1 L63 -38 M0 1 L39 -5 M0 2 L29 40',null,'#47697d');circle(43,-20,9,dark,ivory);circle(43,-20,4,pink)},s*(.58+.4*sin(t*6)),1);path('M-9 -24 L0 -10 L9 -24 M0 -10 V25',null,ivory,4)},r,r)}
-    function draw(nn,tt){
+    function draw(nn,tt,alpha=1){
     n=nn;time=tt;theme()
-    c.clearRect(0,0,1200,760);c.save();c.globalAlpha=.12+.88*ease(time/.35)*ease((7-time)/.5);c.translate(600,380)
+    c.clearRect(0,0,1200,760);c.save();c.globalAlpha=alpha;c.translate(600,380)
     let t=time,p=ease(t/2.4),q=t*.85,b=[ivory,mint,sky,pink,lilac][Math.floor(n/3)],k=Math.floor(n/3)
     let grad=c.createRadialGradient(0,0,24,0,0,365);grad.addColorStop(0,b+'44');grad.addColorStop(1,b+'00');c.fillStyle=grad;c.fillRect(-440,-380,880,760)
     for(let j=0;j<49;j++){let a=j*2.4+t*.022,r=240+j*29%300;ray(cos(a)*r,sin(a)*r*.68,2+4*(1+sin(j*35+t*1.8)),j%3?b:ivory)}
@@ -41,7 +41,7 @@
     at(0,0,q*.22+T*p,()=>{for(let r of [278,294,316])circle(0,0,r,null,'#e8c99397');for(let i=0;i<12;i++)at(0,0,i*T/12,()=>{circle(0,-295,15,dark,ivory);ray(0,-295,12,ivory);path('M0 -278 L0 -222',null,'#ecd9b498')})})
     card(0,0,0,0,480,.04+.96*ease(t));ray(0,-306,26+7*sin(t*3),ivory);break
     case 1:
-    for(let j=0;j<12;j++){let f=ease((t-.115*j)/1.25),s=j%2?1:-1;card(5,s*(344*(1-f)+14+26*sin(q)),90-185*sin(pi*f)-j*4,s*(.53*(1-f)+.16),415)}
+    for(let j=0;j<12;j++){let f=ease((t-.115*j)/1.25),s=j%2?1:-1;card(5,s*(310*(1-f)+14+26*sin(q)),90-170*sin(pi*f)-j*4,s*(.53*(1-f)+.16),415)}
     card(0,0,60-88*ease((t-1.7)/1.1),0,468,ease((t-1.55)/.8));break
     case 2:
     for(let s of [-1,1])at(235*s,0,.15*s,()=>{for(let r of [1,1.06])at(0,0,0,()=>circle(0,0,275,'#987bc61a',lilac),.6*r,r);opacity(.53,()=>card(5,0,0,0,366))})
@@ -91,6 +91,28 @@
     return draw;
   }
 
+  const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  // เก็บภาพล่าสุดไว้ซ้อนกับแบบใหม่
+  function snapshot(cv) {
+    const copy = document.createElement('canvas');
+    copy.width = 1200; copy.height = 760;
+    copy.getContext('2d').drawImage(cv, 0, 0);
+    return copy;
+  }
+  // เปลี่ยนไปแบบถัดไป · ลดการเคลื่อนไหว: สลับทันที
+  function advance(cv, s) {
+    s.prev = reduce() ? null : snapshot(cv);
+    s.v = (s.v + 1) % 3; s.t = reduce() ? 3.1 : 0; s.dirty = true;
+  }
+  function paint(cv, s) {
+    const k = s.prev ? smooth(s.t / FADE) : 1;
+    s.draw(s.k * 3 + s.v, s.t, k);
+    if (k >= 1) { s.prev = null; return; }
+    // 'lighter' = บวกความทึบกันพอดี (ใหม่ k + เก่า 1-k) ภาพจึงไม่จางกลางทาง
+    const c = cv.getContext('2d');
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - k; c.drawImage(s.prev, 0, 0); c.restore();
+  }
+
   const states = new WeakMap(), nextStart = [0, 0, 0, 0, 0];
   let raf = 0, last = 0;
   const live = () => [...document.querySelectorAll('canvas.cards-stage')];
@@ -106,11 +128,11 @@
     const k = Math.max(0, Math.min(4, +cv.dataset.deck || 0));
     // เปิดสำรับเดิมซ้ำ = เริ่มที่แบบถัดไป (ไม่เจอแบบแรกทุกครั้ง)
     s = { k, v: nextStart[k]++ % 3, t: reduce() ? 3.1 : 0, draw: make(cv.getContext('2d')), dirty: true };
-    const next = () => { s.v = (s.v + 1) % 3; s.t = reduce() ? 3.1 : 0; s.dirty = true; kick(); };
+    const next = () => { advance(cv, s); kick(); };
     cv.addEventListener('click', next);
     cv.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
     s.next = next;
-    if (sheet.complete && sheet.naturalWidth) { s.draw(s.k * 3 + s.v, s.t); cv.classList.add('ready'); s.dirty = false; }
+    if (sheet.complete && sheet.naturalWidth) { paint(cv, s); cv.classList.add('ready'); s.dirty = false; }
     states.set(cv, s);
     return s;
   }
@@ -126,10 +148,10 @@
         if (!sheet.naturalWidth || !visible(cv)) continue;
         if (!reduce()) {
           s.t += dt;
-          if (s.t >= LEN) { s.v = (s.v + 1) % 3; s.t = 0; }
+          if (s.t >= LEN) advance(cv, s);
           s.dirty = true;
         }
-        if (s.dirty) { s.draw(s.k * 3 + s.v, s.t); s.dirty = false; cv.classList.add('ready'); }
+        if (s.dirty) { paint(cv, s); s.dirty = false; cv.classList.add('ready'); }
       }
     }
     if (!document.hidden) raf = requestAnimationFrame(frame);
