@@ -107,6 +107,10 @@ async function aiFetch(url, opts, ms) {
 // ข้อผิดพลาดที่ควรบอกผู้ใช้ว่าใช้คำตอบสำรอง (ไม่ใช่ "ยังไม่ได้ตั้งค่า AI" ซึ่งเป็นโหมดตัวอย่างตามปกติ)
 const aiDown = (status, code) => status >= 500 && code !== 'ai_not_configured';
 
+// ไม่ทำนายหวย/การพนัน: ใช้ทุกช่องที่ลูกค้าพิมพ์คำถาม (ใบผลดวง ไพ่ เซียมซี แชท หมอดู)
+const GAMBLING_RE = /หวย|ล[็]?อตเตอรี่?|สลาก|เลขเด็ด|แทงบอล|พนัน|บาคาร่า|คาสิโน|สล็อต|ถูกรางวัล|lotter|lotto|gambl|casino|\bbet(?:s|ting)?\b|彩票|赌/i;
+const GAMBLING_MSG = 'เราไม่ทำนายเรื่องหวยหรือการพนัน ลองถามเรื่องอื่นดูนะคะ';
+const isGambling = (q) => GAMBLING_RE.test(String(q || ''));
 const toastEl = document.getElementById('toast');
 let toastTimer;
 function toast(msg) {

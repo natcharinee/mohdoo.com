@@ -344,6 +344,7 @@ async function ask(text) {
   if (!q || asking) return;
   const u = currentUser();
   if (!aiActive(u)) return renderAI();
+  if (isGambling(q)) { toast(GAMBLING_MSG); return; } // ไม่หักโควตา
   asking = true;
   u.aiChat = [...(u.aiChat || []), { role: 'user', content: q }].slice(-50);
   persistUser(u);

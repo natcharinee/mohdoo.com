@@ -39,7 +39,8 @@ function shake() {
 
 function showResult(idx) {
   const d = SIAMSI[idx];
-  const wish = $('wish').value.trim();
+  let wish = $('wish').value.trim();
+  if (isGambling(wish)) { toast(GAMBLING_MSG); wish = ''; } // ยังดูใบเซียมซีได้ แต่ไม่ตอบเรื่องหวย
   $('rNo').textContent = idx + 1;
   $('rLv').textContent = d.lv;
   $('rLv').dataset.lv = d.lv;

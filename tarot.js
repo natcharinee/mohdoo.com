@@ -140,6 +140,7 @@ function goQuestion(sp) {
 }
 $('questionForm').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (isGambling(questionText())) { toast(GAMBLING_MSG); return; }
   if (validQuestion()) goDeck();
 });
 
