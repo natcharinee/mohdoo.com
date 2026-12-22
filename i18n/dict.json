@@ -1199,9 +1199,9 @@
 "Are my birth date and photos safe?",
 "我的生日和照片安全吗？"
 ],
-"ข้อมูลสถานที่และเรื่องที่ขอพรเป็นความเชื่อของผู้ศรัทธา · ก่อนทำพิธี ทีมจะยืนยันเวลาเปิดและข้อกำหนดของสถานที่อีกครั้ง": [
-"Place details and wishes reflect worshippers’ beliefs · Before the ritual, our team reconfirms opening times and the place’s rules",
-"地点信息与祈愿内容源自信众信仰 · 举行仪式前，团队会再次确认开放时间及场所规定"
+"ข้อมูลสถานที่เป็นความเชื่อของผู้ศรัทธา · ก่อนทำพิธี ทีมจะยืนยันเวลาเปิดและข้อกำหนดของสถานที่อีกครั้ง": [
+"Place details reflect worshippers’ beliefs · Before the ritual, our team reconfirms opening times and the place’s rules",
+"地点信息源自信众信仰 · 举行仪式前，团队会再次确认开放时间及场所规定"
 ],
 "ข้อมูลสำหรับทำพิธี": [
 "Ritual details",
@@ -9371,9 +9371,21 @@
 "Number analysis",
 "号码分析"
 ],
-"วิเคราะห์เบอร์ เสริมการงาน การเงิน และความรัก": [
-"Phone number analysis to boost career, money and love",
-"手机号码分析，提升事业、财运与爱情"
+"วิเคราะห์เบอร์ ดูแนวโน้มเรื่องการงาน การเงิน และความรัก": [
+"Phone number analysis: tendencies for work, money and love",
+"号码分析：事业、财运与感情的走势"
+],
+"เราไม่ทำนายเรื่องหวยหรือการพนัน ลองถามเรื่องอื่นดูนะคะ": [
+"We do not give predictions about lottery or gambling. Please ask about something else.",
+"我们不预测彩票或赌博，请换一个问题。"
+],
+"🙏 ไหว้พระ · ทำบุญ": [
+"🙏 Worship · Merit",
+"🙏 礼佛 · 功德"
+],
+"ไหว้พระ · ทำบุญ": [
+"Worship · Merit",
+"礼佛 · 功德"
 ],
 "วิเคราะห์เบอร์โทรศัพท์ ป้ายทะเบียนรถ เลขบัตรประชาชน และบ้านเลขที่ หมอดูแต่ละท่านแจ้งหลักที่ใช้และขอบเขตคำแนะนำก่อนจอง": [
 "Analyzes phone numbers, license plates, ID card numbers and house numbers. Each fortune teller states their principles and scope of advice before booking.",
@@ -13395,9 +13407,9 @@
 "Today's lucky numbers",
 "今日幸运数字"
 ],
-"เลขนำโชคและเลขเส้นทางชีวิตจากวันเกิด": [
-"Lucky numbers and life path number from your birthday",
-"根据生日得出的幸运数字与生命灵数"
+"เลขประจำตัวและเลขเส้นทางชีวิตจากวันเกิด": [
+"Your personal numbers and life path number from your birth date",
+"根据生日得出的个人数字与生命路径数"
 ],
 "เลขบัตรประชาชน": [
 "ID card number",
@@ -13587,9 +13599,9 @@
 "Choose a spread, then shuffle and draw the cards yourself",
 "选择牌阵，然后亲手洗牌抽牌"
 ],
-"เลือกวัดหรือศาลที่อยากให้ทีมไปทำพิธีแทน แยกตามภาคและเรื่องที่อยากขอพร": [
-"Choose a temple or shrine where our team will perform the ritual for you, by region and by what you wish for",
-"选择希望团队代您举行仪式的寺庙或神庙，按地区和祈愿分类"
+"เลือกวัดหรือศาลที่อยากให้ทีมไปทำพิธีแทน แยกตามภาค": [
+"Choose a temple or shrine for our team to perform the ritual on your behalf, by region",
+"按地区选择由团队代办仪式的寺庙或神祠"
 ],
 "เลือกวิธีดู": [
 "Choose a method",
@@ -15335,9 +15347,9 @@
 "Spirit cards",
 "灵魂牌"
 ],
-"ไพ่ศักดิ์สิทธิ์ ใช้หยั่งรู้ชะตาจากอดีตถึงอนาคต": [
-"Sacred cards that reveal destiny from past to future",
-"洞悉过去到未来命运的神圣牌"
+"ไพ่สำรับเฉพาะ อ่านแนวโน้มจากอดีตถึงอนาคต": [
+"A special deck reading tendencies from past to future",
+"专属牌组，解读从过去到未来的走势"
 ],
 "ไพ่สำรับเฉพาะ": [
 "Special Decks",

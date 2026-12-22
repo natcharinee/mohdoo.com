@@ -6,7 +6,7 @@ const GIFTS = [
   { id: 'color',  icon: '🎨', name: 'สีมงคลประจำตัว',  short: 'สีมงคล',     desc: 'สีเสริมการงาน การเงิน ความรัก จากวันเกิดของคุณ' },
   { id: 'love',   icon: '💞', name: 'ดูดวงความรัก',     short: 'ดวงความรัก',  desc: 'เปิดไพ่ 3 ใบ ดูตัวคุณ คนที่คุณคิดถึง และอนาคตความรัก', href: 'tarot.html?spread=love' },
   { id: 'name',   icon: '✍️', name: 'ทำนายชื่อ-นามสกุล', short: 'ทำนายชื่อ',   desc: 'ถอดพลังตัวเลขจากชื่อและนามสกุลที่คุณลงทะเบียน' },
-  { id: 'number', icon: '🔢', name: 'เลขมงคลประจำตัว', short: 'เลขมงคล',    desc: 'เลขนำโชคและเลขเส้นทางชีวิตจากวันเกิด' },
+  { id: 'number', icon: '🔢', name: 'เลขมงคลประจำตัว', short: 'เลขมงคล',    desc: 'เลขประจำตัวและเลขเส้นทางชีวิตจากวันเกิด' },
   { id: 'zodiac', icon: '♈&#xFE0E;', name: 'ราศีและนิสัยของคุณ', short: 'ราศีของคุณ', desc: 'ราศีเกิด ธาตุประจำตัว และนิสัยเด่น' },
 ];
 const COUPON_DAYS = 30;
@@ -292,7 +292,7 @@ function readNumber(u) {
   const [title, text] = NUM_MEANING[life];
   return `<p class="reading-lead">เลขเส้นทางชีวิตของคุณคือ <b class="big-num">${life}</b> · ${title}</p>
     <p class="reading-tip">✦ ${text}</p>
-    <div class="lucky-nums"><small>เลขนำโชคประจำตัว</small><div>${lucky.map((n) => `<span>${n}</span>`).join('')}</div></div>
+    <div class="lucky-nums"><small>เลขมงคลประจำตัว</small><div>${lucky.map((n) => `<span>${n}</span>`).join('')}</div></div>
     <p class="reading-tip">✦ ใช้เลขเหล่านี้เป็นเลขโปรด เช่น ตั้งรหัส เลือกที่นั่ง หรือวันนัดสำคัญที่ลงท้ายด้วยเลขนี้</p>`;
 }
 

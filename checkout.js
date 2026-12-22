@@ -423,7 +423,7 @@ function placePickerHTML(item) {
     </fieldset>`;
 }
 function placeInfoHTML(p) {
-  return `<div class="pp-info"><span>${p.icon}</span><div><b>${esc(p.name)}</b><small>📍 ${esc(p.loc)} · องค์สักการะ ${esc(p.deity)}</small><p>${esc(p.good)}</p></div></div>`;
+  return `<div class="pp-info"><span>${p.icon}</span><div><b>${esc(p.name)}</b><small>📍 ${esc(p.loc)} · องค์สักการะ ${esc(p.deity)}</small></div></div>`;
 }
 function bindPlacePicker(item) {
   const f = placeField(item);
@@ -674,6 +674,8 @@ function renderIntake(fields) {
         shots.push({ slot, reuse: true });
       } else data[k] = v.name || '';
     }
+    // คำถามเรื่องหวย/พนัน: ไม่ส่งต่อ ให้พิมพ์คำถามใหม่ (สิทธิ์ที่จ่ายแล้วยังอยู่)
+    if (isGambling(data.question)) { toast(GAMBLING_MSG); delete form.dataset.busy; return; }
     // เลขบัตรประชาชน: เก็บเฉพาะผลรวมและเลขท้าย 4 หลัก ไม่เก็บเลขเต็ม
     fields.filter((f) => f.mask === 'idcard').forEach((f) => {
       const d = (data[f.name] || '').replace(/\D/g, '');
