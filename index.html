@@ -2,10 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="asset-v" content="theme-light.css=16c7c74464;i18n/en.js=61768e2e4c;i18n/zh.js=5de21133cd">
+  <meta name="asset-v" content="theme-light.css=1f67ab2b21;i18n/en.js=43b8283bf0;i18n/zh.js=944b4848c7">
   <script src="/monitor.js?v=f4c9521b8c"></script>
   <script src="i18n.js?v=bd48e4eaf9"></script>
-  <script src="icons-data.js?v=f5e283e05a"></script>
+  <script src="icons-data.js?v=44e05d53b4"></script>
   <script src="icons.js?v=a043898c4a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0620">
@@ -39,8 +39,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Kanit:wght@300;400;500;600&family=Charm:wght@700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
   <script src="theme.js?v=f53ed5f55d"></script>
-  <link rel="stylesheet" href="style.css?v=727aff3604">
-  <link rel="stylesheet" href="home.css?v=2dd26920ee">
+  <link rel="stylesheet" href="style.css?v=a2748aa004">
+  <link rel="stylesheet" href="home.css?v=daf136c312">
   <link rel="stylesheet" href="intro.css?v=97fea98d18">
 </head>
 <body class="home">
@@ -288,6 +288,8 @@
               <span class="tab-ink"></span>
             </div>
 
+            <p class="social-pending" id="socialPending" role="status" hidden>เชื่อมต่อแล้ว ✓ <b></b></p>
+
             <!-- ขั้นที่ 1: เบอร์โทร -->
             <form class="form" id="phoneForm" data-step="phone">
               <label for="phoneInput">เบอร์โทรศัพท์มือถือ</label>
@@ -299,6 +301,11 @@
               <p class="phone-notice" id="phoneNotice" role="alert" hidden></p>
               <button class="btn-gold full" type="submit">ขอรหัส OTP</button>
               <p class="otp-note">เราจะส่งรหัส 6 หลักไปที่เบอร์นี้ทาง SMS</p>
+              <div class="social-auth" id="socialAuth" hidden>
+                <div class="divider"><span>หรือ</span></div>
+                <a class="social line" data-social="line" href="/api/v1/auth/line/start" hidden><span>สมัครด้วย LINE</span></a>
+                <a class="social google" data-social="google" href="/api/v1/auth/google/start" hidden><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.71a5.41 5.41 0 0 1 0-3.42V4.96H.96a9 9 0 0 0 0 8.08l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg><span>สมัครด้วย Google</span></a>
+              </div>
             </form>
 
             <!-- ขั้นที่ 2: OTP -->
@@ -343,17 +350,10 @@
                   <a class="consent-read" href="terms.html" data-policy="terms">อ่านรายละเอียด</a></label>
                 <label class="check"><input type="checkbox" name="agreePrivacy" required> <span>ฉันได้อ่านและรับทราบ<b>นโยบายความเป็นส่วนตัว</b></span>
                   <a class="consent-read" href="privacy.html" data-policy="privacy">อ่านรายละเอียด</a></label>
+                <label class="check" id="lineDailyRow" hidden><input type="checkbox" name="lineDaily"> <span>ยินยอมรับดวงรายวันทาง LINE (ไม่บังคับ · สำหรับสมาชิกรายเดือน จะเริ่มส่งเมื่อเปิดบริการ)</span></label>
               </div>
               <button class="btn-gold full" type="submit">สมัครและเปิดดวง</button>
             </form>
-
-            <!-- เข้าสู่ระบบด้วย Google / LINE / Apple: ยังไม่ได้เชื่อมต่อ ซ่อนไว้ก่อน (เอา hidden ออกเมื่อพร้อม) -->
-            <div class="divider" hidden><span>หรือเข้าสู่ระบบด้วย</span></div>
-            <div class="socials" hidden>
-              <button type="button" class="social">Google</button>
-              <button type="button" class="social line">LINE</button>
-              <button type="button" class="social">Apple</button>
-            </div>
           </div>
         </div>
       </div>
@@ -368,9 +368,9 @@
   <script src="/api/v1/site-config.js"></script>
   <script src="services-data.js?v=6b26a9b9a8"></script>
   <script src="categories-data.js?v=cb99438642"></script>
-  <script src="script.js?v=60729d01ed"></script>
+  <script src="script.js?v=eac179b093"></script>
   <script src="welcome-gift.js?v=bd03ca63a5"></script>
-  <script src="profile.js?v=7d757bf3f6"></script>
+  <script src="profile.js?v=ad563ef661"></script>
   <script src="avatars.js?v=8845341b4a"></script>
   <script src="fortune-file.js?v=29ed33b126"></script>
   <script src="places-data.js?v=1efd83c404"></script>
@@ -384,11 +384,12 @@
   <script src="bgmusic.js?v=0a50af1d83"></script>
   <script src="mongkol-motion.js?v=ce7de63032"></script>
   <script src="mongkol.js?v=99a74ef442"></script>
-  <script src="sidemenu.js?v=53e601e887"></script>
+  <script src="sidemenu.js?v=498b4314f8"></script>
   <script src="slip-bank.js?v=a816ba313f"></script>
   <script src="calc-loader.js?v=a80e687315"></script>
   <script src="fortune-slip.js?v=2a82368ff8"></script>
   <script src="settings.js?v=171b0a434a"></script>
-  <script src="server-sync.js?v=d9461004d5"></script>
+  <script src="server-sync.js?v=7e1fc0fecf"></script>
+  <script src="social.js?v=5c75f77e80"></script>
 </body>
 </html>

@@ -185,6 +185,8 @@
       if (wide) show = hit ? n.matches('.pf-card') && titleOf(n).trim() === acSec : n.matches('.pf-hero, .pf-stats') || n === home;
       n.style.display = show ? '' : 'none';
     });
+    // “เชื่อมบัญชี” มีเฉพาะเมื่อเปิดใช้ LINE/Google
+    if (acBtns['เชื่อมบัญชี']) acBtns['เชื่อมบัญชี'].hidden = !cards.some((n) => titleOf(n).trim() === 'เชื่อมบัญชี');
     const cur = hit ? acSec : 'ข้อมูลดวงชะตา';
     Object.entries(acBtns).forEach(([k, b]) => b.classList.toggle('active', k === cur));
   };
@@ -320,6 +322,7 @@
     ['🙏', 'ประวัติบริการมงคล', () => scrollSec('ประวัติบริการมงคล')],
     ['📦', 'ประวัติการซื้อสินค้า', () => scrollSec('ประวัติการซื้อสินค้า')],
     ['👤', 'ข้อมูลสำหรับหมอดูประจำตัว', () => scrollSec('ข้อมูลสำหรับหมอดูประจำตัว')],
+    ['🔗', 'เชื่อมบัญชี', () => scrollSec('เชื่อมบัญชี')],
     ['⚙️', 'ตั้งค่า', () => { const b = $id('pfGear'); if (b) b.click(); }],
   ].map(([icon, name, fn]) => ({ icon, name, key: name, run: acGo(fn) })), true, true);
   // ออกจากระบบ: อยู่ล่างสุดของแถบ (ใต้ LINE) เห็นเฉพาะตอนอยู่แท็บบัญชี

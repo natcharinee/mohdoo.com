@@ -27,6 +27,9 @@ ADMIN_PHONES=+66812345678 npm run dev
 | เข้าสู่ระบบบน Preview | `PREVIEW_SESSION_SECRET` (ตั้งเฉพาะ environment Preview · ใช้เมื่อไม่มี `SESSION_SECRET`) | Preview สุ่มกุญแจเป็นไฟล์ชั่วคราวต่อเครื่อง → คำขอถัดไปที่ตกคนละเครื่องปฏิเสธเซสชัน ทำให้ต้องสมัคร/เข้าสู่ระบบใหม่ทุกครั้ง |
 | ผู้ดูแล | `ADMIN_PHONES` เช่น `+66812345678,+66898765432` | ไม่มีใครเข้าหลังบ้านได้ |
 | SMS OTP | `TWILIO_ACCOUNT_SID` `TWILIO_AUTH_TOKEN` `TWILIO_VERIFY_SID` | เครื่อง dev/Preview: ปิด (หรือตั้ง `OTP_DEMO=1` เพื่อใช้รหัสทดลอง) · เว็บจริง: ดูแถว `DEMO_OFF` |
+| สมัครด้วย LINE | `LINE_LOGIN_CHANNEL_ID` `LINE_LOGIN_CHANNEL_SECRET` | ไม่แสดงปุ่ม LINE |
+| สมัครด้วย Google | `GOOGLE_CLIENT_ID` `GOOGLE_CLIENT_SECRET` | ไม่แสดงปุ่ม Google |
+| ที่อยู่เว็บสำหรับ LINE/Google | `SITE_URL` = `https://www.mhodoo.com` | ใช้โดเมนของคำขอ |
 | ชำระเงิน PromptPay | `OMISE_SECRET_KEY` | ปิด (หรือตั้ง `PAY_DEMO=1`) |
 | ปิดโหมดทดลองบนเว็บจริง | `DEMO_OFF=1` | **ช่วงก่อนเปิดตัว เว็บจริงเปิดโหมดทดลองให้ทุกคน** (OTP รหัสทดลอง · กดจ่ายทดลอง) · ต่อ Twilio/Omise แล้วส่วนนั้นใช้ของจริงเอง · เบอร์ผู้ดูแล/ทีมงาน/หมอดูใช้รหัสทดลองได้ด้วย (ทีมเทสบนเว็บจริงได้ แต่ใครรู้รหัสกับเบอร์ทีมงานก็เข้าหลังบ้านได้ → ปิดด้วย `DEMO_OFF=1` ก่อนมีลูกค้าจริง) · **ก่อนเปิดตัวจริงต้องตั้ง `DEMO_OFF=1`** |
 | รูปภาพ / วิดีโอ | `BLOB_READ_WRITE_TOKEN` (Vercel Blob) | เก็บใน `/tmp` ซึ่งหายได้ |
@@ -38,6 +41,38 @@ ADMIN_PHONES=+66812345678 npm run dev
 - **Omise:** ตั้ง Webhook endpoint เป็น `https://<โดเมน>/api/v1/webhooks/omise` ระบบไม่เชื่อข้อมูลใน webhook แต่จะถามสถานะจาก Omise ซ้ำทุกครั้ง
 - **สร้าง VAPID key:** `npx web-push generate-vapid-keys`
 - **Cron:** ตั้งไว้ใน `vercel.json` ให้รันทุกวัน 06:00 น. เวลาไทย
+
+## สมัคร/เข้าสู่ระบบด้วย LINE และ Google
+
+สมัครใหม่: กดปุ่ม → อนุญาตที่ LINE/Google → ยืนยันเบอร์ด้วย OTP ครั้งเดียว · ครั้งต่อไปกดปุ่มเดียว
+ลูกค้าเดิมยืนยันเบอร์เดิมแล้วผูกกับบัญชีเดิม หรือกดเชื่อมในหน้า “บัญชี” · บัญชีทีมงาน/ผู้ดูแลใช้ไม่ได้
+
+**บนเว็บจริงปุ่มจะไม่ขึ้นจนกว่าจะใช้ SMS OTP จริง** (ตั้ง `TWILIO_*`) เพราะระหว่างใช้รหัสเดโม คนที่รู้รหัสจะผูกบัญชีตัวเองเข้ากับเบอร์คนอื่นได้
+
+### ตั้งค่า LINE ([LINE Developers Console](https://developers.line.biz/console/))
+
+1. ใน [LINE Official Account Manager](https://manager.line.biz/) ของ @mohdoo → ตั้งค่า → Messaging API → เปิดใช้ แล้วเลือก Provider ของบริษัท
+   **เลือกแล้วเปลี่ยนไม่ได้** และ LINE Login ในข้อ 2 ต้องอยู่ Provider เดียวกัน ไม่อย่างนั้น userId ที่เก็บไว้จะใช้ส่งข้อความไม่ได้
+2. ที่ Provider เดียวกัน → Create a new channel → **LINE Login** → App type: Web app
+3. แท็บ LINE Login → Callback URL: `https://www.mhodoo.com/api/v1/auth/line/callback`
+4. แท็บ Basic settings → Linked LINE Official Account → เลือก @mohdoo (จึงจะชวนเพิ่มเพื่อนตอนล็อกอิน)
+5. เปลี่ยนสถานะ channel จาก Developing เป็น **Published**
+6. คัดลอก Channel ID และ Channel secret ไปใส่ใน Vercel (`LINE_LOGIN_CHANNEL_ID` `LINE_LOGIN_CHANNEL_SECRET`)
+
+### ตั้งค่า Google ([Google Cloud Console](https://console.cloud.google.com/))
+
+1. สร้างหรือเลือกโปรเจกต์ → Google Auth Platform → Branding: ชื่อแอป อีเมลติดต่อ หน้าแรก `https://www.mhodoo.com` นโยบาย `https://www.mhodoo.com/privacy.html` เงื่อนไข `https://www.mhodoo.com/terms.html`
+2. Audience: External แล้วกด Publish app · Data Access: ใช้แค่ `openid` `email` `profile`
+3. Clients → Create client → Web application → Authorized redirect URI: `https://www.mhodoo.com/api/v1/auth/google/callback`
+4. คัดลอก Client ID และ Client secret ไปใส่ใน Vercel (`GOOGLE_CLIENT_ID` `GOOGLE_CLIENT_SECRET`)
+
+ทดลองในเครื่อง: เพิ่ม callback `http://localhost:5174/api/v1/auth/<line|google>/callback` แล้วรัน `npm run dev` พร้อมตัวแปรข้างบน
+ห้ามใส่ secret ลงในโค้ดหรือ git
+
+### ส่งดวงรายวันทาง LINE (ยังไม่ทำ)
+
+ระบบเก็บ userId (`user.social.line.sub`) สถานะเพื่อน และความยินยอม (`daily_at`) ไว้แล้ว ขั้นถัดไปคือส่งจากงานประจำวันด้วย Messaging API (`LINE_CHANNEL_ACCESS_TOKEN`)
+เฉพาะสมาชิกที่ `ai_until` ยังไม่หมดและยินยอม · เพิ่ม webhook follow/unfollow · ข้อความ push นับโควตาของ LINE OA และมีค่าใช้จ่ายตามแพ็กเกจ
 
 ## สิทธิ์ผู้ใช้
 

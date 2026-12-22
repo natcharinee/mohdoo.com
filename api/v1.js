@@ -4,12 +4,13 @@
 import crypto from 'node:crypto';
 import { config } from './_lib/config.js';
 import { db, newId, updateDoc } from './_lib/db.js';
-import { HttpError, fail, send, bodyOf, str, int, ipOf } from './_lib/http.js';
+import { HttpError, fail, send, bodyOf, str, int, ipOf, cookies, setCookie } from './_lib/http.js';
 import { rateLimit, cleanRate } from './_lib/ratelimit.js';
 import { recordView, recordError, trafficSummary, cleanStats } from './_lib/stats.js';
 import { MIN_PAY, COUPON_SCOPES, COUPON_MAX, normCode, getCoupon, evalCoupon, applyDiscount, checkCouponLimits, reserveCoupon, releaseCoupon, couponUsed } from './_lib/coupon.js';
 import { aiDay, bkkDay, ALERT_USD, CAP_USD } from './_lib/aiusage.js';
-import { startSession, endSession, sessionUser, needUser, needRole, normPhone, sendOtp, checkOtp, userForPhone, ROLES, STAFF, BACKOFFICE } from './_lib/auth.js';
+import { startSession, endSession, sessionUser, needUser, needRole, normPhone, sendOtp, checkOtp, userForPhone, ROLES, STAFF, BACKOFFICE, seal, unseal } from './_lib/auth.js';
+import { socialProviders, needProvider, authorizeRequest, identify, userForIdentity, linkIdentity, unlinkIdentity, pubSocial, exportSocial } from './_lib/social.js';
 import { priceOf, catalog, addMonth, KIND_NAME, syncSeerProfiles, resetSeerProfiles, publicSiteCfg, PRICE_RANGE, CUSTOM_MAX, CUSTOM_KINDS, FIELD_TYPES } from './_lib/catalog.js';
 import { createPayment, paymentStatus, chargeIdFromEvent, refundPayment } from './_lib/pay.js';
 import { saveFile, readFile, deleteFile, parseDataUrl, PUBLIC_FOLDERS } from './_lib/storage.js';
@@ -45,7 +46,7 @@ const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'ม�
 // วันเกิดแบบอ่านง่ายสำหรับทีมงาน/หมอดู: 1996-09-08 → "8 กันยายน 2539" (พ.ศ.) · ไม่ใช่รูปแบบวันที่ → คืนค่าเดิม
 const thBirth = (s) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(normBirth(s) ?? '').trim()); return m && +m[2] >= 1 && +m[2] <= 12 ? `${+m[3]} ${TH_MONTHS[+m[2] - 1]} ${+m[1] + 543}` : s; };
 const normProfile = (p) => (p && p.birthdate ? { ...p, birthdate: normBirth(p.birthdate) } : p);
-const pubUser = (u) => ({ id: u.id, phone: u.phone, role: u.role, seer_id: u.seer_id || null, name: u.name, ai_until: u.ai_until || 0, profile: normProfile(u.profile), created_at: u.created_at });
+const pubUser = (u) => ({ id: u.id, phone: u.phone, role: u.role, seer_id: u.seer_id || null, name: u.name, ai_until: u.ai_until || 0, profile: normProfile(u.profile), created_at: u.created_at, social: pubSocial(u) });
 // ---------- ประวัติการทำงานของทีมงาน (audit log) · ดูได้ที่หลังบ้าน → ประวัติการทำงาน (ผู้ดูแลเท่านั้น) ----------
 // บันทึกว่าใครทำอะไรกับใคร เมื่อไร · บันทึกไม่สำเร็จจะไม่ทำให้งานหลักล้ม · เก็บ 1 ปี (ลบเก่าในงานประจำวัน)
 export const AUDIT_ACTIONS = {
@@ -225,7 +226,7 @@ on('GET', 'health', async () => {
     ok: true, version: 1, db: store.kind, otp: config.otp, pay: config.pay, storage: config.storage,
     ...(config.prod ? {} : { diag: { vercel_env: process.env.VERCEL_ENV || null, commit: String(process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null, prod: config.prod, session_secret_set: !!process.env.SESSION_SECRET, preview_secret_set: !!process.env.PREVIEW_SESSION_SECRET } }), // ไล่ปัญหาตัวแปรบน Vercel (แสดงแค่ true/false ไม่มีค่าจริง)
     session_key: config.sessionSecret ? 'env' : 'temp', // 'temp' = ไม่มีกุญแจจากตัวแปร (สุ่มเป็นไฟล์ชั่วคราว → เซสชันหลุดข้ามเครื่องบน Vercel)
-    push: config.vapid ? config.vapid.pub : null, ai: config.ai,
+    push: config.vapid ? config.vapid.pub : null, ai: config.ai, social: socialProviders(),
     human_open: [...(await humanOpen())], // ศาสตร์ที่ตอนนี้มีหมอดูจริงรับงาน (หน้าเว็บใช้เปิดประเภทที่ซ่อนไว้)
   };
 });
@@ -323,13 +324,103 @@ on('POST', 'auth/verify', async (req, res) => {
   await checkOtp(phone, b.code);
   const { user, isNew } = await userForPhone(phone);
   if (user.blocked) fail(403, 'blocked');
-  startSession(res, user);
+  // สมัคร/เข้าสู่ระบบด้วย LINE/Google: พิสูจน์เบอร์แล้ว → ผูกตัวตนที่รอไว้ (หน้าเว็บต้องส่ง social มาด้วย)
+  let account = user; let social;
+  const wait = pendingSocial(req);
+  if (wait && b.social === wait.p && socialProviders().includes(wait.p)) {
+    const { exp: _e, ...identity } = wait;
+    const r = await linkIdentity(user, identity);
+    account = r.user || user;
+    social = { provider: wait.p, linked: !!r.user, ...(r.reason ? { reason: r.reason } : {}) };
+    clearTemp(res, PENDING_COOKIE);
+  }
+  startSession(res, account);
   if (BACKOFFICE.includes(user.role)) await audit(user, 'login', { type: 'user', id: user.id, label: userLabel(user) }, { ip: ipOf(req) });
-  return { isNew, user: pubUser(user) };
+  return { isNew, user: pubUser(account), ...(social ? { social } : {}) };
 });
 on('POST', 'auth/logout', async (req, res) => { endSession(res); return { ok: true }; });
 
+// ---------- สมัคร/เข้าสู่ระบบด้วย LINE และ Google ----------
+const FLOW_COOKIE = 'md_oa'; // state · nonce · PKCE ระหว่างไปหน้าผู้ให้บริการ
+const PENDING_COOKIE = 'md_sp'; // ตัวตนที่ยืนยันแล้ว รอยืนยันเบอร์
+const tempCookie = (res, name, data, seconds) => setCookie(res, name, seal(data, seconds), { maxAge: seconds, secure: config.prod || config.onVercel });
+const clearTemp = (res, name) => setCookie(res, name, '', { maxAge: 0, secure: config.prod || config.onVercel });
+const pendingSocial = (req) => unseal(cookies(req)[PENDING_COOKIE]);
+const redirectUri = (req, provider) => {
+  const host = String(req.headers.host || '');
+  const site = config.siteUrl || `${/^(localhost|127\.0\.0\.1)(:|$)/.test(host) ? 'http' : 'https'}://${host}`;
+  return `${site}/api/v1/auth/${provider}/callback`;
+};
+const goHome = (res, query) => { send(res, 302, '', { Location: `/?${query}`, 'Cache-Control': 'no-store' }); };
+
+on('GET', 'auth/social/pending', async (req) => {
+  const w = pendingSocial(req);
+  return { pending: w ? { provider: w.p, name: w.name } : null };
+});
+on('POST', 'auth/social/cancel', async (req, res) => { clearTemp(res, PENDING_COOKIE); return { ok: true }; });
+on('GET', 'auth/:provider/start', async (req, res, { provider }) => {
+  needProvider(provider);
+  await rateLimit(`social-ip:${ipOf(req)}`, 150, 10 * 60e3);
+  const link = req.query.mode === 'link';
+  const me = link ? await sessionUser(req) : null;
+  if (link && !me) return goHome(res, 'social_error=login_required');
+  const { url, flow } = authorizeRequest(provider, redirectUri(req, provider));
+  tempCookie(res, FLOW_COOKIE, { ...flow, uid: me?.id }, 600);
+  send(res, 302, '', { Location: url, 'Cache-Control': 'no-store' });
+});
+on('GET', 'auth/:provider/callback', async (req, res, { provider }) => {
+  needProvider(provider);
+  await rateLimit(`social-cb-ip:${ipOf(req)}`, 150, 10 * 60e3);
+  const flow = unseal(cookies(req)[FLOW_COOKIE]);
+  clearTemp(res, FLOW_COOKIE); // ใช้ครั้งเดียว
+  const q = req.query;
+  if (!flow || flow.p !== provider || !q.state || q.state !== flow.state) return goHome(res, 'social_error=social_state');
+  if (q.error || !q.code) return goHome(res, 'social_error=social_cancelled');
+  try {
+    const identity = await identify(provider, { code: str(q.code, 2000), redirectUri: redirectUri(req, provider), verifier: flow.verifier, nonce: flow.nonce });
+    if (flow.uid) { // เชื่อมจากหน้าบัญชี: ต้องยังล็อกอินเป็นคนเดิม
+      const me = await sessionUser(req);
+      if (!me || me.id !== flow.uid) return goHome(res, 'social_error=login_required');
+      const r = await linkIdentity(me, identity);
+      return goHome(res, r.reason ? `social_error=${r.reason}` : 'social=linked');
+    }
+    const user = await userForIdentity(identity);
+    if (user?.blocked) return goHome(res, 'social_error=blocked');
+    if (user && BACKOFFICE.includes(user.role)) return goHome(res, 'social_error=social_staff');
+    if (user?.profile) {
+      const r = await linkIdentity(user, identity); // อัปเดตชื่อ/สถานะเพื่อน
+      if (r.user) {
+        await updateDoc('user', user.id, (x) => { x.last_login = Date.now(); });
+        clearTemp(res, PENDING_COOKIE);
+        startSession(res, r.user);
+        return goHome(res, 'social=ok');
+      }
+    }
+    tempCookie(res, PENDING_COOKIE, identity, 600);
+    return goHome(res, 'social=phone');
+  } catch (e) {
+    if (!(e instanceof HttpError)) console.error('[social]', e.name, e.message);
+    return goHome(res, 'social_error=social_failed');
+  }
+});
+
 // ---------- บัญชีของฉัน ----------
+on('POST', 'me/line-consent', async (req) => {
+  const u = await needUser(req);
+  if (!u.social?.line) fail(409, 'line_not_linked');
+  const agree = bodyOf(req).on === true;
+  const saved = await updateDoc('user', u.id, (x) => {
+    if (!x.social?.line) return;
+    if (agree) x.social.line.daily_at ||= Date.now(); else delete x.social.line.daily_at;
+    x.updated_at = Date.now();
+  });
+  return { ok: true, user: pubUser(saved) };
+});
+on('DELETE', 'me/social/:provider', async (req, res, { provider }) => {
+  const u = await needUser(req);
+  if (!['line', 'google'].includes(provider)) fail(404, 'not_found');
+  return { ok: true, user: pubUser(await unlinkIdentity(u, provider)) };
+});
 on('GET', 'me', async (req) => {
   const u = await sessionUser(req);
   return { user: u ? pubUser(u) : null };
@@ -339,7 +430,7 @@ on('PUT', 'me', async (req) => {
   const b = bodyOf(req);
   const p = b.profile;
   if (!p || typeof p !== 'object' || Array.isArray(p)) fail(400, 'bad_profile');
-  const { photos, photoLog, photoCloud, photoSynced, aiUntil, phone, role, seerId, ...rest } = p; // รูปเก็บแยก · สิทธิ์/วันหมดอายุเป็นของเซิร์ฟเวอร์
+  const { photos, photoLog, photoCloud, photoSynced, aiUntil, phone, role, seerId, social, ...rest } = p; // รูปเก็บแยก · สิทธิ์/วันหมดอายุเป็นของเซิร์ฟเวอร์
   if (phone && phone !== u.phone) fail(409, 'account_mismatch'); // กันโปรไฟล์ของอีกบัญชีมาทับ
   if (rest.birthdate) rest.birthdate = str(normBirth(str(rest.birthdate, 20)), 20);
   const json = JSON.stringify(rest);
@@ -420,6 +511,7 @@ async function userData(u) {
     merit_certificates: certs.map((c) => ({ id: c.id, order_no: c.order_no, service: c.service, place: c.place, name: c.name, done_at: c.done_at, created_at: c.created_at })),
     shared_slips: shares.map((s) => ({ id: s.id, title: s.title, verse: s.verse, summary: s.summary, created_at: s.created_at })),
     profile: u.profile || null, // ข้อมูลเกิด ประวัติการดูดวง และค่าที่ตั้งไว้
+    connected_accounts: exportSocial(u), // LINE/Google ที่เชื่อมไว้
     profile_photos: u.fphoto_consent_at ? { consent_at: u.fphoto_consent_at, photos: Object.entries(u.fphotos || {}).map(([slot, v]) => ({ slot, at: v.at, url: v.url })) } : null, // รูปในแฟ้มดวงที่เก็บบนระบบ (เปิดลิงก์ได้เมื่อเข้าสู่ระบบ)
     orders: orders.map((o) => {
       const { qr, expires_at: _e, ...p } = pubOrder(o);
@@ -463,6 +555,7 @@ async function eraseUser(u) {
   await store.delWhere('push', { user_id: u.id });
   await store.delWhere('share', { user_id: u.id }); // ลิงก์แชร์ใบผลดวงที่ผู้ใช้สร้าง
   await store.delWhere('cert', { user_id: u.id }); // ใบรับรองการทำบุญที่ผู้ใช้ออก
+  await store.delWhere('ident', { user_id: u.id }); // ตัวตน LINE/Google ที่ผูกไว้
   if (u.phone) {
     await store.del('otp', u.phone);
     const app = await store.byKey('seerapp', u.phone);

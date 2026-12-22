@@ -31,6 +31,17 @@ function key() {
 const sign = (s) => crypto.createHmac('sha256', key()).update(s).digest('base64url');
 const safeEq = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
+// ข้อมูลชั่วคราวในคุกกี้ (เซ็นแยกจากเซสชัน ใช้แทนกันไม่ได้)
+export function seal(data, seconds) {
+  const payload = Buffer.from(JSON.stringify({ ...data, exp: Date.now() + seconds * 1000 })).toString('base64url');
+  return `${payload}.${sign(`t:${payload}`)}`;
+}
+export function unseal(raw) {
+  const [payload, sig] = String(raw || '').split('.');
+  if (!payload || !sig || !safeEq(sign(`t:${payload}`), sig)) return null;
+  try { const d = JSON.parse(Buffer.from(payload, 'base64url').toString()); return d.exp > Date.now() ? d : null; } catch (_) { return null; }
+}
+
 export function startSession(res, user) {
   const days = BACKOFFICE.includes(user.role) ? TEAM_SESSION_DAYS : SESSION_DAYS;
   const now = Date.now();

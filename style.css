@@ -300,10 +300,17 @@ body.ready .cta { opacity: 1; transform: none; }
 
 .divider { display: flex; align-items: center; gap: 10px; margin: 18px 0 12px; color: var(--muted); font-size: .8rem; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.social { padding: 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .05); font-size: .9rem; transition: background .25s; }
-.social:hover { background: rgba(255, 255, 255, .12); }
-.social.line { color: #3ee07a; font-weight: 600; }
+.social-auth { display: flex; flex-direction: column; gap: 10px; }
+.social-auth[hidden], .social[hidden] { display: none; }
+.social { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 14px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: filter .2s; }
+.social:hover { filter: brightness(.94); }
+.social.line { background: #06c755; color: #fff; }
+.social.google { background: #fff; color: #1f1f1f; border: 1px solid #747775; }
+.social-pending { margin-bottom: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(62, 224, 122, .5); text-align: center; font-size: .9rem; }
+.soc-row { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.soc-row b { flex: 1; }
+.soc-daily { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: .88rem; }
+.soc-daily input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--gold); }
 
 /* ---------- หน้าย่อย ---------- */
 .page { position: relative; z-index: 5; max-width: 1080px; margin: 0 auto; padding: 0 16px 60px; text-align: center; }

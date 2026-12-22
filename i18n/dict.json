@@ -16330,5 +16330,97 @@
 "ค้นหาหมอดู": [
 "Search for a fortune teller",
 "搜索占卜师"
+],
+"ต้องเพิ่มเพื่อนก่อนจึงจะส่งข้อความถึงคุณได้": [
+"Add us as a friend first so we can message you",
+"请先添加好友，我们才能给您发消息"
+],
+"บัญชี LINE/Google นี้เชื่อมกับเบอร์อื่นอยู่แล้ว": [
+"This LINE/Google account is already linked to another number",
+"该 LINE/Google 账户已绑定其他号码"
+],
+"บัญชีทีมงานเข้าสู่ระบบด้วยเบอร์โทรเท่านั้น": [
+"Team accounts sign in with a phone number only",
+"团队账户仅能使用手机号登录"
+],
+"บันทึกการรับดวงทาง LINE ไม่สำเร็จ เปิดได้อีกครั้งในหน้าบัญชี": [
+"Couldn't save your LINE horoscope choice. You can turn it on again in Account",
+"未能保存 LINE 运势设置，可在账户页面重新开启"
+],
+"ยกเลิกการเชื่อม": [
+"Disconnect",
+"解除绑定"
+],
+"ยกเลิกการเชื่อมต่อแล้ว": [
+"Connection cancelled",
+"已取消连接"
+],
+"ยกเลิกการเชื่อมบัญชีนี้? ยังเข้าสู่ระบบด้วยเบอร์โทรได้ตามเดิม": [
+"Disconnect this account? You can still sign in with your phone number",
+"解除绑定该账户？您仍可使用手机号登录"
+],
+"ยินยอมรับดวงรายวันทาง LINE (สำหรับสมาชิกรายเดือน จะเริ่มส่งเมื่อเปิดบริการ)": [
+"I agree to receive my daily horoscope on LINE (monthly members; sending starts when the service opens)",
+"我同意通过 LINE 接收每日运势（月度会员；服务开通后开始发送）"
+],
+"ยินยอมรับดวงรายวันทาง LINE (ไม่บังคับ · สำหรับสมาชิกรายเดือน จะเริ่มส่งเมื่อเปิดบริการ)": [
+"I agree to receive my daily horoscope on LINE (optional; monthly members; sending starts when the service opens)",
+"我同意通过 LINE 接收每日运势（可选；月度会员；服务开通后开始发送）"
+],
+"ยืนยันเบอร์มือถือครั้งเดียว ครั้งต่อไปกดปุ่มเดียวเข้าได้เลย": [
+"Verify your mobile number once; next time just tap the button",
+"只需验证一次手机号，下次一键登录"
+],
+"ลิงก์เข้าสู่ระบบหมดอายุ กดปุ่มใหม่อีกครั้งนะคะ": [
+"The sign-in link expired. Please tap the button again",
+"登录链接已过期，请重新点击按钮"
+],
+"สมัครด้วย Google": [
+"Sign up with Google",
+"使用 Google 注册"
+],
+"สมัครด้วย LINE": [
+"Sign up with LINE",
+"使用 LINE 注册"
+],
+"เข้าสู่ระบบด้วย Google": [
+"Sign in with Google",
+"使用 Google 登录"
+],
+"เข้าสู่ระบบด้วย LINE": [
+"Sign in with LINE",
+"使用 LINE 登录"
+],
+"เข้าสู่ระบบสำเร็จ": [
+"Signed in",
+"登录成功"
+],
+"เชื่อมต่อแล้ว": [
+"Connected",
+"已连接"
+],
+"เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง": [
+"Couldn't connect. Please try again",
+"连接失败，请重试"
+],
+"เชื่อมบัญชี": [
+"Linked accounts",
+"关联账户"
+],
+"เชื่อมบัญชีแล้ว": [
+"Account linked",
+"账户已关联"
+],
+"เชื่อมแล้ว": [
+"Linked",
+"已关联"
+],
+"เบอร์นี้เชื่อมกับ LINE/Google บัญชีอื่นอยู่แล้ว ยกเลิกการเชื่อมเดิมในหน้าบัญชีก่อน": [
+"This number is already linked to a different LINE/Google account. Disconnect it in Account first",
+"该号码已绑定其他 LINE/Google 账户，请先在账户页面解除绑定"
+],
+"เชื่อมต่อ": [
+"Connect",
+"连接"
 ]
 }
