@@ -7827,9 +7827,9 @@
 "This price covers creating the name; checking whether the surname is available and registering it are done by the customer",
 "此价格为起名费用；姓氏是否可用的查核及登记由客户自行办理"
 ],
-"ราคานี้เป็นค่าบริการ หากต้องการเพิ่มปัจจัยทำบุญ ทีมจะแจ้งยอดก่อนดำเนินการ": [
-"This price is the service fee; if you want to add merit offerings, the team will tell you the amount first",
-"此价格为服务费；如需增加功德款，团队会先告知金额"
+"ราคานี้เป็นค่าบริการทำแทน ตอนชำระเงินต้องเลือกเงินทำบุญเพิ่ม ขั้นต่ำ 20 บาท ยอดที่จ่ายคือค่าบริการรวมเงินทำบุญ": [
+"This price is the service fee. At payment you must also choose a merit donation (minimum 20 baht); you pay the fee plus the donation.",
+"此价格为代办服务费。付款时须另选功德款（最低20泰铢），实付金额为服务费加功德款。"
 ],
 "ราคารายการนี้ต่ำเกินไปที่จะลดด้วยโค้ดนี้": [
 "This item's price is too low to apply this code",
@@ -14451,9 +14451,17 @@
 "Sweet pink tones, perfect for matters of the heart",
 "甜美粉色调，适合感情问题"
 ],
-"โทนม่วงสงบ นิยมพกเพื่อสมาธิและความรัก": [
-"Calm purple tones, popular for focus and love",
-"宁静紫色调，常用于专注与爱情"
+"หินสีม่วงโทนสงบ ใส่ได้ในชีวิตประจำวัน": [
+"Calm purple stones for everyday wear",
+"沉静紫色石珠，适合日常佩戴"
+],
+"บริการมงคลเป็นการทำพิธีแทนตามความเชื่อ เราไม่รับประกันผลลัพธ์": [
+"Merit services are rituals performed on your behalf as a matter of belief. We do not guarantee any outcome.",
+"功德服务是基于信仰的代办仪式，我们不保证任何结果。"
+],
+"วัตถุมงคลเป็นเรื่องความเชื่อส่วนบุคคล เราไม่รับประกันผลลัพธ์": [
+"Amulets are a matter of personal belief. We do not guarantee any outcome.",
+"吉祥物属于个人信仰，我们不保证任何效果。"
 ],
 "โทรดูดวง": [
 "Phone reading",
