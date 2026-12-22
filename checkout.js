@@ -251,6 +251,7 @@ function renderSummary() {
     ${donates(item) ? donationHTML() : ''}
     ${payCouponHTML()}
     <div class="pay-total"><span>ยอดชำระ</span><b id="payTotal">${baht(orderTotal())}</b></div>
+    ${beliefNote(item) ? `<p class="pay-note">${beliefNote(item)}</p>` : ''}
     <button class="btn-gold full" id="toQR">ชำระเงินด้วย QR ›</button>
     <p class="pay-note"><a href="refund.html" target="_blank" rel="noopener">นโยบายคืนเงิน</a> · ${item.ship ? 'ชำระแล้วกรอกที่อยู่จัดส่ง · ร้านจัดส่งภายใน 3–5 วันทำการ' : item.shop ? 'ชำระแล้วแจ้งรายละเอียด · ทีมส่งไฟล์ให้ภายใน 24 ชั่วโมง' : donates(item) ? 'ชำระแล้วกรอกข้อมูลสำหรับทำพิธี · ส่งรูปและวิดีโอยืนยันภายใน 3 วัน' : `ชำระแล้วจึงเริ่มบริการ · ${item.next.instant ? 'ขั้นต่อไปพิมพ์คำถาม แล้วรับใบผลดวงตอบคำถามทันที' : item.next.kind === 'form' ? 'ขั้นต่อไปกรอกข้อมูลสำหรับการทำนาย' : item.next.kind === 'ai' ? 'ใช้ได้ทันทีหลังชำระ' : 'ขั้นต่อไปเริ่มดูดวงได้ทันที'}`}</p>`;
   $('payBody').querySelectorAll('input[name="ptier"]').forEach((r) => r.addEventListener('change', () => {
@@ -265,6 +266,9 @@ function renderSummary() {
   if (item.qtyPick) bindQty(item);
   updateTotal();
 }
+
+// คำเตือนใกล้ปุ่มจ่าย: บริการมงคล/วัตถุมงคลเป็นเรื่องความเชื่อ (บริการดูดวงมีข้อความของตัวเองอยู่แล้ว)
+const beliefNote = (item) => donates(item) ? 'บริการมงคลเป็นการทำพิธีแทนตามความเชื่อ เราไม่รับประกันผลลัพธ์' : item.shop ? 'วัตถุมงคลเป็นเรื่องความเชื่อส่วนบุคคล เราไม่รับประกันผลลัพธ์' : '';
 
 // ---------- เงินทำบุญ (บริการมงคล): ยอดชำระ = ค่าบริการทำแทน + เงินทำบุญที่เลือก ----------
 const DONATION_STEPS = [20, 50, 100, 200, 300, 500, 1000];
