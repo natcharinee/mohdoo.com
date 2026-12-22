@@ -722,6 +722,9 @@ html[data-theme="light"][data-theme="light"] .mt-cat,
 html[data-theme="light"][data-theme="light"] .mt-sub { background-color: rgba(82, 46, 184, 0.07); }
 html[data-theme="light"][data-theme="light"] .mt-cat.on,
 html[data-theme="light"][data-theme="light"] .mt-sub.on { background-color: rgba(82, 46, 184, 0.22); }
+@media (min-width: 700px) and (max-width: 959px) and (min-height: 600px) {
+html[data-theme="light"]:not(.in-side) .mt-panel { box-shadow: none; }
+}
 
 /* ===== tarot.css ===== */
 html[data-theme="light"] .question input { background-color: rgba(250, 249, 252, 0.6); border: 1px solid rgba(170, 113, 14, 0.25); }
