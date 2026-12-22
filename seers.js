@@ -104,7 +104,7 @@ function renderSeers() {
   const list = SEERS.filter((s) =>
     seerMatches(s, seerFilter) &&
     (!seerQuery || `${s.name} ${s.strong.join(' ')} ${s.types.join(' ')} ${s.types.map(skillLabel).join(' ')}`.toLowerCase().includes(seerQuery.toLowerCase())));
-  const search = `<label class="seer-search"><span>🔍</span><input id="seerQ" type="search" placeholder="ค้นหาหมอดู หรือเรื่องที่อยากดู เช่น ไพ่ทาโรต์ เบอร์มือถือ" value="${esc(seerQuery)}"></label>`;
+  const search = `<label class="seer-search"><span>🔍</span><input id="seerQ" type="search" aria-label="ค้นหาหมอดู" placeholder="ค้นหาหมอดู หรือเรื่องที่อยากดู เช่น ไพ่ทาโรต์ เบอร์มือถือ" value="${esc(seerQuery)}"></label>`;
   // กำลังค้นหา → แสดงผลลัพธ์ทันทีใต้ช่องค้นหา (ไม่ต้องเลื่อนหา)
   if (seerQuery) {
     body.innerHTML = `${search}

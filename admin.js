@@ -493,7 +493,7 @@ async function viewTeam() {
     ${admin ? `<form class="card row" id="tInvite" style="margin-bottom:16px;align-items:flex-end">
       <h3 style="flex-basis:100%;margin:0">เพิ่มทีมงานใหม่ (สิทธิ์ "ทีมงาน")</h3>
       <label class="grow">ชื่อที่ใช้เรียก<input name="name" maxlength="60" placeholder="เช่น คุณแพรว"></label>
-      <label>เบอร์โทรที่ใช้สมัคร<span class="phone"><select name="cc"><option value="66">🇹🇭 +66</option><option value="856">🇱🇦 +856</option><option value="95">🇲🇲 +95</option><option value="1">🇺🇸 +1</option></select><input name="phone" inputmode="tel" required placeholder="812345678"></span></label>
+      <label>เบอร์โทรที่ใช้สมัคร<span class="phone"><select name="cc" aria-label="รหัสประเทศ"><option value="66">🇹🇭 +66</option><option value="856">🇱🇦 +856</option><option value="95">🇲🇲 +95</option><option value="1">🇺🇸 +1</option></select><input name="phone" aria-label="เบอร์โทรศัพท์" inputmode="tel" required placeholder="812345678"></span></label>
       <button class="btn primary">เพิ่มทีมงาน</button>
       <p class="muted small" style="flex-basis:100%;margin:0">คนนั้นสมัครที่หน้าเว็บด้วยเบอร์นี้ → ได้สิทธิ์ทันที · เพิ่มหมอดูที่หน้า <a href="#seers">🔮 หมอดู</a> · เลื่อนเป็นผู้ดูแลที่หน้าลูกค้าของคนนั้น (เลื่อนสิทธิ์ได้เฉพาะผู้ดูแล)</p>
     </form>` : ''}
@@ -1236,7 +1236,7 @@ async function viewSeers() {
       <h3>เพิ่มหมอดู</h3>
       <div class="row">
         <label class="grow">ชื่อที่ใช้เรียก<input name="name" required maxlength="60" placeholder="เช่น อาจารย์ภณ"></label>
-        <label class="grow">เบอร์โทรที่หมอดูใช้สมัคร<span class="phone"><select name="cc"><option value="66">🇹🇭 +66</option><option value="856">🇱🇦 +856</option><option value="95">🇲🇲 +95</option><option value="855">🇰🇭 +855</option><option value="1">🇺🇸 +1</option></select><input name="phone" inputmode="tel" required placeholder="812345678"></span></label>
+        <label class="grow">เบอร์โทรที่หมอดูใช้สมัคร<span class="phone"><select name="cc" aria-label="รหัสประเทศ"><option value="66">🇹🇭 +66</option><option value="856">🇱🇦 +856</option><option value="95">🇲🇲 +95</option><option value="855">🇰🇭 +855</option><option value="1">🇺🇸 +1</option></select><input name="phone" aria-label="เบอร์โทรศัพท์" inputmode="tel" required placeholder="812345678"></span></label>
         <label class="grow">โปรไฟล์หมอดูบนเว็บ<select name="seer_id">${opts('')}</select></label>
       </div>
       <button class="btn primary" style="justify-self:start">เพิ่มหมอดู</button>
@@ -1646,3 +1646,8 @@ $('viewerClose').addEventListener('click', () => $('viewer').close());
 const d0 = () => { const v = $('viewer').querySelector('video'); v.pause(); };
 
 boot();
+
+document.querySelector('.skip-link')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  [...document.querySelectorAll('main')].find((m) => !m.closest('[hidden]'))?.focus();
+});
