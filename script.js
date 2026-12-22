@@ -442,7 +442,7 @@ $('infoForm').addEventListener('submit', (e) => {
 });
 
 // ---------- รายละเอียดเงื่อนไข / นโยบายความเป็นส่วนตัว (ป๊อปอัปจากช่องติ๊กตอนสมัคร) ----------
-const POLICY_VERSION = '2026-11-draft'; // เปลี่ยนเมื่อแก้เนื้อหาเอกสาร
+const POLICY_VERSION = '2026-12-draft'; // เปลี่ยนเมื่อแก้เนื้อหาเอกสาร
 const POLICY = {
   terms: { title: 'เงื่อนไขการใช้บริการ', href: 'terms.html', box: 'agreeTerms' },
   privacy: { title: 'นโยบายความเป็นส่วนตัว', href: 'privacy.html', box: 'agreePrivacy' },
@@ -492,9 +492,6 @@ function finishAuth(user, isNew) {
   const r = screen.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, 60, 260);
 }
-document.querySelectorAll('.social').forEach((s) =>
-  s.addEventListener('click', () => toast('การเข้าสู่ระบบผ่านโซเชียลจะเปิดให้ใช้เร็ว ๆ นี้'))
-);
 
 // ---------- อินโทร: วงเวทหมุน → เข้าสู่ระบบ/สมัคร ----------
 const intro = $('intro');

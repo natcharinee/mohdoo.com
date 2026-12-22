@@ -2883,3 +2883,4 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 .fig:hover, .fig:focus-visible { transform: translateY(-5px); outline: 0; }
 .fig:hover .fig-art, .fig:focus-visible .fig-art { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(16, 7, 40, .55), 0 14px 32px hsl(var(--h) 85% 60% / .5); }
 @media (prefers-reduced-motion: reduce) { .fig, .fig-art { transition: none; } .fig:hover, .fig:focus-visible { transform: none; } }
+.side-link[hidden] { display: none !important; }

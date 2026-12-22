@@ -59,13 +59,13 @@ async function srv(path, { method = 'GET', body } = {}) {
 const srvSendOtp = (phone, mode) => srv('auth/otp', { method: 'POST', body: { phone, mode } });
 let srvSession = null; // เบอร์ของเซสชันบนเซิร์ฟเวอร์ (บันทึกโปรไฟล์ได้เฉพาะบัญชีนี้)
 let srvLast = null; // ผู้ใช้จากการยืนยัน OTP ล่าสุด (สิทธิ์หมอดูที่ทีมงานลงไว้ก่อน)
-const srvVerify = (phone, code) => srv('auth/verify', { method: 'POST', body: { phone, code } }).then((r) => { srvSession = r.user.phone; srvLast = r.user; return r; });
+const srvVerify = (phone, code) => srv('auth/verify', { method: 'POST', body: { phone, code, social: window.socialPending?.() || undefined } }).then((r) => { srvSession = r.user.phone; srvLast = r.user; window.socialVerified?.(r); return r; });
 const srvLogout = () => { srvSession = null; seerKnown = null; notes = { items: [], unread: 0 }; setTimeout(() => { if (typeof paintBell === 'function') paintBell(); if (typeof seerAlert === 'function') seerAlert(); const t = document.querySelector('#tabAccount span'); if (t) t.dataset.badge = ''; }, 0); return window.SERVER ? srv('auth/logout', { method: 'POST' }).catch(() => {}) : null; };
 
 // โปรไฟล์จากเซิร์ฟเวอร์ + รูปในแฟ้มดวงที่เก็บในเครื่องนี้ (รูปไม่ขึ้นเซิร์ฟเวอร์กับโปรไฟล์ · ส่งเฉพาะตอนสั่งดูดวง)
 function srvUserFrom(su) {
   const local = (typeof findAccount === 'function' && findAccount(su.phone)) || {};
-  return { ...su.profile, ...(su.profile.birthdate && typeof normBirthISO === 'function' ? { birthdate: normBirthISO(su.profile.birthdate) } : {}), phone: su.phone, photos: local.photos || su.profile.photos, photoLog: local.photoLog, aiUntil: su.ai_until || 0, role: su.role, seerId: su.seer_id || null };
+  return { ...su.profile, ...(su.profile.birthdate && typeof normBirthISO === 'function' ? { birthdate: normBirthISO(su.profile.birthdate) } : {}), phone: su.phone, photos: local.photos || su.profile.photos, photoLog: local.photoLog, aiUntil: su.ai_until || 0, role: su.role, seerId: su.seer_id || null, social: su.social };
 }
 
 // ---------- บันทึกโปรไฟล์ขึ้นเซิร์ฟเวอร์ (เรียกจาก persistUser) ----------
@@ -76,7 +76,7 @@ function srvSaveProfile(u) {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     if (u.phone !== srvSession) return;
-    const { photos, photoLog, photoCloud, photoSynced, aiUntil, role, seerId, ...profile } = u;
+    const { photos, photoLog, photoCloud, photoSynced, aiUntil, role, seerId, social, ...profile } = u;
     const json = JSON.stringify(profile);
     if (json === lastSaved) return;
     const put = (retry) => srv('me', { method: 'PUT', body: { profile } }).then(() => { lastSaved = json; }).catch((e) => {
@@ -564,6 +564,7 @@ async function srvAfterAuth() {
   if (!me || !u) return;
   u.role = me.role;
   u.seerId = me.seer_id || null;
+  u.social = me.social;
   if (me.ai_until) u.aiUntil = me.ai_until;
   try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (_) {}
   await srvSyncOrders();

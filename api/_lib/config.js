@@ -36,6 +36,10 @@ export const config = {
   storage: env.BLOB_READ_WRITE_TOKEN || env.BLOB_STORE_ID ? 'blob' : 'file',
   vapid: env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY ? { pub: env.VAPID_PUBLIC_KEY, priv: env.VAPID_PRIVATE_KEY, subject: env.VAPID_SUBJECT || 'mailto:admin@example.com' } : null,
   cronSecret: env.CRON_SECRET || '',
+  // สมัคร/เข้าสู่ระบบด้วย LINE และ Google · ไม่ตั้ง = ไม่แสดงปุ่ม
+  line: { id: env.LINE_LOGIN_CHANNEL_ID || '', secret: env.LINE_LOGIN_CHANNEL_SECRET || '' },
+  google: { id: env.GOOGLE_CLIENT_ID || '', secret: env.GOOGLE_CLIENT_SECRET || '' },
+  siteUrl: String(env.SITE_URL || '').replace(/\/+$/, ''), // ที่อยู่เว็บสำหรับ redirect_uri เช่น https://www.mhodoo.com
   ai: !!env.ANTHROPIC_API_KEY, // แม่หมอ AI พร้อมใช้ (MOHDOO_AI_CODE เป็นแค่รหัสทดสอบของทีม ไม่ต้องมี)
   dataDir: env.MOHDOO_DATA_DIR || (env.VERCEL ? '/tmp/mohdoo-data' : '.data'),
   orderMinutes: 15, // QR หมดอายุ

@@ -23,9 +23,6 @@ html[data-theme="light"] .tab-ink { background-image: linear-gradient(135deg, #f
 html[data-theme="light"] .form input:not([type="checkbox"]) { background-color: rgba(38, 26, 77, 0.14); border: 1px solid rgba(170, 113, 14, 0.2); }
 html[data-theme="light"] .form input:focus { box-shadow: 0 0 0 3px rgba(79, 56, 148, 0.081); }
 html[data-theme="light"] .form input:user-invalid { border-color: rgb(171, 43, 70); }
-html[data-theme="light"] .social { border: 1px solid rgba(107, 107, 107, 0.12); background-color: rgba(67, 45, 134, 0.025); }
-html[data-theme="light"] .social:hover { background-color: rgba(67, 45, 134, 0.06); }
-html[data-theme="light"] .social.line { color: rgb(25, 118, 59); }
 html[data-theme="light"] .page-title { background-image: linear-gradient(90deg, var(--gold-3), var(--gold-2), rgb(28, 20, 52), var(--gold), var(--gold-3)); filter: drop-shadow(0 0 20px rgba(79, 56, 148, 0.18)); }
 html[data-theme="light"] .toast { background-color: rgba(242, 241, 247, 0.95); box-shadow: 0 10px 40px rgba(48, 32, 96, 0.2); }
 html[data-theme="light"] .spark { background-image: radial-gradient(circle, #fff, #f5c96b 50%, transparent 70%); }

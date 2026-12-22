@@ -109,6 +109,7 @@ function renderProfile() {
     ${typeof fileSection === 'function' ? fileSection(u) : ''}
     ${bodySection(u)}
     ${typeof circleCard === 'function' ? circleCard(u) : ''}
+    ${typeof socialCard === 'function' ? socialCard(u) : ''}
 
     <section class="pf-card">
       <div class="sec-head"><h3>คูปองของฉัน</h3><span class="sec-note">${live.length} ใบใช้ได้</span></div>
