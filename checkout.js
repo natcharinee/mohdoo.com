@@ -702,6 +702,7 @@ function renderIntake(fields) {
     if (!saveUserWithPhotos(cur)) { delete form.dataset.busy; return; }
     // ถามแล้วรู้ผลทันที → บันทึกเป็นประวัติแบบ “ถามดวง” แล้วเปิดใบผลดวงตอบคำถามนั้นเลย
     if (order.item.next.instant) {
+      await window.loadCalc?.();
       // บริการที่กรอกข้อมูล (เบอร์ ชื่อ ทะเบียน ฯลฯ) → ใช้ข้อมูลที่กรอกเป็น “คำถาม” บนใบ
       const filled = fields.filter((f) => f.name !== 'topic' && f.name !== 'question' && data[f.name] && f.type !== 'file').map((f) => `${f.label}: ${data[f.name]}`);
       const askId = addHistory({ kind: 'ask', svc: order.item.key, icon: order.item.icon, title: order.item.title,

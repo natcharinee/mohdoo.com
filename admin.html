@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css?v=f781994b56">
+  <link rel="stylesheet" href="admin.css?v=20ae0124ad">
   <!-- ตั้งโหมดสี (มืด/สว่าง) ก่อนแสดงหน้า กันจอกระพริบ -->
   <script src="/monitor.js?v=f4c9521b8c"></script>
   <script src="admin-theme.js?v=de89a7d738"></script>
 </head>
 <body>
+  <a class="skip-link" href="#view">ข้ามไปเนื้อหา</a>
   <!-- เข้าสู่ระบบ: เบอร์ทีมงาน → OTP -->
   <main class="login" id="login" hidden>
     <form class="card login-card" id="loginForm">
@@ -23,8 +24,8 @@
       <h1>เข้าสู่ระบบทีมงาน</h1>
       <div id="stepPhone">
         <label>เบอร์โทรศัพท์
-          <span class="phone"><select name="cc"><option value="66">🇹🇭 +66</option><option value="856">🇱🇦 +856</option><option value="95">🇲🇲 +95</option><option value="1">🇺🇸 +1</option></select>
-          <input name="phone" inputmode="tel" placeholder="812345678" autocomplete="tel-national" required></span></label>
+          <span class="phone"><select name="cc" aria-label="รหัสประเทศ"><option value="66">🇹🇭 +66</option><option value="856">🇱🇦 +856</option><option value="95">🇲🇲 +95</option><option value="1">🇺🇸 +1</option></select>
+          <input name="phone" aria-label="เบอร์โทรศัพท์" inputmode="tel" placeholder="812345678" autocomplete="tel-national" required></span></label>
         <button class="btn primary full" type="submit">ขอรหัส OTP</button>
       </div>
       <div id="stepCode" hidden>
@@ -59,7 +60,7 @@
       </nav>
       <div class="me"><span id="meName"></span><small id="meRole"></small><div class="theme-seg" role="group" aria-label="โหมดสี"><button type="button" data-theme-set="dark">🌙 มืด</button><button type="button" data-theme-set="light">☀️ สว่าง</button></div><button class="btn ghost sm" id="logout">ออกจากระบบ</button></div>
     </aside>
-    <main class="main" id="view"></main>
+    <main class="main" id="view" tabindex="-1"></main>
     <section class="bell-pop card" id="bellPop" hidden aria-label="การแจ้งเตือน">
       <header><h3>การแจ้งเตือน</h3><button type="button" class="btn sm ghost" id="bellClose" aria-label="ปิด">✕</button></header>
       <div id="bellList"></div>
@@ -67,6 +68,6 @@
   </div>
   <div class="toast" id="toast" hidden></div>
   <dialog id="viewer"><img alt=""><video controls></video><button class="btn ghost sm" value="close" id="viewerClose">ปิด</button></dialog>
-  <script src="admin.js?v=663363f6e4"></script>
+  <script src="admin.js?v=2d3b5e92f3"></script>
 </body>
 </html>

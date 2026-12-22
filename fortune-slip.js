@@ -509,6 +509,7 @@ function renderSlip(s) {
 }
 let slipToken = 0;
 async function openSlip(h) {
+  await window.loadCalc?.(); // ใบผลต้องใช้ชุดคำนวณ
   const s = slipFromEntry(h);
   if (!s) return;
   slipData = s;

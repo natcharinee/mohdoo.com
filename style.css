@@ -460,3 +460,9 @@ html.in-side .page-title { font-size: 3rem; } /* หัวเรื่องข�
 /* ในกรอบหน้าบริการบนคอม (embed.js ใส่ in-side เฉพาะจอกว้าง): ใช้ท้องฟ้าของหน้าหลักแทน ไม่วาดซ้ำ */
 html.in-side #stars, html.in-side .nebula { display: none; }
 html.in-side body { background: none; }
+
+/* ลิงก์ข้ามไปเนื้อหา: ซ่อนไว้เหนือจอ โผล่เมื่อกด Tab มาถึง */
+.skip-link { position: fixed; left: 12px; top: 12px; z-index: 1000; padding: 10px 16px; border-radius: 10px; background: #f5c96b; color: #1a0f33; font-weight: 600; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+html.embedded .skip-link { display: none; }
+[id="main"]:focus, [id="app"]:focus, [id="view"]:focus { outline: none; }
