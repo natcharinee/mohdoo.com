@@ -109,14 +109,21 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .legal-page .topbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 16px; }
   .legal-page .logo { font-size: 1.45rem; justify-content: center; }
+  /* โลโก้เลื่อนพ้นจอ เหลือเฉพาะแถบเมนูติดด้านบน (≈70px) ไม่บังหัวข้อ */
+  .legal-page .topbar:has(.legal-nav) { top: -50px; }
   .legal-nav { justify-content: space-between; }
   .legal-nav .nav-link { flex: 1 1 auto; text-align: center; padding: 6px 4px; font-size: 12.5px; white-space: nowrap; }
   .legal-nav { flex-wrap: wrap; border-radius: 22px; }
   .legal { padding: 18px 16px 64px; }
-  .legal h2 { font-size: 18px; margin-top: 36px; scroll-margin-top: 120px; }
+  .legal h2 { font-size: 18px; margin-top: 36px; }
   .legal .toc { grid-template-columns: 1fr; }
   .legal table { font-size: 13.5px; }
   .legal th, .legal td { min-width: 130px; }
+}
+@media (max-width: 360px) {
+  .legal-page .topbar { padding-inline: 10px; }
+  .legal-nav { gap: 2px; }
+  .legal-nav .nav-link { padding-inline: 2px; font-size: 11.5px; }
 }
 
 /* ---------- เปิดในป๊อปอัปตอนสมัคร (?embed=1) ---------- */
