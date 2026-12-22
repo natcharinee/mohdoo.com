@@ -37,3 +37,9 @@ test('คำโฆษณาไม่ใช้ เสริมดวง/นำโ
   assert.doesNotMatch(read('categories-data.js'), /เสริมการงาน การเงิน|ไพ่ศักดิ์สิทธิ์/);
   assert.doesNotMatch(read('welcome-gift.js'), /เลขนำโชค/);
 });
+
+test('วงล้อของขวัญและฮวงจุ้ยออฟฟิศไม่ใช้คำว่า เสริม', () => {
+  assert.doesNotMatch(read('welcome-gift.js'), /เสริม/);
+  assert.doesNotMatch(read('categories-data.js').match(/ฮวงจุ้ยออฟฟิศ.*$/m)[0], /เสริม/);
+  for (const t of ['สีประจำการงาน การเงิน ความรัก จากวันเกิดของคุณ', 'สีการงาน', 'สีการเงิน', 'สีความรัก', 'สีสุขภาพ', 'จัดโต๊ะทำงานและพื้นที่ให้เหมาะกับการทำงาน']) translated(t);
+});

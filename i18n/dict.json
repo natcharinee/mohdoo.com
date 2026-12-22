@@ -2627,9 +2627,9 @@
 "Seeds arranged into a symbol grid to find the cause of problems and good days",
 "将种子排成符号阵，找出问题根源与吉日"
 ],
-"จัดโต๊ะทำงานและพื้นที่ให้เสริมการงานและการเงิน": [
-"Arrange your desk and workspace to boost career and money",
-"布置办公桌与工作空间，提升事业与财运"
+"จัดโต๊ะทำงานและพื้นที่ให้เหมาะกับการทำงาน": [
+"Arrange your desk and space to suit the way you work",
+"布置适合工作的办公桌与空间"
 ],
 "จันทบุรี": [
 "Chanthaburi",
@@ -10359,9 +10359,25 @@
 "grey",
 "灰色"
 ],
-"สีเสริมการงาน การเงิน ความรัก จากวันเกิดของคุณ": [
-"Colours to boost career, money and love from your birthday",
-"根据你的生日提升事业、财运与爱情的颜色"
+"สีประจำการงาน การเงิน ความรัก จากวันเกิดของคุณ": [
+"Your colors for work, money and love from your birth date",
+"根据生日得出的事业、财运、感情颜色"
+],
+"สีการงาน": [
+"Work color",
+"事业色"
+],
+"สีการเงิน": [
+"Money color",
+"财运色"
+],
+"สีความรัก": [
+"Love color",
+"感情色"
+],
+"สีสุขภาพ": [
+"Health color",
+"健康色"
 ],
 "สีเสริมการเงิน": [
 "Colour for wealth",

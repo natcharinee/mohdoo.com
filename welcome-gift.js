@@ -3,7 +3,7 @@
 
 const GIFTS = [
   { id: 'daily',  icon: '☀️', name: 'ดูดวงวันนี้',      short: 'ดวงวันนี้',   desc: 'เปิดไพ่ทาโรต์ 1 ใบ รับคำแนะนำสำหรับวันนี้', href: 'tarot.html?spread=one' },
-  { id: 'color',  icon: '🎨', name: 'สีมงคลประจำตัว',  short: 'สีมงคล',     desc: 'สีเสริมการงาน การเงิน ความรัก จากวันเกิดของคุณ' },
+  { id: 'color',  icon: '🎨', name: 'สีมงคลประจำตัว',  short: 'สีมงคล',     desc: 'สีประจำการงาน การเงิน ความรัก จากวันเกิดของคุณ' },
   { id: 'love',   icon: '💞', name: 'ดูดวงความรัก',     short: 'ดวงความรัก',  desc: 'เปิดไพ่ 3 ใบ ดูตัวคุณ คนที่คุณคิดถึง และอนาคตความรัก', href: 'tarot.html?spread=love' },
   { id: 'name',   icon: '✍️', name: 'ทำนายชื่อ-นามสกุล', short: 'ทำนายชื่อ',   desc: 'ถอดพลังตัวเลขจากชื่อและนามสกุลที่คุณลงทะเบียน' },
   { id: 'number', icon: '🔢', name: 'เลขมงคลประจำตัว', short: 'เลขมงคล',    desc: 'เลขประจำตัวและเลขเส้นทางชีวิตจากวันเกิด' },
@@ -238,7 +238,7 @@ function readColor(u) {
   const { date } = birthParts(u);
   const c = dayColorsOf(date.getDay());
   return `<p class="reading-lead">คุณเกิดวัน<b>${c.day}</b> สีประจำวันเกิดคือ<b>สี${c.birth}</b></p>
-    <ul class="swatches">${swatch('สีประจำวันเกิด', c.birth)}${swatch('เสริมการงาน', c.work)}${swatch('เสริมการเงิน', c.money)}${swatch('เสริมความรัก', c.love)}${swatch('ผู้ใหญ่อุปถัมภ์', c.patron)}${swatch('เสริมสุขภาพ', c.health)}</ul>
+    <ul class="swatches">${swatch('สีประจำวันเกิด', c.birth)}${swatch('สีการงาน', c.work)}${swatch('สีการเงิน', c.money)}${swatch('สีความรัก', c.love)}${swatch('ผู้ใหญ่อุปถัมภ์', c.patron)}${swatch('สีสุขภาพ', c.health)}</ul>
     <p class="reading-tip">✦ ช่วงไหนอยากให้งานราบรื่น ลองใส่หรือพกของ<b>สี${c.work}</b> ส่วนวันที่มีนัดสำคัญเรื่องหัวใจ เลือก<b>สี${c.love}</b></p><p class="avoid-tag"><i class="sw-no" style="background:${HEX[c.avoid]}"></i>สีที่ควรเลี่ยงในวันสำคัญ<b>สี${c.avoid}</b></p>`;
 }
 
