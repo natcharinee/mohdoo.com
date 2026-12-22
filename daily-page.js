@@ -10,6 +10,21 @@
   const date = /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : '';
   const AREAS = [['work', 'การงาน'], ['money', 'การเงิน'], ['love', 'ความรัก'], ['health', 'สุขภาพ']];
 
+  // หัวเรื่อง/คำอธิบาย/canonical เฉพาะราศีหรือวันเกิด (ตั้งทันที ไม่รอข้อมูลดวง)
+  const meta = window.dailyMeta?.(slug);
+  if (meta) {
+    const set = (sel, attr, value) => document.querySelector(sel)?.setAttribute(attr, value);
+    const url = `https://www.mhodoo.com/daily/${slug}`;
+    if (lang === 'th') {
+      document.title = meta.title;
+      set('meta[name="description"]', 'content', meta.description);
+      set('meta[property="og:title"]', 'content', meta.title);
+      set('meta[property="og:description"]', 'content', meta.description);
+    }
+    set('link[rel="canonical"]', 'href', url);
+    set('meta[property="og:url"]', 'content', url);
+  }
+
   const stars = (n) => `<span class="dl-stars" aria-label="${n}/5"><b>${'★'.repeat(n)}</b><i>${'★'.repeat(5 - n)}</i></span>`;
   const sw = (d, c) => `<span class="dl-sw"><i style="background:${esc(d.colors[c]?.hex)}"></i>${esc(d.colors[c]?.name || c)}</span>`;
   const thDate = (s, long) => new Date(`${s}T12:00:00+07:00`).toLocaleDateString('th-TH', long
@@ -37,7 +52,6 @@
       </div>
       <p class="dl-cta"><a class="btn-gold" href="/">ดูดวงเฉพาะคุณจากวันเวลาเกิด</a><a class="btn-ghost" href="/daily#${kind === 'sign' ? 'signs' : 'born'}">ดูดวงอื่นวันนี้</a></p>`;
     document.title = `${$('focus').querySelector('h2').textContent} · ดวงวันนี้ — หมอดู.com`;
-    $('canonical').href = `https://www.mhodoo.com/daily/${slug}`;
   }
 
   function render(d) {

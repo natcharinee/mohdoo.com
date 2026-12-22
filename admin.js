@@ -213,8 +213,20 @@ async function viewDash() {
     </div>
     ${s.lowStock.length ? `<a class="card" href="#stock" style="display:block;margin-top:16px;text-decoration:none;color:inherit;border-color:var(--warn)"><h3 style="color:var(--warn)">📦 สินค้าใกล้หมด</h3>
       <div class="chips">${s.lowStock.map((p) => `<span class="chip ${p.qty ? 'warn' : 'bad'}">${p.icon} ${esc(p.name)} · ${p.qty ? `เหลือ ${p.qty}` : 'หมดแล้ว'}</span>`).join('')}</div></a>` : ''}
+    ${s.traffic ? trafficCards(s.traffic) : ''}
     <section class="card" style="margin-top:16px"><h3>สถานะระบบ</h3>${configChips(s.config)}</section>`;
   $('dashRefresh')?.addEventListener('click', () => route());
+}
+function trafficCards(t) {
+  const n = (v) => v.toLocaleString('th-TH');
+  return `<div class="grid2" style="margin-top:16px">
+    <section class="card"><h3>การเปิดหน้า (7 วัน)</h3><p class="muted small">วันนี้ ${n(t.today)} ครั้ง · 7 วัน ${n(t.d7)} ครั้ง · นับจำนวนครั้ง ไม่ใช่จำนวนคน</p>
+      ${t.pages.length ? `<table class="table"><tr><th>หน้า</th><th class="num">ครั้ง</th></tr>${t.pages.map((p) => `<tr><td>${esc(p.page)}</td><td class="num">${n(p.n)}</td></tr>`).join('')}</table>` : '<p class="empty">ยังไม่มีข้อมูล</p>'}
+    </section>
+    <section class="card"><h3>ข้อผิดพลาด (7 วัน)</h3>
+      ${t.errors.length ? `<table class="table"><tr><th>หน้า / ข้อความ</th><th class="num">ครั้ง</th></tr>${t.errors.map((e) => `<tr><td>${esc(e.page)} · ${esc(e.at)}<br><span class="muted small">${esc(e.message)} · ล่าสุด ${esc(e.last)}</span></td><td class="num">${n(e.n)}</td></tr>`).join('')}</table>` : '<p class="empty">ไม่พบข้อผิดพลาด</p>'}
+    </section>
+  </div>`;
 }
 function configChips(c) {
   const chip = (ok, warn, label, txt) => `<span class="chip ${ok ? 'ok' : warn ? 'warn' : 'bad'}">${label}: ${txt}</span>`;

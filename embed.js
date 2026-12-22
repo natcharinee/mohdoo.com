@@ -12,6 +12,7 @@
     // ลิงก์สะอาดรายศาสตร์ /world/<id> → เปิดซ้อนเป็น world.html?sci=<id>
     var sci = (location.pathname.match(/^\/world\/([a-z0-9-]+)\/?$/) || [])[1];
     var target = sci ? 'world.html?sci=' + sci : page + location.search;
+    window.mohdooRedirecting = true; // monitor.js ไม่นับหน้านี้
     location.replace('index.html?app=' + encodeURIComponent(target));
     return;
   }
