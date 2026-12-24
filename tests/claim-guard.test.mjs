@@ -26,7 +26,11 @@ test('ทุกช่องที่ถามแม่หมอ/หมอดู 
 });
 
 test('การ์ดสถานที่ทำพิธีไม่แสดงข้อความหรือป้ายเรื่องผลลัพธ์', () => {
-  assert.doesNotMatch(read('mongkol.js'), /p\.good/);
+  const mk = read('mongkol.js');
+  const cards = mk.match(/^function placesHTML\(\)[\s\S]*?^}/m)[0];
+  assert.doesNotMatch(cards, /p\.good|beliefOf/);
+  // หน้ารายละเอียด: บอกเรื่องที่ผู้ศรัทธานิยมไปขอได้ แต่ต้องมีข้อความไม่รับประกันผลกำกับ
+  assert.match(mk, /ผู้ศรัทธานิยมมาเรื่อง[\s\S]*?\$\{BELIEF_NOTE\}/);
   assert.doesNotMatch(read('checkout.js'), /p\.good/);
   const src = read('mongkol.js').match(/^const NEUTRAL_WISHES = .*$/m);
   assert.ok(src, 'ไม่พบ NEUTRAL_WISHES');

@@ -92,7 +92,7 @@ function startWelcomeGift() {
 function closeGift() {
   giftEl.classList.remove('open');
   // ปิดวงล้อแล้ว → ทำสิ่งที่กดไว้ก่อนสมัครต่อ (ถ้าไม่ได้เปิดคำทำนายจากของขวัญ)
-  if (typeof resumeAfterAuth === 'function' && !document.querySelector('.panel.open')) resumeAfterAuth();
+  if (typeof resumeAfterAuth === 'function' && (!document.querySelector('.panel.open') || document.querySelector('#payPanel.open'))) resumeAfterAuth();
 }
 $('giftLater').addEventListener('click', () => {
   const u = currentUser();

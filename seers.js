@@ -35,18 +35,6 @@ async function loadSeerPrices() {
     if (changed && seersPanel.classList.contains('open')) renderSeers();
   } catch (_) {}
 }
-// ลิงก์ดาวน์โหลดแอปอยู่ที่ APP_LINKS ใน common.js (ใช้ร่วมกันทุกหน้า)
-function appCard(s) {
-  const btn = (os, icon, label) => APP_LINKS[os]
-    ? `<a class="app-dl" href="${APP_LINKS[os]}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`
-    : `<button type="button" class="app-dl" data-app-soon><span>${icon}</span>${label}</button>`;
-  return `<div class="pf-card app-card">
-      <div class="app-card-head"><span class="app-ico">📱</span><div>
-        <h3>คุยสดกับหมอดูแบบเรียลไทม์</h3>
-        <p>โทรหรือวิดีโอคอลกับ <span translate="no">${esc(s.name)}</span> ได้บนแอปหมอดู.com${s.callCoin ? ` · ${s.callMin} นาที ${s.callCoin.toLocaleString('th-TH')} ฿` : ''}</p></div></div>
-      <div class="app-dls">${btn('ios', '', 'App Store')}${btn('android', '▶', 'Google Play')}</div>
-    </div>`;
-}
 // เลือกหมอดูตาม “เรื่องที่อยากรู้” (แบบหมวดดวงที่เว็บดูดวงไทยนิยม: ความรัก การงาน การเงิน สุขภาพ …)
 // แต่ละเรื่องจับคู่กับศาสตร์ที่ใช้อ่านเรื่องนั้นได้ดี → หมอดูที่มีศาสตร์เหล่านี้จะขึ้นในรายการ
 const SEER_TOPICS = [
@@ -98,8 +86,42 @@ const seerFig = (s) => `<button class="fig" data-seer="${s.id}" style="--h:${see
 // ---------- หน้าแท็บหมอดู ----------
 let seerFilter = 'ทั้งหมด';
 let seerQuery = '';
+// จอคอม: กดแท็บ Video Call / ฝากข้อความ ในเมนูซ้าย → ฝั่งขวาอธิบายบริการก่อน ยังไม่แสดงรายชื่อหมอดู
+const ALL_HIDE_SEERS = ['a8717d6e']; // หมอดูที่ไม่แสดงในหน้า “ดูหมอดูทั้งหมด” (Ittiphon)
+let seerIntro = null; // 'call' | 'msg' | 'all' (ปุ่ม “ดูหมอดูทั้งหมด” → เฉพาะรูปหมอดูทุกท่าน) | null
+const SEER_INTRO = {
+  call: { icon: '📹', title: 'Video Call หมอดู', lead: 'โทรหรือวิดีโอคอลกับหมอดูแบบเรียลไทม์ ใช้ได้บนแอปเท่านั้น',
+    steps: ['ดาวน์โหลดแอปหมอดู.com', 'เลือกหมอดูที่อยากคุยด้วย', 'โทรหรือวิดีโอคอลคุยสดกับหมอดู'] },
+  msg: { icon: '💬', title: 'ฝากข้อความหมอดู', lead: 'พิมพ์คำถามแล้วรอหมอดูตอบเป็นข้อความ ไม่ต้องนัดเวลา',
+    steps: ['เลือกหมอดูจากรายชื่อด้านซ้าย', 'เลือกแพ็กเกจและชำระเงิน', 'พิมพ์คำถามที่อยากรู้', 'หมอดูตอบกลับภายใน 24 ชั่วโมง'] },
+};
+function seerIntroHTML(kind) {
+  const d = SEER_INTRO[kind];
+  const app = (os, icon, label) => APP_LINKS[os]
+    ? `<a class="app-dl" href="${APP_LINKS[os]}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`
+    : `<button type="button" class="app-dl" data-app-soon><span>${icon}</span>${label}</button>`;
+  return `<article class="mk-detail mk-info seer-info">
+    <header class="mi-hero"><span class="mk-ci mi-medal">${d.icon}</span><h4>${d.title}</h4><p class="mk-lead">${d.lead}</p></header>
+    <section class="mi-sec"><h5>ใช้งานอย่างไร</h5><ol class="mi-steps">${d.steps.map((t) => `<li>${t}</li>`).join('')}</ol></section>
+    ${kind === 'call' ? `<div class="app-dls">${app('ios', '', 'App Store')}${app('android', '▶', 'Google Play')}</div>` : ''}
+    <button type="button" class="btn-ghost" data-seer-all>ดูหมอดูทั้งหมด</button>
+  </article>`;
+}
+function showSeerIntro(kind) {
+  seerIntro = kind;
+  closePanel('seerPanel');
+  renderSeers();
+  seersPanel.scrollTop = 0;
+}
 function renderSeers() {
   const body = seersPanel.querySelector('.panel-body');
+  if (seerIntro && window.innerWidth >= 960) {
+    const all = SEERS.filter((s) => !ALL_HIDE_SEERS.includes(s.id));
+    body.innerHTML = seerIntro === 'all'
+      ? `<div class="sec-head"><h3>หมอดูทั้งหมด</h3><span class="sec-note">${all.length} ท่าน</span></div><div class="fig-ranks fig-all">${all.map(seerFig).join('')}</div>`
+      : seerIntroHTML(seerIntro);
+    return;
+  }
   const featured = [...SEERS].sort((a, b) => b.types.length - a.types.length).slice(0, 6);
   const list = SEERS.filter((s) =>
     seerMatches(s, seerFilter) &&
@@ -147,6 +169,8 @@ seersPanel.addEventListener('click', (e) => {
   const f = e.target.closest('[data-strong]');
   if (f) { seerFilter = f.dataset.strong; renderSeers(); return; }
   if (e.target.closest('[data-clear-q]')) { seerQuery = ''; renderSeers(); return; }
+  if (e.target.closest('[data-seer-all]')) { seerIntro = 'all'; renderSeers(); seersPanel.scrollTop = 0; return; }
+  if (e.target.closest('[data-app-soon]')) { toast('ลิงก์ดาวน์โหลดแอปหมอดู.com จะเปิดให้เร็ว ๆ นี้ ✦'); return; }
   const s = e.target.closest('[data-seer]');
   if (s) openSeer(s.dataset.seer);
 });
@@ -160,11 +184,15 @@ seerPanel.style.zIndex = 20;
 function openSeer(id) {
   const s = SEERS.find((x) => x.id === id);
   const tiers = seerTiers(s);
+  // เด่นเรื่อง = หมวดที่ให้บริการ เรียงจากหมวดที่ถนัดหลายอย่างที่สุด · ใต้แต่ละหมวดบอกว่าดูอะไรได้
   const byCat = s.catIds.map((cid) => {
     const c = CATEGORIES.find((x) => x.id === cid);
-    const names = s.cats.filter((k) => k.startsWith(`${cid}|`)).map((k) => c.types[+k.split('|')[1]].name);
-    return `<div class="seer-cat"><small>${c.icon} ${c.name}</small><div>${names.map((n) => `<span class="sci-chip">${n}</span>`).join('')}</div></div>`;
-  }).join('');
+    return { c, names: s.cats.filter((k) => k.startsWith(`${cid}|`)).map((k) => c.types[+k.split('|')[1]].name) };
+  }).sort((x, y) => y.names.length - x.names.length)
+    .map(({ c, names }) => `<div><dt>${c.icon} ${c.name}</dt><dd>${names.map((n) => `<span>${n}</span>`).join('')}</dd></div>`).join('');
+  const app = (os, icon, label) => APP_LINKS[os] // ลิงก์ดาวน์โหลดแอปอยู่ที่ APP_LINKS ใน common.js
+    ? `<a class="app-dl" href="${APP_LINKS[os]}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`
+    : `<button type="button" class="app-dl" data-app-soon><span>${icon}</span>${label}</button>`;
   // คอม: .seer-side (รูป+ปุ่มส่งคำถาม) อยู่ซ้าย · .seer-main (การ์ดรายละเอียด) อยู่ขวา · มือถือเรียงต่อกันตามเดิม
   seerPanel.querySelector('.panel-body').innerHTML = `
     <div class="seer-side">
@@ -177,21 +205,19 @@ function openSeer(id) {
     <p class="pay-note">ชำระเงินด้วย QR แล้วพิมพ์คำถาม หมอดูจะตอบกลับเป็นข้อความภายใน 24 ชั่วโมง</p>
     </div>
     <div class="seer-main">
-    <div class="pf-card">
-      <div class="sec-head"><h3>เด่นเรื่อง</h3></div>
-      <div class="pf-interest"><div>${s.strong.map((x) => `<span>${x}</span>`).join('')}</div></div>
-    </div>
-    <div class="pf-card">
-      <div class="sec-head"><h3>ศาสตร์ที่ให้บริการ</h3></div>
-      <div class="pf-interest">${byCat}</div>
-    </div>
-    <div class="pf-card">
-      <div class="sec-head"><h3>บริการและราคา</h3></div>
-      <ul class="order-info">${tiers.map((t) => `<li><small>${t.label}</small><b>${t.price.toLocaleString('th-TH')} ฿</b></li>`).join('')}
-        <li><small>คุยสด โทร / วิดีโอคอล${s.callCoin ? ` ${s.callMin} นาที` : ''}</small><b>${s.callCoin ? `${s.callCoin.toLocaleString('th-TH')} ฿ · บนแอป` : 'บนแอป'}</b></li></ul>
-    </div>
-    ${appCard(s)}
+    <section class="seer-sec">
+      <h4>บริการและราคา</h4>
+      <ul class="seer-menu">${tiers.map((t) => `<li><div><b>${t.label}</b><small>หมอดูตอบกลับภายใน 24 ชั่วโมง</small></div><strong>${t.price.toLocaleString('th-TH')} ฿</strong></li>`).join('')}
+        <li><div><b>คุยสด โทร / วิดีโอคอล${s.callCoin ? ` ${s.callMin} นาที` : ''}</b><small>ใช้ได้บนแอปหมอดู.com</small></div><strong>${s.callCoin ? `${s.callCoin.toLocaleString('th-TH')} ฿` : 'บนแอป'}</strong>
+          <div class="app-dls">${app('ios', '', 'App Store')}${app('android', '▶', 'Google Play')}</div></li></ul>
+    </section>
+    <section class="seer-sec">
+      <h4>เด่นเรื่อง</h4>
+      <dl class="seer-skills">${byCat}</dl>
+    </section>
     </div>`;
+  const portrait = seerPanel.querySelector('.seer-hero img'); // รูปโปรไฟล์แสดงใหญ่ → ขอไฟล์ความละเอียดสูงกว่ารูปย่อในรายการ
+  if (portrait) portrait.src = portrait.src.replace('tr=w-250', 'tr=w-720');
   seerPanel.querySelector('[data-app-soon]')?.closest('.app-dls').addEventListener('click', (e) => {
     if (e.target.closest('[data-app-soon]')) toast('ลิงก์ดาวน์โหลดแอปหมอดู.com จะเปิดให้เร็ว ๆ นี้ ✦');
   });

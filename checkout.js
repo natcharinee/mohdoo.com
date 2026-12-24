@@ -217,7 +217,6 @@ function startCheckout(item) {
   // รอผลตรวจหลังบ้าน (/api/v1/health) ก่อน: กดเร็วตอนหน้าเพิ่งโหลด SERVICE_CLOSED ยังเป็นค่าเริ่มต้น false → เปิดหน้าจ่ายเงินทดลองบนเว็บจริงได้
   if (typeof serverReady !== 'undefined' && !startCheckout.ready) { serverReady.then(() => { startCheckout.ready = true; startCheckout(item); }); return; }
   if (window.SERVICE_CLOSED) { toast(CLOSED_MSG); return; } // เว็บจริงที่หลังบ้านยังไม่พร้อม
-  if (!currentUser()) { requireLogin(() => startCheckout(item)); return; }
   clearInterval(timer);
   order = { item, tier: item.tiers.findIndex((t) => t.price != null && !t.soon), donation: null, qty: 1, stock: null };
   // ขั้นที่ 3 ตามประเภท: สินค้า → ยืนยันคำสั่งซื้อ · บริการมงคล → ยืนยันรายการ · ดูดวง → เริ่มดูดวง
@@ -237,8 +236,12 @@ function renderSummary() {
   const { item } = order;
   setStep(1, 'สรุปรายการ');
   $('payBody').innerHTML = `
-    <div class="cat-hero"><span class="cat-ico big">${item.icon}</span><div><h3>${esc(item.title)}</h3><p>${esc(item.sub || '')}</p></div></div>
-    <fieldset class="tiers pay-tiers"><legend>เลือกแพ็กเกจ</legend>
+    <div class="pay-item">
+      ${item.img ? `<img src="${esc(item.img)}" alt="" width="96" height="96">` : `<span class="pay-item-ico">${item.icon}</span>`}
+      <div><h3>${esc(item.title)}</h3><p>${esc(item.sub || '')}</p>
+      ${item.shop ? `<p class="pay-unit"><b>${baht(item.tiers[order.tier].price)}</b>${item.variant ? `<span>${esc(item.variant.label)}</span>` : ''}</p>` : ''}</div>
+    </div>
+    <fieldset class="tiers pay-tiers" ${item.shop ? 'hidden' : ''}><legend>เลือกแพ็กเกจ</legend>
       ${item.tiers.map((t, i) => {
         const off = t.price == null || t.soon;
         return `<label class="tier"><input type="radio" name="ptier" value="${i}" ${i === order.tier ? 'checked' : ''} ${off ? 'disabled' : ''}>
@@ -251,8 +254,9 @@ function renderSummary() {
     ${donates(item) ? donationHTML() : ''}
     ${payCouponHTML()}
     <div class="pay-total"><span>ยอดชำระ</span><b id="payTotal">${baht(orderTotal())}</b></div>
-    ${beliefNote(item) ? `<p class="pay-note">${beliefNote(item)}</p>` : ''}
     <button class="btn-gold full" id="toQR">ชำระเงินด้วย QR ›</button>
+    ${currentUser() ? '' : '<p class="pay-next">ขั้นต่อไปยืนยันเบอร์โทร แล้วจึงสแกนจ่าย</p>'}
+    ${beliefNote(item) ? `<p class="pay-note">${beliefNote(item)}</p>` : ''}
     <p class="pay-note"><a href="refund.html" target="_blank" rel="noopener">นโยบายคืนเงิน</a> · ${item.ship ? 'ชำระแล้วกรอกที่อยู่จัดส่ง · ร้านจัดส่งภายใน 3–5 วันทำการ' : item.shop ? 'ชำระแล้วแจ้งรายละเอียด · ทีมส่งไฟล์ให้ภายใน 24 ชั่วโมง' : donates(item) ? 'ชำระแล้วกรอกข้อมูลสำหรับทำพิธี · ส่งรูปและวิดีโอยืนยันภายใน 3 วัน' : `ชำระแล้วจึงเริ่มบริการ · ${item.next.instant ? 'ขั้นต่อไปพิมพ์คำถาม แล้วรับใบผลดวงตอบคำถามทันที' : item.next.kind === 'form' ? 'ขั้นต่อไปกรอกข้อมูลสำหรับการทำนาย' : item.next.kind === 'ai' ? 'ใช้ได้ทันทีหลังชำระ' : 'ขั้นต่อไปเริ่มดูดวงได้ทันที'}`}</p>`;
   $('payBody').querySelectorAll('input[name="ptier"]').forEach((r) => r.addEventListener('change', () => {
     order.tier = +r.value;
@@ -347,7 +351,7 @@ function bindDonation() {
 }
 // ---------- โค้ดส่วนลด (ต้องมีระบบหลังบ้าน · ราคาลดคำนวณที่เซิร์ฟเวอร์) ----------
 function payCouponHTML() {
-  if (!window.SERVER) return '';
+  if (!window.SERVER || !currentUser()) return '';
   const c = order.coupon;
   return `<div class="pay-coupon">
     ${c ? `<div class="coupon-on"><span>🏷️ ใช้โค้ด <b>${esc(c.code)}</b> · ลด ${baht(c.discount)}</span><button type="button" class="link-btn" id="couponOff">เอาออก</button></div>`
@@ -398,7 +402,7 @@ function updateTotal() {
   $('payDonate').textContent = order.donation ? baht(order.donation) : '—';
   const btn = $('toQR');
   btn.disabled = !order.donation;
-  btn.textContent = order.donation ? 'ชำระเงินด้วย QR ›' : 'เลือกจำนวนเงินทำบุญก่อน';
+  btn.textContent = order.donation ? 'ชำระเงินด้วย QR ›' : 'เลือกจำนวนเงินทำบุญของท่านก่อน';
 }
 
 // ---------- เลือกสถานที่ทำพิธีตั้งแต่ขั้นแรก (บริการมงคล) ----------
@@ -450,7 +454,13 @@ function bindPlacePicker(item) {
 // ขั้นที่ 2: QR สำหรับชำระเงิน
 async function renderQR() {
   const t = order.item.tiers[order.tier];
-  if (donates(order.item) && !order.donation) return; // ต้องเลือกจำนวนเงินทำบุญก่อน
+  if (donates(order.item) && !order.donation) return; // ต้องเลือกจำนวนเงินทำบุญของท่านก่อน
+  // ดูบริการ/สินค้าและเลือกแพ็กเกจได้โดยไม่ต้องเข้าสู่ระบบ · ขอเข้าสู่ระบบตรงนี้ ก่อนเข้าหน้าจ่ายเงิน แล้วไปต่อให้เอง
+  if (!currentUser()) {
+    const pending = order;
+    requireLogin(() => { if (order !== pending) return; openPanel('payPanel'); renderSummary(); renderQR(); }, 'สมัครหรือเข้าสู่ระบบด้วยเบอร์โทร ก่อนชำระเงิน');
+    return;
+  }
   // มีระบบหลังบ้าน → เซิร์ฟเวอร์คิดราคาและสร้าง QR PromptPay (หรือ QR ทดลอง)
   let so = null; // คำสั่งซื้อจากเซิร์ฟเวอร์
   if (window.SERVER) {
