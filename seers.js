@@ -87,6 +87,7 @@ const seerFig = (s) => `<button class="fig" data-seer="${s.id}" style="--h:${see
 let seerFilter = 'ทั้งหมด';
 let seerQuery = '';
 // จอคอม: กดแท็บ Video Call / ฝากข้อความ ในเมนูซ้าย → ฝั่งขวาอธิบายบริการก่อน ยังไม่แสดงรายชื่อหมอดู
+const ALL_HIDE_SEERS = ['a8717d6e']; // หมอดูที่ไม่แสดงในหน้า “ดูหมอดูทั้งหมด” (Ittiphon)
 let seerIntro = null; // 'call' | 'msg' | 'all' (ปุ่ม “ดูหมอดูทั้งหมด” → เฉพาะรูปหมอดูทุกท่าน) | null
 const SEER_INTRO = {
   call: { icon: '📹', title: 'Video Call หมอดู', lead: 'โทรหรือวิดีโอคอลกับหมอดูแบบเรียลไทม์ ใช้ได้บนแอปเท่านั้น',
@@ -115,8 +116,9 @@ function showSeerIntro(kind) {
 function renderSeers() {
   const body = seersPanel.querySelector('.panel-body');
   if (seerIntro && window.innerWidth >= 960) {
+    const all = SEERS.filter((s) => !ALL_HIDE_SEERS.includes(s.id));
     body.innerHTML = seerIntro === 'all'
-      ? `<div class="sec-head"><h3>หมอดูทั้งหมด</h3><span class="sec-note">${SEERS.length} ท่าน</span></div><div class="fig-ranks">${SEERS.map(seerFig).join('')}</div>`
+      ? `<div class="sec-head"><h3>หมอดูทั้งหมด</h3><span class="sec-note">${all.length} ท่าน</span></div><div class="fig-ranks fig-all">${all.map(seerFig).join('')}</div>`
       : seerIntroHTML(seerIntro);
     return;
   }

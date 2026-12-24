@@ -3037,3 +3037,11 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   .seer-info .mi-steps { width: fit-content; }
   .seer-info > .btn-ghost { align-self: center; }
 }
+
+/* ดูหมอดูทั้งหมด (คอม): 12 ท่านลงตัว 6×2 หรือ 4×3 · การ์ดเท่ากันทุกใบ ชื่อ ความถนัด ราคา อยู่แนวเดียวกัน */
+@media (min-width: 960px) {
+  .fig-ranks.fig-all { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; align-items: start; }
+  .fig-all .fig-art { max-width: 150px; }
+  .fig-all .fig small { min-height: calc(2 * 1.4em); }
+}
+@media (min-width: 1200px) { .fig-ranks.fig-all { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
