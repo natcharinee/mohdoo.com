@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><radialGradient id="bg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#3f2a5c"/><stop offset="1" stop-color="#150c28"/></radialGradient>
+<radialGradient id="gloss" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#f5c96b"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f78"/><stop offset="1" stop-color="#12082e"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<ellipse cx="200" cy="334" rx="112" ry="16" fill="#05020f" opacity=".45"/><path d="M134 290H266L288 330H112Z" fill="#6e3b1f" /><rect x="146" y="274" width="108" height="22" rx="8" fill="url(#metal)" /><circle cx="200" cy="172" r="108" fill="#9fc4ff" opacity=".45"/><circle cx="200" cy="172" r="108" fill="url(#gloss)" /><path d="M136 138Q152 92 204 82" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M236 184Q236 204 256 204Q236 204 236 224Q236 204 216 204Q236 204 236 184Z" fill="#fff" /><path d="M176 174Q176 184 186 184Q176 184 176 194Q176 184 166 184Q176 184 176 174Z" fill="#fff" />
+<text x="386" y="386" text-anchor="end" font-family="sans-serif" font-size="15" fill="#fff" opacity=".55">ภาพตัวอย่าง</text>
+</svg>

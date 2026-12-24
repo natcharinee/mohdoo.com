@@ -13543,7 +13543,7 @@
 "Choose a donation amount",
 "选择功德金额"
 ],
-"เลือกจำนวนเงินทำบุญก่อน": [
+"เลือกจำนวนเงินทำบุญของท่านก่อน": [
 "Choose a donation amount first",
 "请先选择功德金额"
 ],
@@ -16442,5 +16442,725 @@
 "เชื่อมต่อ": [
 "Connect",
 "连接"
-]
+],
+"กรวดน้ำอุทิศส่วนกุศล": [
+"Pour water to dedicate the merit",
+"滴水回向功德"
+],
+"กราบ 3 ครั้ง แล้วทำบุญตามศรัทธา": [
+"Bow three times, then donate as you wish",
+"叩拜三次，随心布施"
+],
+"กราบลา และทำบุญตามศรัทธา": [
+"Bow in farewell and donate as you wish",
+"叩拜告辞，随心布施"
+],
+"กลับไปหน้ารวมบริการมงคล": [
+"Back to all merit services",
+"返回祈福服务总览"
+],
+"กล่าวชื่อและคำอธิษฐานของคุณ": [
+"Your name and wish are spoken",
+"念出您的姓名与愿望"
+],
+"กล่าวนะโม 3 จบ": [
+"Recite “Namo” three times",
+"念诵三遍“南无”"
+],
+"กล่าวนะโม 3 จบ แล้วบอกชื่อ-นามสกุลของคุณ": [
+"Recite “Namo” three times, then say your full name",
+"念诵三遍“南无”，再报上姓名"
+],
+"กล่าวบูชาองค์เทพ บอกชื่อและคำอธิษฐาน": [
+"Offer homage to the deity, then say your name and wish",
+"礼敬神明，报上姓名与愿望"
+],
+"ของไหว้": [
+"Offerings",
+"供品"
+],
+"คนที่ปีนักษัตรชงหรือร่วมชงในปีนี้ และคนที่ไหว้เป็นประจำทุกต้นปี": [
+"Those whose zodiac clashes (fully or partly) this year, and those who do it every new year",
+"今年犯太岁或偏冲的人，以及每年年初固定拜祭的人"
+],
+"คนที่อยู่ในช่วงเปลี่ยนแปลง หรืออยากทำบุญเพื่อความสบายใจ": [
+"People going through change, or who want to make merit for peace of mind",
+"正处于变动期，或想做功德求心安的人"
+],
+"คนที่เดินทางไม่สะดวก อยู่ต่างประเทศ หรืออยากไหว้ให้ครอบครัว": [
+"People who cannot travel, live abroad, or want to pray for family",
+"出行不便、身在国外或想为家人祈福的人"
+],
+"จุดธูปเทียนเฉพาะจุดที่สถานที่อนุญาต": [
+"Light incense and candles only where the site allows",
+"仅在场所允许处点香烛"
+],
+"จุดธูปเทียนและถวายดอกไม้ตามธรรมเนียมของสถานที่": [
+"Light incense and candles and offer flowers by local custom",
+"按当地习俗点香烛、献花"
+],
+"ช่วงที่รู้สึกติดขัด พิธีสะเดาะเคราะห์ช่วยให้ตั้งหลักและเริ่มใหม่อย่างสบายใจ": [
+"When things feel stuck, this rite is a way to pause and start again with an easy mind",
+"感到诸事不顺时，借仪式沉淀心情、安心重新出发"
+],
+"ดอกไม้ ธูป 3 ดอก เทียน 1 คู่ และทองคำเปลว (ถ้าสถานที่อนุญาต)": [
+"Flowers, 3 incense sticks, a pair of candles and gold leaf (if allowed)",
+"鲜花、三支香、一对蜡烛及金箔（如场所允许）"
+],
+"ดอกไม้ ผลไม้ ขนมหวาน และน้ำสะอาด ไม่ถวายเนื้อสัตว์": [
+"Flowers, fruit, sweets and clean water; no meat",
+"鲜花、水果、甜点与清水，不供肉类"
+],
+"ดูวิธีที่เหมาะจากวันเดือนปีเกิดของคุณ": [
+"The method is chosen from your birth date",
+"根据您的出生日期选择方式"
+],
+"ตั้งจิตนึกถึงเรื่องที่อยากปล่อยวาง": [
+"Bring to mind what you want to let go of",
+"默想想要放下的事"
+],
+"ตั้งจิตให้สงบ นึกถึงผู้ที่จะอุทิศบุญให้": [
+"Calm your mind and think of whom the merit is for",
+"静心，默念回向的对象"
+],
+"ถวายสังฆทาน ภัตตาหาร หรือค่าน้ำค่าไฟวัด": [
+"Offer a Sangha gift, food, or help pay the temple’s utilities",
+"供僧、斋僧或捐助寺院水电费"
+],
+"ทำบุญวันเกิด อุทิศส่วนกุศลให้ผู้ล่วงลับ หรือทำบุญให้คนที่คุณรัก": [
+"Birthday merit, merit for the departed, or for someone you love",
+"生日功德、回向亡者或为所爱之人做功德"
+],
+"ทำพิธีตามวิธีที่เหมาะกับดวง": [
+"Perform the rite in the way that suits your chart",
+"按适合命盘的方式进行仪式"
+],
+"ทีมทำพิธีให้ พร้อมหลักฐาน": [
+"Our team performs it and sends proof",
+"由团队代办并提供凭证"
+],
+"ทีมเตรียมของไหว้และทำพิธีในชื่อของคุณ": [
+"The team prepares offerings and performs the rite in your name",
+"团队备好供品并以您的名义办理"
+],
+"ทีมไปทำพิธีที่สถานที่จริง แล้วส่งรูปและวิดีโอยืนยันภายใน 3 วัน": [
+"The team performs the rite on site and sends photos and video within 3 days",
+"团队亲赴现场办理，3 天内发送照片与视频"
+],
+"ธูป เทียน น้ำมันตะเกียง ผลไม้ และกระดาษไหว้ตามชุดของศาล": [
+"Incense, candles, lamp oil, fruit and joss paper from the shrine set",
+"香烛、灯油、水果及庙方套装金纸"
+],
+"บอกชื่อ วันเกิด และคำอธิษฐาน": [
+"Say your name, birth date and wish",
+"报上姓名、生日与愿望"
+],
+"บอกชื่อ-นามสกุล วันเกิด และคำอธิษฐาน": [
+"Say your full name, birth date and wish",
+"报上姓名、生日与愿望"
+],
+"บอกชื่อ-นามสกุลและคำอธิษฐาน": [
+"Say your full name and wish",
+"报上姓名与愿望"
+],
+"ปัดตัวด้วยใบฝากดวง แล้วฝากไว้ตามธรรมเนียมศาล": [
+"Brush yourself with the slip, then leave it as the shrine directs",
+"用寄运单拂身，再按庙规寄放"
+],
+"ปีชงตามปีนักษัตร ไหว้แก้ตามธรรมเนียมจีนเพื่อความสบายใจตลอดปี": [
+"A zodiac clash year, eased the traditional Chinese way for peace of mind",
+"犯太岁之年，依华人习俗拜祭以求全年安心"
+],
+"ผู้ศรัทธานิยมมาเรื่อง": [
+"What devotees often come for",
+"信众常来祈求"
+],
+"ระบุชื่อผู้รับบุญและคำอธิษฐานได้เอง": [
+"You name who the merit is for and your wish",
+"可自行填写回向对象与愿望"
+],
+"รับชุดไหว้ของศาล แล้วเขียนชื่อลงใบฝากดวง": [
+"Get the shrine’s offering set and write your name on the slip",
+"领取庙方供品，在寄运单上写姓名"
+],
+"ลาของไหว้ตามธรรมเนียมของสถานที่": [
+"Take leave of the offerings by local custom",
+"按当地习俗撤供"
+],
+"ล้างมือ ตั้งจิตให้สงบ": [
+"Wash your hands and calm your mind",
+"净手静心"
+],
+"สิ่งที่คุณได้รับ": [
+"What you receive",
+"您将获得"
+],
+"อยากไหว้วัดดังหรือพระธาตุที่อยู่ไกล ทีมไปแทนได้": [
+"Want to pray at a famous temple or relic far away? Our team can go for you",
+"想拜远方名寺或舍利塔？团队可代您前往"
+],
+"เช่น ปล่อยปลา ถวายสังฆทาน หรือทำบุญโลงศพ": [
+"Such as releasing fish, a Sangha offering, or donating a coffin",
+"如放生鱼、供僧或捐棺"
+],
+"เตรียมชื่อ วันเดือนปีเกิด และเวลาเกิด (ถ้าทราบ)": [
+"Prepare your name, birth date and birth time (if known)",
+"备好姓名、出生日期与时辰（如知道）"
+],
+"เติมน้ำมันตะเกียงและทำบุญตามศรัทธา": [
+"Top up lamp oil and donate as you wish",
+"添灯油，随心布施"
+],
+"เป็นความเชื่อและความศรัทธาส่วนบุคคล ไม่รับประกันผล": [
+"This is personal belief and faith; no results are guaranteed",
+"此为个人信仰，不保证任何结果"
+],
+"เลือกจำนวนเงินทำบุญได้ตามกำลังศรัทธา": [
+"You choose the donation amount",
+"布施金额由您决定"
+],
+"เลือกวัด ศาล หรือพระธาตุได้จากรายชื่อสถานที่": [
+"Pick a temple, shrine or relic from the list",
+"可从地点列表中选择寺庙、神祠或舍利塔"
+],
+"เลือกสถานที่เอง หรือให้ทีมเลือกให้": [
+"Pick the place yourself or let the team choose",
+"可自选地点或由团队代选"
+],
+"เหมาะกับใคร": [
+"Who it suits",
+"适合谁"
+],
+"แต่งกายสุภาพ ถอดรองเท้าก่อนเข้าอาคาร": [
+"Dress modestly and take off shoes before entering",
+"衣着端庄，进殿前脱鞋"
+],
+"แนวทางทั่วไป ควรทำตามข้อกำหนดของสถานที่": [
+"A general guide; follow the rules of each site",
+"此为一般指引，请遵守场所规定"
+],
+"แผ่เมตตาและกรวดน้ำ": [
+"Share loving-kindness and pour dedication water",
+"发慈心并滴水回向"
+],
+"ให้ทีมทำแทนที่นี่": [
+"Have our team do it here",
+"请团队在此代办"
+],
+"ได้รูปและวิดีโอยืนยัน": [
+"Photos and video as confirmation",
+"提供照片与视频确认"
+],
+"ไม่มีเวลาไปวัด ก็ทำบุญในชื่อของคุณได้": [
+"No time to visit a temple? Merit can still be made in your name",
+"没空去寺院，也能以您的名义做功德"
+],
+"ไหว้ที่ศาลเจ้าหรือวัดจีน": [
+"Performed at a Chinese shrine or temple",
+"在华人神庙或寺院办理"
+],
+"ไหว้ฟ้าดินหน้าศาลก่อน": [
+"First pay respect to Heaven and Earth at the front",
+"先在庙前拜天公"
+],
+"ไหว้องค์ประธาน แล้ววนไหว้ตามลำดับหมายเลขของศาล": [
+"Pray to the principal deity, then follow the shrine’s numbered order",
+"先拜主神，再按庙内编号顺序参拜"
+],
+"ไหว้องค์ไท้ส่วย ขอให้คุ้มครองตลอดปี": [
+"Pray to Tai Sui for protection through the year",
+"拜太岁，祈求全年护佑"
+],
+"ไหว้อย่างไร": [
+"How to pray",
+"如何参拜"
+],
+"สถานที่แก้ปีชง": [
+"Places to ease a clash year",
+"化太岁地点"
+],
+"ศาลเจ้า": [
+"Shrine",
+"神庙"
+],
+"กำไลหินมูนสโตน": [
+"Moonstone bracelet",
+"月光石手链"
+],
+"หินสีขาวนวล เหลือบฟ้าเมื่อต้องแสง": [
+"Milky white stone with a blue sheen",
+"乳白色石珠，光下泛蓝"
+],
+"กำไลหินไทเกอร์อาย": [
+"Tiger's eye bracelet",
+"虎眼石手链"
+],
+"หินสีน้ำตาลทองลายแถบ โทนอบอุ่น": [
+"Banded golden-brown stone",
+"金棕条纹石珠"
+],
+"กำไลหินโรสควอตซ์": [
+"Rose quartz bracelet",
+"粉晶手链"
+],
+"หินสีชมพูอ่อน ดูหวานสุภาพ": [
+"Soft pink stone, gentle look",
+"淡粉色石珠，温婉"
+],
+"กำไลหินออบซิเดียน": [
+"Obsidian bracelet",
+"黑曜石手链"
+],
+"หินสีดำเงา เข้าได้กับทุกชุด": [
+"Glossy black, goes with anything",
+"亮黑色，百搭"
+],
+"กำไลหยกเขียว": [
+"Green jade bracelet",
+"绿玉手链"
+],
+"โทนเขียวเรียบ สไตล์จีนร่วมสมัย": [
+"Calm green, modern Chinese style",
+"素雅绿色，新中式"
+],
+"กำไลหินควอตซ์ใส": [
+"Clear quartz bracelet",
+"白水晶手链"
+],
+"เม็ดใสเจียระไน ใส่ซ้อนกับเส้นอื่นได้": [
+"Faceted clear beads, easy to stack",
+"切面白水晶，可叠戴"
+],
+"สายสิญจน์ถักข้อมือสีแดง": [
+"Red braided wrist cord",
+"红色编织手绳"
+],
+"เชือกถักมือ ปรับขนาดได้": [
+"Hand-braided, adjustable",
+"手工编织，可调节"
+],
+"จี้พระพิฆเนศ": [
+"Ganesha pendant",
+"象神吊坠"
+],
+"จี้โลหะขนาดเล็ก พร้อมสร้อย": [
+"Small metal pendant with chain",
+"小巧金属吊坠，附链"
+],
+"จี้พญานาค": [
+"Naga pendant",
+"龙王纳迦吊坠"
+],
+"ลายเกล็ดนาคนูนต่ำ": [
+"Embossed naga scales",
+"浮雕龙鳞纹"
+],
+"จี้ดอกบัว": [
+"Lotus pendant",
+"莲花吊坠"
+],
+"ดีไซน์กลีบบัวซ้อน ใส่ได้ทุกวัน": [
+"Layered lotus petals for daily wear",
+"层叠莲瓣，日常佩戴"
+],
+"เหรียญปีนักษัตร": [
+"Chinese zodiac medal",
+"生肖纪念章"
+],
+"เลือกลายตามปีเกิด แจ้งในช่องหมายเหตุ": [
+"Your birth-year animal; state it in the note",
+"按出生年生肖，请在备注说明"
+],
+"พวงกุญแจยันต์แปดทิศ": [
+"Eight-direction keychain",
+"八方图钥匙扣"
+],
+"โลหะลายแปดทิศ แข็งแรง พกง่าย": [
+"Sturdy metal, easy to carry",
+"金属材质，结实易携"
+],
+"ตลับพกใบฝากดวง": [
+"Keepsake capsule locket",
+"祈愿纸收纳吊坠"
+],
+"ตลับเล็กเก็บกระดาษเขียนคำอธิษฐาน": [
+"Holds a tiny written wish",
+"可放写有心愿的小纸条"
+],
+"กระดิ่งห้อยกระเป๋า": [
+"Bag bell charm",
+"包挂铃铛"
+],
+"เสียงใส ห้อยกระเป๋าหรือกุญแจ": [
+"Clear chime for bags or keys",
+"声音清脆，可挂包或钥匙"
+],
+"ดอกบัวพับไหว้พระ": [
+"Folded lotus offering set",
+"折瓣莲花供品"
+],
+"ชุดดอกบัวพับกลีบ 9 ดอก": [
+"Nine hand-folded lotus buds",
+"手折莲花九朵"
+],
+"ชุดไหว้พระพิฆเนศ": [
+"Ganesha offering set",
+"象神供品组"
+],
+"ดอกดาวเรือง ขนมหวาน ธูปเทียน": [
+"Marigolds, sweets, incense and candles",
+"万寿菊、甜点、香烛"
+],
+"ชุดไหว้พระแม่ลักษมี": [
+"Lakshmi offering set",
+"吉祥天女供品组"
+],
+"ดอกกุหลาบ ดอกบัว ธูปเทียนสีชมพู": [
+"Roses, lotus, pink incense and candles",
+"玫瑰、莲花与粉色香烛"
+],
+"ชุดไหว้ท้าวเวสสุวรรณ": [
+"Vessavana offering set",
+"多闻天王供品组"
+],
+"ธูป เทียน ดอกกุหลาบแดง 9 ดอก": [
+"Incense, candles and nine red roses",
+"香烛与红玫瑰九朵"
+],
+"ชุดของไหว้แก้ปีชง": [
+"Clash-year offering set",
+"化太岁供品组"
+],
+"กระดาษไหว้ ธูปเทียน และใบฝากดวง": [
+"Joss paper, incense and name slip",
+"金纸、香烛与寄运单"
+],
+"ธูปหอมไม้จันทน์": [
+"Sandalwood incense",
+"檀香线香"
+],
+"กลิ่นนุ่ม ควันน้อย 1 กล่อง": [
+"Mild scent, low smoke, one box",
+"香气柔和少烟，一盒"
+],
+"เทียนไฟฟ้าถวายพระ": [
+"LED altar candles",
+"供佛电子蜡烛"
+],
+"คู่เทียนไม่มีเปลวไฟ ใช้ถ่าน": [
+"A flameless battery-powered pair",
+"无明火电池款一对"
+],
+"ผ้าภาพพระพิฆเนศ": [
+"Ganesha wall cloth",
+"象神挂布"
+],
+"ผ้าแขวนผนังพิมพ์ลายสีสด": [
+"Vivid printed wall hanging",
+"色彩鲜明的印花挂布"
+],
+"ผ้ายันต์ท้าวเวสสุวรรณ": [
+"Vessavana yantra cloth",
+"多闻天王符布"
+],
+"ผืนแดงลายยันต์ ขนาดพกพา": [
+"Red pocket-size yantra cloth",
+"红色随身符布"
+],
+"ผ้ายันต์เก้ายอด": [
+"Nine-spire yantra cloth",
+"九尖符布"
+],
+"ลายยันต์ไทยดั้งเดิมบนผ้าดิบ": [
+"Traditional Thai design on raw cotton",
+"原色棉布上的泰式传统图样"
+],
+"ผ้าแขวนสิบสองนักษัตร": [
+"Twelve-zodiac hanging",
+"十二生肖挂布"
+],
+"ลายวงนักษัตรครบสิบสองปี": [
+"All twelve animals in a circle",
+"十二生肖环形图案"
+],
+"ถุงผ้าเก็บของมงคล": [
+"Charm pouch",
+"随身福袋"
+],
+"ถุงหูรูดปักลาย ใส่เครื่องรางหรือเหรียญ": [
+"Embroidered drawstring pouch",
+"刺绣束口袋"
+],
+"ผ้าปูโต๊ะหมู่บูชา": [
+"Altar table cloth",
+"佛桌桌布"
+],
+"ผ้าสีเหลืองทอง ขอบลูกไม้": [
+"Golden cloth with lace edge",
+"金黄色蕾丝边"
+],
+"ผ้าพันคอลายดวงดาว": [
+"Star-map scarf",
+"星图丝巾"
+],
+"ลายแผนที่ดาว ใช้ได้ทั้งพันคอและผูกกระเป๋า": [
+"Wear it or tie it to a bag",
+"可围颈或系包"
+],
+"องค์พระพิฆเนศตั้งโต๊ะ": [
+"Desk Ganesha figure",
+"桌面象神摆件"
+],
+"ขนาดเล็ก เหมาะกับโต๊ะทำงาน": [
+"Small size for a work desk",
+"小尺寸，适合办公桌"
+],
+"พญานาคตั้งโต๊ะ": [
+"Desk naga figure",
+"桌面纳迦摆件"
+],
+"เรซินสีทองอมเขียว": [
+"Gold-green resin",
+"金绿色树脂"
+],
+"แมวกวักเซรามิก": [
+"Ceramic beckoning cat",
+"陶瓷招财猫"
+],
+"ของตั้งหน้าร้านหรือมุมทำงาน": [
+"For a shop counter or desk",
+"适合店面或办公角"
+],
+"เข็มทิศทองเหลืองตั้งโต๊ะ": [
+"Brass desk compass",
+"黄铜桌面罗盘"
+],
+"ของแต่งโต๊ะทรงคลาสสิก": [
+"Classic desk ornament",
+"复古桌面摆件"
+],
+"ลูกแก้วใสพร้อมฐาน": [
+"Clear sphere with stand",
+"水晶球附底座"
+],
+"ลูกแก้วใสบนฐานไม้": [
+"Clear ball on a wooden base",
+"木底座透明球"
+],
+"กระถางธูปดอกบัว": [
+"Lotus incense holder",
+"莲花香插"
+],
+"เซรามิกทรงกลีบบัว รองขี้ธูป": [
+"Ceramic petals that catch ash",
+"陶瓷莲瓣，承接香灰"
+],
+"โมบายกระดิ่งลม": [
+"Wind chime",
+"风铃"
+],
+"แขวนหน้าต่างหรือระเบียง เสียงนุ่ม": [
+"Soft chime for a window or balcony",
+"挂窗边或阳台，音色柔和"
+],
+"ที่ห้อยกระจกมองหลังลายดอกรัก": [
+"Flower garland mirror hanger",
+"车内后视镜花串"
+],
+"พวงมาลัยประดิษฐ์ ไม่เหี่ยว": [
+"An artificial garland that keeps its shape",
+"仿真花串，不易凋谢"
+],
+"ที่ห้อยหน้ารถพญานาค": [
+"Naga car hanger",
+"纳迦车挂"
+],
+"จี้นาคกับพู่สีเขียว": [
+"Naga charm with a green tassel",
+"纳迦坠配绿色流苏"
+],
+"ที่ห้อยหน้ารถพระพิฆเนศ": [
+"Ganesha car hanger",
+"象神车挂"
+],
+"จี้พระพิฆเนศกับพู่สีแดง": [
+"Ganesha charm with a red tassel",
+"象神坠配红色流苏"
+],
+"สติกเกอร์ยันต์ติดรถ": [
+"Yantra car sticker",
+"车用符贴"
+],
+"สติกเกอร์กันน้ำ สีทอง": [
+"Waterproof gold sticker",
+"金色防水贴纸"
+],
+"ฐานตั้งพระหน้ารถ": [
+"Dashboard altar base",
+"车载佛像底座"
+],
+"ฐานกันลื่นลายไทย": [
+"Non-slip base with Thai pattern",
+"防滑泰式纹样底座"
+],
+"วอลเปเปอร์มือถือตามวันเกิด": [
+"Birthday phone wallpaper",
+"生日手机壁纸"
+],
+"ไฟล์สีตามวันเกิดของคุณ": [
+"Colours matched to your birthday",
+"按生日配色"
+],
+"วอลเปเปอร์คอมพิวเตอร์ลายดวงดาว": [
+"Star desktop wallpaper",
+"星空电脑壁纸"
+],
+"ไฟล์ความละเอียดสูงสำหรับจอกว้าง": [
+"High resolution for wide screens",
+"宽屏高清文件"
+],
+"ภาพพระแม่ลักษมีสำหรับมือถือ": [
+"Lakshmi phone art",
+"吉祥天女手机图"
+],
+"ภาพวาดดิจิทัลโทนชมพูทอง": [
+"Digital painting in pink and gold",
+"粉金色数字绘画"
+],
+"ภาพพระพิฆเนศสำหรับมือถือ": [
+"Ganesha phone art",
+"象神手机图"
+],
+"ภาพวาดดิจิทัลโทนแดงทอง": [
+"Digital painting in red and gold",
+"红金色数字绘画"
+],
+"การ์ดอวยพรดิจิทัล": [
+"Digital greeting card",
+"电子祝福卡"
+],
+"ใส่ชื่อผู้รับและข้อความของคุณ": [
+"Add a name and your message",
+"可添加收件人与祝词"
+],
+"ปฏิทินสีประจำวันแบบไฟล์": [
+"Daily colour calendar file",
+"每日幸运色电子月历"
+],
+"ตารางสีประจำวันทั้งเดือน พิมพ์ได้": [
+"A printable month of daily colours",
+"整月每日颜色，可打印"
+],
+"กำไลและสร้อยข้อมือ": [
+"Bracelets",
+"手链"
+],
+"เหรียญ จี้ พวงกุญแจ": [
+"Medals, pendants, keychains",
+"吊坠与钥匙扣"
+],
+"ของไหว้และธูปเทียน": [
+"Offerings and incense",
+"供品与香烛"
+],
+"ผ้ายันต์และผ้ามงคล": [
+"Yantra and lucky cloth",
+"符布与织品"
+],
+"ของตั้งโต๊ะและแต่งบ้าน": [
+"Desk and home pieces",
+"桌面与家居摆件"
+],
+"ของติดรถ": [
+"For the car",
+"车用品"
+],
+"กำไลหินสีหลายชนิด หยก และสายสิญจน์ถักข้อมือ": [
+"Stone bracelets, jade and braided wrist cords",
+"多种石珠手链、玉石与编织手绳"
+],
+"มีเส้นที่เลือกสีหินตามวันเกิดให้อัตโนมัติ ใส่ได้ทุกวันและใส่ซ้อนกันได้": [
+"One design picks the stone colour from your birth day; easy to wear daily and stack",
+"有按出生日自动配色的款式，日常佩戴、可叠戴"
+],
+"เหรียญพกติดตัว จี้ พวงกุญแจ ตลับใบฝากดวง และกระดิ่งห้อยกระเป๋า": [
+"Pocket medals, pendants, keychains, wish capsules and bag bells",
+"随身纪念章、吊坠、钥匙扣、祈愿收纳坠与包挂铃铛"
+],
+"ชิ้นเล็ก พกง่าย มีลายให้เลือกทั้งองค์เทพ พญานาค ดอกบัว และปีนักษัตร": [
+"Small and easy to carry, with deity, naga, lotus and zodiac designs",
+"小巧易携，有神像、纳迦、莲花与生肖图案"
+],
+"ชุดธูปเทียน ดอกบัวพับ ชุดไหว้องค์เทพ ของไหว้แก้ปีชง และเทียนไฟฟ้า": [
+"Incense sets, folded lotus, deity offering sets, clash-year sets and LED candles",
+"香烛组、折瓣莲花、神明供品组、化太岁供品与电子蜡烛"
+],
+"จัดมาเป็นชุดตามองค์ที่ไหว้ ไม่ต้องหาของเองทีละอย่าง": [
+"Ready-made sets for each deity, no need to gather items one by one",
+"按所拜神明配好成套，无需逐一采买"
+],
+"ผ้ายันต์ ผ้าแขวนผนัง ถุงผ้าใส่ของ ผ้าปูโต๊ะหมู่ และผ้าพันคอลายดวงดาว": [
+"Yantra cloths, wall hangings, pouches, altar cloths and star-map scarves",
+"符布、挂布、福袋、佛桌布与星图丝巾"
+],
+"ลายไทยและลายดวงดาว ใช้แขวน พก หรือจัดโต๊ะบูชาได้": [
+"Thai and star motifs, to hang, carry or dress an altar",
+"泰式与星图纹样，可悬挂、随身或布置佛桌"
+],
+"องค์พระพิฆเนศ พญานาค แมวกวัก ลูกแก้ว กระถางธูป และโมบายกระดิ่งลม": [
+"Ganesha and naga figures, beckoning cat, clear sphere, incense holder and wind chime",
+"象神与纳迦摆件、招财猫、水晶球、香插与风铃"
+],
+"ของแต่งชิ้นกะทัดรัดสำหรับโต๊ะทำงาน หน้าร้าน หรือมุมพระที่บ้าน": [
+"Compact pieces for a desk, shop counter or home altar corner",
+"小巧摆件，适合办公桌、店面或家中佛堂"
+],
+"ที่ห้อยกระจกมองหลัง สติกเกอร์ยันต์ และฐานตั้งพระหน้ารถ": [
+"Mirror hangers, yantra stickers and dashboard altar bases",
+"后视镜挂饰、车用符贴与车载佛像底座"
+],
+"วัสดุไม่เหี่ยวไม่ช้ำง่าย มีฐานกันลื่นสำหรับตั้งหน้ารถ": [
+"Long-lasting materials and a non-slip dashboard base",
+"材质耐久，车载底座防滑"
+],
+"วอลเปเปอร์มือถือและคอมพิวเตอร์ ภาพองค์เทพ การ์ดอวยพร และปฏิทินสีประจำวัน": [
+"Phone and desktop wallpapers, deity art, greeting cards and a daily colour calendar",
+"手机与电脑壁纸、神明画作、祝福卡与每日颜色月历"
+],
+"ได้เป็นไฟล์ ไม่ต้องรอจัดส่ง ปรับสีตามวันเกิดได้": [
+"Delivered as files with no shipping wait, colours matched to your birthday",
+"以文件交付无需物流，可按生日配色"
+],
+"กลับไปหน้าแนะนำวัตถุมงคล": [
+"Back to the collection overview",
+"返回吉祥物总览"
+],
+"ดูสินค้าในหมวดนี้": [
+"See items in this group",
+"查看本类商品"
+],
+"สินค้าในหมวด": [
+"Items in this group",
+"本类商品"
+],
+"สินค้าอื่น ๆ ที่เพิ่มเข้ามาใหม่": [
+"Other newly added items",
+"其他新增商品"
+],
+"รายการใหม่ของร้าน": [
+"New in the shop",
+"店内新品"
+],
+"สมัครหรือเข้าสู่ระบบด้วยเบอร์โทร ก่อนชำระเงิน": ["Sign up or log in with your phone number before paying", "付款前请先用手机号注册或登录"],
+"ขั้นต่อไปยืนยันเบอร์โทร แล้วจึงสแกนจ่าย": ["Next: verify your phone number, then scan to pay", "下一步：验证手机号，然后扫码付款"],
+"สินค้าอื่นในหมวดนี้": ["More in this category", "同类其他商品"],
+"ใช้งานอย่างไร": ["How it works", "使用方法"],
+"ดาวน์โหลดแอปหมอดู.com": ["Download the หมอดู.com app", "下载 หมอดู.com 应用"],
+"เลือกหมอดูที่อยากคุยด้วย": ["Choose the fortune teller you want to talk to", "选择您想交谈的占卜师"],
+"โทรหรือวิดีโอคอลคุยสดกับหมอดู": ["Call or video call your fortune teller live", "与占卜师实时语音或视频通话"],
+"เลือกหมอดูจากรายชื่อด้านซ้าย": ["Choose a fortune teller from the list on the left", "从左侧列表选择占卜师"],
+"เลือกแพ็กเกจและชำระเงิน": ["Choose a package and pay", "选择套餐并付款"],
+"พิมพ์คำถามที่อยากรู้": ["Type your question", "输入您想问的问题"],
+"หมอดูตอบกลับภายใน 24 ชั่วโมง": ["The fortune teller replies within 24 hours", "占卜师将在 24 小时内回复"],
+"ใช้ได้บนแอปหมอดู.com": ["Available on the หมอดู.com app", "在 หมอดู.com 应用上使用"]
 }

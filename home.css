@@ -1282,6 +1282,96 @@ body.app-ui .hello small { display: flex; align-items: center; justify-content: 
 .mk-buy b { color: var(--gold); font-size: .9rem; }
 .mk-buy .btn-ghost { padding: 5px 12px; font-size: .78rem; }
 .mk-all { margin: 4px 0 8px; }
+.mk-cats { margin-bottom: 10px; }
+.mk-item .mk-pi { width: 84px; height: 84px; padding: 0; border: 0; cursor: pointer; }
+/* หน้าสินค้า: ไม่มีกรอบ · จอกว้างวางภาพซ้าย ข้อมูลขวา (สามคลาสให้ชนะกฎของโหมดสว่างด้วย) */
+.mk-sec > .mk-detail.mk-pdp { display: grid; gap: 20px; padding: 4px 0 24px; border: 0; border-radius: 0; background: none; }
+.mk-pdp-media { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; margin-inline: auto; min-width: 0; }
+.mk-pdp-media .mk-gal, .mk-pdp-media .mk-noimg { border-radius: 24px; box-shadow: 0 24px 48px rgba(0, 0, 0, .38); }
+.mk-pdp-media .mk-thumbs { justify-content: center; }
+.mk-pdp-info { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; min-width: 0; }
+.mk-pdp-info h4 { font-size: clamp(1.5rem, 5vw, 1.9rem); font-weight: 700; line-height: 1.35; color: var(--gold-2); text-wrap: balance; }
+.mk-pdp-info .mk-desc { font-size: 1rem; line-height: 1.7; color: var(--lilac); text-wrap: pretty; }
+.mk-pdp-info .mk-price { justify-content: center; align-items: baseline; }
+.mk-pdp-info .mk-price b { font-size: 2.1rem; font-weight: 700; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.mk-pdp-info .btn-gold.full { padding-block: 14px; font-size: 1.05rem; }
+@media (min-width: 700px) {
+  .mk-sec > .mk-detail.mk-pdp { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 32px; align-items: center; }
+  .mk-pdp > .mk-back { grid-column: 1 / -1; }
+  .mk-pdp-info { align-items: stretch; text-align: left; }
+  .mk-pdp-info .mk-price { justify-content: flex-start; }
+}
+/* หน้าแนะนำวัตถุมงคล: หัวข้อกลางหน้า สีวันเกิดเป็นป้าย หมวดเป็นแถวกดได้ */
+.mk-hero.mk-plain { justify-content: center; text-align: center; padding: 6px 0 0; margin-bottom: 18px; background: none; border: 0; }
+.mk-hero.mk-plain h3 { font-size: clamp(1.7rem, 6vw, 2.2rem); font-weight: 700; line-height: 1.3; }
+.mk-hero.mk-plain p { margin: 6px auto 0; max-width: 34em; font-size: 1rem; color: var(--lilac); text-wrap: balance; }
+.mk-day { text-align: center; margin-bottom: 26px; }
+.mk-day p { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
+.mk-day ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mk-day li { display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 10px; border-radius: 999px; font-size: .86rem; border: 1px solid rgba(245, 201, 107, .35); }
+.mk-day i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .25), 0 0 0 2px rgba(255, 255, 255, .25); }
+.mk-day b { color: var(--gold-2); font-weight: 600; }
+.mk-about { display: flex; flex-direction: column; border-top: 1px solid rgba(245, 201, 107, .3); }
+.mk-kind { display: flex; gap: 20px; align-items: flex-start; padding: 26px 12px; border-bottom: 1px solid rgba(245, 201, 107, .3); line-height: 1.7; cursor: pointer; transition: background-color .25s cubic-bezier(.16, 1, .3, 1); }
+.mk-kind:hover { background-color: rgba(245, 201, 107, .07); }
+.mk-kind-ico { flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem;
+  background: radial-gradient(circle at 35% 30%, #3b1f78, #1a0b40); border: 2px solid var(--gold); box-shadow: 0 10px 24px rgba(245, 201, 107, .18); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.mk-kind:hover .mk-kind-ico { transform: translateY(-4px); }
+.mk-kind-body { flex: 1; min-width: 0; }
+.mk-kind h4 { font-size: 1.3rem; font-weight: 700; line-height: 1.4; color: var(--gold-2); }
+.mk-kind p { margin: 6px 0 0; font-size: .95rem; color: var(--text); text-wrap: pretty; }
+.mk-kind .mk-kind-good { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 10px; font-size: .88rem; color: var(--muted); }
+.mk-kind-good b { padding: 1px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #2a1503; background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+.mk-kind-good span { flex: 1; min-width: 14em; }
+.mk-kind .link { margin-top: 12px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(245, 201, 107, .5); text-decoration: none; font-weight: 600; }
+.mk-kind:hover .link { background: rgba(245, 201, 107, .16); }
+@media (max-width: 599px) { .mk-kind { gap: 14px; padding: 22px 2px; } .mk-kind-ico { width: 52px; height: 52px; font-size: 1.45rem; } .mk-kind h4 { font-size: 1.12rem; } }
+/* หน้ารายละเอียดบริการ/สถานที่ */
+/* เลือกด้วยสองคลาสให้ชนะ .mk-detail ที่ประกาศทีหลัง */
+.mk-detail.mk-info { display: flex; flex-direction: column; gap: 32px; padding: 4px 0 24px; line-height: 1.75; }
+/* ไม่มีกรอบรอบหน้า (สามคลาสให้ชนะกฎของโหมดสว่างด้วย) */
+.mk-sec > .mk-detail.mk-info { border: 0; border-radius: 0; background: none; }
+.mk-info > .mk-back { align-self: flex-start; }
+.mk-info > * { width: 100%; max-width: 620px; margin-inline: auto; }
+.mk-info > .mk-back { width: auto; margin-inline: 0; }
+.mk-info p { margin: 0; font-size: .95rem; color: var(--text); text-wrap: pretty; }
+.mi-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.mi-medal { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 2.4rem;
+  background: radial-gradient(circle at 35% 30%, #3b1f78, #1a0b40); border: 2px solid var(--gold); box-shadow: 0 10px 28px rgba(245, 201, 107, .22); }
+.mk-info h4 { font-size: clamp(1.7rem, 6vw, 2.2rem); font-weight: 700; line-height: 1.3; color: var(--gold-2); text-wrap: balance; }
+.mk-info .mk-lead { font-size: 1.08rem; color: var(--lilac); max-width: 34em; text-wrap: balance; }
+.mk-info .mi-intro { text-align: center; }
+.mi-sec, .mi-book { display: flex; flex-direction: column; gap: 14px; }
+.mk-info h5 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: var(--gold-2); }
+.mi-sec h5 { display: flex; align-items: center; gap: 14px; }
+.mi-sec h5::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 201, 107, .5), rgba(245, 201, 107, 0)); }
+.mi-points, .mi-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; font-size: .95rem; }
+.mi-points { gap: 10px; }
+.mi-points li { position: relative; padding-left: 26px; }
+.mi-points li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; transform: rotate(45deg); background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+/* ขั้นตอนไหว้: เลขในวงทอง มีเส้นเชื่อมลำดับ */
+.mi-steps { counter-reset: mi; }
+.mi-steps li { counter-increment: mi; position: relative; min-height: 34px; padding: 3px 0 18px 48px; }
+.mi-steps li:last-child { padding-bottom: 0; }
+.mi-steps li::before { content: counter(mi); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: .92rem; font-weight: 700; color: #2a1503; background: linear-gradient(135deg, var(--gold-2), var(--gold)); }
+.mi-steps li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 4px; width: 2px; background: rgba(245, 201, 107, .35); }
+.mi-facts { display: flex; flex-direction: column; margin-block: 0; }
+.mi-facts div { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid rgba(245, 201, 107, .25); }
+.mi-facts div:first-child { border-top: 1px solid rgba(245, 201, 107, .25); }
+.mi-facts dt { font-size: .84rem; color: var(--lilac); }
+.mi-facts dd { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--text); }
+@media (min-width: 700px) { .mi-facts div { grid-template-columns: 11em 1fr; gap: 16px; align-items: baseline; } }
+/* กล่องจอง */
+.mk-info > .mi-book { padding: 22px 18px; border-radius: 18px; text-align: center; border: 1px solid rgba(245, 201, 107, .55);
+  background: linear-gradient(165deg, rgba(245, 201, 107, .14), rgba(58, 26, 120, .55)); box-shadow: 0 14px 34px rgba(0, 0, 0, .28); }
+.mk-info .mk-price { justify-content: center; align-items: baseline; color: var(--muted); }
+.mk-info .mk-price b { font-size: 2rem; font-weight: 700; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.mi-book .btn-gold.full { padding-block: 14px; font-size: 1.05rem; }
+.mk-info .mi-small { font-size: .78rem; color: var(--muted); }
+.mk-rites { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+/* จอกว้าง: รายการบริการและสถานที่อยู่ในเมนูซ้ายแล้ว จึงไม่แสดงซ้ำฝั่งขวา (เฉพาะสมาชิกที่เห็นเมนูซ้าย) */
+@media (min-width: 960px) { body.app-ui .mk-lists { display: none; } }
 @media (min-width: 700px) { .mk-grid { grid-template-columns: repeat(4, 1fr); } .mk-shop { grid-template-columns: 1fr 1fr; } }
 
 /* ขั้นตอนติดตามงาน (ทำบุญ / สินค้า) */
@@ -2622,14 +2712,12 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 }
 
 /* ===== หน้าโปรไฟล์หมอดู ===== */
-/* มือถือ: ห่อ .seer-side/.seer-main ไว้เฉย ๆ เรียงลำดับเดิม รูป → การ์ด → ปุ่มส่งคำถาม → หมายเหตุ → แอป */
+/* มือถือ: ห่อ .seer-side/.seer-main ไว้เฉย ๆ เรียงลำดับเดิม รูป → ปุ่มส่งคำถาม → หมายเหตุ → บริการและความถนัด */
 #seerPanel .panel-body { display: flex; flex-direction: column; }
 #seerPanel .seer-side, #seerPanel .seer-main { display: contents; }
 #seerPanel .seer-hero { order: 0; }
-#seerPanel .pf-card { order: 1; }
 #seerPanel #bookSeer { order: 2; }
 #seerPanel .pay-note { order: 3; }
-#seerPanel .app-card { order: 4; }
 
 /* ===== คอมพิวเตอร์: หน้าแผงเรียงลงมาตามปกติคอลัมน์เดียว กว้างพออ่านสบาย ===== */
 @media (min-width: 960px) {
@@ -2666,22 +2754,10 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
   /* เมนูล่างไม่มีเส้นคั่น */
   body.app-ui .side-foot { border-top: 0; }
 
-  /* โปรไฟล์หมอดู: ตัดข้อมูลซ้ำ (เด่นเรื่อง = ชื่อหมวดศาสตร์เดียวกัน) และย่อให้พอดีหน้าเดียว */
-  #seerPanel .pf-card:first-of-type { display: none; }
-  #seerPanel .seer-hero { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; text-align: left; padding: 12px 18px; margin-bottom: 10px; }
-  #seerPanel .seer-hero .seer-av { grid-row: 1 / span 2; margin: 0; width: 72px; height: 72px; }
-  #seerPanel .seer-hero h3 { align-self: end; }
-  #seerPanel .seer-hero p { align-self: start; }
-  #seerPanel .pf-card { padding: 10px 16px; margin-bottom: 10px; }
-  #seerPanel .pf-card .sec-head { margin-bottom: 6px; }
-  #seerPanel .pf-card .sec-head h3 { font-size: 1rem; }
-  #seerPanel .pf-interest { margin-top: 4px; }
-  #seerPanel .seer-cat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
-  #seerPanel .order-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
-  #seerPanel .app-card { padding: 10px 16px; }
-  #seerPanel .app-card-head p { display: none; }
-  #seerPanel .app-dls { margin-top: 8px; }
-  #seerPanel .pay-note { margin: 4px 0 10px; font-size: .74rem; }
+  /* โปรไฟล์หมอดู: คอลัมน์เดียวกลางหน้า รูป → ชื่อ → ปุ่มส่งคำถาม → รายละเอียด · */
+  #seerPanel .panel-bar, #seerPanel .panel-body { max-width: 620px; }
+  #seerPanel .seer-side, #seerPanel .seer-main { display: flex; flex-direction: column; min-width: 0; }
+  #seerPanel .seer-side { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 }
 
 /* คอม: ปุ่มตั้งค่า (ฟันเฟือง) ในหน้าโปรไฟล์ไม่ต้องใช้ เพราะมี "ตั้งค่า" ในเมนูบัญชีฝั่งซ้ายแล้ว */
@@ -2884,3 +2960,80 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 .fig:hover .fig-art, .fig:focus-visible .fig-art { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(16, 7, 40, .55), 0 14px 32px hsl(var(--h) 85% 60% / .5); }
 @media (prefers-reduced-motion: reduce) { .fig, .fig-art { transition: none; } .fig:hover, .fig:focus-visible { transform: none; } }
 .side-link[hidden] { display: none !important; }
+
+/* ขั้นสรุปรายการ: รายการที่ซื้อ → จำนวน/ตัวเลือก → ยอด → ปุ่มจ่าย · คั่นด้วยเส้นบาง ไม่ใช้กรอบซ้อน */
+.pay-panel .pay-steps, .pay-panel .test-mode, #payBody { width: 100%; max-width: 620px; margin-inline: auto; }
+.pay-panel .test-mode { margin-bottom: 18px; border: 0; background: none; }
+.pay-item { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.pay-item img, .pay-item-ico { flex: none; width: 96px; height: 96px; border-radius: 20px; object-fit: cover; }
+.pay-item-ico { display: grid; place-items: center; font-size: 2.4rem; color: var(--gold-2); background: radial-gradient(circle at 35% 30%, #fff3, #4a2486); }
+.pay-item > div { min-width: 0; }
+.pay-item h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.35; color: var(--gold-2); text-wrap: balance; }
+.pay-item p { font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.pay-item .pay-unit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 6px; color: var(--text); }
+.pay-unit b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+#payBody .pay-tiers { margin: 18px 0; }
+#payBody .pay-tiers[hidden] { display: none; }
+#payBody .pay-qty { margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+#payBody .pay-coupon { margin: 8px 0 0; }
+#payBody .coupon-box[hidden] { display: none; }
+#payBody .coupon-box input { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--text); font: inherit; }
+#payBody .coupon-msg:empty { display: none; }
+#payBody .pay-total { margin: 14px 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+#payBody .pay-total span { font-size: 1.05rem; color: var(--text); }
+#payBody .pay-total b { font-size: 2.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#payBody #toQR { padding-block: 15px; font-size: 1.05rem; }
+.pay-next { margin-top: 10px; text-align: center; font-size: .86rem; color: var(--text); }
+#payBody .pay-note a { color: var(--gold-2); }
+
+/* หน้าสินค้า: ข้อมูลจัดส่ง + สินค้าอื่นในหมวดเดียวกัน ใช้พื้นที่ด้านล่าง */
+.mk-pdp-info .mk-ship { font-size: .8rem; line-height: 1.6; color: var(--muted); }
+.mk-pdp-info .mk-ship a { color: var(--gold-2); }
+.mk-rel { grid-column: 1 / -1; min-width: 0; margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mk-rel h5 { margin-bottom: 12px; font-size: 1.05rem; font-weight: 600; color: var(--gold-2); }
+.mk-rel ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 18px 14px; padding: 0; }
+.mk-rel li { min-width: 0; }
+.mk-rel button { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.mk-rel img, .mk-rel-ico { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; transition: transform .2s ease; }
+.mk-rel-ico { display: grid; place-items: center; font-size: 2rem; background: radial-gradient(circle at 35% 30%, #fff3, #4a2486); }
+.mk-rel button:hover img { transform: translateY(-3px); }
+.mk-rel button span { font-size: .85rem; line-height: 1.45; }
+.mk-rel button b { margin-top: auto; font-size: .92rem; font-variant-numeric: tabular-nums; color: var(--gold-2); }
+@media (prefers-reduced-motion: reduce) { .mk-rel img { transition: none; } }
+
+/* หมอดู: หน้าอธิบาย Video Call / ฝากข้อความ (จอคอม) */
+.mk-detail.mk-info.seer-info { border: 0; border-radius: 0; background: none; }
+.seer-info .app-dls { justify-content: center; }
+.seer-info > .btn-ghost { max-width: 320px; }
+
+/* โปรไฟล์หมอดู: รูปแนวตั้งขนาดใหญ่เป็นจุดเด่นของหน้า · ส่วนรายละเอียดคั่นด้วยเส้นบาง ไม่มีกรอบ */
+#seerPanel .seer-hero { padding: 0; margin-bottom: 16px; background: none; text-align: center; }
+#seerPanel .seer-hero .seer-av { width: 100%; max-width: 360px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto 16px; border-radius: 28px; box-shadow: 0 28px 56px rgba(0, 0, 0, .45), 0 0 48px rgba(177, 76, 255, .28); }
+#seerPanel .seer-hero .seer-av img { border-radius: inherit; object-position: center top; }
+#seerPanel .seer-hero .seer-av i { font-size: 5rem; }
+#seerPanel .seer-hero h3 { font-size: 1.6rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+#seerPanel .seer-hero p { font-size: .88rem; }
+
+/* โปรไฟล์หมอดู: บริการ+ราคาเป็นรายการอ่านทีละแถว · เด่นเรื่องเป็น หมวด | สิ่งที่ดูได้ */
+#seerPanel .seer-main { order: 4; }
+#seerPanel .seer-sec { margin-top: 22px; }
+#seerPanel .seer-sec h4 { font-size: 1.2rem; font-weight: 700; color: var(--gold-2); margin-bottom: 4px; }
+.seer-menu { list-style: none; padding: 0; }
+.seer-menu li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.seer-menu li > div:first-child { flex: 1 1 200px; min-width: 0; }
+.seer-menu b { display: block; font-size: 1.02rem; font-weight: 600; line-height: 1.5; color: var(--text); }
+.seer-menu small { display: block; font-size: .84rem; line-height: 1.5; color: var(--muted); }
+.seer-menu strong { font-size: 1.6rem; font-weight: 700; color: var(--gold-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.seer-menu .app-dls { flex: 1 0 100%; margin: 0; }
+.seer-skills > div { display: grid; grid-template-columns: minmax(8.5em, 11em) minmax(0, 1fr); gap: 6px 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.seer-skills dt { font-size: .98rem; font-weight: 600; color: var(--gold-2); }
+.seer-skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: .98rem; color: var(--text); }
+.seer-skills dd span:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); }
+/* หมอดู: หน้าอธิบายบนจอคอม จัดกึ่งกลางความสูงจอ ไม่กองอยู่ด้านบน · ขั้นตอนอยู่กลางคอลัมน์ */
+@media (min-width: 960px) {
+  .mk-detail.mk-info.seer-info { justify-content: center; min-height: calc(100dvh - 150px); padding-block: 24px 40px; }
+  .seer-info .mi-sec { align-items: center; }
+  .seer-info .mi-sec h5::after { display: none; }
+  .seer-info .mi-steps { width: fit-content; }
+  .seer-info > .btn-ghost { align-self: center; }
+}

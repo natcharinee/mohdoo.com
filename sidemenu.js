@@ -107,8 +107,8 @@
   };
   const landFirst = (id, tabEl) => {
     if (id === 'ai') { tabEl.click(); return; }
-    if (id === 'seers') { ensureTab('tabSeers', 'seersPanel'); return; }
-    if (id === 'services') { mkGo('service'); return; }
+    if (id === 'seers') { seersV.querySelector('.side-tabbtn[aria-selected="true"]').click(); return; }
+    if (id === 'services') { mkShow('s:merit'); return; }
     if (id === 'account') { ensureTab('tabAccount', 'profilePanel'); return; }
     if (id === 'home') {
       loadData().then(() => {
@@ -207,6 +207,24 @@
     return b;
   };
   const buildItem = (it) => {
+    if (it.group) { // หัวข้อกางออก แบบเดียวกับเมนูดูดวง
+      const wrap = el('div', 'side-group side-sub-group');
+      const head = el('button', 'side-link side-sub-head');
+      head.type = 'button';
+      const box = el('div', 'side-sub side-sub2');
+      box.id = it.group;
+      head.setAttribute('aria-controls', box.id);
+      head.append(el('span', 'side-em', it.icon), el('span', null, it.name), el('i', 'side-caret'));
+      const setOpen = (open) => {
+        head.setAttribute('aria-expanded', String(open));
+        box.hidden = !open;
+        if (open && !box.childElementCount) box.replaceChildren(...it.kids().map(buildItem));
+      };
+      head.addEventListener('click', () => setOpen(head.getAttribute('aria-expanded') !== 'true'));
+      setOpen(!!it.open);
+      wrap.append(head, box);
+      return wrap;
+    }
     if (it.info) { // ข้อความอธิบายเฉย ๆ ไม่ใช่ปุ่ม
       const n = el('div', 'side-info');
       n.append(el('span', 'side-em', it.icon), el('div', null));
@@ -217,7 +235,9 @@
     b.type = 'button';
     const em = el('span', 'side-em', it.avatar ? null : it.icon);
     if (it.avatar) { em.classList.add('side-avatar'); em.innerHTML = it.avatar; } // รูปโปรไฟล์หมอดู (สร้างจาก seerAvatar ที่ escape แล้ว)
-    b.append(em, el('span', null, it.name));
+    if (it.avatar || it.icon) b.append(em);
+    b.append(el('span', null, it.name));
+    if (it.mkd) b.dataset.mkd = it.mkd;
     b.addEventListener('click', it.run);
     if (it.key) acBtns[it.key] = b;
     return b;
@@ -278,12 +298,16 @@
       setTimeout(() => { if (typeof openSeer === 'function') openSeer(s.id); }, 120);
     },
   }));
+  const seerShow = (kind) => {
+    ensureTab('tabSeers', 'seersPanel');
+    setTimeout(() => { if (typeof showSeerIntro === 'function') showSeerIntro(kind); }, 120);
+  };
   sideTabs(seersV, [
-    { icon: '📹', label: 'Video Call หมอดู', items: () => {
+    { icon: '📹', label: 'Video Call หมอดู', onPick: () => seerShow('call'), items: () => {
       const live = seerItems((s) => s.callCoin);
-      return [{ info: true, icon: '📹', name: 'คุยสดผ่านแอปหมอดู.com', text: 'โทรหรือวิดีโอคอลกับหมอดูแบบเรียลไทม์ ใช้ได้บนแอปเท่านั้น' }, ...(live.length ? live : seerItems())];
+      return live.length ? live : seerItems();
     } },
-    { icon: '💬', label: 'ฝากข้อความหมอดู', items: () => [{ info: true, icon: '💬', name: 'ฝากคำถามไว้ได้เลย', text: 'พิมพ์คำถามแล้วรอหมอดูตอบเป็นข้อความ ไม่ต้องนัดเวลา' }, ...seerItems()] },
+    { icon: '💬', label: 'ฝากข้อความหมอดู', onPick: () => seerShow('msg'), items: () => seerItems() },
   ]);
   // มงคล
   const mkV = mkView('services');
@@ -295,15 +319,35 @@
       if (sel) setTimeout(() => { const b = inPanel('mongkolPanel', sel); if (b) b.click(); }, 80);
     }, 120);
   };
+  // บริการและสถานที่: กดแล้วฝั่งขวาแสดงรายละเอียดก่อนจอง
+  const mkShow = (key) => {
+    ensureTab('tabMongkol', 'mongkolPanel');
+    setTimeout(() => {
+      if (typeof showMkDetail === 'function') showMkDetail(key);
+      mkV.querySelectorAll('[data-mkd]').forEach((b) => b.classList.toggle('active', b.dataset.mkd === key));
+    }, 120);
+  };
+  const mkItem = (key, icon, name) => ({ icon, name, mkd: key, run: () => mkShow(key) });
+  const placeGroup = (id, icon, name, keep) => ({ group: `sideSub-pl-${id}`, icon, name, open: id === 'feat',
+    kids: () => PLACES.filter(keep).map((p) => mkItem(`p:${p.no}`, null, p.name)) });
   sideTabs(mkV, [
-    { icon: '🪷', label: 'บริการมงคล', onPick: () => mkGo('service'), items: () => [
-      { info: true, icon: '🪷', name: 'ทีมทำพิธีแทนคุณ', text: 'ทำบุญ ไหว้พระ แก้ดวง แล้วส่งรูปและวิดีโอยืนยัน' },
-      ...(typeof SERVICES !== 'undefined' ? SERVICES : []).filter((s) => s.group === 'merit' && !s.hidden).map((s) => ({ icon: s.icon, name: s.name, run: () => mkGo('service', `[data-merit="${s.id}"]`) })),
+    { icon: '🪷', label: 'บริการมงคล', onPick: () => mkShow(''), items: () => [
+      ...(typeof SERVICES !== 'undefined' ? SERVICES : []).filter((s) => s.group === 'merit' && !s.hidden).map((s) => mkItem(`s:${s.id}`, s.icon, s.name)),
+      ...(typeof PLACES !== 'undefined' ? [
+        placeGroup('feat', '✨', 'วัดเด่นแนะนำ', (p) => p.feat),
+        ...PLACE_REGIONS.map((r) => placeGroup(r.id, r.icon, r.name, (p) => p.region === r.id)),
+        placeGroup('chong', '🏮', 'สถานที่แก้ปีชง', (p) => p.tags.includes('chong')),
+        placeGroup('relic', '🛕', 'บูชาพระธาตุ', (p) => p.tags.includes('relic')),
+        placeGroup('naga', '🐍', 'พญานาค', (p) => p.tags.includes('naga')),
+      ] : []),
     ] },
-    { icon: '📿', label: 'วัตถุมงคล', onPick: () => mkGo('items'), items: () => [
-      { info: true, icon: '📿', name: 'เครื่องรางและของเสริมดวง', text: 'เลือกสีและแบบตามวันเกิดของคุณ' },
-      ...(typeof SHOP_ITEMS !== 'undefined' ? SHOP_ITEMS : []).filter((p) => !p.hidden).map((p) => ({ icon: p.icon || '📿', name: p.name, run: () => mkGo('items', `[data-shop-open="${p.id}"], [data-shop="${p.id}"]`) })),
-    ] },
+    { icon: '📿', label: 'วัตถุมงคล', onPick: () => mkGo('items'), items: () => (typeof SHOP_CATS !== 'undefined' ? [...SHOP_CATS, ...(SHOP_ITEMS.some((p) => !p.cat && !p.hidden) ? [{ id: 'other', icon: '🎁', name: 'อื่น ๆ' }] : [])] : []).map((c, n) => ({
+      group: `sideSub-shop-${c.id}`, icon: c.icon, name: c.name, open: n === 0,
+      kids: () => SHOP_ITEMS.filter((p) => !p.hidden && (p.cat || 'other') === c.id).map((p) => ({ icon: p.icon, name: p.name, run: () => {
+        ensureTab('tabMongkol', 'mongkolPanel');
+        setTimeout(() => { if (typeof showShopItem === 'function') showShopItem(p.id); }, 120);
+      } })),
+    })) },
   ]);
   // หมอดูประจำตัว: dropdown เดียวกางไว้ · ข้อความบอกว่าเมนูนี้ทำอะไรได้ (ไม่ใช่ปุ่ม)
   const aiV = mkView('ai');
