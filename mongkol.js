@@ -143,7 +143,8 @@ const placeKind = (p) => PLACE_HINDU_RE.test(p.deity) ? 'hindu' : p.tags.include
 const beliefOf = (p) => String(p.good || '').replace(PLACE_NOTE_RE, '');
 const detailList = (items, tag, cls) => `<${tag} class="${cls}">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</${tag}>`;
 const detailSec = (title, body, cls = '') => `<section class="mi-sec ${cls}"><h5>${title}</h5>${body}</section>`;
-const detailHero = (icon, title, lead) => `<header class="mi-hero"><span class="mk-ci mi-medal">${icon}</span><h4>${esc(title)}</h4><p class="mk-lead">${lead}</p></header>`;
+// art = ชื่อฉากเคลื่อนไหวใน scene-art.js · ไม่มีฉาก (เช่นบริการที่ผู้ดูแลเพิ่มเอง) → ใช้ไอคอน
+const detailHero = (icon, title, lead, art) => `<header class="mi-hero">${ART_SCENES[art] ? sceneArtHTML(art) : `<span class="mk-ci mi-medal">${icon}</span>`}<h4>${esc(title)}</h4><p class="mk-lead">${lead}</p></header>`;
 const detailPrice = () => `<p class="mk-price"><span>ค่าบริการ</span> <b>${baht(SERVICE_PRICE)}</b></p>`;
 function detailHTML(key) {
   const [kind, id] = key.split(':');
@@ -152,7 +153,7 @@ function detailHTML(key) {
     const s = SERVICES.find((x) => x.id === id), info = RITE_INFO[id];
     if (!s || !info) return back;
     return `<article class="mk-detail mk-info">${back}
-      ${detailHero(s.icon, s.name, esc(info.lead))}
+      ${detailHero(s.icon, s.name, esc(info.lead), `s-${s.id}`)}
       <p class="mi-intro">${esc(s.about)}</p>
       ${detailSec('จุดเด่น', detailList(info.points, 'ul', 'mi-points'))}
       ${detailSec('เหมาะกับใคร', `<p>${esc(info.good)}</p>`)}

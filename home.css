@@ -3054,3 +3054,5 @@ button.st-row:hover, a.st-row:hover { background: rgba(255, 255, 255, .05); }
 @media (min-width: 960px) { .mk-detail.mk-info.seer-info { gap: 20px; padding-block: 12px 24px; } }
 /* ผ้ากำมะหยี่ชนขอบไฟล์ภาพ → จางทั้งสี่ด้านให้กลืนกับพื้นหลัง */
 .contact-art img { -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
+/* ภาพทำบุญแทนมีกรอบตัดตรงอยู่ในตัวภาพ (ราว 4% จากขอบ) → จางให้หมดก่อนถึงกรอบ */
+.contact-art[data-scene="s-merit"] img { -webkit-mask-image: linear-gradient(transparent 6%, #000 20%, #000 74%, transparent 94%), linear-gradient(90deg, transparent 5%, #000 20%, #000 80%, transparent 95%); mask-image: linear-gradient(transparent 6%, #000 20%, #000 74%, transparent 94%), linear-gradient(90deg, transparent 5%, #000 20%, #000 80%, transparent 95%); }

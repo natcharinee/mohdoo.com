@@ -1,10 +1,15 @@
-// ===== ฉากเคลื่อนไหว (หมอดู: Video Call / ฝากข้อความ · มงคล: บริการ / วัตถุ) : ภาพนิ่ง + ลูกเล่นวาดบน canvas ทับ =====
+// ===== ฉากเคลื่อนไหว (หมอดู: Video Call / ฝากข้อความ · มงคล: บริการ / วัตถุ / 4 พิธีทำแทน) : ภาพนิ่ง + ลูกเล่นวาดบน canvas ทับ =====
 // พิกัดวาดอ้างอิงภาพ 600×400 · วาดเฉพาะตอนมองเห็น · ผู้ใช้ตั้งลดการเคลื่อนไหว → เห็นภาพนิ่งอย่างเดียว
 const ART_SCENES = {
   call: { src: 'assets/contact/video-call.webp', alt: 'วิดีโอคอลปรึกษาหมอดู' },
   msg: { src: 'assets/contact/message.webp', alt: 'ฝากข้อความถึงหมอดู' },
   merit: { src: 'assets/mongkol/merit.webp', alt: 'บริการมงคล ถวายผ้าไตร' },
   amulet: { src: 'assets/mongkol/amulet.webp', alt: 'วัตถุมงคล พระเครื่องและกำไล' },
+  // หน้ารายละเอียดบริการ: ชื่อฉาก = s-<id บริการ> · ภาพเป็นภาพเชิงสัญลักษณ์ ไม่ใช่ภาพพิธีจริง
+  's-merit': { src: 'assets/rites/alms.webp', alt: 'ภาพประกอบ ทำบุญแทน' },
+  's-pray': { src: 'assets/rites/prayer.webp', alt: 'ภาพประกอบ ไหว้พระแทน' },
+  's-sadoh': { src: 'assets/rites/release.webp', alt: 'ภาพประกอบ สะเดาะเคราะห์' },
+  's-pichong': { src: 'assets/rites/zodiac.webp', alt: 'ภาพประกอบ แก้ปีชง' },
 };
 const sceneArtHTML = (kind) => `<figure class="contact-art" data-scene="${kind}"><img src="${ART_SCENES[kind].src}" alt="${ART_SCENES[kind].alt}" width="1536" height="1024" loading="lazy"><canvas width="1200" height="800" aria-hidden="true"></canvas></figure>`;
 
@@ -55,15 +60,17 @@ function playSceneArt(fig) {
     if (f % 1 < .56) ctx.fillRect(Math.min(83, ctx.measureText(text).width) + 1, -9, 1, 11);
     ctx.restore();
   };
+  const smoke = (x, y, t) => {
+    for (let k = 0; k < 48; k++) {
+      const u = (k / 48 + t * .24) % 1;
+      glow(x + sin(t * 1.6 - u * 5) * u * 9 + u * u * 7 * cos(t - u * 7), y - u * 68, 2.4 + u * 7, .074 * (1 - u), '#efe4ff');
+    }
+  };
   // ธูปเทียน: เปลวไหว ควันลอย
   const merit = (t) => {
     flame(73, 172, t);
     [105, 116, 128].forEach((x, i) => {
-      const s = t + i * .45;
-      for (let k = 0; k < 48; k++) {
-        const u = (k / 48 + s * .24) % 1;
-        glow(x + sin(s * 1.6 - u * 5) * u * 9 + u * u * 7 * cos(s - u * 7), 124 + i * 3 - u * 68, 2.4 + u * 7, .074 * (1 - u), '#efe4ff');
-      }
+      smoke(x, 124 + i * 3, t + i * .45);
       glow(x, 138, 17, .3 + .17 * sin(9 * t + i), '#ffab45');
     });
   };
@@ -80,7 +87,45 @@ function playSceneArt(fig) {
     if (u > 0) { const a = sin(PI * u); glint(232 + 76 * u, 233 - 157 * u, 19, a); glint(375 - 67 * u, 233 - 157 * u, 13, .72 * a); }
     glint(306, 39, 15, .4 + .4 * cos(t * 2));
   };
-  const paint = { call, msg, merit, amulet }[kind];
+  // ทำบุญแทน: ไอข้าวร้อน เม็ดข้าวร่วงลงบาตร
+  const alms = (t) => {
+    for (let i = 0; i < 3; i++) smoke(299 + i * 18, 92, t + i * 1.7);
+    for (let i = 0; i < 8; i++) {
+      const u = (t % 3.8 - i * .13) / .49;
+      if (u < 0 || u > 1) continue;
+      ctx.save(); ctx.fillStyle = '#fff0da'; ctx.globalAlpha = Math.min(1, 6 * (1 - u));
+      ctx.beginPath(); ctx.ellipse(359 + 3 * sin(i) + u * (8 + 5 * cos(i)), 141 + 30 * u * u, 2.55, 1.25, i + u * 3, 0, tau); ctx.fill(); ctx.restore();
+    }
+    glint(336 + 23 * sin(t), 182, 17, .42);
+  };
+  // ไหว้พระแทน: เปลวเทียน ควันธูป
+  const prayer = (t) => {
+    flame(500, 253, t);
+    for (let i = 0; i < 3; i++) { smoke(216 + 12 * i, 112, t + i * .65); glow(216 + i * 11, 119, 9, .35 + .23 * sin(5 * t + i), '#ff9b4a'); }
+    glow(418, 250, 45, .12 + .05 * cos(8 * t), '#ffba67');
+  };
+  // สะเดาะเคราะห์: วงคลื่นน้ำ หยดน้ำกระเซ็น
+  const release = (t) => {
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 4; i++) {
+      const u = (t * .56 + i * .25) % 1;
+      ctx.beginPath(); ctx.ellipse(381, 309, 22 + 137 * u, 5 + 31 * u, 0, 0, tau);
+      ctx.strokeStyle = `rgba(255,224,210,${.36 * sin(PI * u)})`; ctx.stroke();
+    }
+    for (let i = 0; i < 16; i++) {
+      const v = (t * 1.1 + i * .618) % 1, x = 383 + cos(i * 4) * v * 94, y = 307 - (39 + i % 6 * 7) * 4 * v * (1 - v);
+      ctx.beginPath(); ctx.arc(x, y, 1 + i % 3 * .6, 0, tau); ctx.lineWidth = .8;
+      ctx.strokeStyle = `rgba(251,232,251,${.64 * sin(PI * v)})`; ctx.stroke();
+      glint(x - .6, y - .6, 1.8, sin(PI * v));
+    }
+  };
+  // แก้ปีชง: ควันธูป โคมแดงเรือง ทองประกาย
+  const zodiac = (t) => {
+    for (let i = 0; i < 3; i++) { smoke(284 + i * 21, 91, t + i); glow(284 + i * 21, 94, 10, .43 + .3 * sin(8 * t + i), '#ff951e'); }
+    glow(459, 109, 73, .36 + .22 * sin(t * 2.2) + .07 * cos(t * 5), '#ff7624');
+    glint(460, 111, 28, .42 + .35 * sin(t * 2.2)); glint(438, 313, 21, .3 + .24 * sin(t * 2.2));
+  };
+  const paint = { call, msg, merit, amulet, 's-merit': alms, 's-pray': prayer, 's-sadoh': release, 's-pichong': zodiac }[kind];
   let last = 0, visible = false, running = false;
   const loop = (ms) => {
     if (!el.isConnected || !visible || reduced.matches) { running = false; if (reduced.matches) ctx.clearRect(0, 0, 600, 400); return; }
