@@ -101,7 +101,7 @@ function seerIntroHTML(kind) {
     ? `<a class="app-dl" href="${APP_LINKS[os]}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`
     : `<button type="button" class="app-dl" data-app-soon><span>${icon}</span>${label}</button>`;
   return `<article class="mk-detail mk-info seer-info">
-    <header class="mi-hero"><span class="mk-ci mi-medal">${d.icon}</span><h4>${d.title}</h4><p class="mk-lead">${d.lead}</p></header>
+    <header class="mi-hero">${seerSceneHTML(kind)}<h4>${d.title}</h4><p class="mk-lead">${d.lead}</p></header>
     <section class="mi-sec"><h5>ใช้งานอย่างไร</h5><ol class="mi-steps">${d.steps.map((t) => `<li>${t}</li>`).join('')}</ol></section>
     ${kind === 'call' ? `<div class="app-dls">${app('ios', '', 'App Store')}${app('android', '▶', 'Google Play')}</div>` : ''}
     <button type="button" class="btn-ghost" data-seer-all>ดูหมอดูทั้งหมด</button>
@@ -120,6 +120,7 @@ function renderSeers() {
     body.innerHTML = seerIntro === 'all'
       ? `<div class="sec-head"><h3>หมอดูทั้งหมด</h3><span class="sec-note">${all.length} ท่าน</span></div><div class="fig-ranks fig-all">${all.map(seerFig).join('')}</div>`
       : seerIntroHTML(seerIntro);
+    playSeerScene(body.querySelector('.contact-art'));
     return;
   }
   const featured = [...SEERS].sort((a, b) => b.types.length - a.types.length).slice(0, 6);
