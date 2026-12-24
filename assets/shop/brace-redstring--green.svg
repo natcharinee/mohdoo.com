@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><radialGradient id="bg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#4a2a86"/><stop offset="1" stop-color="#160a36"/></radialGradient>
+<radialGradient id="gloss" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#f5c96b"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f78"/><stop offset="1" stop-color="#12082e"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<ellipse cx="200" cy="334" rx="112" ry="16" fill="#05020f" opacity=".45"/><path d="M200 86C292 86 316 160 300 214C282 280 118 290 100 214C84 150 112 86 200 86" fill="none" stroke="#3fae6a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" /><path d="M200 86C292 86 316 160 300 214C282 280 118 290 100 214C84 150 112 86 200 86" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 12" opacity=".45"/><circle cx="200" cy="270" r="22" fill="#f5c96b" /><circle cx="200" cy="270" r="22" fill="url(#gloss)" /><path d="M188 288Q176 316 168 330M212 288Q224 316 232 330" fill="none" stroke="#3fae6a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="386" y="386" text-anchor="end" font-family="sans-serif" font-size="15" fill="#fff" opacity=".55">ภาพตัวอย่าง</text>
+</svg>
