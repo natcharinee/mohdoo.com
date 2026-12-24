@@ -108,7 +108,7 @@
   const landFirst = (id, tabEl) => {
     if (id === 'ai') { tabEl.click(); return; }
     if (id === 'seers') { seersV.querySelector('.side-tabbtn[aria-selected="true"]').click(); return; }
-    if (id === 'services') { mkShow('s:merit'); return; }
+    if (id === 'services') { mkV.querySelector('.side-tabbtn[aria-selected="true"]').click(); return; }
     if (id === 'account') { ensureTab('tabAccount', 'profilePanel'); return; }
     if (id === 'home') {
       loadData().then(() => {

@@ -24,7 +24,7 @@ function renderMongkol() {
     </div>
 
     <section class="mk-sec" ${mkTab === 'service' ? '' : 'hidden'}>${mkDetail ? detailHTML(mkDetail) : `
-      <div class="mk-scene" data-id="0" data-label="บริการมงคล ส่งคำอธิษฐาน"></div>
+      ${sceneArtHTML('merit')}
       <div class="mk-hero">
         <span class="mk-ico">🪷</span>
         <div><h3>บริการมงคล</h3><p>ทำบุญ ไหว้พระ สะเดาะเคราะห์ และแก้ปีชงแทนคุณ ทีมงานทำพิธีที่สถานที่จริง แล้วส่งรูปและวิดีโอยืนยัน</p></div>
@@ -53,7 +53,7 @@ function renderMongkol() {
 
     <section class="mk-sec" ${mkTab === 'items' ? '' : 'hidden'}>
       ${shopOpen && SHOP_ITEMS.some((p) => p.id === shopOpen) ? '' : `
-      <div class="mk-scene" data-id="1" data-label="วัตถุมงคล หมุนเหรียญ"></div>
+      ${sceneArtHTML('amulet')}
       <div class="mk-hero mk-plain">
         <div><h3>วัตถุมงคล</h3><p>เครื่องราง หินมงคล และของเสริมดวง เลือกสีและแบบตามวันเกิดของคุณ</p></div>
       </div>
@@ -64,7 +64,7 @@ function renderMongkol() {
 
     <button class="btn-ghost full mk-all" data-all>ดูบริการดูดวงทั้งหมด ›</button>
     <p class="pf-note">โหมดทดลอง · ยังไม่มีการเก็บเงินและจัดส่งจริง รายชื่อสถานที่เป็นตัวอย่าง รอยืนยันพาร์ทเนอร์</p>`;
-  if (window.mountMongkolMotion) mongkolBody.querySelectorAll('.mk-scene').forEach(window.mountMongkolMotion);
+  mongkolBody.querySelectorAll('.contact-art').forEach(playSceneArt);
 }
 
 // ---------- สถานที่ทำพิธี: แยกตามภาค + เรื่องที่อยากขอ (places-data.js) ----------
