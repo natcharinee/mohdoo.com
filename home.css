@@ -1369,7 +1369,16 @@ body.app-ui .hello small { display: flex; align-items: center; justify-content: 
 .mk-info .mk-price b { font-size: 2rem; font-weight: 700; color: var(--gold-2); font-variant-numeric: tabular-nums; }
 .mi-book .btn-gold.full { padding-block: 14px; font-size: 1.05rem; }
 .mk-info .mi-small { font-size: .78rem; color: var(--muted); }
-.mk-rites { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+/* ปุ่มเลือกพิธี: การ์ดเท่ากันเรียงแถวเดียว ไอคอนบน ชื่อล่าง · จอแคบเรียง 2 คอลัมน์ */
+.mk-rites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mk-rites > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mk-rites .btn-gold { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 112px; margin: 0; padding: 16px 8px; border-radius: 18px; border: 1px solid rgba(245, 201, 107, .45); background: rgba(245, 201, 107, .08); color: var(--gold-2); box-shadow: none; font-size: .98rem; font-weight: 600; line-height: 1.35; transition: transform .2s, background-color .2s, border-color .2s; }
+.mk-rites .btn-gold .ic { width: 48px; height: 48px; margin: 0; padding: 12px; border-radius: 50%; background: linear-gradient(145deg, #ffe7a8, #d5a64a); color: #2a1a05; }
+.mk-rites .btn-gold:hover, .mk-rites .btn-gold:focus-visible { background: rgba(245, 201, 107, .18); border-color: var(--gold); transform: translateY(-3px); }
+@media (min-width: 600px) {
+  .mk-rites { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .mk-rites > :last-child:nth-child(odd) { grid-column: auto; }
+}
 /* จอกว้าง: รายการบริการและสถานที่อยู่ในเมนูซ้ายแล้ว จึงไม่แสดงซ้ำฝั่งขวา (เฉพาะสมาชิกที่เห็นเมนูซ้าย) */
 @media (min-width: 960px) { body.app-ui .mk-lists { display: none; } }
 @media (min-width: 700px) { .mk-grid { grid-template-columns: repeat(4, 1fr); } .mk-shop { grid-template-columns: 1fr 1fr; } }
